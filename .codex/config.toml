@@ -1,4 +1,5 @@
-﻿[features]
+model_reasoning_summary = "detailed"
+[features]
 multi_agent = true
 
 [agents]
