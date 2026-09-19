@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560">
+  <rect width="1200" height="560" fill="#ffffff"/>
+  <defs>
+    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#1976d2"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#d93025"/>
+    </marker>
+  </defs>
+  <style>
+    .title{font:700 30px Arial,sans-serif;fill:#202124}
+    .label{font:26px 'Times New Roman',serif;fill:#202124}
+    .small{font:22px Arial,sans-serif;fill:#5f6368}
+    .flux{stroke:#1976d2;stroke-width:6;marker-end:url(#arrowBlue)}
+    .normal{stroke:#d93025;stroke-width:5;marker-end:url(#arrowRed)}
+  </style>
+  <text class="title" x="350" y="52">Probability flow through a control surface</text>
+  <path d="M320,125 C210,175 180,325 275,420 C375,515 620,485 735,415 C850,345 835,185 710,125 C585,65 430,75 320,125 Z"
+        fill="#e8f0fe" stroke="#3c4043" stroke-width="5"/>
+  <text class="label" x="485" y="275">P<tspan baseline-shift="sub" font-size="18">V</tspan>(t)</text>
+  <text class="label" x="455" y="315">rho = |Psi|²</text>
+  <text class="label" x="500" y="355">volume V</text>
+  <text class="label" x="735" y="430">surface S</text>
+  <line class="normal" x1="760" y1="205" x2="890" y2="145"/>
+  <text class="label" x="900" y="145">n</text>
+  <line class="flux" x1="675" y1="245" x2="875" y2="180"/>
+  <text class="label" x="885" y="205">J</text>
+  <line class="flux" x1="125" y1="330" x2="300" y2="325"/>
+  <text class="label" x="105" y="305">J</text>
+  <line class="flux" x1="530" y1="420" x2="525" y2="535"/>
+  <text class="label" x="545" y="520">J</text>
+  <text class="small" x="855" y="300">J·n &gt; 0 : outward flow</text>
+  <text class="small" x="855" y="338">reduces probability in V</text>
+  <text class="small" x="70" y="390">inward flow increases P<tspan baseline-shift="sub" font-size="16">V</tspan></text>
+</svg>

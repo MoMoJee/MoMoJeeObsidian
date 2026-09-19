@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560">
+  <rect width="900" height="560" fill="#ffffff"/>
+  <text x="450" y="48" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="30" fill="#111827">玻尔模型中允许轨道半径：rₙ = n²a₀</text>
+  <g transform="translate(280 300)" fill="none" stroke="#2563eb" stroke-width="4">
+    <circle r="18"/>
+    <circle r="72"/>
+    <circle r="162"/>
+  </g>
+  <circle cx="280" cy="300" r="10" fill="#dc2626"/>
+  <text x="280" y="306" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#ffffff">+</text>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="24" fill="#111827">
+    <line x1="298" y1="300" x2="520" y2="188" stroke="#6b7280" stroke-width="2"/>
+    <text x="535" y="182">n = 1，r₁ = a₀</text>
+    <line x1="352" y1="300" x2="520" y2="268" stroke="#6b7280" stroke-width="2"/>
+    <text x="535" y="273">n = 2，r₂ = 4a₀</text>
+    <line x1="442" y1="300" x2="520" y2="348" stroke="#6b7280" stroke-width="2"/>
+    <text x="535" y="358">n = 3，r₃ = 9a₀</text>
+  </g>
+  <text x="450" y="515" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="21" fill="#4b5563">圆轨道只是早期玻尔模型的示意，不代表现代量子力学中的确定电子轨迹</text>
+</svg>

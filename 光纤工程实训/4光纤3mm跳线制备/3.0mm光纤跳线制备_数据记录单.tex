@@ -1,0 +1,230 @@
+\documentclass[UTF8,zihao=-4,a4paper]{ctexart}
+
+\usepackage[top=1.8cm,bottom=1.8cm,left=1.7cm,right=1.7cm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{makecell}
+\usepackage{adjustbox}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,bookmarks=true]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.55}
+\setlist[itemize]{nosep,leftmargin=2em}
+
+\titleformat{\section}[block]{\heiti\zihao{-4}}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{8pt}{5pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small 3.0 mm 光纤跳线制备数据记录单}
+\fancyfoot[C]{\small 第\thepage 页}
+
+\newcommand{\field}[1]{\makebox[#1]{\hrulefill}}
+\newcommand{\recordblank}{\rule{0pt}{1.05cm}\hfill}
+\newcommand{\longblank}{\rule{0pt}{1.45cm}\hfill}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+\begin{center}
+  {\heiti\zihao{3} 3.0 mm 光纤跳线制备}\par
+  \vspace{3pt}
+  {\heiti\zihao{4} 实验数据记录单（空白）}
+\end{center}
+
+\vspace{4pt}
+
+\begin{tabularx}{\textwidth}{@{}p{2.1cm}X p{2.1cm}X p{1.8cm}X@{}}
+\toprule
+姓名 & \recordblank & 学号 & \recordblank & 班级 & \recordblank \\
+组别/工位 & \recordblank & 实验日期 & \recordblank & 指导教师 & \recordblank \\
+跳线编号 & \recordblank & 目标长度 & \recordblank & 光纤类型 & \recordblank \\
+\bottomrule
+\end{tabularx}
+
+\section{实验前点检}
+
+在空格内记录器材状态或缺失情况；不得预先填写“正常”。
+
+\begin{tabularx}{\textwidth}{@{}p{1.0cm}L L L@{}}
+\toprule
+序号 & 检查项目 & 应具备内容 & 实际状态/缺失记录 \\
+\midrule
+1 & FC/PC 连接器散件 & 尾套、两只压接环、主体件、弹簧、PC 插芯、滚花螺母、PC 前套、防尘帽 & \recordblank \\
+2 & 裁剥与压接工具 & 米勒钳、笔式切割刀、压线钳（.178 口径） & \recordblank \\
+3 & 胶与固化设备 & UV 胶、紫外灯、353ND 胶、针管/针嘴、螺纹胶、加热台 & \recordblank \\
+4 & 研磨与清洁材料 & 2000 目、30/9/1 $\mu$m、ADS、70/80 胶垫、纯净水、酒精、无尘纸 & \recordblank \\
+5 & 检测与安全准备 & 端面检测仪、监视器、光纤碎屑收集位置 & \recordblank \\
+\bottomrule
+\end{tabularx}
+
+\section{裁缆、穿纤与固定记录}
+
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}p{3.8cm}p{3.1cm}p{3.3cm}p{3.3cm}p{3.4cm}@{}}
+\toprule
+项目 & 手册工艺要求 & A 端实际记录 & B 端实际记录 & 异常/处理 \\
+\midrule
+最外层管套截除长度/cm & 2.5～3 & \recordblank & \recordblank & \recordblank \\
+光纤相对保护套总加长量/cm & 约 4 & \recordblank & \recordblank & \recordblank \\
+保护套端部光纤露出长度/cm & 1.5～2 & \recordblank & \recordblank & \recordblank \\
+外保护套中心劈开长度/cm & 约 1 & \recordblank & \recordblank & \recordblank \\
+UV 固化时间/min & 5 & \recordblank & \recordblank & \recordblank \\
+UV 固定后滑移检查 & 光纤不应在套管中滑移 & \recordblank & \recordblank & \recordblank \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\section{压接、点胶、装配与热固化记录}
+
+\begin{tabularx}{\textwidth}{@{}p{3.7cm}p{4.0cm}Y Y L@{}}
+\toprule
+项目 & 手册工艺要求 & A 端 & B 端 & 异常/处理 \\
+\midrule
+353ND 胶包装形式 & 记录小包装/大瓶装 & \recordblank & \recordblank & \recordblank \\
+353ND 胶 $A:B$ & 大瓶装时 $10:1$ & \recordblank & \recordblank & \recordblank \\
+一次压接 & .178 口径，固定护套与压接结构 & \recordblank & \recordblank & \recordblank \\
+二次压接 & .178 口径，保护纤维可靠夹持 & \recordblank & \recordblank & \recordblank \\
+涂覆层剥除与裸纤清洁 & 米勒钳约 45°，酒精清洁 & \recordblank & \recordblank & \recordblank \\
+PC 插芯注胶与穿纤 & 记录穿入及溢胶情况 & \recordblank & \recordblank & \recordblank \\
+螺纹胶/前套锁紧 & 组装后轻压检查到位 & \recordblank & \recordblank & \recordblank \\
+实际固化温度/$^{\circ}$C & 100～110 & \recordblank & \recordblank & \recordblank \\
+实际固化时间/min & 5 & \recordblank & \recordblank & \recordblank \\
+余纤切除 & 靠近前端，只在一面轻刻 & \recordblank & \recordblank & \recordblank \\
+\bottomrule
+\end{tabularx}
+
+\newpage
+
+\section{端面研磨记录}
+
+研磨机设定：自转实际值 \field{2.0cm}；公转实际值 \field{2.0cm}；定时实际值 \field{2.0cm} s。
+
+\vspace{3pt}
+
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}p{1.0cm}p{2.0cm}p{2.4cm}p{2.0cm}p{1.7cm}p{2.1cm}p{2.3cm}p{2.3cm}p{2.8cm}@{}}
+\toprule
+序号 & 工序 & 介质 & 胶垫硬度 & 要求时间/s & 实际时间/s & 是否加纯净水 & 工序后清洁 & 异常/返磨记录 \\
+\midrule
+0 & 手工预磨 & 2000 目 & 不适用 & 以接近齐平为止 & \recordblank & \recordblank & \recordblank & \recordblank \\
+1 & 粗磨 & 30 $\mu$m & 70 & 40 & \recordblank & \recordblank & \recordblank & \recordblank \\
+2 & 细磨 & 9 $\mu$m & 70 & 40 & \recordblank & \recordblank & \recordblank & \recordblank \\
+3 & 精磨 & 1 $\mu$m & 70 & 40 & \recordblank & \recordblank & \recordblank & \recordblank \\
+4 & 抛光 & ADS & 80 & 40 & \recordblank & \recordblank & \recordblank & \recordblank \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\vspace{3pt}
+
+连接头在研磨盘中的对称装载情况：\field{4.0cm}\hfill 研磨片/抛光片更换情况：\field{4.0cm}
+
+\section{端面检测与返修记录}
+
+缺陷代码提示：A—划痕；B—斑点；C—缺口；D—月芽。其他缺陷请直接写名称。
+
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}p{1.3cm}p{2.4cm}p{2.6cm}p{2.8cm}p{2.5cm}p{2.6cm}p{2.8cm}@{}}
+\toprule
+端别 & 干擦后状态 & 酒精清洁后状态 & 初检缺陷/代码 & 返磨次数 & 复检结果 & 最终结论 \\
+\midrule
+A 端 & \longblank & \longblank & \longblank & \longblank & \longblank & \longblank \\
+B 端 & \longblank & \longblank & \longblank & \longblank & \longblank & \longblank \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\vspace{4pt}
+
+从另一端入光观察（如现场安排）：
+
+\begin{tabularx}{\textwidth}{@{}p{1.8cm}Y Y L@{}}
+\toprule
+观察端 & 纤芯亮点 & 纤芯完整性 & 现象与处理 \\
+\midrule
+A 端 & \recordblank & \recordblank & \recordblank \\
+B 端 & \recordblank & \recordblank & \recordblank \\
+\bottomrule
+\end{tabularx}
+
+\section{光学性能记录（仅在现场安排测试时填写）}
+
+\textcolor{gray}{手册未规定测试设备、波长、校准方法和合格阈值；以下项目必须按教师现场说明填写。}
+
+\begin{tabularx}{\textwidth}{@{}p{3.0cm}Y p{3.0cm}Y@{}}
+\toprule
+测试仪器/型号 & \recordblank & 测试波长/nm & \recordblank \\
+参考/调零方法 & \recordblank & 合格判据 & \recordblank \\
+适配器/连接方式 & \recordblank & 测试方向 & \recordblank \\
+\bottomrule
+\end{tabularx}
+
+\vspace{5pt}
+
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}p{1.1cm}p{2.4cm}p{2.4cm}p{2.4cm}p{2.4cm}p{2.3cm}p{2.3cm}p{2.4cm}@{}}
+\toprule
+次数 & $P_{\mathrm{in}}$/单位 & $P_{\mathrm{out}}$/单位 & $P_{\mathrm r}$/单位 & 插入损耗/dB & 回波损耗/dB & 测试方向 & 结论/备注 \\
+\midrule
+1 & \recordblank & \recordblank & \recordblank & \recordblank & \recordblank & \recordblank & \recordblank \\
+2 & \recordblank & \recordblank & \recordblank & \recordblank & \recordblank & \recordblank & \recordblank \\
+3 & \recordblank & \recordblank & \recordblank & \recordblank & \recordblank & \recordblank & \recordblank \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\vspace{3pt}
+
+\[
+IL=-10\lg\left(\frac{P_{\mathrm{out}}}{P_{\mathrm{in}}}\right),
+\qquad
+RL=10\lg\left(\frac{P_{\mathrm{in}}}{P_{\mathrm r}}\right).
+\]
+
+\newpage
+
+\section{异常、返修与结论}
+
+\begin{tabularx}{\textwidth}{@{}p{1.1cm}p{2.0cm}L L L@{}}
+\toprule
+序号 & 问题端 & 异常现象 & 原因分析 & 处理及复检结果 \\
+\midrule
+1 & \longblank & \longblank & \longblank & \longblank \\
+2 & \longblank & \longblank & \longblank & \longblank \\
+3 & \longblank & \longblank & \longblank & \longblank \\
+4 & \longblank & \longblank & \longblank & \longblank \\
+\bottomrule
+\end{tabularx}
+
+\vspace{8pt}
+
+最终质量结论（端面、通光及现场安排的其他项目）：
+
+\vspace{4pt}
+\fbox{\parbox[c][3.0cm][t]{0.97\textwidth}{\vspace{3pt}}}
+
+\vspace{8pt}
+
+本次操作中最关键的误差来源与改进措施：
+
+\vspace{4pt}
+\fbox{\parbox[c][3.3cm][t]{0.97\textwidth}{\vspace{3pt}}}
+
+\vfill
+
+\begin{tabularx}{\textwidth}{@{}p{2.2cm}X p{2.2cm}X p{2.2cm}X@{}}
+\toprule
+学生签名 & \recordblank & 组员复核 & \recordblank & 教师签字 & \recordblank \\
+\bottomrule
+\end{tabularx}
+
+\end{document}

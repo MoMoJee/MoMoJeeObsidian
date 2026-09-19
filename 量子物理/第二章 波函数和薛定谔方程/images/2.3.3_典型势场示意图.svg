@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520">
+  <rect width="1200" height="520" fill="#ffffff"/>
+  <style>
+    .title{font:700 28px 'Microsoft YaHei',sans-serif;fill:#202124}
+    .label{font:22px 'Microsoft YaHei',sans-serif;fill:#303134}
+    .small{font:19px 'Microsoft YaHei',sans-serif;fill:#5f6368}
+    .axis{stroke:#3c4043;stroke-width:3;fill:none}
+    .potential{stroke:#1976d2;stroke-width:7;fill:none}
+    .guide{stroke:#9aa0a6;stroke-width:2;stroke-dasharray:8 8}
+  </style>
+  <text class="title" x="145" y="52">Infinite square well</text>
+  <line class="axis" x1="80" y1="420" x2="535" y2="420"/>
+  <polygon points="535,420 519,412 519,428" fill="#3c4043"/>
+  <line class="axis" x1="300" y1="465" x2="300" y2="85"/>
+  <polygon points="300,85 292,101 308,101" fill="#3c4043"/>
+  <path class="potential" d="M150 105 L150 420 L450 420 L450 105"/>
+  <line class="guide" x1="150" y1="420" x2="150" y2="465"/>
+  <line class="guide" x1="450" y1="420" x2="450" y2="465"/>
+  <text class="label" x="520" y="451">x</text>
+  <text class="label" x="315" y="105">U(x)</text>
+  <text class="small" x="120" y="490">−a/2</text>
+  <text class="small" x="430" y="490">a/2</text>
+  <text class="small" x="245" y="390">U=0</text>
+  <text class="small" x="75" y="140">U→∞</text>
+  <text class="small" x="465" y="140">U→∞</text>
+
+  <line x1="600" y1="40" x2="600" y2="485" stroke="#dadce0" stroke-width="2"/>
+  <text class="title" x="775" y="52">Attractive Coulomb potential</text>
+  <line class="axis" x1="680" y1="195" x2="1135" y2="195"/>
+  <polygon points="1135,195 1119,187 1119,203" fill="#3c4043"/>
+  <line class="axis" x1="720" y1="465" x2="720" y2="85"/>
+  <polygon points="720,85 712,101 728,101" fill="#3c4043"/>
+  <path class="potential" d="M737 455 C760 360,800 290,850 250 C920 213,1010 202,1120 198"/>
+  <line class="guide" x1="720" y1="195" x2="1120" y2="195"/>
+  <text class="label" x="1120" y="228">r</text>
+  <text class="label" x="735" y="105">U(r)</text>
+  <text class="small" x="825" y="335">U(r)=−Ze²/(4πε₀r)</text>
+  <text class="small" x="985" y="176">U→0⁻</text>
+</svg>
