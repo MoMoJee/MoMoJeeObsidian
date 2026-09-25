@@ -1,0 +1,114 @@
+\documentclass[12pt, a4paper]{article}
+
+% ===== 中文支持 =====
+\usepackage[UTF8, zihao=-4]{ctex}
+
+% ===== 页边距 =====
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+
+% ===== 字体 =====
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+
+% ===== 插图与表格 =====
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+
+% ===== 数学公式 =====
+\usepackage{amsmath, amssymb}
+
+\begin{document}
+
+\begin{center}
+  {\heiti\zihao{4} 机器学习初步作业 1 解答}
+\end{center}
+
+\section*{计算步骤}
+
+\begin{enumerate}
+  \item 把每个分类器的 20 个样本按预测概率从大到小排序；
+  \item 取第 $k$ 个样本的预测概率作为阈值 $t_k$（$k=0,1,\dots,20$），
+        前 $k$ 个样本判为正例，统计该阈值下混淆矩阵的 $TP$、$FP$、$FN$、
+        $TN$，并计算查准率与查全率：
+        \begin{equation}
+          P=\frac{TP}{TP+FP},\qquad R=\frac{TP}{TP+FN}=\frac{TP}{10}
+        \end{equation}
+  \item 以 $R$ 为横坐标、$P$ 为纵坐标，把 $k$ 从小到大对应的点依次连线，得到
+        P-R 曲线；曲线与 $P=R$ 参考线的交点为 BEP，由 $P$、$R$ 计算
+        \begin{equation}
+          F1=\frac{2PR}{P+R}
+        \end{equation}
+\end{enumerate}
+
+\section*{P-R 曲线}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.68\textwidth]{PR曲线.png}
+  \caption{分类器 A 与 B 的 P-R 曲线（红色为 A，蓝色为 B，灰色虚线为 $P=R$ 参考线，星号标出各自的 BEP）}
+\end{figure}
+
+从图可见，分类器 B 的曲线整体位于 A 的上方，即在每个查全率水平上 B 的查准率
+都不低于 A。
+
+\section*{BEP 附近的 $P$、$R$ 值与 $F1$}
+
+分类器 A：$k=9$（$t=0.49$）时 $P=0.7778$、$R=0.7000$；$k=10$（$t=0.48$）时
+$P=R=0.7000$；$k=11$（$t=0.47$）时 $P=0.6364$、$R=0.7000$。交点恰好落在
+$k=10$ 处，该阈值下的混淆矩阵如表~\ref{tab:a_cm}。
+
+\begin{table}[H]
+  \centering
+  \caption{分类器 A 在 $t=0.48$ 处的混淆矩阵}
+  \label{tab:a_cm}
+  \begin{tabular}{cccc}
+    \toprule
+     & 预测为小狗 & 预测为小猫 \\
+    \midrule
+    真实为小狗 & 7（TP） & 3（FN） \\
+    真实为小猫 & 3（FP） & 7（TN） \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+由 $P_{\mathrm{BEP}}=R_{\mathrm{BEP}}=0.70$ 得
+
+\begin{equation}
+  F1_A=\frac{2\times 0.70\times 0.70}{0.70+0.70}=0.70 .
+\end{equation}
+
+分类器 B：$k=9$（$t=0.52$）时 $P=0.8889$、$R=0.8000$；$k=10$（$t=0.49$）时
+$P=R=0.9000$；$k=11$（$t=0.48$）时 $P=0.8182$、$R=0.9000$。交点恰好落在
+$k=10$ 处，该阈值下的混淆矩阵如表~\ref{tab:b_cm}。
+
+\begin{table}[H]
+  \centering
+  \caption{分类器 B 在 $t=0.49$ 处的混淆矩阵}
+  \label{tab:b_cm}
+  \begin{tabular}{cccc}
+    \toprule
+     & 预测为小狗 & 预测为小猫 \\
+    \midrule
+    真实为小狗 & 9（TP） & 1（FN） \\
+    真实为小猫 & 1（FP） & 9（TN） \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+由 $P_{\mathrm{BEP}}=R_{\mathrm{BEP}}=0.90$ 得
+
+\begin{equation}
+  F1_B=\frac{2\times 0.90\times 0.90}{0.90+0.90}=0.90 .
+\end{equation}
+
+若交点落在相邻两个阈值之间，可在两点之间对 $P-R$ 作线性插值求交点；本题两个
+分类器的交点都恰好落在阈值上。
+
+\section*{结论}
+
+分类器 B 更好：B 的 P-R 曲线整体在 A 上方；B 的
+$P_{\mathrm{BEP}}=R_{\mathrm{BEP}}=0.90$、$F1_B=0.90$，高于 A 的
+$P_{\mathrm{BEP}}=R_{\mathrm{BEP}}=0.70$、$F1_A=0.70$。
+
+\end{document}
