@@ -1,0 +1,175 @@
+\documentclass[UTF8,a4paper,11pt,fontset=windows]{ctexart}
+\usepackage[left=18mm,right=18mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{amsmath,booktabs,adjustbox,graphicx,setspace,fancyhdr,makecell}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setstretch{1.35}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{4pt}
+\pagestyle{fancy}\fancyhf{}\setlength{\headheight}{15pt}
+\fancyhead[L]{\small 实验6\quad 掺铒光纤放大器特性测量}
+\fancyhead[R]{\small 大恒系统}
+\fancyfoot[C]{\thepage}
+\begin{document}
+\begin{center}{\LARGE\bfseries 数据补全与绘图}\par\vspace{3mm}
+5 m、10 m、15 m增益与噪声特性；泵浦扫描\end{center}
+\section*{计算条件与公式}
+依据大恒讲义公式（2）、（3）及实验步骤处理数据图。表1采用2026-10-23三张最新记录：5 m为18:48、10 m为18:53、15 m为18:58，每组9点。各表功率均为\textbf{μW}。表2实测输入为\textbf{1.046 μW}。
+
+按用户确认的老师指定值，取 $B_0=100\,\mathrm{GHz}$，信号波长取讲义中的1550 nm。三组增益扫描的固定泵浦电流、表2纤长均未在原图注明。
+\begin{align*}
+P_s&=P_{out}-P_{ASE}, &G_1&=P_s/P_{in},\\
+G&=10\log_{10}G_1, &W_p&=G/I_{980},\\
+NF&=10\log_{10}\left[\frac{P_{ASE}}{h\nu G_1B_0}+\frac1{G_1}\right],
+&\nu&=c/\lambda.
+\end{align*}
+取 $h=6.62607015\times10^{-34}\,\mathrm{J\,s}$、$c=299792458\,\mathrm{m/s}$，则
+
+
+$$h\nu B_0=0.012815780\,\mu\mathrm W.$$
+
+
+用μW数值计算时，将ASE除以上式给出的等效功率。$W_p$单位为dB/mA，是讲义定义的电流指标。表中增益和NF保留两位小数，$W_p$保留四位小数；显示位数不代表测量精度。
+\section*{主要结果}
+小信号平台统一取30、35、40 dB衰减的三个点，输入约0.1～1 μW；15 m的这些点比20、25 dB点更接近稳定平台。交点采用增益对输入功率dBm的分段直线插值。以下饱和输出同时给出混合输出和扣ASE后的净信号输出。
+
+
+\begin{center}\small\renewcommand{\arraystretch}{1.07}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{cccccc}
+\toprule
+纤长/m & $G_0$/dB & 目标/dB & 输入/μW & 混合输出/μW & 净输出/μW\\\midrule
+5 & 5.711 & 2.711 & 474.91 & 899.33 & 886.64\\
+10 & 10.454 & 7.454 & 116.72 & 686.72 & 649.38\\
+15 & 11.214 & 8.214 & 74.44 & 543.23 & 493.43\\
+\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+三组交点均由相邻实测点插值得到，数值为图解估计。
+
+泵浦曲线增益跨零插值得到透明电流约85.2 mA，位于82～102 mA间；原图未注明这一条扫描的纤长。
+
+\newpage\section*{表1：三种纤长的数据补全}
+
+\subsection*{5 m掺铒光纤}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.07}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{ccccccc}
+\toprule
+衰减/dB & $P_{in}$/μW & $P_{out}$/μW & $P_{ASE}$/μW & $P_s$/μW & $G$/dB & $NF$/dB\\\midrule
+0 & 1000 & 1357 & 12.69 & 1344.31 & 1.28 & 28.68\\
+5 & 313.7 & 715.9 & 12.69 & 703.21 & 3.51 & 26.46\\
+10 & 99.82 & 312.7 & 12.69 & 300.01 & 4.78 & 25.18\\
+15 & 31.13 & 122.1 & 12.69 & 109.41 & 5.46 & 24.50\\
+20 & 9.828 & 49.17 & 12.69 & 36.48 & 5.70 & 24.27\\
+25 & 3.167 & 24.44 & 12.69 & 11.75 & 5.69 & 24.27\\
+30 & 1.006 & 16.36 & 12.69 & 3.67 & 5.62 & 24.34\\
+35 & 0.3144 & 13.9 & 12.69 & 1.21 & 5.85 & 24.11\\
+40 & 0.1005 & 13.06 & 12.69 & 0.37 & 5.66 & 24.30\\
+\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\subsection*{10 m掺铒光纤}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.07}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{ccccccc}
+\toprule
+衰减/dB & $P_{in}$/μW & $P_{out}$/μW & $P_{ASE}$/μW & $P_s$/μW & $G$/dB & $NF$/dB\\\midrule
+0 & 1000 & 1631 & 37.34 & 1593.66 & 2.02 & 32.62\\
+5 & 316.7 & 1098 & 37.34 & 1060.66 & 5.25 & 29.40\\
+10 & 97.98 & 633.2 & 37.35 & 595.85 & 7.84 & 26.81\\
+15 & 31.26 & 304.2 & 37.34 & 266.86 & 9.31 & 25.33\\
+20 & 9.78 & 137.3 & 37.37 & 99.93 & 10.09 & 24.56\\
+25 & 3.145 & 71.37 & 37.34 & 34.03 & 10.34 & 24.30\\
+30 & 0.9797 & 48.03 & 37.36 & 10.67 & 10.37 & 24.28\\
+35 & 0.3087 & 40.89 & 37.34 & 3.55 & 10.61 & 24.04\\
+40 & 0.0998 & 38.43 & 37.34 & 1.09 & 10.38 & 24.26\\
+\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\newpage\section*{表1（续）：15 m数据}
+
+\subsection*{15 m掺铒光纤}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.07}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{ccccccc}
+\toprule
+衰减/dB & $P_{in}$/μW & $P_{out}$/μW & $P_{ASE}$/μW & $P_s$/μW & $G$/dB & $NF$/dB\\\midrule
+0 & 1001 & 1453 & 49.8 & 1403.2 & 1.47 & 34.43\\
+5 & 315 & 1017 & 49.78 & 967.22 & 4.87 & 31.02\\
+10 & 99.12 & 638 & 49.79 & 588.21 & 7.73 & 28.16\\
+15 & 31.51 & 341 & 49.81 & 291.19 & 9.66 & 26.24\\
+20 & 10.02 & 164 & 49.8 & 114.2 & 10.57 & 25.33\\
+25 & 3.166 & 85.09 & 49.81 & 35.28 & 10.47 & 25.43\\
+30 & 1.006 & 62.91 & 49.8 & 13.11 & 11.15 & 24.75\\
+35 & 0.3173 & 54.03 & 49.79 & 4.24 & 11.26 & 24.64\\
+40 & 0.1001 & 51.12 & 49.79 & 1.33 & 11.23 & 24.66\\
+\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\small 注：输入、混合输出与ASE为原图读数；净输出、G、NF为计算值。\normalsize
+
+\newpage\section*{表2：泵浦扫描的数据补全}
+
+输入固定为 $P_{in}=1.046\,\mu\mathrm W$。纤长未记录。
+
+\begin{center}\small\renewcommand{\arraystretch}{1.07}
+\begin{adjustbox}{max width=\textwidth}\begin{tabular}{ccccccc}
+\toprule
+$I$/mA & $P_{out}$/μW & $P_{ASE}$/μW & $P_s$/μW & $G$/dB & $NF$/dB & \makecell{$W_p$\\dB/mA}\\\midrule
+62 & 1.122 & 1.068 & 0.054 & -12.87 & 32.13 & -0.2076\\
+82 & 14.52 & 13.64 & 0.88 & -0.75 & 31.03 & -0.0092\\
+102 & 39.91 & 37.3 & 2.61 & 3.97 & 30.67 & 0.0389\\
+122 & 63.75 & 59.59 & 4.16 & 6.00 & 30.68 & 0.0491\\
+142 & 85.43 & 79.81 & 5.62 & 7.30 & 30.64 & 0.0514\\
+162 & 103.9 & 97.09 & 6.81 & 8.14 & 30.66 & 0.0502\\
+182 & 120 & 112 & 8 & 8.84 & 30.58 & 0.0485\\
+202 & 134 & 125.1 & 8.9 & 9.30 & 30.60 & 0.0460\\
+222 & 146.8 & 137 & 9.8 & 9.72 & 30.57 & 0.0438\\
+242 & 158 & 147.4 & 10.6 & 10.06 & 30.55 & 0.0416\\
+262 & 168.4 & 157.1 & 11.3 & 10.34 & 30.55 & 0.0394\\
+282 & 177.6 & 165.6 & 12 & 10.60 & 30.52 & 0.0376\\
+302 & 186 & 173.5 & 12.5 & 10.77 & 30.54 & 0.0357\\
+322 & 193.9 & 180.9 & 13 & 10.94 & 30.55 & 0.0340\\
+342 & 201.3 & 187.8 & 13.5 & 11.11 & 30.55 & 0.0325\\
+350 & 203.9 & 190.3 & 13.6 & 11.14 & 30.58 & 0.0318\\
+\bottomrule\end{tabular}\end{adjustbox}\end{center}
+
+\subsection*{计算示例}
+
+10 m、0 dB衰减：$P_s=1631-37.34=1593.66\,\mu\mathrm W$，$G_1=1.59366$，$G=2.02$ dB，$NF=32.62$ dB。
+
+62 mA时：$P_s=1.122-1.068=0.054\,\mu\mathrm W$，$G=10\log_{10}(0.054/1.046)=-12.87$ dB，$NF=32.13$ dB，$W_p=-0.2076$ dB/mA。
+
+\newpage\section*{增益与输入功率曲线}
+
+\begin{center}\includegraphics[width=\textwidth]{绘图/01_增益与输入功率.png}\end{center}
+
+横轴为实测输入功率换算的dBm：$P_{in}(\mathrm{dBm})=10\log_{10}[P_{in}(\mu\mathrm W)/1000]$。折线仅连接实测点。
+
+更新后5 m增益约为1.28～5.85 dB，小信号平台约5.71 dB。三种纤长在约1～10 μW输入区接近平台，强输入时增益下降。因固定泵浦电流未记录，长度比较限于实际测量状态。
+
+三组最弱输入点的净输出分别为0.37、1.09、1.33 μW。功率相减放大了读数波动及ASE估计误差；平台均值采用30、35、40 dB点，建议重复测量以验证稳定性。
+
+\newpage\section*{噪声系数与输入功率曲线}
+
+\begin{center}\includegraphics[width=\textwidth]{绘图/02_噪声系数与输入功率.png}\end{center}
+
+按1550 nm、100 GHz及原始读数计算，表1的NF约为24.04～34.43 dB，表2约为30.52～32.13 dB。
+
+这些结果高于讲义所述的一般参考范围，应核对ASE是否为同一100 GHz带宽内的功率、测量是否经过相同滤波器，以及输入输出的参考面。此处保留原始数据的计算值。
+
+大恒方法断开输入测ASE，该值不一定等于接入信号时的ASE；饱和区信号消耗反转粒子后，实际ASE可能变化。直接扣除无信号ASE可能低估净信号与增益，并影响NF。
+
+\newpage\section*{3 dB压缩点与工作区判定}
+
+\begin{center}\includegraphics[width=.95\textwidth,height=.73\textheight,keepaspectratio]{绘图/03_三分贝压缩点作图.png}\end{center}
+
+平台附近可视为小信号区；随输入增大、增益明显下降后进入压缩区。竖线标出3 dB下降的约定界限，三种纤长均覆盖该界限。
+
+交点处净输出按 $P_{s,sat}=P_{in,sat}10^{(G_0-3)/10}$ 计算，再加同插值比例估计的ASE得到混合输出；不把两个不同插值模型混用。
+
+\newpage\section*{泵浦特性曲线}
+
+\begin{center}\includegraphics[width=.95\textwidth,height=.73\textheight,keepaspectratio]{绘图/04_泵浦特性.png}\end{center}
+
+增益对电流折线跨零插值得到85.2 mA；净功率对电流线性插值则约为83.9 mA。差别说明82～102 mA间需要补点，当前只能作粗略估计。
+
+只记录了一条纤长未注明的泵浦扫描，无法据此比较不同纤长的泵浦曲线。
+
+\end{document}

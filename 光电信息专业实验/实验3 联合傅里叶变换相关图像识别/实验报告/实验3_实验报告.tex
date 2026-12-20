@@ -1,0 +1,149 @@
+% !TeX program = xelatex
+% 从本文件目录编译：xelatex -interaction=nonstopmode 实验3_实验报告.tex（两遍）。
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[margin=2.55cm,footskip=1.15cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath,amssymb}
+\usepackage{setspace}
+\usepackage{graphicx,float}
+\usepackage{booktabs,tabularx,array}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setstretch{1.5}
+\pagestyle{plain}
+\setlength{\parindent}{2\ccwd}
+\setlength{\parskip}{0pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{0pt}
+\setlist[enumerate]{leftmargin=2.1em,label=\arabic*、,itemsep=0pt,topsep=2pt,parsep=0pt}
+\ctexset{
+  section={format=\heiti\zihao{4},number=\chinese{section},aftername=、,
+    beforeskip=12pt,afterskip=5pt},
+  subsection={format=\heiti\zihao{-4},number=\arabic{subsection},aftername=\quad,
+    beforeskip=7pt,afterskip=3pt}
+}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\renewcommand{\thefigure}{\arabic{section}-\arabic{figure}}
+\renewcommand{\thetable}{\arabic{section}-\arabic{table}}
+\captionsetup{hypcap=false,font={small,stretch=1.2},labelsep=quad}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\reportname}{叶哲昊}
+\newcommand{\reportnumber}{24012561}
+\raggedbottom
+
+\graphicspath{{./照片/}}
+\newcommand{\photopair}[4]{%
+  \begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.478\linewidth}
+      \centering\includegraphics[width=0.96\linewidth]{#1}\par\small (a) 联合功率谱
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.478\linewidth}
+      \centering\includegraphics[width=0.96\linewidth]{#2}\par\small (b) 相关输出
+    \end{minipage}
+    \caption{#3}\label{#4}
+  \end{figure}%
+}
+
+\begin{document}
+\begin{center}
+  {\heiti\zihao{2} 实\,验\,报\,告\par}
+  \vspace{4pt}
+  {\heiti\zihao{3} 实验3\quad 联合傅里叶变换相关图像识别\par}
+\end{center}
+\vspace{0.20cm}
+\begin{center}\begin{minipage}{0.95\linewidth}
+\noindent 姓名\enspace\reportname\qquad 学号\enspace\reportnumber\par
+\noindent 同组成员\enspace 王章蕴、董文博\qquad 指导教师\enspace 张颖\par
+\end{minipage}\end{center}
+
+\section{实验目的}
+\begin{enumerate}
+\item 理解联合傅里叶变换相关识别的过程，区分联合功率谱和相关输出中的零级项与互相关项。
+\item 调节准直照明和马赫--曾德尔干涉光路，了解 CCD 与电寻址液晶空间光调制器在功率谱记录和读出中的作用。
+\item 比较四组识别板的联合功率谱和相关输出，根据一级互相关峰判断图样的匹配程度。
+\end{enumerate}
+
+\section{实验仪器}
+绿色激光器、可调衰减器、空间滤波器、准直透镜、可变光阑、分光光楔、两面反射镜、识别板及移动平台、两枚傅里叶变换透镜、偏振片、电寻址液晶空间光调制器（SLM）、CCD 及图像采集显示系统。
+
+\section{实验原理}
+\subsection{记录联合功率谱}
+设参考图样和目标图样的振幅透过率为 \(f(x,y)\) 和 \(g(x,y)\)，中心在 \((-d/2,0)\) 和 \((d/2,0)\)。用准直的相干光照明，设 \(F(u,v)\) 和 \(G(u,v)\) 为两图样分别居中时的傅里叶变换，\(u,v\) 为两个方向的空间频率。略去共同因子，第一枚傅里叶变换透镜后焦面的复振幅为
+\begin{equation}
+S(u,v)=F(u,v)\,\mathrm{e}^{\mathrm{i}\pi ud}
+       +G(u,v)\,\mathrm{e}^{-\mathrm{i}\pi ud}.
+\end{equation}
+CCD 记录光强，即联合功率谱
+\begin{equation}\label{eq:jps}
+P=|S|^2=|F|^2+|G|^2
+   +FG^*\mathrm{e}^{\mathrm{i}2\pi ud}+F^*G\mathrm{e}^{-\mathrm{i}2\pi ud}.
+\end{equation}
+两图样相同且两束照明一致时，\(P=2|F|^2[1+\cos(2\pi ud)]\)。条纹叠加在单个图样的功率谱包络上。若第一枚变换透镜焦距为 \(f_1\)，波长为 \(\lambda\)，则后焦面上沿两图样中心连线方向的理想条纹间距为 \(\lambda f_1/d\)。
+
+\subsection{读出零级项和互相关项}
+联合功率谱经电信号送入 SLM。两片偏振片与液晶像素共同控制读出光的透射振幅。在线性读出近似下，透过 SLM 的相干光携带 \(P(u,v)\) 的空间分布。定义 \(R_{fg}(\xi,\eta)=\iint f(x,y)g^*(x-\xi,y-\eta)\,\mathrm{d}x\,\mathrm{d}y\)。将输出坐标折算到输入面并取逆变换的坐标方向，式~\eqref{eq:jps} 给出相关振幅
+\begin{equation}\label{eq:correlation}
+A(\xi,\eta)=R_{ff}(\xi,\eta)+R_{gg}(\xi,\eta)
+  +R_{fg}(\xi+d,\eta)+R_{gf}(\xi-d,\eta).
+\end{equation}
+第二枚变换透镜作正变换时，上式的坐标整体反向。前两项在中心叠加为零级项，后两项分列中心两侧，形成一对一级互相关项。输出 CCD 接收的是 \(|A|^2\)。图样相同时，两侧的互相关在对齐位置达到峰值。图样有共同结构时仍可能有较宽的相关响应，因此需要同时看侧峰位置和它与附近背景的区分度。
+
+\section{实验内容}
+\subsection{调节照明、反射镜和合束光路}
+先调照明端的准直透镜，再逐面微调马赫--曾德尔干涉仪的两面反射镜，使两臂的光束能正确合束。调节时在近处看光斑能否重合，再用远处的光斑位置检查传播方向是否一致。
+
+\subsection{采集联合功率谱与相关输出}
+图~\ref{fig:apparatus} 的光路 I 用 CCD 14 采集透镜 13 后焦面的联合功率谱。光路 II 通过 SLM 17 和透镜 19 读出，由 CCD 20 接收相关输出。对大大、大小、圆圆、圆方四组，在采集界面查看功率谱，在输出监视器观察中心亮区和两侧亮斑。
+
+\begin{figure}[H]
+  \centering\includegraphics[width=0.63\linewidth]{optical-path.png}
+  \caption{联合傅里叶变换相关器光路}\label{fig:apparatus}
+\end{figure}
+
+\clearpage
+\section{实验数据、现象与分析}
+\subsection{大大组合}
+图~\ref{fig:dd}(a) 的中央亮区内可辨认多条近竖直的亮暗条纹。图~\ref{fig:dd}(b) 中，中心亮区两侧的圈示位置可辨认局部亮斑。相同输入图样使功率谱中的两项交叉分量叠加为规则调制，经第二次变换后给出分离的两个互相关项。
+\photopair{dd-spectrum.jpg}{dd-output-print.jpg}{大大组合的频谱记录与输出监视画面}{fig:dd}
+
+\subsection{圆圆组合}
+图~\ref{fig:yy}(a) 的亮区外围可见较规则的环状包络，条纹通过中央包络，亮暗分布同时受圆形图样频谱与两输入间距影响。输出画面中圈出的两个侧斑仍可与中心亮区区分，斑纹背景使两侧峰的边缘显得不够锐利。
+\photopair{yy-spectrum.jpg}{yy-output.jpg}{圆圆组合的频谱记录与输出监视画面}{fig:yy}
+
+\clearpage
+\subsection{大小组合}
+图~\ref{fig:dx}(a) 仍有明显的中央亮区，亮斑排列较大大组不规则。输出图中的亮度主要集中在中心附近，两侧在背景中难以辨认出与大大组同样清楚的一对局部亮斑。式~\eqref{eq:jps} 中的两个单图功率谱始终有贡献，因此频谱中心仍可很亮。
+\photopair{dx-spectrum.jpg}{dx-output.jpg}{大小组合的频谱记录与输出监视画面}{fig:dx}
+
+\subsection{圆方组合}
+图~\ref{fig:yf}(a) 的横、竖方向可见较明显的亮纹。方形孔径具有沿两轴延展的衍射分量，这有助于解释功率谱中的方向性。图~\ref{fig:yf}(b) 的中央亮区仍然突出，两侧未分辨出圆圆组那样成对的局部亮斑。圆与方仍有可重叠的区域，互相关可表现为较宽的响应。
+\photopair{yf-spectrum-print.jpg}{yf-output.jpg}{圆方组合的频谱记录与输出监视画面}{fig:yf}
+
+\section{实验结论}
+大大、圆圆组可辨认出成对的侧峰，大小、圆方组的侧峰与背景较难区分。两侧互相关峰的可辨性反映了图样的匹配程度。
+
+\clearpage
+\section{思考题}
+\subsection{怎样调节分光光楔，使两束光与傅里叶变换透镜共轴？}
+以透镜中心及其轴线上的远处光阑定出基准。先逐臂通光，使基准臂通过两处中心。再切到另一臂，配合微调楔形分光片和反射镜，使它在合束后近、远两个检查面上的光斑中心都与基准臂重合。双臂恢复通光后，检查干涉条纹和透镜口径内的光束位置。
+
+\subsection{为什么固定一臂的反射镜，并将干涉条纹调到最少？}
+固定一臂可保持方向基准，使调节只针对另一臂的相对偏差。题面把反射臂作为固定臂，操作提示采用透射臂，两种取法都依靠同一个基准。对近似平面波，合束面的附加条纹周期为 \(2\pi/|\Delta\boldsymbol{k}_{\perp}|\)，其中 \(\Delta\boldsymbol{k}_{\perp}\) 是两束光横向波矢之差。视场内条纹越少，说明相对倾角越小。识别板分离产生的频谱条纹仍用于承载互相关信息。
+
+\subsection{两块识别板不共轴会怎样影响相关峰？}
+若偏差表现为图样在输入面内的相对平移，两个互相关项会相对于零级项反向移动。若伴随板面倾斜、离焦或光束被孔径截挡，两个有效图样的方向、尺度、清晰度或完整性会产生差异，可能使侧峰走偏、减弱或展宽。
+
+\subsection{如何判断相关峰的真假？}
+先用中央零级项为基准，找预期方向上位置成对且能重复出现的侧峰。遮挡任一输入臂会消去式~\eqref{eq:jps} 的交叉项，真正的互相关峰应随之消失。重新开通两臂并改变两图样间距，侧峰应随间距联动。这两种检验有助于排除屏幕反光、固定衍射亮点和散斑。
+
+\subsection{如何提高弥散、模糊的相关峰的图像质量？}
+先复查准直与合束方向，再将两台 CCD 调到各自透镜的后焦面，并检查识别板的朝向与垂直度。适当选取空间滤波孔径，保留分辨峰形所需的频率成分。调节衰减、曝光与 SLM 的偏振工作点，避免中央亮区饱和，同时保留两侧信号。通过提高联合功率谱条纹的可分辨性，可改善侧峰在背景中的区分度。
+
+\subsection{目标平移、旋转或缩放时，相关输出怎样变化？}
+目标平移相当于在其频谱上乘线性相位，理想情况下主要改变一对侧峰的位置。旋转和缩放改变图样与模板的重叠关系，峰可减弱、展宽或分裂。具有旋转对称性的图样在保持该对称性的旋转下可维持原来的互相关形状。
+
+\end{document}

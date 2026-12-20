@@ -1,0 +1,235 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[UTF8,zihao=5]{ctex}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[left=20mm,right=20mm,top=21mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,makecell,adjustbox}
+\usepackage{fancyhdr,titlesec,enumitem}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 实验1\quad 傅里叶频谱与阿贝成像}
+\fancyhead[R]{\small 空白数据记录单}
+\fancyfoot[C]{\small\thepage}
+\titleformat{\section}{\heiti\zihao{4}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{5pt}{8pt}
+\titleformat{\subsection}{\heiti\zihao{-4}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcommand{\B}{\rule{0pt}{7mm}}
+\newcommand{\C}{\rule{0pt}{11mm}}
+\newcommand{\linespace}[1]{\begingroup\setlength{\parskip}{0pt}\foreachline{#1}\endgroup}
+\newcount\linecount
+\newcommand{\foreachline}[1]{\linecount=0\loop\ifnum\linecount<#1\vspace{6mm}\hrule height .2pt\advance\linecount by1\repeat}
+\newcommand{\fillin}[1]{\underline{\hspace{#1}}}
+\usepackage[bookmarks=false,colorlinks=true,linkcolor=black,urlcolor=black]{hyperref}
+\begin{document}
+\begin{center}
+{\heiti\zihao{3} 实验1 傅里叶变换频谱分析与阿贝成像}\\[3mm]
+{\heiti\zihao{4} 数据记录单}
+\end{center}
+姓名\fillin{27mm}\quad 学号\fillin{32mm}\quad 组别\fillin{20mm}\\
+日期\fillin{32mm}\quad 同组人员\fillin{65mm}
+\section{1\quad 器件参数与装置调节}
+本表按两份讲义分组。全部测量、现象与推算栏留待现场填写；未知参数查标签或询问教师，不采用常见值替代。频谱讲义焦距写法有冲突，须核对实物。
+\par\noindent\begin{tabularx}{\textwidth}{p{65mm}YY}
+\toprule
+项目（单位） & 频谱采集系统 & 阿贝成像系统\\\midrule
+\B 激光器型号／编号 & & \\
+\B 波长 $\lambda$（nm） & & \\
+\B 准直镜焦距（mm）／直径（mm） & & \\
+\B 变换／成像镜焦距（mm）／直径（mm） & & \\
+\B 针孔／滤波小孔直径（$\mu$m） & & \\
+\B 相机型号／像元尺寸（$\mu$m/px） & & \\
+\B 校准尺度 $c$（mm/px）／尺具分辨率（mm） & & \\
+\B 狭缝滤波器宽度（mm） & & \\
+\bottomrule
+\end{tabularx}\par
+\subsection{共轴、空间滤波与准直检查}
+\par\noindent\begin{tabularx}{\textwidth}{p{39mm}YYY}
+\toprule
+系统与位置 & \makecell[l]{屏位置\\（mm）} & \makecell[l]{光斑直径\\（mm）} & 居中／环纹／稳定性\\\midrule
+\B 频谱系统近处 & & & \\
+\B 频谱系统远处 & & & \\
+\B 阿贝系统近处 & & & \\
+\B 阿贝系统远处 & & & \\
+\bottomrule
+\end{tabularx}\par
+针孔调节与衰减设置、参数疑点及处理\linespace{3}
+\clearpage
+
+\section{2\quad 狭缝与圆孔的实物频谱}
+变换镜焦距 $f=$\fillin{20mm}mm\quad 波长 $\lambda=$\fillin{20mm}nm\\
+物到镜距离 $d_0=$\fillin{20mm}mm\quad 镜到靶面距离\fillin{20mm}mm\\
+坐标读数采用：\fillin{30mm}\quad 转换尺度 $c=$\fillin{20mm}mm/px\\
+曝光／增益／衰减如有变化，逐行注明。名义规格属于目标条件，测量和实际现象均须现场填写。
+\subsection{狭缝}长边方向\fillin{25mm}\par
+\par\noindent\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{p{15mm}p{22mm}p{22mm}p{22mm}p{23mm}p{44mm}}
+\toprule
+\makecell[l]{缝宽\\（$\mu$m）}&\makecell[l]{$x_{-1}$\\（px或mm）}&\makecell[l]{$x_{+1}$\\（px或mm）}&\makecell[l]{主瓣 $W$\\（mm）}&\makecell[l]{曝光（ms）\\图像号}&实际频谱／方向／异常\\\midrule
+\C 100 & & & & & \\
+\C 200 & & & & & \\
+\C 300 & & & & & \\
+\C 400 & & & & & \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}\par
+\subsection{圆孔：暗环直径需除以2得到半径}
+\par\noindent\begin{tabularx}{\textwidth}{p{16mm}p{28mm}p{25mm}p{25mm}Y}
+\toprule
+\makecell[l]{孔径标称\\（$\mu$m）}&\makecell[l]{暗环直径\\（px或mm）}&\makecell[l]{$r_1$\\（mm）}&\makecell[l]{曝光（ms）\\图像号}&对称性／环纹／异常\\\midrule
+\C 100 & & & & \\
+\C 200 & & & & \\
+\C 300 & & & & \\
+\C 400 & & & & \\
+\bottomrule
+\end{tabularx}\par
+\subsection{典型频谱草图与尺寸变化比较}
+标明目标方向、零级、暗纹／暗环位置和图像编号。\linespace{5}
+\clearpage
+
+\section{3\quad 方孔、六边形及补充目标频谱}
+\par\noindent\begin{tabularx}{\textwidth}{p{21mm}p{17mm}p{24mm}Y}
+\toprule
+目标 & \makecell[l]{标称尺寸\\（$\mu$m）}&\makecell[l]{曝光（ms）\\图像号}&实际对称性／主要展开方向／尺寸变化\\\midrule
+\B 方孔边长 & 100 & & \\
+\B 方孔边长 & 200 & & \\
+\B 方孔边长 & 300 & & \\
+\B 方孔边长 & 400 & & \\
+\B \makecell[l]{六边形\\外接圆径} & 100 & & \\
+\B \makecell[l]{六边形\\外接圆径} & 200 & & \\
+\B \makecell[l]{六边形\\外接圆径} & 300 & & \\
+\B \makecell[l]{六边形\\外接圆径} & 400 & & \\
+\bottomrule
+\end{tabularx}\par
+\subsection{方向变化与频谱草图}
+目标／尺寸\fillin{30mm}\quad 旋转前后角度\fillin{25mm}$^\circ$\linespace{5}
+\subsection{补充目标（有样品且课堂安排时填写）}
+双缝间距先注明中心距或边缘间隙；单丝、三角形等按实际标签记录。
+\par\noindent\begin{tabularx}{\textwidth}{p{25mm}p{37mm}p{25mm}Y}
+\toprule
+目标／图像号 & \makecell[l]{宽度／尺寸／间距\\（$\mu$m，注明定义）}&\makecell[l]{条纹间距\\（mm）}&实际频谱与条件\\\midrule
+\C & & & \\
+\C & & & \\
+\C & & & \\
+\bottomrule
+\end{tabularx}\par
+\clearpage
+
+\section{4\quad 软件傅里叶变换及实物比较}
+软件名称／版本\fillin{75mm}\\
+输入画布尺寸\fillin{25mm}$\times$\fillin{25mm}px\quad 输入参数单位\fillin{25mm}\\
+频谱显示量（幅度／强度／其他）\fillin{30mm}\\
+显示尺度（线性／对数）、归一化和中心移位\fillin{55mm}
+\par\noindent\begin{tabularx}{\textwidth}{p{23mm}p{32mm}Yp{30mm}}
+\toprule
+输入图形 & 参数与输入图号 & 二维／三维频谱实际特征 & 结果图号\\\midrule
+\C 圆 & & & \\
+\C 狭缝／双缝 & & & \\
+\C 二元光栅 & & & \\
+\C 正弦光栅 & & & \\
+\C 多边形／星形 & & & \\
+\C 自选图样 & & & \\
+\bottomrule
+\end{tabularx}\par
+\subsection{与光学频谱对应的草图与相似性}
+写明选取的同形目标，比较对称性、方向和尺寸趋势。\linespace{7}
+\subsection{差异与原因}
+若绝对尺度未校准，以定性比较为主；记录采样、画布、照明和镜片孔径等实际条件。\linespace{4}
+\clearpage
+
+\section{5\quad 阿贝成像：基准与频谱选择}
+输入物\fillin{40mm}\quad $f_2=$\fillin{20mm}mm\\
+物面位置\fillin{17mm}mm\quad $L_2$位置\fillin{17mm}mm\quad 像面位置\fillin{17mm}mm\\
+物距 $p=$\fillin{20mm}mm\quad 像距 $q=$\fillin{20mm}mm\\
+谱面位置\fillin{20mm}mm\quad 无滤波基准图号\fillin{35mm}
+\subsection{正交光栅点阵（100 lp/mm按课堂安排）}
+\par\noindent\begin{tabularx}{\textwidth}{p{20mm}p{31mm}p{31mm}Y}
+\toprule
+\makecell[l]{光栅标称\\（lp/mm）}&\makecell[l]{横向点间距\\（mm）}&\makecell[l]{纵向点间距\\（mm）}&点阵形状／可见级次／图号\\\midrule
+\C 25 & & & \\
+\C 100 & & & \\
+\bottomrule
+\end{tabularx}\par
+\subsection{滤波状态逐项记录}
+狭缝方向指长轴；写实际通过级次，不能用预期方向代替观察。
+\par\noindent\begin{tabularx}{\textwidth}{p{27mm}p{35mm}Yp{20mm}}
+\toprule
+状态条件 & \makecell[l]{孔／缝尺寸（mm）\\通过／阻挡的级次}&条纹方向、亮度、清晰度与背景 & 图号\\\midrule
+\C 无滤波 & & & \\
+\C 中心小孔 & & & \\
+\C 水平长轴狭缝 & & & \\
+\C 竖直长轴狭缝 & & & \\
+\C 其他旋转方向 & & & \\
+\bottomrule
+\end{tabularx}\par
+\subsection{谱点选择与输出像并列草图}
+分别标明频谱坐标方向、所留谱点和实际条纹方向。\linespace{6}
+\clearpage
+
+\section{6\quad “光”字网格噪声的空间滤波}
+物距 $p=$\fillin{20mm}mm\quad 像距 $q=$\fillin{20mm}mm\\
+谱面位置\fillin{20mm}mm\quad 照明／接收条件\fillin{45mm}
+\par\noindent\begin{tabularx}{\textwidth}{p{22mm}p{23mm}Y Y Yp{16mm}}
+\toprule
+状态 & \makecell[l]{孔径（mm）\\对准位置}&网格残留／方向&笔画边缘与细节&字内光强均匀性&图号\\\midrule
+\C 无滤波 & & & & & \\
+\C 小孔1 & & & & & \\
+\C 小孔2 & & & & & \\
+\C 最终选用 & & & & & \\
+\bottomrule
+\end{tabularx}\par
+\subsection{频谱中心与网格级次的通过示意}
+画出实际挡住／通过的范围，注明两小孔的差别。\linespace{7}
+\subsection{处理前后字像草图与选择依据}
+同时评价网格、笔画清晰度和字内均匀性。\linespace{7}
+\subsection{异常及调节经过}
+偏心、失焦、照明不均匀、孔径取舍等，按现场情况填写。\linespace{3}
+\clearpage
+
+\section{7\quad 数据处理、复测与误差分析}
+仅在课堂要求测量时计算；所有派生结果留空。长度先统一为mm：$1\,\mu\mathrm m=10^{-3}$ mm，$1\,\mathrm{nm}=10^{-6}$ mm。
+\subsection{定量关系}
+\begin{align*}
+ W&=x_{+1}-x_{-1},& a&=\frac{2\lambda f}{W},\\
+ r_1&=\frac{D_1}{2},& D&=\frac{1.22\lambda f}{r_1},\\
+ \Delta x&=\frac{L_n}{n},& d&=\frac{\lambda f_2}{\Delta x},\quad\nu=\frac1d.
+\end{align*}
+\par\noindent\begin{tabularx}{\textwidth}{p{26mm}p{30mm}p{34mm}Y}
+\toprule
+对象／次数 & \makecell[l]{原始读数\\（注明单位）}&\makecell[l]{派生量／理论值\\（注明单位）}&偏差／复测条件\\\midrule
+\C & & & \\
+\C & & & \\
+\C & & & \\
+\C & & & \\
+\bottomrule
+\end{tabularx}\par
+\subsection{计算过程与尺寸趋势比较}
+可检验$W\propto1/a$、$r_1\propto1/D$；标明所用焦距、波长、标尺和名义规格。\linespace{6}
+\subsection{误差来源与不确定度（按课堂要求）}
+区分标尺、焦距、波长、暗纹判断、饱和／离焦、共轴、孔径裁切等。
+独立量近似有
+\[
+\frac{u_c(a)}{a}=\sqrt{\left(\frac{u(\lambda)}{\lambda}\right)^2+
+\left(\frac{u(f)}{f}\right)^2+\left(\frac{u(W)}{W}\right)^2}.
+\]
+\linespace{3}
+\clearpage
+
+\section{8\quad 选做光路、思考与收尾}
+课堂完成项目\fillin{105mm}
+\subsection{选做：两光栅频谱卷积／多重像}
+实际进行项目\fillin{60mm}\\
+光栅参数（lp/mm）、旋转角（$^\circ$）、所在平面与间距（mm）\linespace{3}
+光路图与观察现象（未做则留空）\linespace{6}
+\subsection{思考题记录}
+1. 斜条纹调制时，条纹、频率向量与应阻挡频谱的方向有什么关系？\linespace{3}
+2. 有限孔径使部分高频丢失，输出像的细节会发生什么变化？\linespace{3}
+3. 激光相比钠灯、白炽灯有何便利？后两者怎样改善照明条件？\linespace{3}
+\subsection{结束检查}
+原始图与参数对应情况\fillin{70mm}\\
+关机、遮光、器件归位与未解决问题\fillin{61mm}
+\end{document}

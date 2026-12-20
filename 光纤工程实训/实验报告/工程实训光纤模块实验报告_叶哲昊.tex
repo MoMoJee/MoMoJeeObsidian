@@ -1,0 +1,328 @@
+% 编译方式：XeLaTeX。照片通过相对路径引用仓库中的原始附件。
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.7cm,right=2.7cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{setspace}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{placeins}
+\setstretch{1.5}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.2em}
+\setlength{\headheight}{16pt}
+\setlist[enumerate]{label=（\arabic*）,leftmargin=2.6em,itemsep=0.15em,topsep=0.3em}
+\titleformat{\section}{\centering\heiti\zihao{4}}{}{0pt}{}
+\titleformat{\subsection}{\heiti\zihao{-4}}{\arabic{subsection}、}{0pt}{}
+\titleformat{\subsubsection}{\heiti\zihao{-4}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{1.1em}
+\titlespacing*{\subsection}{0pt}{0.8em}{0.35em}
+\titlespacing*{\subsubsection}{0pt}{0.5em}{0.25em}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\renewcommand{\thefigure}{\arabic{section}-\arabic{figure}}
+\renewcommand{\thetable}{\arabic{section}-\arabic{table}}
+\captionsetup{font=small,labelsep=quad,skip=6pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small 工程实训光纤模块实验报告}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={工程实训光纤模块实验报告},pdfauthor={叶哲昊}}
+
+\begin{document}
+\begin{titlepage}
+  \thispagestyle{empty}
+  \centering
+  \vspace*{2.2cm}
+  {\heiti\zihao{2} 工程实训光纤模块实验报告\par}
+  \vspace{3.1cm}
+  {\zihao{3}
+  \renewcommand{\arraystretch}{1.8}
+  \begin{tabular}{rl}
+    姓名： & 叶哲昊 \\
+    学号： & 24012561 \\
+    同组人： & 董文博\quad 王章蕴
+  \end{tabular}\par}
+  \vfill
+\end{titlepage}
+\setcounter{page}{1}
+
+\section{工位一\quad 光通信器件基础训练}
+
+\subsection{实验目的}
+了解光纤准直器在光通信器件中的作用，认识 C-Lens 与 G-Lens 的基本区别。通过实际调节两只准直器，学习利用可见红光进行粗对准，再根据光功率计读数完成精调，体会位置和角度对光纤耦合的影响。
+
+\subsection{实验原理}
+光纤端面出射的光容易发散，准直器可将其变成发散较小的光束，再由另一只准直器汇聚到接收光纤中。C-Lens 主要依靠透镜表面的折射实现准直，G-Lens 则利用内部折射率的渐变使光线逐渐弯曲。两只准直器的位置、方向和光束尺寸越匹配，接收到的光功率通常越大，因此可以用功率读数作为调节依据。
+
+\subsection{实验仪器}
+光纤准直器耦合台及五维调节架、光纤准直器及尾纤、650\,nm 红光校准光源、1550\,nm 测试光源、光功率计和光纤跳线；另用纸片观察红光光点。
+
+\subsection{实验步骤}
+\begin{enumerate}
+  \item 将待调准直器和参考准直器固定在两侧调节架上，连接尾纤，检查夹持状态和两端的大致位置。
+  \item 在收发两侧分别接入 650\,nm 红光，用纸片观察两路光点。使纸片在两只准直器之间经过不同位置，同时调整两侧的俯仰和偏摆，让两个光点在各位置尽量重合。
+  \item 粗对准后，将两端分别改接测试光源和光功率计，均设置为 1550\,nm，观察接收功率。如果仍只有接近零的读数，则重新检查粗对准和连接情况。
+  \item 有可辨认的功率读数后，逐个调整旋钮。每次只改变一个方向，观察读数是否增加；接近该方向的较好位置后再调整其他旋钮，并反复进行小幅修正。
+  \item 当各方向的小幅调整均不能继续提高读数时，记录最终接收功率。
+\end{enumerate}
+
+\subsection{实验结果及其分析}
+在 1550\,nm 下，最终记录的接收功率为 18.09\,$\mu$W，功率计同时显示约 $-17.42$\,dBm，对准后的装置及读数如图~\ref{fig:alignment} 所示。调节后能够获得明确的接收功率，说明两端已经实现光耦合。本次主要依据接收功率寻找较好的对准位置。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[height=7.5cm]{../../others/044e92f8d18772edaa8c49beceba3d45.jpg}
+\caption{光纤准直器对准后的实验装置及光功率计读数}
+\label{fig:alignment}
+\end{figure}
+
+操作中最有帮助的是把粗调和精调衔接起来。两端偏得较远时，功率计很难给出有效的调节反馈，先用红光和纸片找到大致方向，能减少盲目试旋钮的次数。纸片还需要在两端之间来回移动：只在一个位置看到光点重合，仍可能存在两束光方向不同的情况，在多个位置都尽量重合，才能更好地判断两端是否接近共轴。
+
+精调时，一次只改变一个旋钮更容易判断调整是否有效。我把接收功率看作随多个调节量变化的结果，先沿一个方向寻找功率较高的位置，再转到下一个方向，反复修正。当继续调整使功率开始下降时，就回到较好位置，再调整其他方向。这个过程让我体会到，细微的位置和角度变化也会明显影响耦合，接近较好位置后尤其应减小调节幅度，并留意读数的变化。
+
+\FloatBarrier
+\clearpage
+\section{工位二\quad 光纤熔接训练}
+
+\subsection{实验目的}
+学习光纤剥覆、清洁、切割、熔接和热缩保护的基本操作，熟悉熔接机与配套工具的使用。通过接续后的功率测量，了解端面制备和操作规范对线路传输质量的影响。
+
+\subsection{实验原理}
+熔接机通过光学成像观察两根光纤，完成对准后利用电弧使端部熔化并接合。端面不平、表面污染或对准偏差都会增加损耗，熔接点还需要热缩套管保护。比较直连参考功率与接入待测线路后的功率，可以了解该线路相对参考连接的附加损耗。
+
+\subsection{实验仪器}
+光纤熔接实验平台、光纤熔接机、光纤切割刀、剥线钳、凯夫拉剪刀、集束光缆、热缩保护套管、酒精及清洁纸、红光指示光源、1550\,nm 测试光源、光功率计和光纤跳线。
+
+\subsection{实验步骤}
+\begin{enumerate}
+  \item 熟悉熔接机的装夹、熔接和加热操作，选择适用于单模光纤的熔接程序及相应的套管加热程序。
+  \item 找到待接续的两根光纤，先将热缩保护套管穿入其中一侧，再剥除端部护套和涂覆层，避免损伤裸纤。
+  \item 用酒精清洁裸纤，放入专用切割刀制备端面。切好后立即装入熔接机，避免端面触碰其他物体。
+  \item 将两侧光纤放入 V 型槽并固定，关闭防风盖，观察对准和熔接过程。遇到端面不良或装夹问题时，重新检查并制备端面。
+  \item 熔接后小心取出光纤，把预先穿入的热缩套管移至接头处，进行加热和冷却，使接续处得到保护。
+  \item 在 1550\,nm 下，先测量跳线直接连接时的参考功率，再测量经过熔接线路后的接收功率，记录结果。
+\end{enumerate}
+
+\subsection{实验结果及其分析}
+\subsubsection{接续结果}
+本次完成了光纤接续，并对接头进行了热缩保护，接续处和两种连接状态下的功率计照片如图~\ref{fig:splice} 所示。功率记录见表~\ref{tab:splice}。
+
+\begin{table}[htbp]
+\centering
+\caption{光纤接续前后线路功率记录}
+\label{tab:splice}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+连接状态 & 波长/nm & 接收功率/$\mu$W \\
+\midrule
+跳线直接连接 & 1550 & 26.70 \\
+经过熔接线路 & 1550 & 14.92 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+接续后的线路能够传光。根据两次记录，线路相对直连参考的附加损耗约为 $10\lg(26.70/14.92)=2.53$\,dB，包含连接器及接续等环节的影响；单独评价熔接点还需进一步测量。
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}[t]{0.31\textwidth}
+  \centering
+  \includegraphics[height=5.6cm]{../../others/ea5cda5f1ca0cba28f456a8e6dce1e5e.jpg}
+  \par\small （a）热缩保护后的接续处
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}
+  \centering
+  \raisebox{\depth}{\includegraphics[width=5.6cm,angle=-90,origin=c]{../../others/23cb63ec5f4a14fb2c9d3b149958c3cf.jpg}}
+  \par\small （b）跳线直接连接时的读数
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}
+  \centering
+  \raisebox{\depth}{\includegraphics[width=5.6cm,angle=-90,origin=c]{../../others/a13b12ee1c1b71457df3694f2ade6023.jpg}}
+  \par\small （c）接入熔接线路后的读数
+\end{minipage}
+\caption{光纤接续处及两种连接状态下的光功率计照片}
+\label{fig:splice}
+\vspace{0.3em}
+\begin{minipage}{\textwidth}
+\footnotesize 注：接入熔接线路后的文字记录为 14.92\,$\mu$W，照片显示 14.88\,$\mu$W；表格及损耗计算采用文字记录值。
+\end{minipage}
+\end{figure}
+
+\subsubsection{操作问题与实训心得}
+这次实训让我对端面制备的重要性有了直接认识。用剪钳直接剪短光纤，端面质量很差，强行放电熔接时，两端会形成球状，难以接合。因此必须用专用切割刀制备较平整的端面，先把端面处理好，再进行熔接。
+
+切割刀也可能出现按下后仍切不断的情况，应检查工具状态并请助教协助处理。这让我更注意在操作前确认工具能否正常使用。
+
+热缩套管必须在熔接前穿入，否则接好后无法再套上。端面制备和装夹时也要保持轻稳，做好准备、及时保护接头，才能妥善保存机器完成的接续。
+
+\FloatBarrier
+
+\clearpage
+\section{工位三\quad 光时域反射仪训练}
+
+\subsection{实验目的}
+熟悉光时域反射仪（OTDR）的连接、参数设置和曲线读取，认识连接器、熔接点和光纤末端在曲线上的表现，并通过改变脉宽、量程和连接方向，理解测试条件对事件识别的影响。
+
+\subsection{实验原理}
+OTDR 向光纤中发射短光脉冲，接收沿途返回的背向散射光和反射光，根据往返时间确定事件的位置，根据信号变化判断损耗与反射。正常光纤段的曲线缓慢下降，连接处可能出现反射峰或下降台阶，光纤末端后则进入噪声区。短脉冲有利于分开距离较近的事件，长脉冲能提供更多光能量，但会增大盲区，使细小或相邻事件更难分辨。
+
+\subsection{实验仪器}
+光时域反射仪、光纤线路训练平台、不同长度的光纤盘、光纤跳线及法兰盘，以及酒精和无尘纸等端面清洁用品。
+
+\subsection{实验步骤}
+\begin{enumerate}
+  \item 检查并清洁光纤连接器的陶瓷插芯端面，按测试需要连接光纤盘、训练平台和 OTDR，避免接头松动及光纤过度弯曲。
+  \item 进入 OTDR 测试界面，设置测试波长、量程、脉宽和测试方式，开始扫描并读取曲线与事件列表。
+  \item 依次改变光纤线路的连接组合，结合已知的法兰盘、熔接点和线路末端，记录事件类型以及线路长度。
+  \item 对部分连接组合改变测试方向，比较两次测试的事件显示；对约 2\,km 的线路，将脉宽由 10\,ns 改为 50\,ns，观察曲线和事件识别的变化。
+  \item 保存各组测试记录，拆开连接并整理器材。每次重新接线时继续检查、擦拭插芯端面。
+\end{enumerate}
+
+\subsection{实验结果及其分析}
+\subsubsection{测试记录}
+本次共记录了八组测试。主要参数和事件现象整理如表~\ref{tab:otdr} 所示，事件类型按现场记录列出，线路长度保留记录中的近似值。
+
+\begin{table}[htbp]
+\centering
+\caption{OTDR 测试参数及主要事件记录}
+\label{tab:otdr}
+\small
+\setstretch{1.2}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}c c c c Y@{}}
+\toprule
+组别 & 脉宽/ns & 量程/km & 线路长/km & 主要事件与说明 \\
+\midrule
+一 & 50 & 4 & 约 2.6 & 第一法兰盘、两个熔接点、两盘 1\,km 光纤中的断点及另一法兰盘均记录为下降事件，最后为光纤末端；共七个事件。 \\
+二 & 10 & 2 & 约 1.6 & 第二法兰盘为反射事件；另记录 1\,km 光纤中的断点及末端，共三个事件。 \\
+三 & 50 & 4 & 约 1.6 & 两个熔接点为下降事件，法兰盘及 1\,km 光纤中的断点为反射事件，最后为末端；共五个事件。 \\
+四 & 10 & 2 & 约 0.6 & 记录到光纤末端。 \\
+五 & 50 & 2 & 约 0.6 & 两个熔接点为下降事件，最后为末端；共三个事件。 \\
+六 & 10 & 4 & 约 2.0 & 法兰盘为反射事件，随后为末端。 \\
+七 & 10 & 4 & 约 2.0 & 将第六组线路反向连接；法兰盘为反射事件，后续记录到两个结束标记。 \\
+八 & 50 & 4 & 约 2.0 & 在上述约 2\,km 线路上改用 50\,ns 脉宽，记录到一个反射事件及末端。 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsubsection{曲线观察与操作体会}
+测试中，两个熔接点多次表现为下降事件，法兰盘在部分连接组合下表现为反射事件。将线路结构与事件列表对应起来后，我对曲线的理解更具体了：一处台阶或尖峰需要结合实际连接位置来判断，整条曲线则反映了从输入端到末端的传输情况。
+
+第六、七组改变了线路连接方向，事件排列和末端附近的显示有所变化。读图时要先明确测试从哪一端开始，再按光的传播顺序查找各个连接位置。
+
+对约 2\,km 的线路将脉宽从 10\,ns 改为 50\,ns 后，现场观察到细节识别变弱。脉冲变长后，同一时刻占据的光纤长度更长，较近的事件容易混在一起，强反射后的盲区也会扩大。因此，选择脉宽时要兼顾测试距离和事件分辨能力。
+
+这一工位给我最深的提醒是要随时擦拭陶瓷插芯端面。连接器端面很小，接线时容易沾上灰尘或污物，进而影响入射光和返回信号。重新连接前先清洁端面，能减少接头污染对测试的影响，也有助于后续判断曲线变化的原因。
+
+\FloatBarrier
+\clearpage
+\subsubsection{测试照片}
+第五组的两张测试照片见图~\ref{fig:otdrfive}；第七、八组在约 2\,km 的线路上保持连接方向，改变脉宽后的测试照片见图~\ref{fig:otdrpulse}。测试条件和事件说明对应表~\ref{tab:otdr} 中的现场记录。
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.47\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{../../others/f8beabea813bf40f89af1c5a554c0a99.jpg}
+  \par\small （a）第五组测试照片一
+\end{minipage}\hfill
+\begin{minipage}{0.47\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{../../others/d673aae8d8980ff173d90f1553eed84b.jpg}
+  \par\small （b）第五组测试照片二
+\end{minipage}
+\caption{第五组 OTDR 测试记录（脉宽 50\,ns，量程 2\,km，线路约 0.6\,km）}
+\label{fig:otdrfive}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.47\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{../../others/4aa08b05c346c140d2f49424277d79de.jpg}
+  \par\small （a）第七组：脉宽 10\,ns
+\end{minipage}\hfill
+\begin{minipage}{0.47\textwidth}
+  \centering
+  \includegraphics[width=\linewidth]{../../others/d2eb31c739d364d8839b7b569a115df7.jpg}
+  \par\small （b）第八组：脉宽 50\,ns
+\end{minipage}
+\caption{约 2\,km 线路在不同脉宽下的 OTDR 测试记录（量程均为 4\,km）}
+\label{fig:otdrpulse}
+\end{figure}
+
+\FloatBarrier
+\clearpage
+\section{工位四\quad 3.0\,mm 光纤跳线制备}
+
+\subsection{实验目的}
+了解 3.0\,mm 光纤跳线和 FC/PC 连接器的结构，练习穿纤、接头组装、固化、端面研磨与检测，体会工艺顺序和细致操作对跳线通光效果的影响。
+
+\subsection{实验原理}
+连接器利用陶瓷插芯固定光纤位置，使两端光纤连接时尽量对准。胶黏剂固化和压接提供机械固定，研磨与抛光则去除余纤、残胶及端面粗糙部分，改善光纤端面的接触条件。端面污染、划痕和装配时造成的损伤都会影响光的传输，因此需要把显微观察和通光测试结合起来检查制作效果。
+
+\subsection{实验仪器}
+单模光纤及 3.0\,mm 保护套、FC/PC 连接器散件、米勒钳、压线钳和笔式光纤切割刀；UV 胶、353ND 胶、紫外固化灯和加热台；研磨机及研磨、抛光材料；端面检测仪、光源、光功率计、酒精和无尘纸。
+
+\subsection{实验步骤}
+\begin{enumerate}
+  \item 整理连接器散件，处理保护套两端并穿入光纤，利用 UV 胶固定光纤与套管的相对位置。
+  \item 提前套入尾套和压接环，整理保护纤维，装入主体件并完成压接；剥除待装配部分的涂覆层，清洁裸纤。
+  \item 将光纤依次穿过弹簧和插芯，按本次实际操作的顺序，先完成穿纤，再滴胶固定，随后组装连接器外壳，避免穿纤时用力推压造成折断。
+  \item 将装配好的接头加热固化，之后轻轻刻划并切除前端多余光纤，用砂纸进行预磨；另一端按相同流程完成制作。
+  \item 将连接器装入研磨夹具，依次进行粗磨、细磨、精磨和抛光，各道工序之间清洁端面，避免残留颗粒带入下一道工序。
+  \item 清洁接头后，用端面检测仪分别观察两端；再连接光源和光功率计，记录通光后的功率读数，最后戴好防尘帽。
+\end{enumerate}
+
+\subsection{实验结果及其分析}
+\subsubsection{端面观察及通光结果}
+制作后分别观察了跳线两端的端面，照片如图~\ref{fig:endfaces} 所示。两端图像都能看到光纤端面的圆形区域，表面纹理和斑点的表现有所差别。端面检测使研磨效果能够被直接观察，也提醒我在检查过程中继续注意清洁，观察斑点是否会随清洁改变。
+
+\begin{figure}[htbp]
+\centering
+\begin{minipage}{0.47\textwidth}
+  \centering
+  \includegraphics[width=6.5cm,angle=-90,origin=c]{../../others/3e08c630a334787a5723ab6ebe9c6ab7.jpg}
+  \par\small （a）一端的端面观察
+\end{minipage}\hfill
+\begin{minipage}{0.47\textwidth}
+  \centering
+  \includegraphics[width=6.5cm,angle=-90,origin=c]{../../others/9477a5149da8af0b5a6fc473d6190089.jpg}
+  \par\small （b）另一端的端面观察
+\end{minipage}
+\caption{自制光纤跳线两端的端面检测照片}
+\label{fig:endfaces}
+\end{figure}
+
+接入自制跳线后，光源和光功率计均设置为 1550\,nm，接收功率为 $-10.27$\,dBm，仪器同时显示 93.88\,$\mu$W，如图~\ref{fig:jumperpower} 所示，说明完成装配后的跳线能够通光。这一读数是当时连接状态下的接收功率；评价插入损耗还需要在同样条件下测得参考功率。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=8.5cm]{../../others/178a3a15bf0d244e5b7fe54de9bde212.jpg}
+\caption{接入自制光纤跳线后的光源设置与光功率计读数}
+\label{fig:jumperpower}
+\end{figure}
+
+\FloatBarrier
+
+\subsubsection{操作问题与实训心得}
+这一工位最需要注意的是穿纤和滴胶的顺序。本次操作中，先把光纤穿入插芯，再滴胶固定更便于完成装配；如果提前滴胶，后续穿入会变得困难。实际动手时，这样一个细小的顺序问题就会影响整个接头能否顺利做好。
+
+穿纤时手要稳，也要有耐心。裸纤很细，插芯孔又小，动作稍急就容易让光纤弯折或卡住。遇到阻力时，应该停下来调整位置、检查原因，再缓慢穿入。装配前把零件顺序和光纤露出长度整理好，也能减少后续操作时的慌乱。
+
+研磨、清洁和检测同样需要耐心。端面上的细小颗粒和加工痕迹在放大后很明显，制作效果需要通过检测来判断。每完成一道工序及时清洁，再观察端面的状态，能帮助我把操作动作与加工结果联系起来。
+
+亲手制作让我理解了光纤跳线内部的固定、保护和连接方式。穿纤、压接、固化、研磨与检测环环相接，把每一步做稳、做细，后面的工序才容易顺利完成。
+
+\FloatBarrier
+\end{document}

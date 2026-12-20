@@ -1,0 +1,174 @@
+\documentclass[a4paper,12pt]{article}
+\usepackage[UTF8,zihao=5]{ctex}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[top=20mm,bottom=20mm,left=20mm,right=20mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,makecell,adjustbox,array,tabularx,setspace,titlesec,fancyhdr}
+\setstretch{1.08}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.1}
+\titleformat{\section}{\heiti\large}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{9pt}{6pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 实验3\quad 联合傅里叶变换相关图像识别}
+\fancyhead[R]{\small 空白数据记录单}
+\fancyfoot[C]{\small 第\thepage 页}
+\setlength{\headheight}{16pt}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\blank}{\rule{0pt}{6mm}}
+\newcommand{\writearea}[1]{\vspace{#1}}
+\newcommand{\tabtitle}[1]{\par\vspace{5pt}{\heiti #1}\par\vspace{3pt}}
+\begin{document}
+\begin{center}
+{\heiti\zihao{3}联合傅里叶变换相关图像识别}\par
+\vspace{3pt}{\large 实验3\quad 数据记录单}
+\end{center}
+姓名：\underline{\hspace{30mm}}\quad 学号：\underline{\hspace{37mm}}\quad 班级：\underline{\hspace{30mm}}\par
+日期：\underline{\hspace{30mm}}\quad 同组：\underline{\hspace{37mm}}\quad 实验台：\underline{\hspace{26mm}}
+
+\section{器件、采集参数与几何标定}
+说明：所有数据栏现场填写。标称值、实测值分开注明；未确认的参数留空。px为像素，DN为数字计数，增益填写软件单位。输入中心间距统一记为$d=2a$。
+\tabtitle{表1\quad 主要器件参数}
+\begin{tabularx}{\textwidth}{p{40mm}X p{40mm}X}
+\toprule
+参数（单位）&记录&参数（单位）&记录\\\midrule
+激光波长（nm）&\blank&激光功率（mW）&\\
+第一透镜$f_1$（mm）&\blank&第二透镜$f_2$（mm）&\\
+CCD1型号&\blank&CCD2型号&\\
+CCD1像元尺寸（$\mu$m）&\blank&CCD2像元尺寸（$\mu$m）&\\
+CCD1位深（bit）&\blank&CCD2位深（bit）&\\
+SLM型号&\blank&SLM有效尺寸（mm）&\\
+SLM像素数（px）&\blank&SLM刷新率（Hz）&\\
+小孔/光阑孔径（mm）&\blank&衰减设置（按设备单位）&\\
+偏振片16角度（$^\circ$）&\blank&偏振片18角度（$^\circ$）&\\\bottomrule
+\end{tabularx}
+\tabtitle{表2\quad 基准采集与软件设置}
+\begin{tabularx}{\textwidth}{p{42mm}X p{42mm}X}
+\toprule
+参数（单位）&记录&参数（单位）&记录\\\midrule
+CCD1曝光（ms）&\blank&CCD2曝光（ms）&\\
+CCD1增益（设备单位）&\blank&CCD2增益（设备单位）&\\
+CCD1图像尺寸（px）&\blank&CCD2图像尺寸（px）&\\
+暗场文件编号&\blank&自动曝光/增强状态&\\
+SLM写入灰度范围（DN）&\blank&灰度到振幅映射方式&\\
+CCD1到SLM缩放倍数（1）&\blank&方向/镜像/裁剪方式&\\\bottomrule
+\end{tabularx}
+像素到实际长度的标定方法、标称/实测来源、软件版本及未提供参数：\writearea{14mm}
+
+\newpage
+\section{调轴、输入图案与联合功率谱}
+\tabtitle{表3\quad 共轴与焦面检查}
+\begin{tabularx}{\textwidth}{p{38mm}p{38mm}X}
+\toprule
+项目&位置或设置（单位）&观察与判定\\\midrule
+基准臂及固定元件&\blank&\\
+合束近处屏&\blank&\\
+合束远处屏&\blank&\\
+附加干涉条纹&\blank&\\
+第一透镜后焦面&\blank&\\
+第二透镜后焦面&\blank&\\
+两识别板朝向与垂直性&\blank&\\\bottomrule
+\end{tabularx}
+屏位置/透镜后距离用mm记录；条纹可记条数；具体固定哪一臂按现场确认。
+
+\tabtitle{表4\quad 输入图案和原始功率谱（组号与后续表一致）}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{p{13mm}p{29mm}p{29mm}p{21mm}p{20mm}p{42mm}}
+\toprule
+组号&参考图案/朝向&目标图案/朝向&$d$（mm）&曝光（ms）&功率谱文件编号\\\midrule
+\blank&&&&&\\\blank&&&&&\\\blank&&&&&\\\blank&&&&&\\\blank&&&&&\\\blank&&&&&\\\bottomrule
+\end{tabular}
+\end{adjustbox}
+\tabtitle{表5\quad 功率谱条纹与转写记录}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{p{13mm}p{28mm}p{25mm}p{25mm}p{26mm}p{37mm}}
+\toprule
+组号&\makecell{$N$（1）/\\总长（px）}&\makecell{条纹周期\\（px）}&\makecell{条纹周期\\（mm）}&\makecell{饱和/裁剪\\情况}&SLM输入文件编号\\\midrule
+\blank&&&&&\\\blank&&&&&\\\blank&&&&&\\\blank&&&&&\\\blank&&&&&\\\bottomrule
+\end{tabular}
+\end{adjustbox}
+毫米栏仅在已标定时填写。曝光以外的参数变化、灰度归一化及实际缩放：\writearea{17mm}
+
+\newpage
+\section{光学相关输出与真实性对照}
+填写相同、不同、部分匹配及单臂遮挡对照；组数按实际安排。两侧峰以中心自相关为参考，保持可比采集条件。
+\tabtitle{表6\quad 条件及原始输出追溯}
+\begin{tabularx}{\textwidth}{p{12mm}p{30mm}p{24mm}p{24mm}X}
+\toprule
+组号&匹配/遮挡条件&曝光（ms）&\makecell{增益\\（设备单位）}&输出文件编号\\\midrule
+\blank&&&&\\\blank&&&&\\\blank&&&&\\\blank&&&&\\\blank&&&&\\\blank&&&&\\\bottomrule
+\end{tabularx}
+\tabtitle{表7\quad 左右相关峰定量记录}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{p{12mm}p{18mm}p{25mm}p{24mm}p{24mm}p{24mm}p{24mm}}
+\toprule
+组号&左/右峰&\makecell{$x_p,y_p$\\（px）}&\makecell{$I_p$\\（DN）}&\makecell{背景均值\\（DN）}&\makecell{FWHM$_x$\\（px）}&\makecell{FWHM$_y$\\（px）}\\\midrule
+\blank&&&&&&\\\blank&&&&&&\\\blank&&&&&&\\\blank&&&&&&\\\blank&&&&&&\\\blank&&&&&&\\\blank&&&&&&\\\blank&&&&&&\\\bottomrule
+\end{tabular}
+\end{adjustbox}
+\tabtitle{表8\quad 峰与背景指标及验证}
+\begin{tabularx}{\textwidth}{p{12mm}p{25mm}p{25mm}X}
+\toprule
+组号&PBR（1）&PSR（1）&遮挡消失/移动联动/识别观察\\\midrule
+\blank&&&\\\blank&&&\\\blank&&&\\\blank&&&\\\bottomrule
+\end{tabularx}
+ROI范围、中心坐标、暗场扣除方法、峰宽定义、异常与重新采集情况：\writearea{17mm}
+
+\newpage
+\section{模拟、平移、旋转、缩放与第二方案}
+FFT数组应足够大；比较CCD输出时用相关振幅模平方。每次只改变一个变量。未实施项目留空。
+\tabtitle{表9\quad 数值模拟配置}
+\begin{tabularx}{\textwidth}{p{43mm}X p{42mm}X}
+\toprule
+参数（单位）&记录&参数（单位）&记录\\\midrule
+输入文件及方向&\blank&灰度/振幅归一化方式&\\
+联合数组尺寸（px）&\blank&两图中心间距（px）&\\
+零填充范围（px）&\blank&第二变换/坐标反演&\\
+显示范围/强度归一化&\blank&插值方法&\\\bottomrule
+\end{tabularx}
+\tabtitle{表10\quad 模拟或光学扩展条件}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{p{12mm}p{27mm}p{24mm}p{22mm}p{20mm}p{49mm}}
+\toprule
+组号&\makecell{光学/模拟\\与条件}&\makecell{$\Delta x,\Delta y$\\（px或mm）}&旋转（$^\circ$）&缩放（1）&输入/输出文件编号\\\midrule
+\blank&&&&&\\\blank&&&&&\\\blank&&&&&\\\blank&&&&&\\\blank&&&&&\\\blank&&&&&\\\bottomrule
+\end{tabular}
+\end{adjustbox}
+\tabtitle{表11\quad 扩展结果与光学/模拟比较}
+\begin{tabularx}{\textwidth}{p{12mm}p{28mm}p{24mm}p{24mm}X}
+\toprule
+组号&\makecell{峰坐标\\（px）}&\makecell{峰宽\\（px）}&\makecell{PBR/PSR\\（1）}&差异、变化及原因\\\midrule
+\blank&&&&\\\blank&&&&\\\blank&&&&\\\blank&&&&\\\blank&&&&\\\bottomrule
+\end{tabularx}
+第二种实时方案（画信号/光路图，注明计算、采集、SLM接口和实际实施情况）：\writearea{30mm}
+
+\newpage
+\section{派生量、误差分析与实验备注}
+理论核验：$\Delta X=\lambda f_1/d$，原尺寸转写时$|\xi_p|=(f_2/f_1)d$。若存在SLM转写缩放，先明确映射；实测长度仅在有标定时填写。讲义功率谱交叉项因子与$d=2a$定义需统一。
+\tabtitle{表12\quad 几何关系核验}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{p{12mm}p{25mm}p{25mm}p{25mm}p{25mm}p{36mm}}
+\toprule
+组号&\makecell{$\Delta X_{\text{理论}}$\\（mm）}&\makecell{$\Delta X_{\text{实测}}$\\（mm）}&\makecell{$|\xi_p|_{\text{理论}}$\\（mm）}&\makecell{$|\xi_p|_{\text{实测}}$\\（mm）}&\makecell{相对偏差\\（\%）}\\\midrule
+\blank&&&&&\\\blank&&&&&\\\blank&&&&&\\\blank&&&&&\\\bottomrule
+\end{tabular}
+\end{adjustbox}
+\tabtitle{表13\quad 误差与稳定性记录}
+\begin{tabularx}{\textwidth}{p{42mm}p{43mm}X}
+\toprule
+来源&读数/分辨率/重复性（注明单位）&对峰位置、峰宽或强度的影响\\\midrule
+焦距与输入间距&\blank&\\
+像素标定与缩放&\blank&\\
+共轴、焦面、板倾斜&\blank&\\
+照明、曝光、饱和&\blank&\\
+SLM、偏振及采样&\blank&\\
+机械抖动、散斑和杂散光&\blank&\\\bottomrule
+\end{tabularx}
+计算空间（列出使用公式、代入单位、ROI定义；无重复测量时不编造不确定度）：\writearea{31mm}
+
+思考题/调整过程/关闭前检查记录：\writearea{34mm}
+\vfill
+教师检查或签名：\underline{\hspace{40mm}}\hfill 数据文件核对：\underline{\hspace{40mm}}
+\end{document}

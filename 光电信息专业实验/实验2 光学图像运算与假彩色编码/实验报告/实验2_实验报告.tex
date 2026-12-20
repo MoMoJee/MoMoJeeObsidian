@@ -1,0 +1,210 @@
+% !TeX program = xelatex
+% 从本文件目录编译：xelatex -interaction=nonstopmode 实验2_实验报告.tex（两遍）。
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[margin=2.55cm,footskip=1.15cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath,amssymb}
+\usepackage{setspace}
+\usepackage{graphicx,float}
+\usepackage{booktabs,tabularx,array}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setstretch{1.5}
+\pagestyle{plain}
+\setlength{\parindent}{2\ccwd}
+\setlength{\parskip}{0pt}
+\setlength{\abovecaptionskip}{5pt}
+\setlength{\belowcaptionskip}{0pt}
+\setlist[enumerate]{leftmargin=2.1em,label=\arabic*、,itemsep=0pt,topsep=2pt,parsep=0pt}
+\ctexset{
+  section={format=\heiti\zihao{4},number=\chinese{section},aftername=、,
+    beforeskip=12pt,afterskip=5pt},
+  subsection={format=\heiti\zihao{-4},number=\arabic{subsection},aftername=\quad,
+    beforeskip=7pt,afterskip=3pt}
+}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\renewcommand{\thefigure}{\arabic{section}-\arabic{figure}}
+\renewcommand{\thetable}{\arabic{section}-\arabic{table}}
+\captionsetup{hypcap=false,font={small,stretch=1.2},labelsep=quad}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\reportname}{叶哲昊}
+\newcommand{\reportnumber}{24012561}
+\newcommand{\blank}[1]{\rule{#1}{0.4pt}}
+\raggedbottom
+
+\begin{document}
+\begin{center}
+  {\heiti\zihao{2} 实\,验\,报\,告\par}
+  \vspace{4pt}
+  {\heiti\zihao{3} 实验2：光学图像运算与假彩色编码\par}
+\end{center}
+\vspace{0.20cm}
+\begin{center}\begin{minipage}{0.95\linewidth}
+\noindent 姓名：\reportname\qquad 学号：\reportnumber\qquad 同组成员：王章蕴、金熙哲\par
+\end{minipage}\end{center}
+\section{实验目的}
+\begin{enumerate}
+  \item 调整绿光照明的 \(4f\) 系统，认识输入面、频谱面和输出面的作用。
+  \item 用一维光栅完成图像的加减，用双频复合光栅显示图像的轮廓。
+  \item 观察白光 \(\theta\) 调制演示，理解光栅取向、波长选择与图像分区着色的关系。
+\end{enumerate}
+
+\section{实验仪器}
+\textbf{图像运算：}绿色激光器、扩束与准直组件、两枚傅里叶透镜、横竖图样及微分用输入片、一维振幅光栅、双频复合光栅、可横向和轴向微调的光栅架、光学平台、样品夹和观察屏。
+
+\textbf{假彩色演示：}白光光源与照明组件、\(\theta\) 调制片、透镜组、频谱面滤光孔板和投影屏。
+
+\section{实验原理}
+\subsection{频谱面与像面}
+等焦距 \(4f\) 系统中，两枚透镜的焦距均为 \(f\)。输入片位于第一枚透镜的前焦面，两枚透镜的公共焦面为频谱面，第二枚透镜的后焦面为输出面。设输入复振幅为 \(t(x,y)\)，其傅里叶变换为 \(T(f_x,f_y)\)。频谱面坐标 \((X,Y)\) 对应空间频率 \(f_x=X/(\lambda f)\)、\(f_y=Y/(\lambda f)\)。
+频谱面上振幅透过率为 \(H(X,Y)\) 的元件将频谱变为 \(HT\)。把输出面的坐标反向以抵消倒像，略去共同的幅度和相位因子，输出复振幅可写为 \(\mathcal{F}^{-1}\{HT\}\)。
+
+\clearpage
+\subsection{一维光栅控制图像相加、相减}
+设横、竖两图样 \(A,B\) 的中心分别在 \(x=-l,+l\)。在频谱面上放入线密度为 \(\nu\) 的正弦型振幅光栅，沿条纹法线横移距离 \(d\)。其透过率可分成三个衍射项：
+\[
+  H(X)=a+\frac{b}{2}\mathrm{e}^{\,\mathrm{i}(2\pi\nu X-\phi)}
+         +\frac{b}{2}\mathrm{e}^{-\mathrm{i}(2\pi\nu X-\phi)},
+  \qquad \phi=2\pi\nu d .
+\]
+常数项保留零级像，两项指数因子各产生一份横向平移的像，位移大小为 \(s=\lambda f\nu\)。取 \(s=l\)，向右平移的 \(A\) 像与向左平移的 \(B\) 像在像面中央重合。以 \(A_c,B_c\) 表示这两幅移至中央的像，中央叠加场为
+\[
+  U_c=\frac{b}{2}\bigl(A_c\mathrm{e}^{-\mathrm{i}\phi}
+                    +B_c\mathrm{e}^{\,\mathrm{i}\phi}\bigr).
+\]
+横移使两项的相对相位改变 \(2\phi\)。两像同相时振幅相加，反相时振幅相减。光栅横移四分之一周期，两像的相对相位改变 \(\pi\)，叠加状态随之切换；观察屏显示的是 \(\lvert U_c\rvert^2\)。
+
+\subsection{双频复合光栅与一维微分}
+对逆变换积分按 \(x\) 求导，指数核 \(\mathrm{e}^{\mathrm{i}2\pi(f_xx+f_yy)}\) 多出因子 \(\mathrm{i}2\pi f_x\)，因此
+\[
+  \frac{\partial t}{\partial x}
+  =\mathcal{F}^{-1}\{\mathrm{i}2\pi f_x T\},\qquad
+  H_{\mathrm{diff}}(X,Y)\propto \mathrm{i}2\pi f_x
+  =\mathrm{i}\frac{2\pi X}{\lambda f}.
+\]
+由此可见，沿 \(x\) 的微分抑制 \(f_x=0\) 的成分，并增强沿 \(x\) 变化较快的结构。
+
+双频复合光栅由两组条纹平行、线密度接近的余弦型光栅组成。用 \(\nu_1,\nu_2\) 表示这两个线密度。零级像仍在中央，两组一级像的位移大小分别为 \(s_1=\lambda f\nu_1\)、\(s_2=\lambda f\nu_2\)。于是同侧两个一级像错开 \(\Delta s=\lambda f\lvert\nu_2-\nu_1\rvert\)。横向调节复合光栅，使这两份像以近等幅、反相叠加。以它们的平均位置为坐标原点，叠加场正比于
+\[
+  t\bigl(x+\tfrac{\Delta s}{2},y\bigr)
+   -t\bigl(x-\tfrac{\Delta s}{2},y\bigr)
+  \simeq \Delta s\,\frac{\partial t}{\partial x}.
+\]
+图像平缓处的两份振幅大致相等，叠加后变暗；沿位移方向跨过明暗突变处时，两份像错开的部分形成细亮线。
+
+\clearpage
+\subsection{\texorpdfstring{\(\theta\)}{θ} 调制与假彩色编码}
+把输入图样分成若干区域，每区叠加一组取向不同的光栅。白光照明时，同一区域的一对一级光谱沿该组条纹的法线分开。对垂直入射的光，一级衍射角 \(\alpha_1\) 与波长 \(\lambda\) 满足
+\[
+  \sin\alpha_1=\lambda\nu,\qquad r_1\simeq f\lambda\nu ,
+\]
+其中 \(r_1\) 为该波长的一级光在频谱面上到轴心的距离。同一方向上，波长越长，一级光离轴越远；改变条纹取向，彩带也随之转向。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[height=2.65cm]{../images/6e3df02/page-01-block-09.png}
+  \hspace{1cm}
+  \includegraphics[height=2.65cm]{../images/6e3df02/page-01-block-11.png}
+  \caption{\(\theta\) 调制片的分区光栅（左）与频谱面选色孔（右）}\label{fig:theta-principle}
+\end{figure}
+
+在不同彩带上开孔取光，并挡住中心零级，各孔就把一段波长送给相应的图像区域。后续透镜将这些区域成像到同一输出面，组成分区着色的图样，如图~\ref{fig:theta-principle} 所示。光栅按角度分离波长的性质也可用于外腔激光器：转动选频光栅，可以改变耦合回腔内的反馈波长。
+
+\section{实验内容}
+\subsection{调整绿光 \texorpdfstring{\(4f\)}{4f} 系统}
+以绿色激光扩束、准直后的光束为基准，使输入片、两枚傅里叶透镜和观察屏同轴。沿轴调整观察屏，使输入图样在屏上成清晰的像。把调制光栅放在两枚傅里叶透镜之间的频谱面附近，并固定在可前后、左右微调的支架上。前后调节用于找准频谱面，左右调节用于改变光栅相对于光轴的横向位置。
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.54\linewidth}
+    \centering\vspace{0pt}
+    \includegraphics[width=\linewidth,height=4.8cm,keepaspectratio,trim={0 120bp 0 580bp},clip]{图片/photo-01.jpg}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.43\linewidth}
+    \centering\vspace{0pt}
+    \includegraphics[width=\linewidth,height=4.8cm,keepaspectratio,angle=90,origin=c]{图片/photo-02.jpg}
+  \end{minipage}
+  \caption{绿光图像运算的光学平台：（a）横竖图样加减；（b）复合光栅微分}\label{fig:bench}
+\end{figure}
+
+\clearpage
+\subsection{调节横竖图样的相干叠加}
+换入横块与竖块组成的输入片，在频谱面装入一维光栅。观察输出屏，使横、竖图样来自相反衍射级的一级像在中央对准。保持两像重合，缓慢左右移动光栅，观察交会处随移动变亮、变暗。若亮暗转换不明显，先小幅前后移动光栅，每次再略作横向扫描，比较相减时暗带的宽度，取暗带最宽的位置。
+
+\subsection{调节双频复合光栅}
+换入待微分图样，将双频复合光栅装到微调架上。保持两组条纹的共同取向，观察屏上同侧的一级像。缓慢横移光栅，比较亮区内部与两侧细线的对比，以轮廓清楚作为调节依据。
+
+\subsection{观察白光假彩色编码演示}
+教师用白光照明调制片，分别展示屏上的带纹图样、多方向色散和分区着色投影。先辨认投影的形状，再比较彩带的展开方向及带内色序，最后对照输出像上各区域的颜色。
+
+\section{实验数据、现象与分析}
+\subsection{图像相加与相减}
+横移一维光栅时，横纹与竖纹交会处交替变亮、变暗。图~\ref{fig:add} 的两幅画面中，横纹始终穿过竖纹，交会附近亮斑的强弱有变化。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.475\linewidth,trim={420bp 398bp 415bp 94bp},clip]{图片/video-0225.png}\hfill
+  \includegraphics[width=0.475\linewidth,trim={420bp 398bp 415bp 94bp},clip]{图片/video-0350.png}
+  \caption{横移光栅时横、竖图样交会处的亮度变化}\label{fig:add}
+\end{figure}
+
+相反衍射级因同一次横移获得符号相反的相位变化。交会处同时接收两份振幅，同相时变亮，反相时相互抵消。沿轴前后微调会改变光栅面与公共焦面的重合程度；暗带变宽，表明较大一片交会区域能够同时相消。
+
+\clearpage
+\subsection{双频复合光栅微分}
+\noindent
+\begin{minipage}[t]{0.54\linewidth}\vspace{0pt}
+  \setlength{\parindent}{2\ccwd}
+  换入双频复合光栅并横向微调后，屏上保留一条较宽的亮带，旁边可见几组近似平行的细亮线（图~\ref{fig:diff}）。部分亮线成对分布，勾出了条形像的两侧。
+  
+  两种线密度产生的同侧一级像略有错位。叠加时，条形像内部的相近振幅相互抵消，两侧错开的窄条留下亮线。中央零级项保留条形像内部的振幅，对应屏上较宽的亮带。
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\linewidth}\vspace{0pt}
+  \centering
+  \includegraphics[width=\linewidth,trim={210bp 740bp 380bp 450bp},clip]{图片/photo-03.jpg}
+  \captionof{figure}{双频复合光栅的微分像}\label{fig:diff}
+\end{minipage}
+
+\subsection{白光 \texorpdfstring{\(\theta\)}{θ} 调制假彩色演示}
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.318\linewidth,trim={430bp 490bp 80bp 525bp},clip]{图片/photo-04.jpg}\hfill
+  \includegraphics[width=0.318\linewidth,trim={370bp 490bp 90bp 470bp},clip]{图片/photo-05.jpg}\hfill
+  \includegraphics[width=0.318\linewidth,trim={95bp 340bp 125bp 380bp},clip]{图片/photo-06.jpg}
+  \caption{教师白光演示：（a）屏上带纹图样；（b）多方向彩色谱；（c）分区着色投影}\label{fig:color}
+\end{figure}
+
+图~\ref{fig:color}（a）的蓝紫色圆形光斑内可以辨认浅色条纹和阶梯状外轮廓；（b）中多组彩带由中心向不同方向展开，各带内的颜色沿展开方向依次变化。展开方向由各区光栅的条纹取向决定，带内色序来自不同波长的衍射角差。
+
+图~\ref{fig:color}（c）的中央投影从上到下依次呈橙红、蓝紫和绿色，周围仍可辨认离轴彩带。不同方向的谱带携带不同图像区域的信息，频谱面选出的各束有色光经透镜分别形成对应的区域像，因而中央投影上的颜色按图形分区。
+
+\section{实验结论}
+一维光栅的横移改变了两幅重合一级像的相对相位，横、竖图样的交会处随之交替增强和减弱。双频复合光栅产生的两份同侧一级像略有错位，反相叠加突出条形像两侧的细轮廓。白光演示中，不同取向的光栅把各区信息分到不同方向，频谱面选色后，中央投影呈现橙红、蓝紫和绿色三个区域。
+
+\clearpage
+\section{思考题}
+\subsection{数学微分与光学图像的轮廓显示有什么联系？}
+把同一幅像横向错开一小段再相减，相当于比较两个相邻位置的复振幅。平坦区域内两处几乎相同，相减后趋近于零；跨过明暗交界时，两处差值大，留下窄条。差值除以错位距离，就是沿位移方向的差商；距离趋近于零，差商趋于方向导数。屏上亮度正比于该场的模平方，所以亮到暗和暗到亮的过渡都显示为亮线。横向差分对竖直边缘的响应最强。
+
+\subsection{怎样制作 \texorpdfstring{\(\theta\)}{θ} 调制片？}
+\textbf{分区掩模曝光。}按图样划分三个区域，制作三张各自露出一区的互补掩模。将第一张掩模和振幅光栅贴近同一张感光片曝光；保持感光片位置，依次换掩模并将光栅转到预定角度，对其余两区曝光。统一显影、定影后，用白光检查三组一级谱的方向。
+
+\textbf{数字制版。}绘制三个区域的二值掩模，分别生成同一周期、三个角度的条纹图案。将各条纹裁到对应区域，再把三区合成一幅图。用高分辨率制版设备把图案输出到透射胶片上，以显微镜检查线条与周期，再用衍射图样检验取向。
+
+\subsection{怎样兼顾输出图像的色纯度与亮度？}
+用沿色散方向窄、垂直于色散方向长的狭缝替代圆孔。将狭缝中心对准目标波长，用缝宽限定通过的波段，用缝长接收同一窄波段横向展开的光。对每个区域可在正、负一级谱的对称位置各设一条狭缝，使两束同色光在像面成像到同一区域，增加该波段的通光量。
+
+\subsection{怎样选择光栅线密度？改为 \texorpdfstring{\(300\,\mathrm{lp/mm}\)}{300 lp/mm} 时需要多大孔径？}
+线密度要兼顾波长范围、透镜焦距和通光孔径、调制片尺寸以及滤光孔的加工尺寸。线密度过小，一级谱靠近零级，颜色也挤在一起；过大则把一级谱推向口径边缘，外侧的长波光先被截去。
+
+选三透镜空间滤波系统，以焦距 \(f=100\,\mathrm{mm}\) 的透镜作傅里叶变换，调制片置于其前焦面。按最长设计波长 \(\lambda_{\max}=700\,\mathrm{nm}\) 计算，轴上物点的最外侧一级主光线满足
+\[
+  \sin\alpha_{\max}=\lambda_{\max}\nu=0.210,\qquad
+  D_{\min}=2f\tan\alpha_{\max}\simeq 43.0\,\mathrm{mm}.
+\]
+轴上正、负一级主光线相隔约 \(43.0\,\mathrm{mm}\)。选用通光孔径 \(50\,\mathrm{mm}\) 的透镜可接收这两条主光线，实际选型还应给图样尺寸和谱带宽度留出余量。孔径小于 \(43.0\,\mathrm{mm}\) 时，一级谱的长波端会被截去，相应区域会变暗或偏色。
+
+\end{document}

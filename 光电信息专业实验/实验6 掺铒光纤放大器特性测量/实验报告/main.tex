@@ -1,0 +1,179 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,graphicx,float,booktabs,makecell,adjustbox,caption,setspace,fancyhdr,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setstretch{1.5}
+\setlength{\parskip}{0pt}
+\setlength{\intextsep}{6pt}
+\setlength{\emergencystretch}{1em}
+\ctexset{
+section={name={,、},number=\chinese{section},aftername={},format=\heiti\zihao{4}\raggedright,beforeskip=11pt,afterskip=5pt},
+subsection={format=\heiti\zihao{-4}\raggedright,beforeskip=8pt,afterskip=4pt}
+}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\renewcommand{\thefigure}{\arabic{section}-\arabic{figure}}
+\renewcommand{\thetable}{\arabic{section}-\arabic{table}}
+\captionsetup{font=small,labelsep=space,skip=4pt,hypcap=false}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 光电信息专业实验}
+\fancyhead[R]{\small 实验6\enspace 掺铒光纤放大器特性测量}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\uw}{\,\mu\mathrm{W}}
+\newcommand{\ma}{\,\mathrm{mA}}
+\newcommand{\db}{\,\mathrm{dB}}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\heiti\zihao{2} 实验报告\par}
+\vspace{3mm}
+{\heiti\zihao{3} 实验6\quad 掺铒光纤放大器特性测量\par}
+\vspace{4mm}
+姓名：叶哲昊\quad 学号：24012561\quad 同组成员：王章蕴\par
+班级：24光电二班\quad 实验日期：2026年10月23日
+\end{center}
+
+\section{实验目的}
+测量掺铒光纤放大器（EDFA）的增益和噪声系数，比较 $5$、$10$、$15\,\mathrm m$ 光纤的增益压缩与 $3\db$ 饱和输出功率；改变泵浦电流，分析 $10\,\mathrm m$ 光纤的放大与自发辐射变化。
+
+\section{实验仪器}
+大恒 EDFA 测试系统、$1550\,\mathrm{nm}$ DFB 光源、$980\,\mathrm{nm}$ 泵浦源、三种纤长的 EDF 模块、可调衰减器、WDM、隔离器、带通滤波器、光功率计及跳线。噪声计算带宽取 $100\,\mathrm{GHz}$。
+
+\section{实验原理}
+\subsection{受激辐射放大与功率增益}
+铒离子吸收 $980\,\mathrm{nm}$ 泵浦光后弛豫至亚稳态，积累并建立粒子数反转。$1550\,\mathrm{nm}$ 信号光诱发受激辐射并得到放大；自发辐射沿程也被放大，形成 ASE。以 $P_{\mathrm{in}}$、$P_{\mathrm{out}}$ 和 $P_{\mathrm{ASE}}$ 分别表示输入、混合输出和 ASE 功率，净信号输出及功率增益为
+\begin{equation}
+P_s=P_{\mathrm{out}}-P_{\mathrm{ASE}},\qquad
+G_1=\frac{P_s}{P_{\mathrm{in}}},\qquad G=10\log_{10}G_1.
+\label{eq:gain}
+\end{equation}
+固定泵浦时，弱信号对反转粒子的消耗较少，增益形成小信号平台 $G_0$；输入增大后，受激辐射消耗更多反转粒子，增益下降。以 $G=G_0-3\db$ 时的输出确定 $3\db$ 饱和输出功率。
+
+\subsection{噪声系数与泵浦电流比}
+噪声系数反映输入、输出信噪比的劣化程度，本实验按
+\begin{equation}
+NF=10\log_{10}\!\left(\frac{P_{\mathrm{ASE}}}{h\nu G_1B_0}+\frac1{G_1}\right)
+\label{eq:nf}
+\end{equation}
+计算。取 $\nu=c/(1550\,\mathrm{nm})$、$B_0=100\,\mathrm{GHz}$，得到 $h\nu B_0=0.012815780\uw$。泵浦扫描同时计算电流比指标 $W_p=G/I_{980}$，单位为 $\mathrm{dB/mA}$。
+
+\clearpage
+\section{实验内容}
+\subsection{搭建测量光路}
+将 DFB 光源、衰减器、输入监测支路、EDFA 和输出带通滤波器依次连接。接头按定位键对准缺口后旋紧，PC、APC 端面分别与同类端面配接，保持端面清洁。先将光源和泵浦电流旋钮归零，再开机并等待功率读数稳定。
+\begin{figure}[H]\centering
+\begin{tikzpicture}[x=1mm,y=1mm,>=Stealth,
+b/.style={draw,rounded corners=1.5pt,minimum height=13mm,align=center,font=\small,inner sep=3pt}]
+\node[b,minimum width=23mm] (s) at (0,0) {1550 nm\\DFB 光源};
+\node[b,minimum width=23mm] (a) at (33,0) {可调\\衰减器};
+\node[b,minimum width=23mm] (m) at (66,0) {输入监测\\支路};
+\node[b,minimum width=24mm] (e) at (100,0) {EDFA\\WDM＋EDF};
+\node[b,minimum width=24mm] (f) at (135,0) {滤波器与\\输出功率计};
+\node[b,minimum width=23mm] (pm) at (66,29) {输入\\功率计};
+\node[b,minimum width=24mm] (p) at (100,29) {980 nm\\泵浦源};
+\draw[->] (s)--(a);\draw[->] (a)--(m);\draw[->] (m)--(e);\draw[->] (e)--(f);
+\draw[->] (m)--(pm);\draw[->] (p)--(e);
+\end{tikzpicture}
+\caption{输入、混合输出和 ASE 的测量光路}\label{fig:system}
+\end{figure}
+接入信号光，测量 $P_{\mathrm{in}}$ 和 $P_{\mathrm{out}}$；保持泵浦状态，断开信号输入，测量经过同一输出滤波器的 $P_{\mathrm{ASE}}$。换接光纤前先关闭相应光输出。
+
+\subsection{选择工作点并测量三种纤长}
+调试时依次试用 $100$、$150$、$122\ma$ 泵浦电流，在强、弱输入两端比较扣除 ASE 后的增益，再在弱输入端增加测量点确认平台。更换设备后，采用 $100\ma$ 工作点完成三种纤长的正式扫描。
+
+固定 DFB 光源和泵浦电流，将衰减设置从 $0$ 调至 $40\db$，每隔 $5\db$ 测一组输入、混合输出和 ASE。依次切换 $5$、$10$、$15\,\mathrm m$ 光纤，重复扫描。以弱输入平台与强输入增益之差判断压缩程度，再由曲线求 $3\db$ 交点。
+
+\subsection{测量泵浦特性}
+选用 $10\,\mathrm m$ 光纤，把输入功率固定为 $1.046\uw$。从 $62\ma$ 开始，以 $20\ma$ 步进增至 $342\ma$，再测 $350\ma$。各工作点分别测量混合输出和 ASE，计算净信号功率、增益、噪声系数及 $W_p$。
+
+\clearpage
+\section{实验数据、现象与分析}
+\subsection{100 mA 下的输入功率扫描}
+表~\ref{tab:gain5}--\ref{tab:gain15} 为三种纤长的九组输入扫描。各表中 $A$ 为衰减器设置，$P_s$ 为混合输出扣除 ASE 后的信号功率。例如 $5\,\mathrm m$、$0\db$ 时，$P_s=1357-12.69=1344.31\uw$，故 $G=1.28\db$、$NF=28.68\db$。
+\input{table_gain_5.tex}
+\input{table_gain_10.tex}
+\input{table_gain_15.tex}
+
+\clearpage
+\subsection{小信号平台、增益压缩与噪声变化}
+以 $30$、$35$、$40\db$ 三个弱输入点的分贝增益取平均，得到 $5$、$10$、$15\,\mathrm m$ 光纤的小信号增益分别为 $5.71$、$10.45$、$11.21\db$。图~\ref{fig:gaininput} 中，弱输入段的曲线接近水平；输入接近 $1\,\mathrm{mW}$ 时，增益分别降至 $1.28$、$2.02$、$1.47\db$。
+\begin{figure}[H]\centering
+\includegraphics[width=.95\linewidth,height=73mm,keepaspectratio]{figures/01_gain_input.png}
+\caption{100 mA 下不同纤长的增益与输入功率关系}\label{fig:gaininput}
+\end{figure}
+长光纤增加了泵浦吸收和信号与铒离子的相互作用长度，因而弱输入时的增益较高。强输入消耗更多反转粒子，各曲线随输入增强而下弯，体现了固定泵浦下的增益压缩。
+\begin{figure}[H]\centering
+\includegraphics[width=.95\linewidth,height=73mm,keepaspectratio]{figures/02_nf_input.png}
+\caption{100 mA 下不同纤长的噪声系数与输入功率关系}\label{fig:nfinput}
+\end{figure}
+三种纤长的 ASE 分别约为 $12.69$、$37.35$、$49.80\uw$。弱输入时 $NF$ 约为 $24$--$25\db$，输入增强后上升。由式~\eqref{eq:nf}，在一条扫描内 ASE 近似恒定时，$NF+G=10\log_{10}[P_{\mathrm{ASE}}/(h\nu B_0)+1]$ 也近似恒定，因此增益下降与噪声系数上升相对应。
+
+\clearpage
+\subsection{3 dB 压缩点与饱和输出}
+将各自的平台增益减去 $3\db$，与增益曲线相交。在输入功率的 dBm 坐标上，对相邻测量点线性插值求交点；再用 $P_{s,\mathrm{sat}}=P_{\mathrm{in,sat}}10^{(G_0-3)/10}$ 计算净输出，加上 ASE，得到混合饱和输出。
+\input{table_saturation.tex}
+\begin{figure}[H]\centering
+\includegraphics[width=.94\linewidth,height=143mm,keepaspectratio]{figures/03_compression.png}
+\caption{三种纤长的增益平台与下降 3 dB 的交点}\label{fig:compression}
+\end{figure}
+纤长由 $5\,\mathrm m$ 增至 $15\,\mathrm m$，小信号增益提高，混合饱和输出由约 $899\uw$ 降至 $543\uw$。长光纤中泵浦沿程被吸收，信号及 ASE 也沿程消耗反转粒子；输入增强时，后段对增益的贡献下降，压缩点向较小输入功率移动。
+
+\clearpage
+\subsection{10 m 光纤的泵浦扫描}
+固定输入为 $1.046\uw$，记录表~\ref{tab:pump} 所列的 $16$ 个工作点。以 $62\ma$ 为例，$P_s=1.122-1.068=0.054\uw$，$G=-12.87\db$；此时信号在通过测试光路后衰减。
+\input{table_pump.tex}
+\begin{figure}[H]\centering
+\includegraphics[width=.93\linewidth,height=70mm,keepaspectratio]{figures/07_pump_gain.png}
+\caption{10 m 光纤的增益与泵浦电流关系}\label{fig:pumpgain}
+\end{figure}
+在 $82\ma$ 与 $102\ma$ 之间，增益由 $-0.75\db$ 变为 $3.97\db$。对增益作折线插值，得到零增益电流约 $85.2\ma$。继续增加泵浦，增益上升，到 $350\ma$ 达到 $11.14\db$；增加相同电流带来的分贝增益增量逐渐变小。
+
+\clearpage
+\subsection{泵浦电流与信号、ASE 功率}
+混合输出、ASE 和净信号输出均随电流增大而增加，见图~\ref{fig:pumppower}。在 $350\ma$ 时，
+\[
+ P_{\mathrm{out}}=203.9\uw,\qquad
+ P_{\mathrm{ASE}}=190.3\uw,\qquad
+ P_s=13.6\uw .
+\]
+\begin{figure}[H]\centering
+\includegraphics[width=.94\linewidth,height=143mm,keepaspectratio]{figures/08_pump_power.png}
+\caption{泵浦扫描中的混合输出、ASE 与净信号输出}\label{fig:pumppower}
+\end{figure}
+此时 ASE 占混合输出的约 $93.3\%$，而扣除 ASE 后的信号约为输入的 $13.0$ 倍。泵浦增强既建立更多反转粒子、提高信号增益，也增强 ASE。直接用混合输出除以输入会把两种光的功率一并计入；式~\eqref{eq:gain} 的相减处理给出了信号自身的放大倍数。
+
+低电流端，混合输出与 ASE 的差较小，因而读数波动对净信号的相对影响较明显。保持两次读数的泵浦状态和输出连接一致，再作差，可使比较集中在信号引起的功率变化上。
+
+\clearpage
+\subsection{泵浦扫描中的噪声系数与电流比}
+图~\ref{fig:pumpnf} 中，$NF$ 从 $62\ma$ 处的 $32.13\db$ 下降，在 $102\ma$ 以上约为 $30.5$--$30.7\db$。增加泵浦使增益与 ASE 同时提高，二者在式~\eqref{eq:nf} 中的比值逐渐变化较小。
+\begin{figure}[H]\centering
+\includegraphics[width=.94\linewidth,height=138mm,keepaspectratio]{figures/09_pump_nf_wp.png}
+\caption{10 m 光纤的噪声系数与泵浦电流比指标}\label{fig:pumpnf}
+\end{figure}
+$W_p=G/I_{980}$ 先上升后下降。在 $142\ma$ 时，$G=7.30\db$，$W_p=0.0514\,\mathrm{dB/mA}$，为本组曲线的峰值。继续增大电流，增益仍提高，但增幅趋缓，使增益与电流之比减小。
+
+\section{实验结论}
+在 $100\ma$ 泵浦下，$5$、$10$、$15\,\mathrm m$ 光纤的小信号增益分别为 $5.71$、$10.45$、$11.21\db$，混合饱和输出约为 $899$、$687$、$543\uw$。泵浦扫描中，$10\,\mathrm m$ 光纤在约 $85\ma$ 处达到净增益为零，至 $350\ma$ 时增益达到 $11.14\db$。三种纤长的输入扫描呈现增益压缩；固定弱输入的泵浦扫描则呈现随泵浦增强而逐渐趋缓的增益增长。
+
+\clearpage
+\section{思考题}
+\subsection*{1.\ 实验中的滤波器起什么作用？}
+带通滤波器选择 $1550\,\mathrm{nm}$ 信号附近的光，阻挡带外 ASE 和残余泵浦光，使功率计接收规定波段的输出。通带内仍含 ASE，所以信号增益用 $P_{\mathrm{out}}-P_{\mathrm{ASE}}$ 计算；噪声系数中的 $B_0$ 则对应滤波器的有效光学带宽。
+
+\subsection*{2.\ 小信号区的增益和饱和区的输出功率怎样变化？}
+固定波长和泵浦，小信号对反转粒子的消耗较少，增益接近常数，净输出与输入近似成正比。输入增大后，受激辐射更快地消耗反转粒子，增益下降，输出随输入的增长变缓。增益比平台下降 $3\db$ 时，线性放大倍数约降为原来的一半，该处输出就是本实验使用的饱和输出功率。
+
+\subsection*{3.\ 撤去隔离器，会出现什么情况？}
+光纤端面的反射光可沿原路返回，在两端之间形成往返反馈，干扰光源并使输出产生波动。若反馈光每往返一周得到的放大超过反射与传播损耗，光路会发生寄生振荡，消耗反转粒子。
+
+以两端功率反射率均为 $R=4\%$ 为例，忽略传播损耗，正、反向单程功率增益均为 $g$ 时，往返倍率为 $R^2g^2$。起振要求 $R^2g^2\geq1$，即 $g\geq25$，对应单程增益约 $14\db$。隔离器衰减返回光，从而抑制这条反馈通路。
+
+\subsection*{4.\ 为什么用衰减器改变输入，而不直接调节光源电流？}
+衰减器在保持 DFB 光源工作状态时改变送入 EDFA 的功率，使扫描主要反映输入功率的作用。改变光源电流还会改变结温、波长与噪声；而 EDFA 增益和滤波器透射率又随波长变化。这些变化会同时进入输出读数。固定光源电流，再用衰减器调节输入，更便于比较同一波长下的增益变化。
+
+\end{document}

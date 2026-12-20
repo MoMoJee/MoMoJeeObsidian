@@ -1,0 +1,261 @@
+\documentclass[UTF8,zihao=5,a4paper]{ctexart}
+\usepackage[left=18mm,right=18mm,top=20mm,bottom=19mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,tabularx,array,makecell,adjustbox}
+\usepackage{fancyhdr,enumitem}
+\setmainfont{Times New Roman}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 实验4 光学传递函数测量与像质评价}
+\fancyhead[R]{\small 空白数据记录单}
+\fancyfoot[C]{\thepage}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand{\blank}{\rule{25mm}{0.4pt}}
+\newcommand{\rowgap}{\rule{0pt}{9mm}}
+\newcommand{\notes}[1]{\par\vspace{2mm}\textbf{#1}\par\vspace{3mm}\hrule\vspace{7mm}\hrule\vspace{7mm}\hrule}
+\newcommand{\head}[1]{{\heiti\zihao{4}#1}\par}
+\begin{document}
+\begin{center}{\heiti\zihao{3}光学传递函数测量与像质评价}\\[3mm]{\zihao{-4}实验4\quad 原始数据与处理记录}\end{center}
+姓名：\blank\quad 学号：\blank\quad 组别：\blank\\
+日期：\blank\quad 同组：\blank\quad 教师：\blank
+
+\head{1. 装置、采集参数与现场约定}
+连续法使用25\,$\mu$m狭缝、150\,mm辅助透镜及75\,mm待测透镜；综合法包括两透镜、三波长、四标称频率。以下测量单元全部留空，按现场核验填写。
+
+\textbf{表1\quad 采集条件}\par
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{p{58mm}YY}
+\toprule 项目（单位） & 连续狭缝法 & 矩形光栅法\\\midrule
+相机型号 / 软件版本 & & \\[4mm]
+像素尺寸 $p$（$\mu$m）/ 位深（bit） & & \\[4mm]
+图像宽 $\times$ 高（pixel） & & \\[4mm]
+曝光时间（ms）/ 增益（dB或设备值） & & \\[4mm]
+波长（nm）/ 有效孔径（mm） & & \\[4mm]
+物距 $s$（mm）/ 像距 $s'$（mm） & & \\[4mm]
+倍率 $|\beta|$（1）/ 最佳焦位 $z_0$（mm） & & \\[4mm]
+最高灰度（DN）/ 暗背景（DN） & & \\[4mm]
+\bottomrule
+\end{tabularx}
+
+\textbf{表2\quad 必须明确的定义}\par
+\begin{tabularx}{\textwidth}{p{58mm}X}
+\toprule 项目 & 现场确认结果\\\midrule
+目标板“线/mm”与周期数的关系 & \\[4mm]
+波长比较：逐色调焦或固定焦面 & \\[4mm]
+两种选定频率 / 光阑位置 & \\[4mm]
+像方正向 / 正交方向定义 & \\[4mm]
+\bottomrule
+\end{tabularx}
+\small DN为原始灰度数字量，无物理强度单位。H/V在本单表示水平/竖直条纹；对应频率方向为y/x。增益若无dB标定，记录设备显示值及单位。
+
+\newpage
+\head{2. 连续狭缝法：采集与ROI}
+先找完整最细线像；8位采集最高灰度参考约200，其他位深按实际满量程留余量。像素尺寸以现场型号为准，不直接采用讲义截图值。
+
+\textbf{表3\quad 原始采集记录}\par
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{c c c c c c c}
+\toprule
+序号 & \makecell{狭缝\\方向} & \makecell{焦位$z$\\（mm）} & \makecell{曝光\\（ms）} & \makecell{峰灰度\\（DN）} & \makecell{背景\\（DN）} & \makecell{原图文件索引}\\\midrule
+1 & & & & & & \\[4mm]
+2 & & & & & & \\[4mm]
+3 & & & & & & \\[4mm]
+4 & & & & & & \\[4mm]
+5 & & & & & & \\[4mm]
+6 & & & & & & \\[4mm]
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\textbf{表4\quad ROI与频率轴核验}\par
+\begin{tabularx}{\textwidth}{cYYYYY}
+\toprule
+\makecell{原图\\索引} & \makecell{ROI起点\\$x,y$（pixel）} & \makecell{ROI宽、高\\（pixel）} & \makecell{采样间隔$p$\\（$\mu$m）} & \makecell{$\Delta\nu$\\（cycles/mm）} & \makecell{$\nu_N$\\（cycles/mm）}\\\midrule
+& & & & & \\[4mm]
+& & & & & \\[4mm]
+& & & & & \\[4mm]
+& & & & & \\[4mm]
+\bottomrule
+\end{tabularx}
+
+\normalsize
+计算关系（$p$须换成mm）：
+\[
+\Delta\nu=\frac1{Np},\qquad \nu_N=\frac1{2p},\qquad a_i=|\beta|a_o.
+\]
+实测线像特征宽度（$\mu$m）：\blank\quad 几何狭缝像宽（$\mu$m）：\blank
+
+背景处理、加窗、旋转/倾斜、有限缝宽修正及软件选项：
+\notes{计算与核验空间}
+
+\newpage
+\head{3. 连续法：LSF与MTF结果}
+LSF数据可由软件导出；横坐标为垂直于狭缝方向的位置。以下只抄关键点，完整原始文件另附索引。零频归一为1；频率单位为像面cycles/mm。
+
+\textbf{表5\quad LSF关键点}\par
+\small
+\begin{tabularx}{\textwidth}{cYYYYY}
+\toprule
+点号 & \makecell{像素坐标\\（pixel）} & \makecell{位置$x$\\（mm）} & \makecell{平均灰度\\（DN）} & \makecell{背景\\（DN）} & \makecell{扣背景值\\（DN）}\\\midrule
+1 & & & & & \\[4mm]
+2 & & & & & \\[4mm]
+3 & & & & & \\[4mm]
+4 & & & & & \\[4mm]
+5 & & & & & \\[4mm]
+6 & & & & & \\[4mm]
+\bottomrule
+\end{tabularx}
+
+\textbf{表6\quad 指定频率处的MTF（全部无量纲）}\par
+\begin{tabularx}{\textwidth}{cYYYYY}
+\toprule
+\makecell{$\nu$\\（cycles/mm）} & \makecell{测量\\方向} & 第1次 & 第2次 & 第3次 & \makecell{平均值\\/标准差}\\\midrule
+& & & & & \\[4mm]
+& & & & & \\[4mm]
+& & & & & \\[4mm]
+& & & & & \\[4mm]
+& & & & & \\[4mm]
+& & & & & \\[4mm]
+\bottomrule
+\end{tabularx}
+\normalsize
+LSF/报告文件索引：\hrulefill\\[4mm]
+可信频段（cycles/mm）：\blank\quad 判断依据：\hrulefill
+\notes{LSF与MTF曲线草图、有限狭缝及噪声说明}
+
+\newpage
+\head{4. 同一透镜四频率测量}
+透镜：\blank\quad 波长（nm）：\blank\quad 孔径（mm）：\blank\\
+倍率（1）：\blank\quad 焦位（mm）：\blank\quad 调焦准则：\blank
+
+讲义标称频率为10、25、50、80线/mm，实测填入确认后的周期频率。软件近似指标 $Q=m_H-m_L$ 为无量纲；H/V表示条纹方向，勿把直方图柱高当成峰位置。
+
+\textbf{表7\quad 四频率两方向结果（每行一个条件与方向）}\par
+\small
+\begin{tabularx}{\textwidth}{cYYYYYY}
+\toprule
+\makecell{标称频率\\（线/mm）} & \makecell{周期频率\\（cycles/mm）} & \makecell{条纹\\H/V} & \makecell{峰$m_H$\\（1）} & \makecell{峰$m_L$\\（1）} & \makecell{$Q$\\（1）} & \makecell{软件结果\\（1）}\\\midrule
+& & & & & & \\[4mm]
+& & & & & & \\[4mm]
+& & & & & & \\[4mm]
+& & & & & & \\[4mm]
+& & & & & & \\[4mm]
+& & & & & & \\[4mm]
+& & & & & & \\[4mm]
+& & & & & & \\[4mm]
+\bottomrule
+\end{tabularx}
+
+\textbf{表8\quad 每频率四区文件与黑白参考}\par
+\begin{tabularx}{\textwidth}{cYYYYYY}
+\toprule
+\makecell{频率\\（线/mm）} & H索引 & V索引 & W索引 & B索引 & \makecell{白$W$\\（DN）} & \makecell{黑$B$\\（DN）}\\\midrule
+& & & & & & \\[4mm]
+& & & & & & \\[4mm]
+& & & & & & \\[4mm]
+& & & & & & \\[4mm]
+\bottomrule
+\end{tabularx}
+\normalsize
+归一化 $u=(G-B)/(W-B)$；四区采用同一曝光、增益、光源。方波/直方图近似指标与严格正弦MTF的定义需在报告中注明。
+\notes{四点频幅曲线草图、重复性和异常情况}
+
+\newpage
+\head{5. 两透镜、三波长、两频率比较}
+共12个条件；每条件记录两方向。波长取红650\,nm、绿532\,nm、蓝473\,nm，两频率由现场选择。数据格留空，按实测条件填写。
+
+频率1（标称线/mm）：\blank\quad 频率2（标称线/mm）：\blank\\
+共同孔径（mm）：\blank\quad 调焦准则：\hrulefill
+
+\textbf{表9\quad 比较条件与结果}\par
+\small
+\begin{tabularx}{\textwidth}{cYYYYYYY}
+\toprule
+编号 & \makecell{透镜\\类型} & \makecell{$\lambda$\\（nm）} & \makecell{频率\\（线/mm）} & \makecell{$|\beta|$\\（1）} & \makecell{$z$\\（mm）} & \makecell{H结果\\（1）} & \makecell{V结果\\（1）}\\\midrule
+1 & & & & & & & \\[4mm]
+2 & & & & & & & \\[4mm]
+3 & & & & & & & \\[4mm]
+4 & & & & & & & \\[4mm]
+5 & & & & & & & \\[4mm]
+6 & & & & & & & \\[4mm]
+7 & & & & & & & \\[4mm]
+8 & & & & & & & \\[4mm]
+9 & & & & & & & \\[4mm]
+10 & & & & & & & \\[4mm]
+11 & & & & & & & \\[4mm]
+12 & & & & & & & \\[4mm]
+\bottomrule
+\end{tabularx}
+\normalsize
+像面周期频率 $\nu_i=\nu_o/|\beta|$；比较时核对频率定义、倍率、孔径和焦面。固定焦面结果体现色差影响，逐色调焦结果体现各色最佳成像。
+\notes{两透镜、三色比较草图与解释}
+
+\newpage
+\head{6. 比较实验文件索引与原始峰位置}
+填写表9相同编号；每条件四份.prn文件。H/V为条纹方向，W/B为白/黑参考。可用简短索引填写下表，并在页底登记完整文件名。
+
+\textbf{表10\quad 四区索引与归一化直方图峰（峰值无量纲）}\par
+\small
+\begin{tabularx}{\textwidth}{cYYYYYYYY}
+\toprule
+编号 & H & V & W & B & \makecell{H区\\$m_H$} & \makecell{H区\\$m_L$} & \makecell{V区\\$m_H$} & \makecell{V区\\$m_L$}\\\midrule
+1 & & & & & & & & \\[4mm]
+2 & & & & & & & & \\[4mm]
+3 & & & & & & & & \\[4mm]
+4 & & & & & & & & \\[4mm]
+5 & & & & & & & & \\[4mm]
+6 & & & & & & & & \\[4mm]
+7 & & & & & & & & \\[4mm]
+8 & & & & & & & & \\[4mm]
+9 & & & & & & & & \\[4mm]
+10 & & & & & & & & \\[4mm]
+11 & & & & & & & & \\[4mm]
+12 & & & & & & & & \\[4mm]
+\bottomrule
+\end{tabularx}
+\normalsize
+本页命名规则、保存目录、完整文件名对应表和软件输出文件：
+\notes{文件登记空间}
+\vspace{8mm}\hrule\vspace{7mm}\hrule
+
+\newpage
+\head{7. 离焦、视场与不确定度（按现场安排）}
+透镜：\blank\quad 波长（nm）：\blank\quad 频率（cycles/mm）：\blank\\
+孔径（mm）：\blank\quad 最佳焦位$z_0$（mm）：\blank\quad 正方向：\blank
+
+\textbf{表11\quad 离焦或视场扫描}\par
+\small
+\begin{tabularx}{\textwidth}{cYYYYYY}
+\toprule
+编号 & \makecell{$z$\\（mm）} & \makecell{$\Delta z$\\（mm）} & \makecell{像高\\（mm）} & \makecell{H结果\\（1）} & \makecell{V结果\\（1）} & 文件索引\\\midrule
+1 & & & & & & \\[4mm]
+2 & & & & & & \\[4mm]
+3 & & & & & & \\[4mm]
+4 & & & & & & \\[4mm]
+5 & & & & & & \\[4mm]
+6 & & & & & & \\[4mm]
+\bottomrule
+\end{tabularx}
+
+\textbf{表12\quad 独立重复测量与不确定度（指标全部无量纲）}\par
+\begin{tabularx}{\textwidth}{cYYYYYY}
+\toprule
+条件索引 & 第1次 & 第2次 & 第3次 & $\overline Q$ & $s_Q$ & $u_A$\\\midrule
+& & & & & & \\[4mm]
+& & & & & & \\[4mm]
+& & & & & & \\[4mm]
+\bottomrule
+\end{tabularx}
+\normalsize
+\[
+\Delta z=z-z_0,\quad s_Q=\sqrt{\frac{\sum(Q_r-\overline Q)^2}{n-1}},\quad
+u_A(\overline Q)=\frac{s_Q}{\sqrt n}.
+\]
+\notes{误差来源、传播计算、结果限制与异常复核}
+\vspace{7mm}
+\textbf{结束核对}\quad 原图/四区文件齐全；参数与方向可追溯；保存报告；停采集、关光源与电源；收好加密锁并整理装置。未经测量的扩展项保留空白。
+\end{document}
+

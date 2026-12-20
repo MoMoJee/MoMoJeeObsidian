@@ -1,0 +1,234 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[UTF8,zihao=-4]{ctex}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[top=2.2cm,bottom=2.1cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,makecell,adjustbox}
+\usepackage{graphicx,float,caption,subcaption}
+\usepackage{fancyhdr,titlesec,setspace,chngcntr}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=black]{hyperref}
+\IfFileExists{报告素材/photo1.jpg}{\graphicspath{{报告素材/}}\newcommand{\curvedir}{报告编译/}}{\graphicspath{{../报告素材/}}\newcommand{\curvedir}{./}}
+\setstretch{1.5}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\headheight}{16pt}
+\renewcommand{\arraystretch}{1.5}
+\captionsetup{font=small,labelsep=space}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small 光电信息专业实验10\quad 固体激光器被动调Q}
+\fancyfoot[C]{\small\thepage}
+\titleformat{\section}{\centering\heiti\zihao{4}}{\thesection}{1em}{}
+\titleformat{\subsection}{\heiti\zihao{-4}}{\thesubsection}{1em}{}
+\titlespacing*{\section}{0pt}{18pt}{10pt}
+\titlespacing*{\subsection}{0pt}{12pt}{5pt}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\renewcommand{\thefigure}{\arabic{section}-\arabic{figure}}
+\renewcommand{\thetable}{\arabic{section}-\arabic{table}}
+\newcommand{\unit}[1]{\,\mathrm{#1}}
+\begin{document}
+
+\begin{center}
+{\heiti\zihao{2} 光电信息专业实验10}\\[6pt]
+{\heiti\zihao{1} 固体激光器被动调Q实验报告}\\[12pt]
+\zihao{-4}
+姓名\quad 叶哲昊\qquad\qquad 学号\quad 24012561
+\end{center}
+\vspace{8pt}
+
+\section{实验目的}
+\begin{enumerate}
+  \item 理解半导体泵浦固体激光器、可饱和吸收被动调Q以及腔内倍频的基本原理。
+  \item 掌握端面泵浦固体激光器的谐振腔调节和模式匹配方法，测量连续激光器的电流—输出功率特性。
+  \item 测量被动调Q激光的平均功率、脉宽和重复频率，估算单脉冲能量与峰值功率。
+  \item 观察KTP晶体产生的532 nm绿光输出，认识晶体方向和腔内功率密度对倍频输出的影响。
+\end{enumerate}
+
+\section{实验原理}
+\subsection{半导体泵浦固体激光器}
+实验采用808 nm半导体激光器端面泵浦Nd:YAG晶体。泵浦光经准直和组合透镜耦合到晶体内，Nd$^{3+}$离子吸收泵浦光后在激光上能级形成粒子数反转。谐振腔选择并放大1064 nm受激辐射，输出镜将部分腔内光耦合出来。
+
+本实验采用平凹型谐振腔。输入端近似为平面镜，输出镜曲率半径为$R_2$，腔长为$L$。稳定条件为
+\begin{equation}
+0<g_1g_2<1,\qquad
+g_1=1,\qquad g_2=1-\frac{L}{R_2},
+\end{equation}
+因此平凹腔在$L<R_2$时处于稳定区。晶体输入面附近是腔模束腰位置，泵浦光斑需要与腔模尽量匹配，才能降低耦合损耗并获得较好的基模输出。
+
+\subsection{被动调Q}
+Cr$^{4+}$:YAG是可饱和吸收体，其吸收系数可表示为
+\begin{equation}
+\alpha=\frac{\alpha_0}{1+I/I_s},
+\end{equation}
+其中$\alpha_0$为低光强时的吸收系数，$I_s$为饱和吸收光强。泵浦初期腔内光强较低，晶体吸收较强，谐振腔处于低Q状态，反转粒子数得以积累。当光强达到饱和吸收条件后，Cr$^{4+}$:YAG的透过率迅速升高，腔Q值增大，储存的能量在短时间内以脉冲形式释放。脉冲结束后，光强降低，吸收体恢复较大的吸收，系统重新进入储能阶段。
+
+平均功率$P_{\mathrm{avg}}$、重复频率$f$和脉宽$\tau$可用于估算单脉冲能量和峰值功率
+\begin{equation}
+E_p=\frac{P_{\mathrm{avg}}}{f},\qquad
+P_{\mathrm{peak}}\approx\frac{E_p}{\tau}.
+\end{equation}
+第二式把脉冲看作脉宽内的等效矩形脉冲，因此用于本实验数据的量级估算。
+
+\subsection{腔内倍频}
+KTP晶体利用二阶非线性效应把1064 nm基频光转换为532 nm光。基频电场平方中含有$2\omega$项，因而介质中产生二倍频极化。腔内倍频时，基频光在谐振腔内往返传播，晶体处的基频光强较高，倍频转换效率随光强增大而提高。旋转KTP晶体会改变相位匹配和偏振耦合条件，因此绿光输出会随晶体方向变化。
+
+\section{实验仪器}
+808 nm、2 W半导体激光器及驱动电源，组合透镜耦合系统，Nd:YAG激光晶体，Cr$^{4+}$:YAG可饱和吸收晶体，KTP倍频晶体，输出镜，650 nm准直激光器，光电探测器，激光功率计，示波器和红外显示卡。实验装置照片如图~\ref{fig:setup}所示。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{photo1.jpg}
+  \caption{半导体泵浦固体激光器实验装置与驱动电源}
+  \label{fig:setup}
+\end{figure}
+
+\section{实验步骤}
+\subsection{连续激光器的搭建与调试}
+\begin{enumerate}
+  \item 观察808 nm泵浦光经耦合系统聚焦后的光腰位置，将Nd:YAG晶体放在光腰处，并用650 nm准直光辅助检查晶体、耦合系统和谐振腔的共轴状态。
+  \item 安装输出镜并粗调其位置和方向。缓慢增加LD电流，细调输出镜的倾斜和俯仰，使系统出现激光输出。
+  \item 出光后，将 LD 电流调至 $2.00\unit{A}$，根据功率计读数微调输出镜和晶体位置。如图~\ref{fig:setup} 所示，调节后激光输出功率为 $402\unit{mW}$。
+  \item 将LD电流从0.2 A逐步增加到2.2 A，每隔0.2 A记录泵浦光功率和普通激光输出功率。
+\end{enumerate}
+
+\subsection{被动调Q测量}
+\begin{enumerate}
+  \item 将Cr$^{4+}$:YAG晶体放入谐振腔，并用准直光检查其与原光轴重合。
+  \item 将LD电流分别设置为1.7 A、1.9 A和2.1 A，用功率计测量平均输出功率，用光电探测器和示波器测量脉宽与重复频率。
+  \item 根据测得的平均功率和重复频率计算单脉冲能量，再由脉宽估算峰值功率。
+\end{enumerate}
+
+\subsection{KTP腔内倍频}
+\begin{enumerate}
+  \item 将KTP晶体安装在腔内并尽量靠近Nd:YAG晶体，检查晶体与光轴的准直状态。
+  \item 微调KTP晶体调整架，使绿光输出增强。实验中在红外显示卡上观察到明显绿光，照片如图~\ref{fig:green}所示。
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth]{photo2.jpg}
+  \caption{KTP晶体安装后在红外显示卡上观察到的绿光}
+  \label{fig:green}
+\end{figure}
+
+\section{实验数据与处理}
+\subsection{连续激光器的电流—功率数据}
+表~\ref{tab:ipdata}列出了各电流下的泵浦光功率和普通激光输出功率，其中 $2.0\unit{A}$ 时的普通激光功率取自图~\ref{fig:setup}。泵浦光功率随电流增加近似线性增长，普通激光功率在起振后也呈近似线性增长。
+
+\begin{table}[H]
+  \centering
+  \caption{泵浦光与普通激光的电流—功率数据}
+  \label{tab:ipdata}
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{cccccccccccc}
+    \toprule
+    $I$/A & 0.2 & 0.4 & 0.6 & 0.8 & 1.0 & 1.2 & 1.4 & 1.6 & 1.8 & 2.0 & 2.2\\
+    \midrule
+    泵浦光/$\unit{mW}$ & 0 & 22 & 134 & 248 & 368 & 476 & 592 & 712 & 829 & 947 & 1066\\
+    普通激光/$\unit{mW}$ & 0 & 1 & 23 & 74 & 123 & 176 & 237 & 290 & 349 & 402 & 458\\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+在泵浦光的0.4--2.2 A数据上作线性拟合，得到
+\begin{equation}
+P_{\mathrm{pump}}=580.00I-214.60\quad(\unit{mW}),
+\end{equation}
+由$P_{\mathrm{pump}}=0$外推得到泵浦光源的阈值电流
+\begin{equation}
+I_{\mathrm{th,pump}}=0.370\unit{A}.
+\end{equation}
+在普通激光的0.6--2.2 A数据上作线性拟合，得到
+\begin{equation}
+P_{\mathrm{laser}}=274.17I-146.94\quad(\unit{mW}),
+\end{equation}
+由$P_{\mathrm{laser}}=0$外推得到普通激光的阈值电流
+\begin{equation}
+I_{\mathrm{th,laser}}=0.536\unit{A}.
+\end{equation}
+对应的阈值泵浦光功率约为96.3 mW。两段拟合的决定系数分别为0.99990和0.99945，说明所选数据区间的线性关系较好。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\textwidth]{\curvedir ip_curve.png}
+  \caption{连续激光器的电流—输出功率曲线及线性外推}
+  \label{fig:ip}
+\end{figure}
+
+\subsection{被动调Q数据与计算}
+被动调Q测量结果见表~\ref{tab:qdata}。平均功率和重复频率随LD电流增加而增大，脉宽在111--112 ns之间变化很小。
+
+\begin{table}[H]
+  \centering
+  \caption{被动调Q激光的测量与计算结果}
+  \label{tab:qdata}
+  \begin{adjustbox}{max width=\textwidth}
+  \begin{tabular}{cccccc}
+    \toprule
+    $I$/A & $P_{\mathrm{avg}}$/mW & $\tau$/ns & $f$/kHz & $E_p$/$\unit{\mu J}$ & $P_{\mathrm{peak}}$/W\\
+    \midrule
+    1.7 & 59 & 112.0 & 3.513 & 16.79 & 149.95\\
+    1.9 & 81 & 112.0 & 4.655 & 17.40 & 155.36\\
+    2.1 & 105 & 111.0 & 5.682 & 18.48 & 166.48\\
+    \bottomrule
+  \end{tabular}
+  \end{adjustbox}
+\end{table}
+
+例如在1.9 A时，
+\[
+E_p=\frac{81\times10^{-3}}{4.655\times10^3}
+ =17.40\times10^{-6}\unit{J},
+\]
+\[
+P_{\mathrm{peak}}\approx
+ \frac{17.40\times10^{-6}}{112.0\times10^{-9}}
+ =155.36\unit{W}.
+\]
+调Q输出参数的变化如图~\ref{fig:qcurve}所示。
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{\curvedir q_curve.png}
+  \caption{被动调Q输出参数随LD电流的变化}
+  \label{fig:qcurve}
+\end{figure}
+
+\section{实验结果与分析}
+\subsection{连续激光器输出特性}
+普通激光功率在0.2 A和0.4 A时分别为0和1 mW，从0.6 A起明显增加。线性外推得到激光阈值电流约0.536 A，阈值泵浦功率约96.3 mW。达到阈值后，随着LD电流增加，普通激光功率从23 mW增加到458 mW，表明起振后增加泵浦功率可增强受激辐射输出。
+
+两条拟合直线的斜率分别为 $580.00\unit{mW/A}$ 和 $274.17\unit{mW/A}$。在共同的线性区内，泵浦光功率每增加 $100\unit{mW}$，普通激光输出功率约增加 $47.3\unit{mW}$。
+
+\subsection{被动调Q输出特性}
+加入Cr$^{4+}$:YAG后，激光由连续输出转为周期性脉冲输出。LD电流从1.7 A增加到2.1 A时，平均功率由59 mW升至105 mW，重复频率由3.513 kHz升至5.682 kHz，增幅约61.7\%。更强的泵浦使反转粒子数达到可饱和吸收触发条件的时间缩短，因此单位时间内脉冲次数增加。
+
+三个电流下脉宽分别为112.0 ns、112.0 ns和111.0 ns，最大差值为1.0 ns。脉宽由调Q晶体饱和过程、腔内损耗、增益耗尽和脉冲建立过程共同决定。在本次电流范围内，泵浦增强主要表现为储能速度加快，脉冲建立过程的时间尺度变化较小。由平均功率和重复频率计算的单脉冲能量由16.79 $\unit{\mu J}$增加到18.48 $\unit{\mu J}$，等效矩形脉冲峰值功率由149.95 W增加到166.48 W。
+
+\subsection{腔内倍频现象}
+安装并调节KTP晶体后，在红外显示卡上观察到绿光，说明1064 nm基频光发生了腔内倍频，输出波长约为532 nm。
+
+KTP放在腔内时，晶体处的基频光经过谐振腔多次往返，局部光强较高，且被动调Q将能量集中在短脉冲内，因而有利于提高倍频转换。与此同时，KTP会引入附加损耗和偏振选择，若晶体角度偏离相位匹配方向，绿光会减弱。
+
+\section{思考题}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\subsection{把倍频晶体放在激光谐振腔内对提高倍频效率有何好处}
+腔内基频光在晶体处多次往返，功率密度高于腔外透射光。二阶非线性倍频过程对基频光强敏感，因此较高的腔内光强有利于增强532 nm光的产生。被动调Q时，基频能量在短时间内集中释放，瞬时光强进一步提高，也有利于倍频输出。
+
+\subsection{可饱和吸收调Q中激光脉宽、重复频率随泵浦功率如何变化}
+泵浦功率增加时，反转粒子数积累速度加快，达到Cr$^{4+}$:YAG饱和吸收条件所需的时间缩短，所以重复频率通常升高。本实验中LD电流从1.7 A增至2.1 A，重复频率从3.513 kHz增至5.682 kHz，符合这一规律。脉宽由腔损耗、增益耗尽、可饱和吸收体参数和脉冲建立过程共同决定，在本次数据中由112.0 ns变为111.0 ns，基本保持不变。
+
+\section{误差分析}
+普通激光功率的最大绝对残差出现在 $1.2\unit{A}$ 处。此时实测功率为 $176\unit{mW}$，比拟合值 $182.1\unit{mW}$ 低约 $6.1\unit{mW}$。调腔时，输出镜角度的微小变化会改变腔模与泵浦光斑的重合程度，进而影响输出功率。
+
+表~\ref{tab:qdata} 用半高全宽 $\tau$ 作为矩形脉冲的宽度。实际脉冲两侧的上升沿和下降沿会影响波形面积，因此 $E_p/\tau$ 只能估算峰值功率。
+\section{实验结论}
+Nd:YAG 激光器的起振阈值电流约为 $0.536\unit{A}$，对应的泵浦光功率约为 $96.3\unit{mW}$。如图~\ref{fig:setup} 所示，LD 电流为 $2.00\unit{A}$ 时，输出功率为 $402\unit{mW}$。
+
+加入Cr$^{4+}$:YAG后，激光器实现被动调Q。在1.7--2.1 A范围内，平均功率由59 mW增至105 mW，重复频率由3.513 kHz增至5.682 kHz，脉宽约为111--112 ns，估算峰值功率约150--166 W。安装并调节KTP后观察到532 nm绿光。
+
+\end{document}
+
+

@@ -1,0 +1,169 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,booktabs,graphicx,float,caption,setspace,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setstretch{1.5}
+\setlength{\parskip}{0pt}
+\setlength{\intextsep}{7pt}
+\setlength{\emergencystretch}{1em}
+\ctexset{
+  section={name={,、},number=\chinese{section},aftername={},format=\heiti\zihao{4}\raggedright,beforeskip=11pt,afterskip=5pt},
+  subsection={format=\heiti\zihao{-4}\raggedright,beforeskip=8pt,afterskip=4pt}
+}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\renewcommand{\thefigure}{\arabic{section}-\arabic{figure}}
+\renewcommand{\thetable}{\arabic{section}-\arabic{table}}
+\captionsetup{font=small,labelsep=space,skip=4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 光电信息专业实验}
+\fancyhead[R]{\small 实验8\enspace 光谱仪的设计与特性分析}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\graphicspath{{插图/}}
+\newcommand{\nm}{\,\mathrm{nm}}
+\newcommand{\field}{\rule{24mm}{0.35pt}}
+\newcommand{\specpair}[5]{%
+  \begin{figure}[H]\centering
+  \begin{minipage}[b]{.485\linewidth}\centering
+  \includegraphics[width=\linewidth,height=#1,keepaspectratio]{#2}\par
+  {\small (a) 透射式\par}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{.485\linewidth}\centering
+  \includegraphics[width=\linewidth,height=#1,keepaspectratio]{#3}\par
+  {\small (b) 反射式\par}
+  \end{minipage}
+  \caption{#4}\label{#5}
+  \end{figure}
+}
+\raggedbottom
+\begin{document}
+\begin{center}
+  {\heiti\zihao{2} 实验报告\par}
+  \vspace{3mm}
+  {\heiti\zihao{3} 实验8\quad 光谱仪的设计与特性分析\par}
+  \vspace{4mm}
+  姓名：叶哲昊\quad 学号：24012561\quad 同组成员：王章蕴、董文博\par
+\end{center}
+
+\section{实验目的}
+搭建透射式与反射式光栅光谱仪，观察汞灯与白光 LED 的色散图样。用汞灯特征线标定相机的波长坐标，比较两种布局的波长采样和白光测量结果。
+
+\section{实验仪器}
+汞灯、白光 LED、可调入射狭缝、准直透镜、会聚透镜、透射光栅、反射光栅与旋转台、白屏、彩色相机及成像镜头、光谱分析软件、光学多孔板和镜架。
+
+\section{实验原理}
+光源照亮狭缝。准直透镜将狭缝出射光变成近似平行光，光栅按波长分光，会聚透镜在接收面上形成一列狭缝像。取入射角 $i$ 和衍射角 $\theta$ 为有符号角，光栅周期为 $d$，则第 $m$ 级衍射满足
+\begin{equation}
+  d(\sin i+\sin\theta)=m\lambda .
+  \label{eq:grating}
+\end{equation}
+零级光的方向与波长无关；同一非零级中，不同波长对应不同衍射角。固定 $i$，得到角色散率
+\begin{equation}
+  \frac{\mathrm{d}\theta}{\mathrm{d}\lambda}=\frac{m}{d\cos\theta}.
+\end{equation}
+在成像光轴附近，焦距为 $f$ 时，线色散率约为 $fm/(d\cos\theta)$。光栅线密度越大，同一级中相邻波长通常分得越开。理想光栅照亮 $N$ 条刻线时，瑞利分辨本领为 $R=|m|N$；整机的线宽还受狭缝成像、像差和像元采样影响。
+
+相机记录谱线沿色散方向的像元坐标 $x$。选取已知波长的汞灯谱线，用二次式 $\widehat\lambda(x)=a_2x^2+a_1x+a_0$ 建立波长坐标，再用同一光路的定标关系换算白光一级谱的横坐标。
+
+\clearpage
+\section{实验内容}
+\subsection{搭建透射与反射光路}
+透射式按光源、狭缝、准直透镜、透射光栅、会聚透镜、白屏的顺序布置。将准直透镜放在距狭缝约一个焦距处，先调各元件中心等高，再用压块锁紧光栅。沿导轨移动白屏，以汞灯谱线最细的位置作为观察面。
+
+更换反射光栅后，重新检查光栅与入射光束的高度。沿反射衍射方向布置会聚透镜和白屏，利用折转方向在台面上留出接收空间。光路沿平台长轴侧边布置，右侧压块朝外，给相邻镜架留出调节空间。
+\specpair{62mm}{装置图1.jpg}{装置图2.jpg}{两种光栅光谱仪的白屏观察光路}{fig:setup}
+
+\subsection{采集光谱并定标}
+用带镜头的相机替换白屏接收端，镜头靠近光栅并对准选用的一级谱。调焦时看窄线是否清晰，反射式转动光栅和接收端，把用于标定的一组谱线移至相机视场中部。采集时调低增益和曝光，压低强零级像的亮度。
+
+在软件中用鼠标左键放置分析横线，使其横切竖直谱线。在标定页逐一对准谱线峰位，录入波长和像元坐标并进行二次拟合。实时画面显示异常时，先读取一张光谱照片，再重新进行横线分析。定标后保持该组相机与光栅的位置，更换白光 LED，调用相应系数显示一级光谱。
+
+\clearpage
+\section{实验数据、现象与分析}
+\subsection{汞灯在白屏和相机上的谱线}
+白屏上，两种光路都出现数条竖直亮线，绿色线尤为醒目。每一条线是一个波长的狭缝像；会聚透镜把不同出射方向的光投到白屏上的不同位置，因此谱线沿狭缝的垂直方向排开。
+\specpair{51mm}{汞灯照亮的白屏1.jpg}{汞灯照亮的白屏2.jpg}{白屏上的汞灯谱线}{fig:screen}
+
+透射式相机图像中央的蓝绿色亮线为零级像，左侧可辨认一组分开的窄线。反射式的强零级像在画面右侧，取其左方的一组谱线定标。软件沿红色横线提取灰度，图像中的窄线在下方曲线上对应尖峰；峰的位置可用像元坐标读出。白屏直接呈现颜色和线的疏密，相机曲线把同一空间分布展开为可定位的峰。
+\specpair{51mm}{汞灯图1.jpg}{汞灯图2.jpg}{汞灯的相机图像与横向灰度曲线}{fig:hg}
+
+\clearpage
+\subsection{像元与波长的定标}
+两种光路各取四条汞灯谱线。表~\ref{tab:points} 列出软件输入的波长、选中的像元坐标以及各点的拟合残差。残差取二次拟合波长与该点输入波长之差：
+\begin{equation}
+  r_i=\widehat\lambda(x_i)-\lambda_i,\qquad
+  \mathrm{RMSE}=\sqrt{\frac{1}{4}\sum_{i=1}^{4}r_i^2}.
+\end{equation}
+\begin{table}[H]
+\caption{两种光路的汞灯定标点与拟合残差}\label{tab:points}
+\centering
+\begin{tabular}{r r r r r}
+\toprule
+  & \multicolumn{2}{c}{透射式} & \multicolumn{2}{c}{反射式}\\
+  \cmidrule(lr){2-3}\cmidrule(lr){4-5}
+  输入波长 $\lambda_i$/nm & $x_i$/像元 & $r_i$/nm & $x_i$/像元 & $r_i$/nm\\
+\midrule
+  404.6600 & 1585 & $+0.053$ & 1760 & $+0.387$\\
+  435.8400 & 1612 & $-0.083$ & 1707 & $-0.603$\\
+  546.0700 & 1704 & $+0.083$ & 1518 & $+0.594$\\
+  579.9600 & 1731 & $-0.053$ & 1464 & $-0.378$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+对两组坐标分别作二次最小二乘拟合，得到表~\ref{tab:coeff} 中的系数。透射式和反射式的残差均方根分别为 $0.070\nm$ 和 $0.502\nm$。反射式的两个中间标定点偏差较大，残差绝对值约为 $0.6\nm$。
+\begin{table}[H]
+\caption{两组波长定标曲线的二次拟合系数}\label{tab:coeff}
+\centering
+\begin{tabular}{l r r r}
+\toprule
+  光路 & $a_2$/(\(\mathrm{nm}/\text{像元}^2\)) & $a_1$/(\(\mathrm{nm}/\text{像元}\)) & $a_0$/nm\\
+\midrule
+  透射式 & $4.2172\times10^{-4}$ & $-0.1985$ & $-340.1747$\\
+  反射式 & $8.2391\times10^{-5}$ & $-0.8553$ & $1655.1162$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+透射式的波长随像元号增加，反射式则相反，与两组一级谱在图像上的展开方向一致。在绿色标定线附近，由 $2a_2x+a_1$ 得到两组波长采样约为 $+1.24$ 与 $-0.61\,\mathrm{nm}/\text{像元}$；反射式中相同的波长间隔在相机上约占透射式两倍的像元数。这个差别也可从表~\ref{tab:points} 看出：两条最外侧标定线在透射式中相隔 $146$ 个像元，在反射式中相隔 $296$ 个像元。反射式绿线附近偏移一个像元会使波长改变约 $0.61\nm$，与两个中间标定点的残差同量级。
+
+\clearpage
+\subsection{白光 LED 的一级光谱}
+更换白光 LED 后，两组一级谱都呈彩色带。汞灯的窄线对应少数分立波长，白光在一段连续角度内展开，因而在图~\ref{fig:led} 中形成相邻的彩色区域。
+\specpair{44mm}{白光照片1.jpg}{白光照片2.jpg}{白光 LED 的色散图像与像元灰度}{fig:led}
+
+\begin{figure}[H]\centering
+  \includegraphics[width=.88\linewidth,height=59mm,keepaspectratio]{光谱测量1.jpg}\par
+  {\small (a) 透射式\par}
+  \vspace{2mm}
+  \includegraphics[width=.88\linewidth,height=59mm,keepaspectratio]{光谱测量2.jpg}\par
+  {\small (b) 反射式\par}
+  \caption{白光 LED 的一级波长曲线（上图窗）和像元灰度曲线（下图窗）}
+  \label{fig:curve}
+\end{figure}
+图~\ref{fig:curve} 中，透射式的主峰位于约 $550$--$560\nm$，反射式在约 $500$--$575\nm$ 形成一段高灰度平台，两组在蓝光一侧还呈较弱的隆起。两种光路的光栅效率与相机响应共同影响曲线形状。反射式像元曲线右端的强零级峰顶变平，表现出相机接收强光时的饱和特征。
+
+\clearpage
+\section{实验结论}
+透射式与反射式光路均把汞灯分成窄谱线，把白光 LED 展开为彩色谱带。四条汞灯谱线的定标给出了两组方向相反的波长坐标；绿线附近的波长采样分别约为 $1.24$ 和 $0.61\,\mathrm{nm}/\text{像元}$。利用各自的定标曲线得到白光 LED 一级谱，两种布局均显示较强的中波段响应和较弱的蓝光响应。
+
+\section{思考题}
+\noindent\textbf{1.\ 将光栅翻转 $180^\circ$ 会发生什么？转 $90^\circ$ 呢？}
+
+绕光栅面法线转 $180^\circ$，刻线的方向仍与原来平行。理想对称光栅的衍射方向集合保持原样；对闪耀反射光栅，槽面倾斜方向反过来，正、负级的相对亮度会改变。转 $90^\circ$ 时，刻线与色散方向一起转过 $90^\circ$，原来水平展开的光谱改为竖直展开。竖直狭缝此时与色散方向平行，各波长的狭缝像容易重叠。若绕面内轴翻面，则反射光栅的工作面会转向另一侧，反射光路也随之改变。
+
+\medskip
+\noindent\textbf{2.\ 影响光谱仪定标精度的因素有哪些？主要因素是什么？}
+
+首先要把已知谱线与像元峰位正确配对。认错谱线、选错级次或输入错误的波长，会直接使波长轴产生系统偏差。狭缝过宽、离焦、饱和或杂散光会使峰位难以准确定位。沿波段选取分布均匀且清晰的窄线，有利于确定拟合曲线；另取一条已知谱线可检验定标精度。
+
+\medskip
+\noindent\textbf{3.\ 采用不同光学元件设计的仪器各有什么优势和劣势？}
+
+透射光栅配透镜可沿直线布置，容易寻找零级和两侧一级；透镜的色差会使不同颜色的最佳焦面分开。闪耀反射光栅可将较多能量集中到设计波段的目标级次，也便于折转光路；装调时须同时照顾工作级次的方向和相机位置。两块凹面镜可分别承担准直和会聚，缩短布置空间并避免透镜材料产生的色差；离轴角过大时，彗差和像散会展宽谱线。遮光罩能挡住环境杂散光，罩上的通光缝应对准有效光束。
+
+\end{document}

@@ -1,0 +1,177 @@
+\documentclass[UTF8,a4paper,11pt,fontset=windows]{ctexart}
+\usepackage[left=18mm,right=18mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{amsmath,booktabs,makecell,adjustbox,tabularx,fancyhdr}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.05}
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{15pt}
+\fancyhead[L]{\small 实验6\quad 掺铒光纤放大器特性测量}
+\fancyhead[R]{\small 空白数据记录单}
+\fancyfoot[C]{\thepage}
+\newcommand{\blank}{\rule{20mm}{0.3pt}}
+\newcommand{\longblank}{\rule{42mm}{0.3pt}}
+\newcommand{\titleline}[1]{{\large\bfseries #1}\par}
+\newcommand{\info}{姓名：\blank\quad 学号：\blank\quad 日期：\blank\par 合作者：\blank\quad 教师：\blank\quad 温度/℃：\blank\par}
+\newcommand{\rowb}{\rule{0pt}{4mm} & & & & & &\\}
+\newcommand{\rowsnine}{\rowb\rowb\rowb\rowb\rowb\rowb\rowb\rowb\rowb}
+\newcommand{\rowp}{\rule{0pt}{4mm} & & & & & & &\\}
+\newcommand{\rowstwenty}{\rowp\rowp\rowp\rowp\rowp\rowp\rowp\rowp\rowp\rowp\rowp\rowp\rowp\rowp\rowp\rowp\rowp\rowp\rowp\rowp}
+\newcommand{\gainTable}{%
+\begin{adjustbox}{max width=\textwidth}\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccccc@{}}\toprule
+\makecell{衰减量\\$A$/dB}&\makecell{输入功率\\$P_{in}$/μW}&\makecell{混合输出\\$P_{out}$/mW}&\makecell{ASE功率\\$P_{ASE}$/μW}&\makecell{净信号输出\\$P_s$/mW}&\makecell{增益\\$G$/dB}&\makecell{噪声系数\\$NF$/dB}\\\midrule
+\rowsnine\bottomrule\end{tabular*}\end{adjustbox}\par}
+\newcommand{\pumpTable}{%
+\begin{adjustbox}{max width=\textwidth}\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}cccccccc@{}}\toprule
+\makecell{电流\\$I_{980}$/mA}&\makecell{输入\\$P_{in}$/μW}&\makecell{混合输出\\$P_{out}$/mW}&\makecell{ASE\\$P_{ASE}$/μW}&\makecell{净输出\\$P_s$/mW}&\makecell{增益\\$G$/dB}&\makecell{噪声\\$NF$/dB}&\makecell{泵浦指标\\$W_p$/dB/mA}\\\midrule
+\rowstwenty\bottomrule\end{tabular*}\end{adjustbox}\par}
+\newcommand{\rulespace}[1]{\vspace{#1}\par\hrulefill\par\vspace{3mm}\hrulefill\par}
+\newcommand{\calc}{\small
+统一用 W 运算：$P_s=P_{out}-P_{ASE}$，$G_1=P_s/P_{in}$，$G=10\log_{10}G_1$。\\
+$NF=10\log_{10}[P_{ASE}/(h\nu G_1B_0)+1/G_1]$；$\nu=c/\lambda$，$B_0\simeq c\Delta\lambda/\lambda^2$。\\
+$P_s\leq0$ 时标记不可计算并保留原数；$W_p=G/I_{980}$（dB/mA），$I_{980}=0$ 时不定义。\normalsize\par}
+\newcommand{\satfields}{小信号平台所用点：\longblank\quad $G_0$/dB：\blank\par
+目标增益 $(G_0-3)$/dB：\blank\quad 跨越目标的点：\longblank\par
+$P_{in,sat}$/μW：\blank\quad $P_{out,sat}$/mW：\blank\quad $P_{s,sat}$/mW：\blank\par}
+\newcommand{\thfields}{阈值两侧电流/mA：\blank\quad 对应增益/dB：\longblank\par
+透明阈值 $I_{th}$/mA：\blank\quad 插值方法/依据：\longblank\par}
+\begin{document}
+\titleline{一、光驰系统：增益与噪声特性}
+\info
+设备型号：\blank\quad EDF长度/m：\blank\quad 预热时间/min：\blank\par
+DFB波长/nm：\blank\quad DFB设置：\blank\quad 固定泵浦电流/mA：\blank\par
+功率计型号：\blank\quad 波长设置/nm：\blank\quad 量程：\blank\par
+滤波器1中心/nm：\blank\quad 滤波器2中心/nm：\blank\par
+有效带宽 $\Delta\lambda$/nm：\blank\quad $B_0$/GHz：\blank\quad 两路插损/dB：\blank\par
+输入参考面：\longblank\quad ASE取样方法：\longblank
+
+\small 光驰讲义：0--40 dB，每5 dB一点；可从高衰减向低衰减测。滤波器1测混合输出，滤波器2在保持信号输入时估计ASE。讲义带宽标定0.8 nm（约100 GHz），在上栏记录采用值。所有数据格由实验者填写。\normalsize
+
+\gainTable
+
+\satfields
+\calc
+\textbf{重复测量、功率波动、连接损耗及异常说明}
+\rulespace{4mm}
+\textbf{实际光路/参考面草图}
+\vfill
+\newpage
+\titleline{二、光驰系统：泵浦特性}
+EDF长度/m：\blank\quad 实测目标输入/μW：\blank\quad 衰减量/dB：\blank\par
+滤波器带宽/nm：\blank\quad 功率计设置/nm：\blank\quad ASE方法：\blank
+
+\small 从20 mA附近寻找透明区，约20 mA步进至350 mA；阈值附近补测跨零点，必要时单独补350 mA终点。每个电流测滤波器1混合输出、滤波器2 ASE，并核对真实输入。\normalsize
+
+\pumpTable
+
+\thfields
+\textbf{阈值插值、不确定度及 $W_p$ 计算区}
+\rulespace{7mm}
+\textbf{输入漂移、输出稳定性、NF趋势与异常记录}
+\rulespace{7mm}
+\newpage
+\titleline{三、大恒系统：10 m基准增益与噪声}
+\info
+设备型号：\blank\quad 实际EDF长度/m：\blank\quad 预热/min：\blank\par
+DFB波长/nm：\blank\quad 固定泵浦电流/mA：\blank\quad 接口类型：\blank\par
+功率计1/2型号：\longblank\quad 波长设置/nm：\blank\par
+滤波器中心/nm：\blank\quad 有效带宽/nm：\blank\quad $B_0$/GHz：\blank\par
+带宽来源/标定：\longblank\quad 插损/dB：\blank\par
+输入参考面：\longblank\quad $k=P_{in}/P_{mon}$：\blank
+
+\small 接线核对：图6 Out2接EDFA与正文Out2悬空冲突，记录教师确认的实机配置；隔离器如已封装不重复外接。大恒ASE为断开输入后的无信号读数，表中 $P_{ASE}$ 记 $P_{ASE,0}$；大恒带宽须现场取得。\normalsize
+
+\gainTable
+\satfields
+\calc
+\textbf{实际分路器端口、接口与输入监测校准草图}
+\vfill
+\textbf{无信号ASE近似、重复性和异常说明}
+\rulespace{3mm}
+\newpage
+\titleline{四、大恒系统：不同泵浦电流的增益曲线}
+\small 默认10 m；讲义可选100、200、300 mA。前页基准与本页两组的电流由实验者填写。按实机要求选衰减步进，ASE均采用输入断开的读数。\normalsize
+
+\textbf{附加工作点A}\quad EDF长度/m：\blank\quad 泵浦电流/mA：\blank\par
+带宽/nm：\blank\quad 输入参考面/校准系数：\longblank
+
+\gainTable
+
+$G_0$/dB：\blank\quad $P_{out,sat}$/mW：\blank\quad $P_{s,sat}$/mW：\blank
+
+\textbf{附加工作点B}\quad EDF长度/m：\blank\quad 泵浦电流/mA：\blank\par
+带宽/nm：\blank\quad 输入参考面/校准系数：\longblank
+
+\gainTable
+
+$G_0$/dB：\blank\quad $P_{out,sat}$/mW：\blank\quad $P_{s,sat}$/mW：\blank
+
+\textbf{跨3 dB点依据、重复测量与电流比较}
+\rulespace{3mm}
+\newpage
+\titleline{五、大恒系统：10 m基准泵浦曲线}
+实际EDF长度/m：\blank\quad 目标输入实测/μW：\blank\quad 衰减量/dB：\blank\par
+有效带宽/nm：\blank\quad $B_0$/GHz：\blank\quad 输入校准系数：\blank
+
+\small 输入约1 μW；从20 mA附近定位，约20 mA步进至350 mA。每个电流分别测无信号ASE与有信号混合输出；实机允许更低上限时遵守实机。透明点按扣ASE的信号增益过零判断。\normalsize
+
+\pumpTable
+
+\thfields
+\textbf{阈值插值、$W_p$ 与不确定度计算区}
+\rulespace{7mm}
+\textbf{输入漂移、无信号ASE近似及异常记录}
+\rulespace{7mm}
+\newpage
+\titleline{六、大恒系统：5 m与15 m增益比较}
+\small 讲义基准为10 m。本页填写另外两种纤长，保持与基准相同的泵浦、波长、带宽和参考面；改长度前停信号、停泵浦并归零。\normalsize
+
+\textbf{长度组A}\quad 实际长度/m：\blank\quad 泵浦电流/mA：\blank\par
+带宽/nm：\blank\quad 输入参考面/校准系数：\longblank
+
+\gainTable
+
+$G_0$/dB：\blank\quad $P_{out,sat}$/mW：\blank\quad $P_{s,sat}$/mW：\blank
+
+\textbf{长度组B}\quad 实际长度/m：\blank\quad 泵浦电流/mA：\blank\par
+带宽/nm：\blank\quad 输入参考面/校准系数：\longblank
+
+\gainTable
+
+$G_0$/dB：\blank\quad $P_{out,sat}$/mW：\blank\quad $P_{s,sat}$/mW：\blank
+
+\textbf{跨3 dB点依据、纤长比较及异常说明}
+\rulespace{3mm}
+\newpage
+\titleline{七、大恒系统：附加长度A泵浦曲线}
+实际EDF长度/m：\blank\quad 目标输入实测/μW：\blank\quad 衰减量/dB：\blank\par
+有效带宽/nm：\blank\quad $B_0$/GHz：\blank\quad 输入校准系数：\blank
+
+\small 与10 m基准使用相同输入及泵浦扫描方案；每个电流重新测无信号ASE与混合输出。阈值附近补测跨零点，终点不超过350 mA或实机更低限值。\normalsize
+
+\pumpTable
+
+\thfields
+\textbf{插值与不确定度计算区}
+\rulespace{7mm}
+\textbf{与10 m基准的比较、重复测量及异常}
+\rulespace{7mm}
+\newpage
+\titleline{八、大恒系统：附加长度B泵浦曲线}
+实际EDF长度/m：\blank\quad 目标输入实测/μW：\blank\quad 衰减量/dB：\blank\par
+有效带宽/nm：\blank\quad $B_0$/GHz：\blank\quad 输入校准系数：\blank
+
+\small 与10 m基准使用相同输入及泵浦扫描方案；每个电流重新测无信号ASE与混合输出。未测到3 dB交点或增益过零时注明未覆盖，保留原始数据。\normalsize
+
+\pumpTable
+
+\thfields
+\textbf{插值与不确定度计算区}
+\rulespace{7mm}
+\textbf{三种长度的总体比较、重复测量及异常}
+\rulespace{7mm}
+\end{document}
+
+

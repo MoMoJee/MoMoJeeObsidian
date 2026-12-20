@@ -1,0 +1,309 @@
+\documentclass[UTF8,zihao=-4,a4paper]{ctexart}
+\usepackage[top=22mm,bottom=23mm,left=24mm,right=24mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,booktabs,array,makecell,adjustbox}
+\usepackage{graphicx,float,caption,setspace,fancyhdr,titlesec,enumitem,needspace}
+\graphicspath{{../}}
+\setmainfont{Times New Roman}
+\setstretch{1.5}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 光电信息专业实验}
+\fancyhead[R]{\small 实验5\quad 光无源器件参数测试}
+\fancyfoot[C]{\small\thepage}
+\titleformat{\section}{\heiti\zihao{4}}{\chinese{section}、}{0pt}{}
+\titleformat{\subsection}{\heiti\zihao{-4}}{\arabic{section}.\arabic{subsection}}{0.7em}{}
+\titlespacing*{\section}{0pt}{13pt}{6pt}
+\titlespacing*{\subsection}{0pt}{9pt}{4pt}
+\setlist[enumerate]{leftmargin=2em,itemsep=1pt,topsep=3pt}
+\captionsetup{font=small,labelsep=quad,skip=5pt}
+\counterwithin{table}{section}
+\counterwithin{figure}{section}
+\renewcommand{\thetable}{\arabic{section}-\arabic{table}}
+\renewcommand{\thefigure}{\arabic{section}-\arabic{figure}}
+\renewcommand{\arraystretch}{1.22}
+\newcommand{\uw}{\mu\mathrm{W}}
+\newcommand{\db}{\mathrm{dB}}
+\usepackage[unicode,colorlinks=true,linkcolor=black,urlcolor=black]{hyperref}
+\hypersetup{pdftitle={实验5 光无源器件参数测试实验报告},pdfauthor={叶哲昊}}
+\begin{document}
+\raggedbottom
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\intextsep}{8pt}
+\begin{center}
+{\heiti\zihao{2} 实验报告}\par
+\vspace{3mm}
+{\heiti\zihao{3} 实验5\quad 光无源器件参数测试}\par
+\vspace{5mm}
+\begin{tabular}{ll}
+姓名：叶哲昊 & 学号：24012561\\
+班级：24光电二班 & 协作者：王章蕴
+\end{tabular}\par
+\vspace{2mm}
+{\zihao{5} 中央民族大学理学院\quad《光电信息专业实验》}
+\end{center}
+
+\section{实验目的}
+\begin{enumerate}
+\item 熟悉光源与光功率计的使用，掌握线性光功率、dBm功率电平和dB损耗之间的关系。
+\item 测量固定光衰减器的衰减量及可变光衰减器的损耗变化，观察连接状态和旋钮位置对输出的影响。
+\item 测量光耦合器的插入损耗、附加损耗、分光比与方向性，理解分光与总功率损失的区别。
+\item 测量光环形器、光隔离器的正反向传输特性，以及隔离器的回波损耗，理解非互易传输。
+\item 测量波分复用器在1550\,nm和1310\,nm的插入损耗、信道隔离度与回波损耗，观察波长选择作用。
+\end{enumerate}
+
+\section{实验仪器}
+双波长光源（1310\,nm、1550\,nm）、光功率计、固定光衰减器（标称3、5、7、10、15、20\,dB）、可变光衰减器、Y形光耦合器、三端口光环形器、光隔离器、1310/1550\,nm波分复用器、光纤跳线及连接适配器。
+
+\newpage
+\section{实验原理}
+\subsection{光功率与损耗}
+功率电平以1\,mW为基准，dBm表示绝对功率电平，dB表示功率比的对数值。输入、输出功率为$P_i$、$P_o$，相应电平为$p_i$、$p_o$时，有
+\begin{equation}
+ p=10\lg\frac{P}{1\,\mathrm{mW}},\qquad
+ L=10\lg\frac{P_i}{P_o}=p_i-p_o.
+ \label{eq:loss}
+\end{equation}
+线性功率使用相同单位。固定衰减器按一定比例降低功率，可变衰减器通过旋钮改变透过功率；损耗增加10\,dB，透过功率降为十分之一。
+
+\subsection{耦合器的功率分配}
+熔融拉锥耦合器使相邻波导模场在耦合区重叠，光功率在两臂间交换。理想无损的相同光纤耦合器满足$P_1=P_i\cos^2(C\ell)$、$P_2=P_i\sin^2(C\ell)$，其中$C$为耦合系数，$\ell$为耦合长度。各性能参数为
+\begin{align}
+ IL_j&=10\lg\frac{P_i}{P_j},\qquad
+ EL=10\lg\frac{P_i}{P_1+P_2},\\
+ CR_j&=\frac{P_j}{P_1+P_2}\times100\%,\qquad
+ D=10\lg\frac{P_i}{P_{\mathrm{leak}}}.
+\end{align}
+$IL_j$反映单支路输出的下降，$EL$反映总输出的下降，$CR_j$描述两路输出间的功率分配。合计输出时，先将两路线性功率相加，再求对数。方向性$D$通过从一个分支注入、在同侧另一分支测泄漏功率$P_{\mathrm{leak}}$得到。
+
+\subsection{非互易传输与回波分离}
+法拉第旋转由磁场决定，反向传播时偏振旋转继续累加。结合偏振分离、合束结构，环形器把光导向指定端口，隔离器让正向光通过并抑制反向光。正向插入损耗与反向隔离度为
+\begin{equation}
+ IL=10\lg\frac{P_{i,\mathrm f}}{P_{o,\mathrm f}},\qquad
+ ISO=10\lg\frac{P_{i,\mathrm r}}{P_{o,\mathrm r}}.
+\end{equation}
+环形器将入射光由Port1送至Port2，返回光由Port2送至Port3。测量输入功率$P_i$、回波功率$P_r$，回波损耗为
+\begin{equation}
+ RL=10\lg\frac{P_i}{P_r}.
+ \label{eq:return}
+\end{equation}
+
+\newpage
+\section{实验操作、数据处理与分析}
+\Needspace{7\baselineskip}
+\subsection{固定光衰减器与可变光衰减器}
+先用光功率计测量光源输出，得到输入功率$P_i=153\,\uw$，对应$-8.15\,\mathrm{dBm}$。随后依次接入六个固定衰减器，测量输出功率。以$\Delta IL=IL-IL_{\text{标称}}$表示实测衰减量相对于标称值的偏差，结果见表\ref{tab:fixed}。
+
+\begin{table}[H]
+\centering
+\caption{固定光衰减器输出功率及衰减量}
+\label{tab:fixed}
+\begin{tabular}{rrrrr}
+\toprule
+\makecell{标称值\\（dB）}&\makecell{$P_o$\\（$\uw$）}&\makecell{$p_o$\\（dBm）}&\makecell{$IL$\\（dB）}&\makecell{$\Delta IL$\\（dB）}\\
+\midrule
+3&69.96&$-11.58$&3.40&$+0.40$\\
+5&49.86&$-13.08$&4.87&$-0.13$\\
+7&30.89&$-15.03$&6.95&$-0.05$\\
+10&16.07&$-17.99$&9.79&$-0.21$\\
+15&5.036&$-22.94$&14.83&$-0.17$\\
+20&1.839&$-27.35$&19.20&$-0.80$\\
+\bottomrule
+\end{tabular}
+\end{table}
+衰减量由线性功率比计算，例如标称10\,dB器件的衰减量为$IL=10\lg(153/16.07)=9.79\,\db$。
+标称值从3\,dB增至20\,dB时，输出功率从69.96\,$\uw$降至1.839\,$\uw$，实测衰减量随之增大。六个器件的偏差位于$-0.80$至$+0.40\,\db$之间，其中20\,dB器件的衰减量比标称值小0.80\,dB，3\,dB器件比标称值大0.40\,dB。
+
+测量3\,dB、5\,dB等低衰减器件时，曾出现接口旋紧后输出大幅下降、接近0.1\,nW的现象。将接头稍微拧松并调整连接后，输出恢复。这说明接头的机械状态会明显改变光纤之间的耦合效率。端面对准变化和光纤受力可引入额外损耗，因此此次调节以功率计输出恢复作为连接调整的判断依据。
+
+接入可变光衰减器后转动旋钮，顺时针旋紧时输出降低、损耗增大，反向转动时损耗减小。测得的两个损耗极值及其差值见表\ref{tab:variable}。
+\begin{table}[H]
+\centering
+\caption{可变光衰减器损耗变化}
+\label{tab:variable}
+\begin{tabular}{ccc}
+\toprule
+$IL_{\min}$（dB）&$IL_{\max}$（dB）&$IL_{\max}-IL_{\min}$（dB）\\
+\midrule
+1.92&61.9&59.98\\
+\bottomrule
+\end{tabular}
+\end{table}
+明显的调节效果集中在旋钮行程靠内的一段，表明输出随旋钮位移的变化并不均匀；两个极值对应的损耗变化约为60.0\,dB。
+
+\newpage
+\subsection{光耦合器}
+将光源接入Y形耦合器的公共端，用光功率计分别测量两个分支的输出。连接如图\ref{fig:coupler}所示，输入功率为$153\,\uw$，两路输出及相应插入损耗、分光比见表\ref{tab:coupler}。
+\begin{figure}[H]
+\centering
+\includegraphics[width=.72\textwidth]{../images/1f7c1c4/page-12-block-08.png}
+\caption{光耦合器公共端输入、两分支依次测量输出的连接}
+\label{fig:coupler}
+\end{figure}
+\begin{table}[H]
+\centering
+\caption{耦合器两分支输出与功率分配}
+\label{tab:coupler}
+\begin{tabular}{cccc}
+\toprule
+分支&$P_j$（$\uw$）&$IL_j$（dB）&$CR_j$（\%）\\
+\midrule
+1&69.58&3.42&56.02\\
+2&54.62&4.47&43.98\\
+\bottomrule
+\end{tabular}
+\end{table}
+两路总输出为$P_1+P_2=124.20\,\uw$，相应计算为
+\begin{align}
+ EL&=10\lg\frac{153}{69.58+54.62}=0.91\,\db,\\
+ CR_1&=\frac{69.58}{124.20}\times100\%=56.02\%.
+\end{align}
+分支1获得的功率较多，其插入损耗比第二支路小1.05\,dB。两路分光比约为56:44，而总输出占输入的81.18\%。支路插入损耗同时体现功率分配与损失，附加损耗则由总输出确定。将总透过率与分光比结合，有
+\begin{equation}
+ IL_j=EL-10\lg\frac{P_j}{P_1+P_2},
+\end{equation}
+可见即使附加损耗较小，每个分支仍因分光而产生数分贝的插入损耗。
+
+随后将光从一个分支注入，在同侧另一分支测量泄漏功率，结果见表\ref{tab:direction}。
+\begin{table}[H]
+\centering
+\caption{耦合器方向性测试}
+\label{tab:direction}
+\begin{tabular}{ccc}
+\toprule
+$P_i$（$\uw$）&$P_{\mathrm{leak}}$（$\uw$）&$D$（dB）\\
+\midrule
+153&$1.0\times10^{-4}$&61.85\\
+\bottomrule
+\end{tabular}
+\end{table}
+由功率比计算$D=10\lg(153/10^{-4})=61.85\,\db$。泄漏功率相对于输入约为$6.54\times10^{-7}$，说明同侧两分支之间的光泄漏很弱，与公共端输入时两路均有明显输出的状态形成清楚区别。
+
+\newpage
+\subsection{光环形器}
+将光源依次接入Port1、Port2，在Port2、Port3测正向输出，建立$1\to2$与$2\to3$通路。再交换同一端口对的输入与输出，测量$2\to1$与$3\to2$的反向输出。正向连接见图\ref{fig:circulator}，输入参考功率均为$153\,\uw$。
+\begin{figure}[H]
+\centering
+\includegraphics[width=.56\textwidth]{../images/1f7c1c4/page-13-block-12.png}
+\caption{光环形器$1\to2$与$2\to3$正向传输测试连接}
+\label{fig:circulator}
+\end{figure}
+\begin{table}[H]
+\centering
+\caption{环形器正向输出与反向泄漏功率}
+\label{tab:circulator}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{cccccc}
+\toprule
+正向&反向&\makecell{$P_{o,\mathrm f}$\\（$\uw$）}&\makecell{$P_{o,\mathrm r}$\\（$\uw$）}&\makecell{$IL$\\（dB）}&\makecell{$ISO$\\（dB）}\\
+\midrule
+$1\to2$&$2\to1$&102.8&$7.312\times10^{-3}$&1.73&43.21\\
+$2\to3$&$3\to2$&23.68&$7.28\times10^{-4}$&8.10&53.23\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+以$1\to2$及其反向通路为例，
+\begin{align}
+ IL_{12}&=10\lg\frac{153}{102.8}=1.73\,\db,\\
+ ISO_{21}&=10\lg\frac{153}{7.312\times10^{-3}}=43.21\,\db.
+\end{align}
+$1\to2$的透过功率占输入的67.19\%，而$2\to1$的输出仅为$7.312\,\mathrm{nW}$。$2\to3$的透过功率占输入的15.48\%，反向$3\to2$的输出为$0.728\,\mathrm{nW}$。两对端口的正向输出均显著高于各自的反向输出，表明光的传输方向具有明确选择性。
+
+两个正向通路的插入损耗相差6.37\,dB，$2\to3$输出约为$1\to2$的23.04\%。环形器中的偏振分离、旋转和合束决定了各端口之间的光束传输，端口耦合效率与连接损耗共同影响到达功率计的光功率，因此不同通路表现出不同的透过率。
+
+实验还观察到$1\to3$与$3\to1$两个方向的输出都很弱，主要通光方向为$1\to2$、$2\to3$。这种传输顺序与准环形器的通路特征一致。后续回波测量利用$1\to2$输送入射光，利用$2\to3$分离返回光。
+
+\newpage
+\subsection{光隔离器}
+先将光隔离器沿正向接入光源与功率计之间，测量正向输出，再将器件两端交换，测量反向输出。输入功率为$153\,\uw$，数据见表\ref{tab:isolator}。
+\begin{table}[H]
+\centering
+\caption{光隔离器正反向传输与损耗}
+\label{tab:isolator}
+\begin{tabular}{ccccc}
+\toprule
+\makecell{$P_i$\\（$\uw$）}&\makecell{$P_{o,\mathrm f}$\\（$\uw$）}&\makecell{$P_{o,\mathrm r}$\\（$\uw$）}&\makecell{$IL$\\（dB）}&\makecell{$ISO$\\（dB）}\\
+\midrule
+153&139.5&$1.72\times10^{-2}$&0.40&39.49\\
+\bottomrule
+\end{tabular}
+\end{table}
+计算得到
+\begin{equation}
+ IL=10\lg\frac{153}{139.5}=0.40\,\db,\qquad
+ ISO=10\lg\frac{153}{1.72\times10^{-2}}=39.49\,\db.
+\end{equation}
+正向透过率为91.18\%，反向输出为17.2\,nW，正反向输出相差约8110倍。正向光经过偏振分离、法拉第旋转与合束后进入输出光纤；反向光的偏振和空间路径发生改变，耦合回输入光纤的功率很小，因而表现出较高的反向隔离度。
+
+回波测试时，将光源接环形器Port1，先在Port2测得输入功率$90.25\,\uw$，随后把Port2接到隔离器输入端，在Port3测回波。连接如图\ref{fig:iso-return}所示。
+\begin{figure}[H]
+\centering
+\includegraphics[width=.81\textwidth]{../images/1f7c1c4/page-15-block-06.png}
+\caption{环形器分离入射光与隔离器返回光的连接}
+\label{fig:iso-return}
+\end{figure}
+\begin{table}[H]
+\centering
+\caption{光隔离器回波功率与回波损耗}
+\label{tab:iso-return}
+\begin{tabular}{ccc}
+\toprule
+$P_i$（$\uw$）&$P_r$（$\uw$）&$RL$（dB）\\
+\midrule
+90.25&$1.16\times10^{-4}$&58.91\\
+\bottomrule
+\end{tabular}
+\end{table}
+由$RL=10\lg[90.25/(1.16\times10^{-4})]$，得到回波损耗58.91\,dB。测得回波为0.116\,nW，与输入的比值约为$1.29\times10^{-6}$，体现出较弱的返回光。反向隔离度比较两端反向透射的输入、输出功率，回波损耗比较入射功率与返回功率，两种测试分别描述反向传输抑制和输入端返回光的强弱。
+
+\newpage
+\subsection{光波分复用器}
+光源连接com端。先选择1550\,nm，功率计同步设置1550\,nm，在pass端测正常输出、reflect端测泄漏；再切换到1310\,nm并同步改变功率计波长，在reflect端测正常输出、pass端测泄漏。
+\begin{table}[H]
+\centering
+\caption{波分复用器两波长分波测试}
+\label{tab:wdm}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{ccccccc}
+\toprule
+\makecell{波长\\（nm）}&输出端&\makecell{$P_i$\\（$\uw$）}&\makecell{$P_o$\\（$\uw$）}&\makecell{$P'_o$\\（$\uw$）}&\makecell{$IL$\\（dB）}&\makecell{$IS$\\（dB）}\\
+\midrule
+1550&pass&153&126.0&$2.152\times10^{-3}$&0.84&48.52\\
+1310&reflect&181.8&156.1&$5.83\times10^{-4}$&0.66&54.94\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+1310\,nm通道由$10\lg(181.8/156.1)$得到插入损耗0.66\,dB，由$10\lg[181.8/(5.83\times10^{-4})]$得到信道隔离度54.94\,dB。
+1550\,nm、1310\,nm的正常端口透过率分别为82.35\%、85.86\%，另一端口的泄漏分别为2.152\,nW和0.583\,nW。切换波长后，主要输出从pass端转至reflect端，说明多层介质膜对两个波长产生了不同的透射、反射作用。1310\,nm信道隔离度高6.42\,dB，相对泄漏更小。
+
+随后将光源接环形器Port1，Port2接com端，在Port3测返回光。两波长均先测Port2输出作为输入功率，再接入波分复用器测量回波，连接见图\ref{fig:wdm-return}。
+\begin{figure}[H]
+\centering
+\includegraphics[width=.76\textwidth]{../images/1f7c1c4/page-17-block-08.png}
+\caption{波分复用器两波长回波测试连接}
+\label{fig:wdm-return}
+\end{figure}
+\begin{table}[H]
+\centering
+\caption{波分复用器回波功率与回波损耗}
+\begin{tabular}{cccc}
+\toprule
+波长（nm）&$P_i$（$\uw$）&$P_r$（$\uw$）&$RL$（dB）\\
+\midrule
+1550&86.04&0.1683&27.09\\
+1310&25.35&0.04998&27.05\\
+\bottomrule
+\end{tabular}
+\end{table}
+两波长回波损耗相差0.04\,dB，回波占输入均约0.20\%。实验中单独跳线的回波损耗也较大，说明其返回光较弱。
+
+\section{实验结论}
+固定衰减器的衰减随标称值增大，可变衰减器损耗变化约60.0\,dB。耦合器分光比约56:44，附加损耗0.91\,dB。环形器呈现$1\to2$、$2\to3$的传输顺序，隔离器正向损耗0.40\,dB、反向隔离度39.49\,dB。波分复用器对两波长实现端口选择，正常通道插入损耗均小于1\,dB。
+\end{document}

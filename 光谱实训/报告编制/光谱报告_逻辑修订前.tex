@@ -1,0 +1,443 @@
+\documentclass[UTF8,a4paper,zihao=-4]{ctexart}
+\usepackage[top=2.3cm,bottom=2.2cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath,amssymb,booktabs,graphicx,float,caption,subcaption,makecell,array,longtable,adjustbox}
+\usepackage{setspace,fancyhdr,titlesec,xcolor,enumitem,needspace}
+\setstretch{1.5}
+\raggedbottom
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2pt}
+\setlength{\headheight}{15pt}
+\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small 光谱仪及光谱测量实训实验报告}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\heiti\zihao{4}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\heiti\zihao{-4}}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\heiti\zihao{-4}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{15pt}{8pt}
+\titlespacing*{\subsection}{0pt}{11pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{4pt}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\renewcommand{\thefigure}{\arabic{section}-\arabic{figure}}
+\renewcommand{\thetable}{\arabic{section}-\arabic{table}}
+\captionsetup{font=small,labelsep=quad,skip=5pt}
+\captionsetup[table]{position=top}
+\setlist[enumerate]{itemsep=2pt,topsep=3pt,leftmargin=2em}
+\graphicspath{{figures/}}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=black,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={光谱仪及光谱测量实训实验报告},pdfsubject={LED参数、辐射定标、色度、反射与透射测量}}
+\newcommand{\unit}[1]{\ensuremath{\,\mathrm{#1}}}
+\newcommand{\pic}[4]{\begin{figure}[H]\centering\includegraphics[width=#2\textwidth]{#1}\caption{#3}\label{#4}\end{figure}}
+\begin{document}
+\begin{center}
+{\heiti\zihao{2}光谱仪及光谱测量实训\\[5pt]实验报告}\\[10pt]
+{\zihao{-4}同组人：王章蕴\quad 董文博}
+\end{center}
+\vspace{3pt}
+
+\section{实验目的}
+本次实训围绕光纤光谱仪开展辐射定标、LED电光特性、光源色度、样品反射和透射特性测量，建立从光谱采集到物理量计算的处理过程。具体目的如下。
+\begin{enumerate}
+\item 掌握光谱仪、光纤和取光组件的连接方法，通过标准灯定标获得带有辐射度学单位的光谱。
+\item 测量LED正向电压、照度随电流的变化，比较30、35、40\,$^\circ$C时的照度特性。
+\item 测量LED的颜色坐标、主波长、色纯度、相关色温、中心波长和半高全宽，分析不同发光光谱的特点。
+\item 测量彩色有机玻璃、色块、彩色透射片及衰减片的光谱特性，分析样品对不同波长光的选择作用。
+\end{enumerate}
+
+\section{实验原理}
+\subsection{光谱采集与辐射定标}
+光纤将待测光送入光谱仪，入射狭缝、色散元件和成像系统将不同波长的光分配到阵列探测器的不同位置。软件将探测器信号与波长对应，得到光谱曲线。
+
+标准光源的已知光谱输出与测量系统的响应相对应，由此建立逐波长的定标系数。用$C_{\mathrm{std}}(\lambda)$、$D_{\mathrm{std}}(\lambda)$分别表示标准灯信号和暗信号，$q_{\lambda,\mathrm{std}}$表示标准光谱辐射量，则
+\begin{equation}
+K(\lambda)=\frac{q_{\lambda,\mathrm{std}}(\lambda)}{C_{\mathrm{std}}(\lambda)-D_{\mathrm{std}}(\lambda)},\qquad
+q_{\lambda,x}(\lambda)=K(\lambda)\bigl[C_x(\lambda)-D_x(\lambda)\bigr].
+\end{equation}
+定标系数包含光学传输和探测器响应的波长依赖性。对光谱量积分得到相应的辐射量：
+\begin{equation}
+q=\int q_\lambda(\lambda)\,\mathrm d\lambda.
+\end{equation}
+本次辐射测量界面的纵轴为$\mu$W/nm，表示按波长分布的辐射通量密度；用nm进行波长积分后，所得辐射通量单位为$\mu$W。
+
+\subsection{LED的电学、发光与温度特性}
+LED在正向偏置下向有源区注入电子和空穴，载流子辐射复合产生光子。发光跃迁的能量与波长满足
+\begin{equation}
+E_\gamma=\frac{hc}{\lambda},\qquad
+\lambda[\mathrm{nm}]\approx\frac{1240}{E_\gamma[\mathrm{eV}]}.
+\end{equation}
+正向电流增加时，结区载流子注入量增加，发光输出随之变化。正向电压包含结压降以及器件内部串联电阻上的压降。用相邻工作点的电压、电流差可估计动态电阻：
+\begin{equation}
+r_d\approx\frac{\Delta U}{\Delta I}.
+\end{equation}
+式中电流采用A，动态电阻的单位为$\Omega$。电输入功率为$P_{\mathrm{el}}=UI$。
+
+照度$E_v$表示探头表面接收到的光通量密度，单位为lx。照度与光谱辐照度的关系为
+\begin{equation}
+E_v=683\int E_{e,\lambda}(\lambda)V(\lambda)\,\mathrm d\lambda,
+\end{equation}
+其中$V(\lambda)$为明视觉光谱光视效率函数。固定LED与探头的位置后，照度随电流的变化同时反映辐射输出和光谱的变化。
+
+温度通过辐射复合、非辐射复合和光谱分布影响照度。电流引起的结区发热也参与这一过程。同一电流下，用照度相对温度系数描述温度变化的影响：
+\begin{equation}
+\alpha_E(I)=\frac{E_v(I,T_2)-E_v(I,T_1)}{E_v(I,T_1)(T_2-T_1)}.
+\label{eq:temp}
+\end{equation}
+
+\subsection{色度参数与光谱宽度}
+CIE三刺激值由光谱与标准观察者色匹配函数的加权积分得到：
+\begin{equation}
+\begin{aligned}
+X&=k\int S(\lambda)\bar x(\lambda)\,\mathrm d\lambda,\\
+Y&=k\int S(\lambda)\bar y(\lambda)\,\mathrm d\lambda,\\
+Z&=k\int S(\lambda)\bar z(\lambda)\,\mathrm d\lambda.
+\end{aligned}
+\end{equation}
+将三刺激值按总和归一化得到色品坐标：
+\begin{equation}
+x=\frac{X}{X+Y+Z},\qquad y=\frac{Y}{X+Y+Z},\qquad z=\frac{Z}{X+Y+Z}.
+\end{equation}
+主波长$\lambda_d$由色品图中参考白点、样品色点和光谱轨迹的几何关系确定。设参考白点为$W$，样品色点为$Q$，沿$WQ$方向与光谱轨迹的交点为$D$，则刺激纯度为
+\begin{equation}
+p_e=\frac{|WQ|}{|WD|}.
+\end{equation}
+白光的相关色温通过色点与黑体轨迹的关系表征其光色，单位为K。
+
+峰值波长$\lambda_p$对应发光光谱的最大值位置。取峰值一半处左右两侧的波长$\lambda_L$、$\lambda_R$，半高全宽为
+\begin{equation}
+\Delta\lambda_{1/2}=\lambda_R-\lambda_L.
+\label{eq:fwhm}
+\end{equation}
+峰值位置、光谱宽度和主波长分别描述谱峰位置、能量分布宽度和整体色调。
+
+\subsection{光谱反射率与透过率}
+反射测量用标准白块建立参考。以样品信号$C_s$、参比信号$C_r$、对应暗信号$D_s$和$D_r$计算
+\begin{equation}
+R(\lambda)=\frac{C_s(\lambda)-D_s(\lambda)}{C_r(\lambda)-D_r(\lambda)}R_r(\lambda),
+\end{equation}
+其中$R_r$为参比件反射率。样品在不同波长的反射率差异体现选择反射特性。
+
+透射测量以空光路建立参考。样品透过率及光密度分别为
+\begin{equation}
+\tau(\lambda)=\frac{C_s(\lambda)-D_s(\lambda)}{C_0(\lambda)-D_0(\lambda)},\qquad
+\mathrm{OD}(\lambda)=-\log_{10}\tau(\lambda).
+\end{equation}
+表格中的透过率用百分数$T=100\tau\%$列示。彩色片通过选择透射改变光谱，衰减片通过降低透射光强实现光衰减。
+
+\section{实验仪器}
+\begin{table}[H]
+\centering\caption{主要仪器与样品}\small
+\begin{tabular}{p{4.2cm}p{10.1cm}}
+\toprule
+仪器或样品 & 实验用途\\
+\midrule
+光纤光谱仪、导光光纤 & 光谱分光、传输及信号采集\\
+标准灯、直流稳压电源 & 辐射定标与供电调节\\
+LED组件、LED测试电源 & 调节LED驱动电流，读取正向电压\\
+照度计 & 测量LED在探头位置产生的照度\\
+温控LED及温控组件 & 设置30、35、40\,$^\circ$C并测量照度\\
+白光光源、积分球 & 提供样品照明与取光\\
+标准白块、彩色有机玻璃及色块 & 反射参比与反射特性测量\\
+彩色透射片、衰减片及滤光片 & 选择透射及光衰减测量\\
+计算机、SpectraSmart软件 & 采集光谱，读取辐射及色度参数\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{实验步骤}
+\begin{enumerate}
+\item 连接光源、取光组件、光纤和光谱仪，在软件中建立测量任务。利用标准光源和暗光谱完成辐射测量设置，采集连续光谱及不同颜色LED的发光光谱。
+\item 将LED朝向照度计探头，调节驱动电流。低电流段按2\unit{mA}步长记录，随后逐步增大电流，记录各工作点的正向电压和照度，最高电流为480\unit{mA}。
+\item 依次将温控组件设为30、35、40\,$^\circ$C，在相同电流序列下记录温控LED的照度，绘制三条照度曲线并比较。
+\item 测量白、红、蓝、绿LED的颜色参数，记录CIE三分量、彩色LED的主波长与纯度，以及白光LED的相关色温。读取三色LED的中心波长和半高位置，计算半高全宽，并记录RGB三色LED的各色谱宽。
+\item 建立反射测量参考，依次测量三种彩色有机玻璃和三种色块，在400、450、500、550、600、650、700、750、800\unit{nm}处读取反射率。
+\item 建立透射测量参考，依次放入红、绿、蓝色片、三种衰减样品和滤光片，在相同波长处读取透过率，比较颜色选择性、长波透射与衰减均匀性。
+\end{enumerate}
+
+\clearpage
+\section{实验数据、处理与分析}
+\subsection{辐射定标与光源光谱}
+完成辐射测量设置后，获得图\ref{fig:continuous}所示的连续光谱。曲线在可见光区域具有较宽的分布，峰区光标位于585.15\unit{nm}，对应读数为22.73884\unit{\mu W/nm}。光谱由短波侧逐渐升高，在黄红光区域保持较高输出，再向长波侧下降。
+\pic{01_连续光谱.jpg}{0.91}{辐射测量界面中的连续光谱及峰区光标}{fig:continuous}
+连续光谱在多个颜色区域同时具有输出，提供了后续反射、透射测量所需的宽带照明。经定标后，纵轴读数带有辐射度学单位，可以按波长比较辐射输出。LED光谱则呈现明显的发光峰，红、绿、蓝及白光的谱形在色度测量部分分别分析。
+
+\Needspace{12\baselineskip}
+\subsection{LED的电压与照度特性}
+\subsubsection{测量数据与曲线}
+照度读数按仪表的$\times100$倍率换算为lx。表\ref{tab:electric}按电流从小到大列出28组数据，图\ref{fig:electric}给出相应曲线。
+\begin{table}[H]
+\centering\caption{LED电压与照度测量数据}\label{tab:electric}\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{rrrrrr}\toprule
+$I$/mA & $U$/V & $E_v$/lx & $I$/mA & $U$/V & $E_v$/lx\\\midrule
+0 & 0.00 & 60 & 60 & 4.16 & 1830\\
+2 & 3.71 & 70 & 80 & 4.20 & 2570\\
+4 & 3.80 & 90 & 100 & 4.25 & 3330\\
+6 & 3.84 & 120 & 120 & 4.28 & 4090\\
+8 & 3.88 & 150 & 140 & 4.32 & 4880\\
+10 & 3.91 & 200 & 160 & 4.35 & 5670\\
+12 & 3.93 & 250 & 180 & 4.37 & 6430\\
+14 & 3.95 & 290 & 200 & 4.39 & 7210\\
+16 & 3.97 & 340 & 220 & 4.39 & 7980\\
+18 & 3.98 & 390 & 240 & 4.42 & 8740\\
+20 & 3.99 & 440 & 300 & 4.50 & 11040\\
+30 & 4.05 & 780 & 360 & 4.56 & 13260\\
+40 & 4.09 & 1110 & 420 & 4.63 & 15450\\
+50 & 4.13 & 1470 & 480 & 4.69 & 17480\\
+\bottomrule\end{tabular}
+\end{table}
+\pic{06_LED电学照度.pdf}{0.99}{LED正向电压及照度随电流的变化}{fig:electric}
+
+\subsubsection{电压、电输入功率与发光输出}
+电流从2\unit{mA}增加到20\unit{mA}时，正向电压从3.71\unit{V}增加到3.99\unit{V}。这一段的平均增量电阻为
+\begin{equation}
+\frac{3.99-3.71}{(20-2)\times10^{-3}}=15.56\unit{\Omega}.
+\end{equation}
+电流从240\unit{mA}增加到480\unit{mA}时，正向电压从4.42\unit{V}增加到4.69\unit{V}，平均增量电阻为1.125\unit{\Omega}。随工作点变化，电压增量与电流增量的比例发生变化，呈现正向导通器件的非线性特征。
+
+在480\unit{mA}时，电输入功率为
+\begin{equation}
+P_{\mathrm{el}}=4.69\times0.480=2.2512\unit{W},
+\end{equation}
+对应照度为17480\unit{lx}。20、100和240\unit{mA}时的照度分别为440、3330和8740\unit{lx}，说明注入电流增大带来了明显的照度增加。
+
+对60\unit{mA}及以上工作点作直线拟合，得到
+\begin{equation}
+E_v[\mathrm{lx}]=37.635\,I[\mathrm{mA}]-371.706,\qquad R^2=0.99968.
+\end{equation}
+拟合曲线对工作电流增加引起的照度增长给出了直观描述，斜率为37.635\unit{lx/mA}。从电流增量看，20至100\unit{mA}的平均照度增量为36.125\unit{lx/mA}，240至480\unit{mA}为36.417\unit{lx/mA}，两段的增量接近。
+
+\Needspace{12\baselineskip}
+\subsection{温控LED的照度特性}
+\subsubsection{不同温度下的照度数据}
+将30、35、40\,$^\circ$C时的照度统一换算为lx，结果见表\ref{tab:temp}。三组数据采用同一电流序列，便于直接比较各工作点。
+\begin{table}[H]
+\centering\caption{温控LED在三种温度下的照度（单位：lx）}\label{tab:temp}\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{rrrrrrrr}\toprule
+$I$/mA & 30\,$^\circ$C & 35\,$^\circ$C & 40\,$^\circ$C & $I$/mA & 30\,$^\circ$C & 35\,$^\circ$C & 40\,$^\circ$C\\\midrule
+0 & 30 & 30 & 30 & 60 & 1650 & 1660 & 1670\\
+2 & 100 & 100 & 110 & 80 & 2100 & 2110 & 2120\\
+4 & 150 & 160 & 160 & 100 & 2530 & 2510 & 2520\\
+6 & 220 & 230 & 230 & 120 & 2890 & 2900 & 2910\\
+8 & 290 & 290 & 290 & 140 & 3270 & 3250 & 3260\\
+10 & 350 & 350 & 360 & 160 & 3630 & 3600 & 3600\\
+12 & 420 & 420 & 420 & 180 & 3930 & 3910 & 3930\\
+14 & 460 & 470 & 470 & 200 & 4240 & 4230 & 4240\\
+16 & 520 & 540 & 540 & 220 & 4540 & 4530 & 4530\\
+18 & 600 & 590 & 590 & 240 & 4830 & 4810 & 4820\\
+20 & 640 & 650 & 650 & 300 & 5640 & 5610 & 5620\\
+30 & 920 & 910 & 930 & 360 & 6360 & 6320 & 6350\\
+40 & 1170 & 1180 & 1190 & 420 & 7020 & 6990 & 6980\\
+50 & 1420 & 1430 & 1440 & 480 & 7620 & 7600 & 7590\\
+\bottomrule\end{tabular}
+\end{table}
+\pic{07_温控LED.pdf}{0.99}{温控LED在30、35、40\,$^\circ$C下的照度曲线}{fig:temperature}
+
+\subsubsection{电流增量与温度影响}
+三条曲线均随电流增加而升高，在图中相互接近。30\,$^\circ$C时，20、100、240和480\unit{mA}对应照度分别为640、2530、4830和7620\unit{lx}。用两段电流变化计算照度增量，得到
+\begin{equation}
+\begin{aligned}
+k_{20\text{--}100}&=\frac{2530-640}{100-20}=23.625\unit{lx/mA},\\
+k_{240\text{--}480}&=\frac{7620-4830}{480-240}=11.625\unit{lx/mA}.
+\end{aligned}
+\end{equation}
+高电流段每增加1\unit{mA}所增加的照度约为前一段的49.2\%。这一弯曲趋势体现了大电流下结区发热和发光效率变化对输出的影响。
+
+480\unit{mA}时，30、35、40\,$^\circ$C的照度依次为7620、7600、7590\unit{lx}。从30\,$^\circ$C升到40\,$^\circ$C，照度降低30\unit{lx}，相对变化为
+\begin{equation}
+\frac{7590-7620}{7620}\times100\%=-0.394\%.
+\end{equation}
+代入式\eqref{eq:temp}，得到该工作点的平均相对温度系数
+\begin{equation}
+\alpha_E=-3.94\times10^{-4}\unit{K^{-1}}
+=-0.0394\%/\mathrm K.
+\end{equation}
+420\unit{mA}时，三种温度的照度也依次由7020\unit{lx}降至6990\unit{lx}和6980\unit{lx}，呈现相同方向的温度变化。较低电流处，三条曲线存在10至20\unit{lx}的交错，例如100\unit{mA}处分别为2530、2510和2520\unit{lx}。这些细小差异与读数分辨率、热状态变化和光路耦合的波动共同相关。
+
+\Needspace{12\baselineskip}
+\subsection{LED色度与发光光谱}
+\subsubsection{CIE颜色参数}
+表\ref{tab:color}列出四种LED的CIE三分量，表\ref{tab:dominant}列出彩色LED的主波长与纯度。白光LED的相关色温为8412.8\unit{K}。
+\begin{table}[H]
+\centering\caption{LED的CIE三分量}\label{tab:color}
+\begin{tabular}{lccc}\toprule
+LED & CIE\_X & CIE\_Y & CIE\_Z\\\midrule
+白光 & 0.287 & 0.312 & 0.400\\
+红光 & 0.666 & 0.324 & 0.010\\
+蓝光 & 0.136 & 0.057 & 0.807\\
+绿光 & 0.191 & 0.705 & 0.104\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[H]
+\centering\caption{彩色LED主波长及刺激纯度}\label{tab:dominant}
+\begin{tabular}{lccc}\toprule
+LED & 主波长/nm & 纯度 & 纯度/\%\\\midrule
+红光 & 615.86 & 0.93 & 93\\
+蓝光 & 467.94 & 0.98 & 98\\
+绿光 & 520.72 & 0.70 & 70\\\bottomrule
+\end{tabular}
+\end{table}
+红、蓝、绿LED的刺激纯度分别为93\%、98\%和70\%，蓝光色点更接近对应的光谱色。白光LED相关色温为8412.8\unit{K}，呈冷白光特征。
+
+\subsubsection{中心波长与半高全宽}
+根据峰值与半高点读数，计算结果见表\ref{tab:fwhm}。例如红光LED的半高全宽为$630.32-613.80=16.52\unit{nm}$。
+\begin{table}[H]
+\centering\caption{单色LED中心波长与半高全宽}\label{tab:fwhm}\small
+\begin{tabular}{lrrrr}\toprule
+LED & 中心波长/nm & 左半高点/nm & 右半高点/nm & 半高全宽/nm\\\midrule
+红光 & 624.91 & 613.80 & 630.32 & 16.52\\
+绿光 & 520.22 & 507.28 & 543.26 & 35.98\\
+蓝光 & 464.37 & 455.88 & 471.71 & 15.83\\\bottomrule
+\end{tabular}
+\end{table}
+绿光的半高全宽最大，约为红光的2.18倍、蓝光的2.27倍。其峰值到左、右半高点的距离分别为12.94\unit{nm}和23.04\unit{nm}，长波侧展宽更明显。
+
+主波长通过发光光谱的色度加权确定。例如红光中心波长624.91\unit{nm}与主波长615.86\unit{nm}，分别表征谱峰位置与整体色调。
+
+\begin{table}[H]
+\centering\caption{单色LED与RGB三色LED的半高全宽比较}\label{tab:rgb}
+\begin{tabular}{lrrr}\toprule
+颜色分量 & 单色LED/nm & RGB三色LED/nm & 相对变化/\%\\\midrule
+红光 & 16.52 & 11.90 & $-27.97$\\
+绿光 & 35.98 & 26.36 & $-26.74$\\
+蓝光 & 15.83 & 18.00 & $+13.71$\\\bottomrule
+\end{tabular}
+\end{table}
+RGB三色LED的红、绿分量较对应单色LED分别窄4.62\unit{nm}和9.62\unit{nm}，蓝分量宽2.17\unit{nm}，体现了芯片材料、结构及封装对发光光谱的影响。
+
+\subsubsection{红光与蓝光光谱观察}
+红光光谱在约625\unit{nm}附近形成明显主峰，蓝光光谱在约464\unit{nm}附近形成主峰，分别与中心波长读数相对应。两种光谱的主要能量集中在各自的发光峰附近，半高全宽均约为16\unit{nm}。
+\begin{figure}[H]
+\centering
+\begin{subfigure}[t]{0.485\textwidth}
+\centering\includegraphics[width=\linewidth]{02_红光LED光谱.jpg}
+\caption{红光LED}\label{fig:red}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.485\textwidth}
+\centering\includegraphics[width=\linewidth]{03_蓝光LED光谱.jpg}
+\caption{蓝光LED}\label{fig:blue}
+\end{subfigure}
+\caption{红光与蓝光LED的辐射光谱}\label{fig:redblue}
+\end{figure}
+
+\clearpage
+\subsubsection{绿光与白光光谱观察}
+绿光LED在约520\unit{nm}附近形成主峰，向长波方向展宽，与左右半高点的距离差异一致。白光LED具有约450\unit{nm}附近的蓝光峰，以及覆盖绿、黄、红区域的宽带发光。蓝光芯片与荧光转换形成的长波宽带共同叠加，形成白光光谱。
+\pic{04_绿光LED光谱.jpg}{0.72}{绿光LED辐射光谱}{fig:green}
+\pic{05_白光LED光谱.jpg}{0.72}{白光LED的蓝光峰与宽带发光}{fig:white}
+
+\Needspace{12\baselineskip}
+\subsection{彩色样品的反射特性}
+\subsubsection{反射率数据与曲线}
+表\ref{tab:reflect}列出六种样品的反射率，图\ref{fig:reflect}分别比较有机玻璃和色块。表中数值的单位为\%。
+\begin{table}[H]
+\centering\caption{彩色样品光谱反射率（单位：\%）}\label{tab:reflect}\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{rrrrrrr}\toprule
+波长/nm & \makecell{红色\\有机玻璃} & \makecell{绿色\\有机玻璃} & \makecell{蓝色\\有机玻璃} & 红色色块 & 蓝色色块 & 绿色色块\\\midrule
+400 & 37.12 & 36.54 & 38.07 & 37.95 & 45.49 & 40.07\\
+450 & 34.04 & 34.69 & 39.40 & 35.29 & 52.63 & 36.04\\
+500 & 34.36 & 35.68 & 34.42 & 34.98 & 45.38 & 41.44\\
+550 & 35.03 & 36.95 & 34.30 & 35.71 & 37.78 & 43.96\\
+600 & 35.88 & 35.72 & 34.58 & 59.78 & 36.91 & 37.51\\
+650 & 36.80 & 35.84 & 34.61 & 78.47 & 35.62 & 37.52\\
+700 & 37.39 & 36.13 & 35.28 & 82.06 & 36.11 & 37.54\\
+750 & 37.21 & 38.69 & 36.36 & 85.57 & 38.73 & 45.95\\
+800 & 37.90 & 39.57 & 37.87 & 91.07 & 77.83 & 80.03\\
+\bottomrule\end{tabular}
+\end{table}
+\pic{08_反射特性.pdf}{0.99}{彩色有机玻璃与色块的光谱反射率}{fig:reflect}
+
+\subsubsection{表面反射与颜色选择性}
+三种有机玻璃的平均反射率分别为36.19\%、36.65\%和36.10\%，各自最高与最低读数的差分别为3.86、4.88和5.10个百分点。三条曲线整体接近，表明这一取光配置下接收到的反射光包含相近的表面反射与光路收集成分。透明材料的表面反射、体内吸收以及背面反射共同影响反射曲线。
+
+红色色块的长波反射明显增强。其550\unit{nm}反射率为35.71\%，600\unit{nm}增至59.78\%，650\unit{nm}达到78.47\%，800\unit{nm}达到91.07\%。红色区域较强的反射使样品呈现红色色调。
+
+蓝色色块在450\unit{nm}的反射率为52.63\%，高于550\unit{nm}处的37.78\%与650\unit{nm}处的35.62\%，体现蓝光区域的反射增强。绿色色块在550\unit{nm}的反射率为43.96\%，高于450\unit{nm}处的36.04\%和650\unit{nm}处的37.52\%，体现绿光区域的局部增强。
+
+蓝、绿色块在800\unit{nm}的反射率分别达到77.83\%和80.03\%，表明它们在接近近红外的长波位置也具有较强反射。样品可见颜色由照明光谱、光谱反射率以及人眼色匹配响应共同决定，长波反射与可见色调分别体现材料在不同波长处的光学响应。
+
+\Needspace{12\baselineskip}
+\subsection{透射片、衰减片与滤光片特性}
+\subsubsection{透过率测量数据}
+表\ref{tab:trans}列出七种样品的透过率。为便于对应样品标签，将三种衰减样品记为样品4（30\%标识）、样品5（50\%标识）和样品6（79\%标识）。表中数值的单位为\%。
+\begin{table}[H]
+\centering\caption{样品光谱透过率（单位：\%）}\label{tab:trans}\small
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{rrrrrrrr}\toprule
+波长/nm & 红色片 & 绿色片 & 蓝色片 & 样品4 & 样品5 & 样品6 & 滤光片\\\midrule
+400 & 5.02 & 2.53 & 37.66 & 72.46 & 49.73 & 35.38 & 1.48\\
+450 & 1.57 & 0.91 & 65.82 & 74.87 & 50.02 & 34.66 & 2.06\\
+500 & 0.36 & 38.67 & 38.33 & 75.91 & 50.26 & 34.10 & 27.83\\
+550 & 1.01 & 37.22 & 2.84 & 77.36 & 50.34 & 33.98 & 40.17\\
+600 & 56.24 & 6.02 & 0.23 & 77.88 & 50.38 & 33.51 & 10.33\\
+650 & 83.00 & 4.26 & 0.31 & 77.97 & 50.23 & 33.47 & 2.26\\
+700 & 84.82 & 4.76 & 32.78 & 78.81 & 50.73 & 33.67 & 1.31\\
+750 & 84.81 & 38.74 & 69.24 & 79.77 & 51.06 & 33.56 & 1.36\\
+800 & 85.17 & 70.58 & 79.82 & 80.66 & 51.22 & 33.96 & 2.18\\
+\bottomrule\end{tabular}
+\end{table}
+\pic{09_选择透射.pdf}{0.99}{彩色片与滤光片的选择透射特性}{fig:trans}
+
+\subsubsection{彩色片的通光特性}
+红色片在500\unit{nm}的透过率为0.36\%，600\unit{nm}增至56.24\%，650\unit{nm}达到83.00\%，700至800\unit{nm}保持在约85\%。其曲线呈明显的长波通透射形状，红色及更长波长的光更容易通过。
+
+绿色片在500、550\unit{nm}的透过率分别为38.67\%和37.22\%，600\unit{nm}降至6.02\%。在750、800\unit{nm}，透过率又分别增加到38.74\%和70.58\%，呈现绿色通光区与长波通光区。
+
+蓝色片在450\unit{nm}的透过率达到65.82\%，600、650\unit{nm}分别为0.23\%和0.31\%；到750、800\unit{nm}又增加到69.24\%和79.82\%。其短波蓝光通光区和长波透射共同构成了所测光谱形状。
+
+\subsubsection{衰减样品的透射均匀性}
+对每种衰减样品计算算术平均透过率、最大与最小读数之差，以及平均透过率对应的光密度，结果见表\ref{tab:attenuation}。以样品5为例，
+\begin{equation}
+\overline T=\frac{1}{9}\sum_{i=1}^{9}T_i=50.4411\%,\qquad
+\mathrm{OD}_{\overline T}=-\log_{10}(0.504411)=0.2972.
+\end{equation}
+\begin{table}[H]
+\centering\caption{三种衰减样品的透射统计}\label{tab:attenuation}\small
+\begin{tabular}{lrrr}\toprule
+样品标签 & 平均透过率/\% & 极差/百分点 & $\mathrm{OD}_{\overline T}$\\\midrule
+样品4（30\%标识） & 77.30 & 8.20 & 0.1118\\
+样品5（50\%标识） & 50.44 & 1.49 & 0.2972\\
+样品6（79\%标识） & 34.03 & 1.91 & 0.4681\\\bottomrule
+\end{tabular}
+\end{table}
+\pic{10_衰减片.pdf}{0.88}{三种衰减样品的透过率随波长变化}{fig:attenuation}
+样品4的透过率随波长由72.46\%升至80.66\%，长波透射较高。样品5的透过率集中在约50\%，曲线最平坦，极差与平均值之比为2.95\%。样品6集中在约34\%，极差与平均值之比为5.61\%。三种样品的平均透过率依次降低，平均透过率对应的光密度依次增大。
+
+\subsubsection{滤光片的带通特性}
+滤光片在500、550、600\unit{nm}的透过率分别为27.83\%、40.17\%和10.33\%；400、450、650、700、750、800\unit{nm}处均处于1.31\%至2.26\%之间。550\unit{nm}的读数最高，形成以绿光区域为主的带通形状。以550\unit{nm}与650\unit{nm}比较，透过率之比为$40.17/2.26=17.77$，体现了滤光片对通带与邻近长波光的选择作用。
+
+\section{误差分析}
+\subsection{背景照度与低电流读数}
+电学测试在零电流时记录到60\unit{lx}，温控测试在零电流时记录到30\unit{lx}。环境光与照度计零点共同形成了背景读数。以电学测试的2\unit{mA}工作点为例，照度读数为70\unit{lx}，扣除60\unit{lx}背景后得到10\unit{lx}的照度增量。到20\unit{mA}时，440\unit{lx}中背景所占比例为13.64\%，480\unit{mA}时这一比例降为0.34\%。因此，背景对低电流处曲线形状的影响更明显。
+
+\subsection{热状态与取光几何的变化}
+温控曲线在较低电流处存在细小交错，较高电流处则表现出升温后的照度降低。温控组件通过传热改变LED温度，结区温度还随电输入及散热状态变化。光源中心与探头中心的相对位置、入射角以及散热过程中的小幅移动都会改变探头接收的光，从而引起照度读数的微小变化。
+
+\subsection{光谱采样与颜色参数舍入}
+半高全宽由谱峰两侧的半高位置相减得到，谱峰位置判读、仪器谱线展宽和光谱采样共同影响半高点位置。绿光两侧半高点距离相差10.10\unit{nm}，其长波侧展宽在图中也有体现，采用两侧实际半高点计算可以表达这一峰形。
+
+颜色参数保留三位小数后，白光CIE三分量之和为0.999，舍入差为0.001。使用分量总和归一化完成色品坐标计算，使后续颜色比较保持一致的计算定义。
+
+\section{实验结论}
+\begin{enumerate}
+\item 完成光谱测量系统的辐射测量设置，获得连续光谱与不同颜色LED的辐射光谱。连续光谱在585.15\unit{nm}处的光标读数为22.73884\unit{\mu W/nm}。
+\item 获得LED的电压、照度与电流关系。480\unit{mA}时，正向电压为4.69\unit{V}，电输入功率为2.2512\unit{W}，照度为17480\unit{lx}。60\unit{mA}及以上工作点的照度直线拟合斜率为37.635\unit{lx/mA}。
+\item 温控LED的照度随电流升高而增加，增量斜率随电流增大而减小。480\unit{mA}时，30、35、40\,$^\circ$C的照度分别为7620、7600、7590\unit{lx}，升温10\,$^\circ$C后的照度相对降低0.394\%。
+\item 红、绿、蓝LED中心波长分别为624.91、520.22、464.37\unit{nm}，半高全宽分别为16.52、35.98、15.83\unit{nm}。三色主波长分别为615.86、520.72、467.94\unit{nm}，刺激纯度分别为93\%、70\%、98\%。白光LED相关色温为8412.8\unit{K}。
+\item 反射测量显示红色色块具有明显的长波反射增强，蓝、绿色块在对应颜色区域呈现反射增强，并在800\unit{nm}具有较高反射率。三种有机玻璃的平均反射率均约为36\%。
+\item 透射测量获得彩色片的选择透射、衰减样品的透射均匀性及滤光片的带通特征。样品4、5、6的平均透过率分别为77.30\%、50.44\%、34.03\%，滤光片在550\unit{nm}的透过率为40.17\%。
+\end{enumerate}
+
+\section{思考题}
+\textbf{根据不同温度下记录的数据，描绘不同温度下照度与电流的变化关系，分析原因。}
+
+图\ref{fig:temperature}给出了三种温度下的照度曲线。三条曲线随电流增大而上升，高电流段逐渐变缓。30\,$^\circ$C时，20至100\unit{mA}的平均照度增量为23.625\unit{lx/mA}，240至480\unit{mA}为11.625\unit{lx/mA}。载流子注入量增加推动了光输出增长，而结区发热与复合效率的变化降低了高电流段的增量响应。
+
+在480\unit{mA}时，温度从30\,$^\circ$C升至40\,$^\circ$C，照度由7620\unit{lx}降至7590\unit{lx}。升温增强了热激活的非辐射复合与载流子泄漏，使辐射输出发生变化。温度还通过材料禁带宽度改变发光波长，光谱移动经光视效率函数加权后进一步影响照度。电流与温度通过结区发热相互联系，因此三条曲线同时体现了载流子注入、热状态与光度加权的共同作用。
+\end{document}

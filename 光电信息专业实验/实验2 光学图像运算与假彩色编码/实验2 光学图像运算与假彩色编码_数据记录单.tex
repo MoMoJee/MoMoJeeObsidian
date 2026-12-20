@@ -1,0 +1,304 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[UTF8,zihao=5]{ctex}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[left=20mm,right=20mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,makecell,adjustbox,array}
+\usepackage{setspace,fancyhdr}
+\setstretch{1.12}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small 实验2 光学图像运算与假彩色编码}
+\fancyfoot[C]{\small 数据记录单\quad \thepage/6}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand{\blank}[1][35mm]{\makebox[#1]{\hrulefill}}
+\newcommand{\spacebox}[1]{\par\vspace{#1}}
+\newcommand{\rowgap}{\rule{0pt}{10mm}}
+\newcommand{\smallgap}{\rule{0pt}{8mm}}
+\newcommand{\pagetitle}[1]{{\centering\heiti\zihao{4}#1\par}\vspace{2mm}}
+\newcommand{\blocktitle}[1]{\par\vspace{2mm}{\heiti #1}\par}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=black]{hyperref}
+\begin{document}
+\pagetitle{一、基本信息与激光系统}
+姓名\blank[32mm]\quad 学号\blank[38mm]\quad 日期\blank[32mm]
+
+组员\blank[45mm]\quad 实验台/教师\blank[65mm]
+
+\small 本单覆盖图像相加相减、一维微分、$\theta$调制假彩色编码。所有测量、现象与计算栏均待实测填写。讲义已知条件：激光635 nm、3 mW，导轨1000 mm；激光透镜焦距与光栅频率以现场标识为准。
+\normalsize
+\blocktitle{1. 器材参数与读数基准}
+\begin{tabularx}{\textwidth}{lYYYY}
+\toprule
+器件 & \makecell{焦距\\$f$/mm} & \makecell{口径\\$D$/mm} & \makecell{频率\\$\nu$/mm$^{-1}$} & 标识/备注 \\
+\midrule
+准直透镜 & & & & \rowgap\\
+第一变换透镜 & & & & \rowgap\\
+第二变换透镜 & & & & \rowgap\\
+一维余弦光栅 & & & & \rowgap\\
+复合光栅 & & & & \rowgap\\
+\bottomrule
+\end{tabularx}
+
+导轨零点约定\blank[65mm]\quad 光轴高度/mm\blank[30mm]
+
+导轨分辨率/mm\blank[28mm]\quad 横移读数单位/分辨率\blank[60mm]
+
+光学面与镜座标线偏移的处理\blank[108mm]
+\blocktitle{2. 光学面位置与间隔}
+\begin{tabularx}{\textwidth}{lYYYY}
+\toprule
+光学面 & \makecell{计划位置\\$z$/mm} & \makecell{实际位置\\$z$/mm} & \makecell{与前一面间隔\\$\Delta z$/mm} & 备注 \\
+\midrule
+物面 & & & & \smallgap\\
+第一变换透镜 & & & & \smallgap\\
+频谱面 & & & & \smallgap\\
+第二变换透镜 & & & & \smallgap\\
+像面 & & & & \smallgap\\
+\bottomrule
+\end{tabularx}
+
+共轴、准直与无滤波清晰成像检查\blank[97mm]
+
+基准像文件名\blank[110mm]
+\blocktitle{3. 光路草图及焦距、间隔校核}
+\spacebox{22mm}
+
+\newpage
+\pagetitle{二、图像相加与相减}
+\small 物片中心距$D_{AB}=2l$；匹配条件$\nu_g=l/(\lambda f_1)$；一级复制位移$\delta=\lambda f_2\nu_g$。固定曝光、保持两像重合，以共同区域相长/相消判断端点。微调刻度不能分辨的位移不代填。
+\normalsize
+\blocktitle{1. 输入物片与匹配量}
+\begin{tabularx}{\textwidth}{YYYYY}
+\toprule
+\makecell{中心距\\$D_{AB}$/mm} & \makecell{半距\\$l$/mm} & \makecell{光栅频率\\$\nu_g$/mm$^{-1}$} & \makecell{周期\\$d$/mm} & \makecell{预测一级位移\\$\delta$/mm} \\
+\midrule
+ & & & & \rowgap\\
+\bottomrule
+\end{tabularx}
+
+物片A/B名称或图形\blank[106mm]
+
+共同特征\blank[57mm]\quad 差异特征\blank[57mm]
+
+条纹方向与两像中心连线关系\blank[103mm]
+\blocktitle{2. 横移扫描原始记录}
+\begin{tabularx}{\textwidth}{cYYYY}
+\toprule
+序号 & \makecell{横移读数\\单位另注} & 中央重合状态 & 共同区/差异区现象 & 图像文件名 \\
+\midrule
+1 & & & & \rowgap\\
+2 & & & & \rowgap\\
+3 & & & & \rowgap\\
+4 & & & & \rowgap\\
+5 & & & & \rowgap\\
+\bottomrule
+\end{tabularx}
+
+横移读数单位\blank[27mm]\quad 可分辨位移/mm\blank[28mm]
+\blocktitle{3. 两种状态最终记录}
+\begin{tabularx}{\textwidth}{lYYYY}
+\toprule
+状态 & 横移读数 & 共同区明暗 & 差异区/残余背景 & 图像文件名 \\
+\midrule
+相加 & & & & \rowgap\\
+相减 & & & & \rowgap\\
+\bottomrule
+\end{tabularx}
+
+相机曝光时间/s\blank[23mm]\quad ISO\blank[23mm]\quad 白平衡\blank[35mm]
+
+光圈\blank[23mm]\quad 光源/机位变化\blank[83mm]
+\blocktitle{4. 计算及观察解释}
+\small 计算匹配偏差、理想切换位移$d/4$；描述相减不完全的可能原因。强度记录为$|A\pm B|^2$。
+\spacebox{31mm}
+
+\newpage
+\pagetitle{三、复合光栅与一维微分}
+\small 已知参数仅据器材填写：$\Delta l=\lambda f\Delta\nu$（等焦距）；$t(x-\Delta l)-t(x)\approx-\Delta l\,\partial t/\partial x$。观察两侧一级像附近，注明零级像与微分像的位置。
+\normalsize
+\blocktitle{1. 输入和器件条件}
+输入物片\blank[50mm]\quad 条纹方向/($^\circ$)\blank[33mm]
+
+方向角约定\blank[114mm]
+
+光栅频率$\nu_g$/mm$^{-1}$\blank[26mm]\quad $\Delta\nu$/mm$^{-1}$\blank[26mm]
+
+微分方向\blank[49mm]\quad 无滤波像文件名\blank[50mm]
+\blocktitle{2. 微调与现象原始记录}
+\begin{tabularx}{\textwidth}{cYYYY}
+\toprule
+序号 & \makecell{横移读数\\单位另注} & \makecell{观察像位置\\$x'$/mm} & 内部/轮廓/背景现象 & 图像文件名 \\
+\midrule
+1 & & & & \rowgap\\
+2 & & & & \rowgap\\
+3 & & & & \rowgap\\
+4 & & & & \rowgap\\
+\bottomrule
+\end{tabularx}
+
+读数单位\blank[26mm]\quad 最佳微分状态读数\blank[43mm]
+\blocktitle{3. 边缘方向比较与可选旋转观察}
+\begin{tabularx}{\textwidth}{YYYY}
+\toprule
+\makecell{边缘方向\\/($^\circ$)} & 强度/线宽现象 & \makecell{光栅方向\\/($^\circ$)} & 图像文件名 \\
+\midrule
+ & & & \rowgap\\
+ & & & \rowgap\\
+ & & & \rowgap\\
+\bottomrule
+\end{tabularx}
+
+是否能分辨两同级像错位\blank[91mm]
+
+错位量$\Delta l$/mm（确实可测时）\blank[26mm]\quad 读数方法\blank[36mm]
+
+曝光时间/s\blank[23mm]\quad ISO\blank[23mm]\quad 白平衡\blank[35mm]
+\blocktitle{4. 推导、图形草图及误差分析}
+\small 解释一维方向选择、有限亮线宽度和导数模平方；不能将亮线宽度直接当作两像错位。
+\spacebox{37mm}
+
+\newpage
+\pagetitle{四、白光系统与彩色频谱}
+\small 讲义提供：$\theta$物片200 lp/mm；透镜直径/焦距为75/150、50/100、40/200 mm。应记录实物标识和所选用途；预习布局不能填入实测栏。\par
+\normalsize
+姓名\blank[32mm]\quad 结构（三透镜/二透镜及图号）\blank[61mm]
+
+源像大小及照明状态\blank[101mm]
+\blocktitle{1. 系统实际布局}
+\begin{tabularx}{\textwidth}{lYYYY}
+\toprule
+元件/平面 & \makecell{焦距\\$f$/mm} & \makecell{口径\\$D$/mm} & \makecell{位置\\$z$/mm} & \makecell{前一间隔\\$\Delta z$/mm} \\
+\midrule
+有效光源/源像 & & & & \smallgap\\
+照明透镜 & & & & \smallgap\\
+调制片 & & & & \smallgap\\
+变换透镜 & & & & \smallgap\\
+频谱面/滤波器 & & & & \smallgap\\
+成像透镜（如有） & & & & \smallgap\\
+输出像面 & & & & \smallgap\\
+\bottomrule
+\end{tabularx}
+
+实际总长/mm\blank[27mm]\quad 可用导轨长/mm\blank[27mm]
+\blocktitle{2. 图像尺寸和放大率}
+\begin{tabularx}{\textwidth}{YYYYY}
+\toprule
+特征/区域 & \makecell{物长\\$L_o$/mm} & \makecell{像长\\$L_i$/mm} & $|M|$ & 倒像方向/备注 \\
+\midrule
+ & & & & \rowgap\\
+ & & & & \rowgap\\
+\bottomrule
+\end{tabularx}
+\blocktitle{3. 谱带与区域映射}
+\small 角度约定、半径均相对零级中心；$L=r_{\rm out}-r_{\rm in}$。未作波长标定时以观察颜色表述。\par
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{p{24mm}p{21mm}ccccp{27mm}}
+\toprule
+对应区域 & 方向约定 & \makecell{$\theta$\\/($^\circ$)} & \makecell{$r_{\rm in}$\\/mm} & \makecell{$r_{\rm out}$\\/mm} & \makecell{$L$\\/mm} & 内外端颜色 \\
+\midrule
+ & & & & & & \rowgap\\
+ & & & & & & \rowgap\\
+ & & & & & & \rowgap\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+谱面文件名\blank[100mm]
+\blocktitle{4. 光路与谱带草图（标零级与正负一级）}
+\spacebox{15mm}
+
+\newpage
+\pagetitle{五、两套假彩色编码方案}
+\small 孔坐标相对零级；$w_r$为径向宽、$w_t$为切向宽。若用同色正负双孔，每个孔单独占一行。记录实际输出颜色，保持两方案相机参数可比较。
+\normalsize
+\blocktitle{1. 方案一滤波孔与区域颜色}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{p{20mm}cp{16mm}ccccp{25mm}}
+\toprule
+区域 & 级次 & 孔形 & \makecell{$X$\\/mm} & \makecell{$Y$\\/mm} & \makecell{$w_r$\\/mm} & \makecell{$w_t$\\/mm} & 实际输出颜色 \\
+\midrule
+ & & & & & & & \rowgap\\
+ & & & & & & & \rowgap\\
+ & & & & & & & \rowgap\\
+ & & & & & & & \rowgap\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+图像文件名\blank[116mm]
+
+亮度、纯度、清晰度、完整性\blank[98mm]
+
+单孔对应验证及零级遮挡\blank[103mm]
+\blocktitle{2. 方案二滤波孔与区域颜色}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{p{20mm}cp{16mm}ccccp{25mm}}
+\toprule
+区域 & 级次 & 孔形 & \makecell{$X$\\/mm} & \makecell{$Y$\\/mm} & \makecell{$w_r$\\/mm} & \makecell{$w_t$\\/mm} & 实际输出颜色 \\
+\midrule
+ & & & & & & & \rowgap\\
+ & & & & & & & \rowgap\\
+ & & & & & & & \rowgap\\
+ & & & & & & & \rowgap\\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+图像文件名\blank[116mm]
+
+亮度、纯度、清晰度、完整性\blank[98mm]
+
+较方案一改变了哪些区域颜色\blank[95mm]
+\blocktitle{3. 相机和保存信息}
+曝光时间/s\blank[22mm]\quad ISO\blank[22mm]\quad 光圈\blank[22mm]
+
+白平衡\blank[42mm]\quad 两方案机位/曝光变化\blank[50mm]
+
+指定电脑保存位置\blank[106mm]
+\blocktitle{4. 两方案比较与孔形优化记录}
+\spacebox{24mm}
+
+\newpage
+\pagetitle{六、沿程观察、计算与思考}
+\blocktitle{1. 从频谱面到像面的传播记录}
+保留的孔/区域\blank[50mm]\quad 频谱面位置/mm\blank[29mm]\par
+\begin{tabularx}{\textwidth}{YYYYY}
+\toprule
+\makecell{屏位置\\$z$/mm} & \makecell{相对谱面距离\\$z-z_F$/mm} & \makecell{光斑/图形尺度\\/mm} & 颜色与清晰度 & 图像文件名 \\
+\midrule
+ & & & & \\[8mm]
+ & & & & \\[8mm]
+ & & & & \\[8mm]
+ & & & & \\[8mm]
+\bottomrule
+\end{tabularx}
+\blocktitle{2. 几何、孔径与不确定度计算}
+\small 可用关系：$r=f_F\lambda\nu_0$，$\Delta\lambda\approx w_r/(f_F\nu_0)$；
+\[
+D_{\min}\approx2a_0\tan[\arcsin(\lambda_{\max}\nu_0)],\qquad
+u(|M|)/|M|\approx\sqrt{[u(L_i)/L_i]^2+[u(L_o)/L_o]^2}.
+\]
+\normalsize
+$a_0$/mm\blank[22mm]\quad $\lambda_{\max}$/nm及依据\blank[60mm]
+
+物片半宽$h$/mm\blank[22mm]\quad 300 lp/mm所需孔径/mm\blank[26mm]
+
+有限物场、图像谱宽及第二透镜余量判断\blank[81mm]
+\spacebox{20mm}
+\blocktitle{3. 思考题与误差讨论空间}
+\small (1) 微分为什么显轮廓？为何有方向性？\quad
+(2) 两种$\theta$调制片制作方案及步骤。\quad
+(3) 如何兼顾纯度、亮度、细节？\quad
+(4) 光栅频率过大/过小及孔径截断后果。
+\normalsize
+\spacebox{35mm}
+\blocktitle{4. 现场核查与收尾记录}
+\small 加减照片、微分照片、两套彩色方案、谱带与沿程观察、布局与放大率、中文实名文件、关光断电及器材清点。
+\normalsize
+\spacebox{16mm}
+\end{document}

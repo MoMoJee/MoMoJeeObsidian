@@ -1,0 +1,149 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[top=2.1cm,bottom=2.0cm,left=2.0cm,right=2.0cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,makecell,adjustbox}
+\usepackage{enumitem,fancyhdr}
+\setmainfont{Times New Roman}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[itemize]{nosep,leftmargin=1.5em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 实验7\quad 氦氖激光器与激光谐振腔}
+\fancyhead[R]{\small 现场数据记录}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{15pt}
+\newcommand{\blank}[1][3cm]{\underline{\hspace{#1}}}
+\newcommand{\writingline}{\par\vspace{0.75cm}\hrule height 0.25pt\relax}
+\newcommand{\recordrow}{\rule{0pt}{0.85cm} & & & & & \\
+}
+\begin{document}
+\begin{center}
+{\heiti\zihao{3} 氦氖激光器与激光谐振腔}\par
+{\zihao{4} 空白数据记录单}
+\end{center}
+姓名\blank[2.3cm]\quad 学号\blank[3.5cm]\quad 日期\blank[2.5cm]
+
+组别\blank[2.3cm]\quad 同组人员\blank[5cm]
+
+\section*{一、现场装置与测量条件}
+\textbf{讲义目标：}调试起振，优化输出功率至 $20\,\mathrm{mW}$ 以上。
+
+\textbf{现场确认：}腔型、两面实际腔镜的身份、辅助镜用途及电源操作顺序由教师说明。
+
+\begin{tabularx}{\textwidth}{p{5.0cm}X}
+\toprule
+记录项目 & 现场值或说明 \\
+\midrule
+大功率激光器型号 & \rule{0pt}{0.85cm} \\
+准直激光器型号 & \rule{0pt}{0.85cm} \\
+腔型、固定镜与可调镜 & \rule{0pt}{0.85cm} \\
+辅助腔镜的用途 & \rule{0pt}{0.85cm} \\
+功率计型号、量程（mW） & \rule{0pt}{0.85cm} \\
+功率计波长设置（nm） & \rule{0pt}{0.85cm} \\
+功率计分辨力（mW） & \rule{0pt}{0.85cm} \\
+放电工作电流（mA） & \rule{0pt}{0.85cm} \\
+预热时间（min） & \rule{0pt}{0.85cm} \\
+\bottomrule
+\end{tabularx}
+
+\textbf{装置草图：}画出毛细管、布儒斯特窗、实际腔镜、准直光传播方向、观察屏及功率计位置。
+
+\vfill
+\textbf{操作提醒：}按现场规程操作高压电源；避免眼睛接触直射光和镜面反射光；玻璃管与布氏窗避免受力；镜面清洁交由教师处理。
+
+\newpage
+\section*{二、粗调、起振与功率优化过程}
+每次只改一个可调量，记录对应光斑、读数及保留或回退的理由。没有刻度时用方向和相对调整量描述。
+
+\begingroup
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{p{1.2cm}p{2.2cm}p{3.2cm}p{3.1cm}p{1.6cm}p{2.9cm}}
+\toprule
+\makecell{时间\\（min）} & 调整对象 & \makecell{调整方向与量\\（注明单位）} & 光斑或出光现象 & \makecell{$P$\\（mW）} & 保留、回退及理由 \\
+\midrule
+\recordrow\recordrow\recordrow\recordrow\recordrow\recordrow
+\recordrow\recordrow\recordrow\recordrow\recordrow\recordrow
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\endgroup
+
+\textbf{初次稳定起振：}时间\blank[2cm]\quad 功率\blank[2cm] mW
+
+\textbf{优化结束：}时间\blank[2cm]\quad 功率\blank[2cm] mW
+
+\textbf{达到讲义功率目标的情况及教师确认：}
+\writingline
+
+\textbf{失去出光时的状态与恢复方法：}
+\writingline\writingline
+
+\textbf{横模光斑草图与观察条件：}记录观察屏位置、距离及是否使用衰减。
+\vfill
+
+\newpage
+\section*{三、稳定输出的记录与计算}
+在最终调整状态保持不变时记录输出。讲义未规定重复次数；下表可按现场要求选用，并记录读数时间间隔。
+
+读数间隔\blank[2cm] s\quad 测量持续时间\blank[2cm] min
+
+是否扣除背景\blank[2.5cm]\quad 背景读数\blank[2cm] mW
+
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}cccc}
+\toprule
+时间（s） & 功率（mW） & 工作电流（mA） & 备注 \\
+\midrule
+\rule{0pt}{0.85cm} & & & \\
+\rule{0pt}{0.85cm} & & & \\
+\rule{0pt}{0.85cm} & & & \\
+\rule{0pt}{0.85cm} & & & \\
+\rule{0pt}{0.85cm} & & & \\
+\rule{0pt}{0.85cm} & & & \\
+\bottomrule
+\end{tabular*}
+
+\textbf{可选计算：}用一致的读数定义计算。波动范围只描述本次观察时段。
+\[
+\overline P=\frac{1}{N}\sum_{i=1}^{N}P_i,\qquad
+\delta_P=\frac{P_{\max}-P_{\min}}{\overline P}\times100\%.
+\]
+\[
+s_P=\sqrt{\frac{\sum_{i=1}^{N}(P_i-\overline P)^2}{N-1}},\qquad
+u_A(\overline P)=\frac{s_P}{\sqrt N}\quad(N\geq2).
+\]
+只有在测量状态稳定且读数可视为独立重复测量时，才使用上述 $u_A$。如存在明显漂移，应先描述漂移；总不确定度还需功率计校准等信息。
+
+$N=$\blank[1.3cm]\quad $\overline P=$\blank[2cm] mW\quad $\delta_P=$\blank[1.7cm]\%
+
+$s_P=$\blank[2cm] mW\quad $u_A(\overline P)=$\blank[2cm] mW
+
+\textbf{计算与误差讨论：}
+\writingline\writingline\writingline
+
+\newpage
+\section*{四、原理核对与实验后整理}
+\textbf{纵模间距（教师安排时选用）：}腔长应按两面实际腔镜确定。讲义没有安排扫描干涉仪测量，以下仅留作补充计算。
+\[
+\Delta\nu=\frac{c}{2\eta L},\qquad c\approx2.998\times10^8\,\mathrm{m/s}.
+\]
+$L=$\blank[2.3cm] m\quad $\eta=$\blank[2cm]\quad $\Delta\nu=$\blank[2.3cm] MHz
+
+腔长测量或估计依据\blank[8cm]
+
+\textbf{计算过程：}
+\writingline\writingline
+
+\textbf{思考题1：}He-Ne 激光管中的布儒斯特窗有什么作用？请联系入射面、偏振方向与腔内损耗说明。
+\writingline\writingline\writingline
+
+\textbf{思考题2：}从谱线竞争角度说明毛细管边放置磁块的目的。请说明红光与竞争谱线、上能级消耗及磁场的作用。
+\writingline\writingline\writingline
+
+\textbf{本次实验最有效的调节、尚存问题与教师意见：}
+\writingline\writingline
+
+\vfill
+结束时间\blank[2cm]\quad 电源关闭、光路及器材整理确认\blank[5cm]
+\end{document}

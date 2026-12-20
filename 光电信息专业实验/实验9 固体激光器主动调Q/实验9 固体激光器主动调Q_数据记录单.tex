@@ -1,0 +1,191 @@
+\documentclass[UTF8,a4paper,zihao=5]{ctexart}
+\usepackage[left=20mm,right=20mm,top=19mm,bottom=19mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,makecell,adjustbox,setspace,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=black]{hyperref}
+\setstretch{1.2}
+\raggedright
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 实验9 固体激光器主动调Q}
+\fancyhead[R]{\small 原始数据记录}
+\fancyfoot[C]{\small 第\thepage 页}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcommand{\blank}{\rule{0pt}{7mm}}
+\newcommand{\writing}[1]{\par\vspace*{#1}\par}
+\newcommand{\linefill}{\par\noindent\rule{0pt}{8mm}\hrulefill\par}
+\begin{document}
+\begin{center}{\zihao{3}\heiti 固体激光器主动调Q\\数据记录单}\end{center}
+姓名\underline{\hspace{28mm}}\quad 学号\underline{\hspace{32mm}}\quad 日期\underline{\hspace{30mm}}\\
+组员\underline{\hspace{65mm}}\quad 教师\underline{\hspace{35mm}}
+
+\section*{一、设备与条件核对}
+\small 本表格所有测量数据留空，现场填写。仅在教师确认本机许可范围后实施操作；佩戴适用于1064 nm的防护眼镜，粗调和插入器件须停泵并安全退压。
+\normalsize
+\par\noindent\begin{tabularx}{\textwidth}{p{50mm}X}
+\toprule 项目 & 铭牌、设置或核对结果\\\midrule
+激光器/电水箱型号与编号 & \blank\\
+调Q晶体材料/编号 & \blank\\
+前、后腔镜标识/透射率 & \blank\\
+允许充电电压范围（V） & \blank\\
+允许晶体高压范围（V） & \blank\\
+工作频率（Hz）/触发方式 & \blank\\
+能量计型号/波长设置（nm） & \blank\\
+能量计量程（mJ）/分辨率（mJ） & \blank\\
+单脉冲能量模式/口径检查 & \blank\\
+水冷、联锁、防护检查 & \blank\\
+\bottomrule
+\end{tabularx}\par
+
+\small 讲义参考：1 Hz；裸腔调试600 V；前镜透射率60\%。晶体标KTP但材料性质与模型存在不一致，须核对铭牌。讲义关门约3200 V，模型介绍约4000 V，实际驱动范围由本机确认。
+\normalsize
+\par\textbf{光路与探测布置草图（标出输出方向、LD遮挡、终止器与测量位置）}
+\writing{36mm}
+
+\newpage\normalsize
+\section*{二、组装调试与关门检查}
+\textbf{同条件静态调试记录}\par
+\small 讲义参考判据：裸腔$>400$ mJ；插窗片$>150$ mJ；插晶体$>100$ mJ。该判据不作实验读数，不通过超限升压追求判据。\normalsize
+\par\noindent\begin{tabularx}{\textwidth}{p{29mm}YYYY}
+\toprule
+光路阶段 & \makecell{$U$\\（V）} & \makecell{$f$\\（Hz）} & \makecell{$E_s$\\（mJ）} & 调节与稳定性\\\midrule
+裸腔 & \blank & & &\\
+插入窗片 & \blank & & &\\
+完整调Q光路 & \blank & & &\\
+\bottomrule
+\end{tabularx}\par
+
+\textbf{关门实验}\par
+保持同一完整光路与同一泵浦条件，$S=E_{\mathrm{closed}}/E_{\mathrm{static,full}}$，讲义判据$S<0.1$。
+\par\noindent\begin{tabularx}{\textwidth}{YYYYYY}
+\toprule
+\makecell{$U$\\（V）} & \makecell{晶体高压\\（V）} & \makecell{完整静态能量\\（mJ）} & \makecell{关门能量\\（mJ）} & \makecell{$S$\\（无量纲）} & 备注\\\midrule
+\blank & & & & &\\
+\blank & & & & &\\
+\blank & & & & &\\
+\bottomrule
+\end{tabularx}\par
+\small 低于能量计下限时，写明“低于可测下限”及下限值，不填写精确零。\normalsize
+
+\textbf{动态延时选择记录（附录180 $\mu$s仅为预调参考）}
+\par\noindent\begin{tabularx}{\textwidth}{YYYYY}
+\toprule
+\makecell{$U$\\（V）} & \makecell{晶体高压\\（V）} & \makecell{退压延时\\（$\mu$s）} & \makecell{$E_d$\\（mJ）} & 单/多脉冲与稳定性\\\midrule
+\blank & & & &\\
+\blank & & & &\\
+\blank & & & &\\
+\bottomrule
+\end{tabularx}\par
+
+\textbf{调试过程、异常与实际采用条件}
+\linefill\linefill\linefill\linefill
+
+\newpage\normalsize
+\section*{三、静态与动态输出特性（表9-1）}
+讲义测量点为充电电压500、600、700、800、900 V。按本机许可范围填写实测电压；未获准的点记录未测原因。静态与动态采用同一完整光路、同一泵浦电压，建议各3次。
+
+共同设置：$f$（Hz）\underline{\hspace{20mm}}\quad 晶体高压（V）\underline{\hspace{20mm}}\\
+退压延时（$\mu$s）\underline{\hspace{20mm}}\quad 能量计量程（mJ）\underline{\hspace{20mm}}
+
+\textbf{静态原始读数}
+\par\noindent\begin{tabularx}{\textwidth}{YYYYYY}
+\toprule
+\makecell{$U$\\（V）} & \makecell{$E_{s1}$\\（mJ）} & \makecell{$E_{s2}$\\（mJ）} & \makecell{$E_{s3}$\\（mJ）} & \makecell{$\bar E_s$\\（mJ）} & 备注\\\midrule
+\blank & & & & &\\
+\blank & & & & &\\
+\blank & & & & &\\
+\blank & & & & &\\
+\blank & & & & &\\
+\bottomrule
+\end{tabularx}\par
+
+\textbf{动态原始读数}
+\par\noindent\begin{tabularx}{\textwidth}{YYYYYY}
+\toprule
+\makecell{$U$\\（V）} & \makecell{$E_{d1}$\\（mJ）} & \makecell{$E_{d2}$\\（mJ）} & \makecell{$E_{d3}$\\（mJ）} & \makecell{$\bar E_d$\\（mJ）} & 备注\\\midrule
+\blank & & & & &\\
+\blank & & & & &\\
+\blank & & & & &\\
+\blank & & & & &\\
+\blank & & & & &\\
+\bottomrule
+\end{tabularx}\par
+
+\textbf{配对汇总与动静比}
+\par\noindent\begin{tabularx}{\textwidth}{YYYYY}
+\toprule
+\makecell{$U$\\（V）} & \makecell{$\bar E_s$\\（mJ）} & \makecell{$\bar E_d$\\（mJ）} & \makecell{$R_{ds}=\bar E_d/\bar E_s$\\（无量纲）} & 条件变化/未测原因\\\midrule
+\blank & & & &\\
+\blank & & & &\\
+\blank & & & &\\
+\blank & & & &\\
+\blank & & & &\\
+\bottomrule
+\end{tabularx}\par
+\small 静态记录整个对应泵浦周期的输出能量；动态注明单脉冲或整串积分。条件变化须记在本页备注中。
+
+\newpage\normalsize
+\section*{四、波形与脉宽记录}
+\par\noindent\begin{tabularx}{\textwidth}{p{62mm}X}
+\toprule 项目 & 实际设置与说明\\\midrule
+探测器型号/响应带宽（Hz） & \blank\\
+示波器型号/有效带宽（Hz） & \blank\\
+采样率（Sa/s）/记录长度 & \blank\\
+端接（$\Omega$）/耦合方式 & \blank\\
+时间刻度（s/div）/电压刻度（V/div） & \blank\\
+触发来源/阈值（V） & \blank\\
+散射靶、距离、衰减与饱和检查 & \blank\\
+\bottomrule
+\end{tabularx}\par
+
+基线$V_b$、峰值$V_p$；半高电平$V_b+(V_p-V_b)/2$；$\tau_{\mathrm{FWHM}}=t_2-t_1$。单位在表头按ns填写，示波器其他单位需先换算。
+\par\noindent\begin{tabularx}{\textwidth}{YYYYYYY}
+\toprule
+\makecell{$U$\\（V）} & \makecell{$V_b$\\（V）} & \makecell{$V_p$\\（V）} & \makecell{$t_1$\\（ns）} & \makecell{$t_2$\\（ns）} & \makecell{$\tau$\\（ns）} & 波形文件/状态\\\midrule
+\blank & & & & & &\\
+\blank & & & & & &\\
+\blank & & & & & &\\
+\blank & & & & & &\\
+\blank & & & & & &\\
+\bottomrule
+\end{tabularx}\par
+
+\par\textbf{静态与动态波形草图（注明时间/电压刻度、半高点、单/多脉冲）}
+\writing{40mm}
+\textbf{静态整串持续时间、单尖峰与动态脉宽的差别；带宽或饱和限制}
+\linefill\linefill
+
+\newpage\normalsize
+\section*{五、计算、误差与思考}
+\textbf{峰值功率估算}\par
+$P_{\mathrm{est}}=E_p/\tau_{\mathrm{FWHM}}$；mJ/ns对应MW。使用半高全宽时需说明形状假设。高斯单脉冲有$P_{\mathrm{pk}}=0.9394E_p/\tau_{\mathrm{FWHM}}$。若多脉冲，整串能量不能与单个脉冲宽度相除。
+\par\noindent\begin{tabularx}{\textwidth}{YYYYY}
+\toprule
+\makecell{$U$\\（V）} & \makecell{$E_p$\\（mJ）} & \makecell{$\tau$\\（ns）} & \makecell{功率估算\\（MW）} & 形状假设/能量对应\\\midrule
+\blank & & & &\\
+\blank & & & &\\
+\blank & & & &\\
+\blank & & & &\\
+\blank & & & &\\
+\bottomrule
+\end{tabularx}\par
+
+\textbf{不确定度依据与计算}\par
+重复测量$u_A(\bar E)=\sqrt{\sum(E_i-\bar E)^2/[N(N-1)]}$（$N>1$）。能量计标定、分辨率与示波器时基误差从说明书记录。独立分量时
+\[
+\frac{u(P)}P=\sqrt{\left(\frac{u(E)}E\right)^2+\left(\frac{u(\tau)}\tau\right)^2}.
+\]
+\small 共用标定误差的相关性、带宽展宽、波形假设及能量积分对应关系另作说明；不凭空指定误差百分比。\normalsize
+\linefill\linefill\linefill
+
+\textbf{能量曲线与$R_{ds}<1$的原因（可另附坐标纸）}
+\linefill\linefill\linefill
+
+\textbf{思考题：普通He-Ne激光器能否调Q？结合储能、增益与腔损耗讨论。}
+\linefill\linefill\linefill
+
+\small 离开前确认已停止发射、安全退压、按规程保留冷却并断电，保存原始数据与波形。讲义关机编号有歧义，按本机功能顺序与教师要求执行。
+\end{document}
+
+

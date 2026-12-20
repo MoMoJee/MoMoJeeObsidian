@@ -1,0 +1,241 @@
+\documentclass[UTF8,zihao=5,a4paper]{ctexart}
+\usepackage[top=19mm,bottom=19mm,left=19mm,right=19mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,makecell,adjustbox,array,tabularx}
+\usepackage{fontspec,fancyhdr,titlesec}
+\setmainfont{Times New Roman}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 实验5\quad 光无源器件参数测试}
+\fancyhead[R]{\small 空白数据记录单}
+\fancyfoot[C]{\small\thepage}
+\titleformat{\section}{\heiti\large}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{9pt}{6pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.3}
+\newcommand{\blank}{\rule{0pt}{6mm}}
+\newcommand{\lineblank}[1]{\rule{#1}{0.4pt}}
+\newcommand{\notes}[1]{\par\vspace{2mm}\textbf{#1}\par\vspace{4mm}\hrule\vspace{7mm}\hrule\par}
+\newcommand{\tabletitle}[1]{\par\vspace{2mm}{\heiti\small #1}\par\vspace{1mm}}
+\begin{document}
+\begin{center}
+{\heiti\Large 实验5 光无源器件参数测试}\par
+{\large 现场空白数据记录单}
+\end{center}
+姓名：\lineblank{28mm}\quad 学号：\lineblank{34mm}\quad 日期：\lineblank{30mm}\par
+同组：\lineblank{33mm}\quad 教师：\lineblank{25mm}\quad 环境温度（$^\circ$C）：\lineblank{17mm}
+\section*{一、仪器与参考条件}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{65mm}X}
+\toprule
+记录项 & 现场填写 \\
+\midrule
+光源型号/编号 & \blank \\
+功率计型号/编号 & \blank \\
+光源波长（nm）/功率计校准波长（nm） & \blank \\
+功率计量程/分辨力/精度 & \blank \\
+测量下限（nW）/暗背景（nW） & \blank \\
+预热状态/连接器与跳线标识 & \blank \\
+\bottomrule
+\end{tabularx}\par
+{\small 依据17页实验讲义表1至表10编排；复测空位按现场要求使用。所有实测与计算数据均留空。}\par
+\section*{现场记录约定}
+1. 每次换波长，同时调整功率计校准波长，重新测输入参考。\par
+2. 换方向、换器件、换跳线时保留对应输入与输出功率。\par
+3. 功率比使用相同线性单位；合计输出必须先在线性单位下相加。\par
+4. 低于测量下限写不等式，不能把显示零直接代入对数。\par
+5. 连接前关闭光源输出；禁止直视光纤端面；插拔握接头。\par
+\notes{现场分工、实验安排与输入参考面示意}
+\vspace{8mm}
+\notes{器件端口/编号核对：耦合器、环形器、隔离器、WDM}
+\newpage
+\section*{二、固定光衰减器（讲义表1）}
+{\small 三组表示独立复测备用，讲义未定义$IL_1,IL_2,IL_3$的编号含义。每组保留对应输入/输出。}
+\tabletitle{固定光衰减器原始读数与衰减量}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccccc@{}}
+\toprule
+\makecell{标称值\\（dB）}&复测&\makecell{$P_i$\\（$\mu$W）}&\makecell{$p_i$\\（dBm）}&\makecell{$P_o$\\（$\mu$W）}&\makecell{$p_o$\\（dBm）}&\makecell{$IL$\\（dB）}\\
+\midrule
+3&1&&&&&\blank\\ 3&2&&&&&\blank\\ 3&3&&&&&\blank\\
+5&1&&&&&\blank\\ 5&2&&&&&\blank\\ 5&3&&&&&\blank\\
+7&1&&&&&\blank\\ 7&2&&&&&\blank\\ 7&3&&&&&\blank\\
+10&1&&&&&\blank\\ 10&2&&&&&\blank\\ 10&3&&&&&\blank\\
+15&1&&&&&\blank\\ 15&2&&&&&\blank\\ 15&3&&&&&\blank\\
+20&1&&&&&\blank\\ 20&2&&&&&\blank\\ 20&3&&&&&\blank\\
+\bottomrule
+\end{tabular*}
+\end{adjustbox}\par
+{\small $IL=10\lg(P_i/P_o)=p_i-p_o$；$p=10\lg[P(\mu\mathrm W)/1000]$。同一组的线性功率用相同单位。}
+\newpage
+\section*{三、可变光衰减器（讲义表2）}
+波长（nm）：\lineblank{20mm}\quad 输入参考面/跳线：\lineblank{80mm}
+\tabletitle{可变衰减器极值原始记录}
+\begin{tabularx}{\textwidth}{cXXXXX}
+\toprule
+\makecell{输出状态}&\makecell{旋钮位置\\或方向}&\makecell{$P_i$\\（$\mu$W）}&\makecell{$P_o$\\（$\mu$W）}&\makecell{$IL$\\（dB）}&\makecell{下限/异常}\\
+\midrule
+最大输出&&&&&\blank\\
+最小输出&&&&&\blank\\
+\bottomrule
+\end{tabularx}\par
+\tabletitle{可变衰减器结果}
+\begin{tabularx}{\textwidth}{XX}
+\toprule
+$IL_{\min}$（dB）&$IL_{\max}$（dB）\\
+\midrule
+\blank&\\
+\bottomrule
+\end{tabularx}\par
+{\small 最大输出对应最小损耗，最小输出对应最大损耗。低于量程下限时用不等式记录。}
+\section*{四、光耦合器（讲义表3、4）}
+波长（nm）：\lineblank{18mm}\quad 器件编号/公共端/分支标识：\lineblank{76mm}
+\tabletitle{两分支输出及损耗、分光比（讲义表3）}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccccccc@{}}
+\toprule
+复测&\makecell{$P_i$\\（$\mu$W）}&\makecell{$P_1$\\（$\mu$W）}&\makecell{$P_2$\\（$\mu$W）}&\makecell{$IL_1$\\（dB）}&\makecell{$IL_2$\\（dB）}&\makecell{$EL$\\（dB）}&\makecell{$CR_1$\\（\%）}&\makecell{$CR_2$\\（\%）}\\
+\midrule
+1&&&&&&&&\blank\\2&&&&&&&&\blank\\3&&&&&&&&\blank\\
+\bottomrule
+\end{tabular*}
+\end{adjustbox}\par
+{\small $IL_j=10\lg(P_i/P_j)$，$EL=10\lg[P_i/(P_1+P_2)]$，$CR_j=100P_j/(P_1+P_2)\%$。}
+\tabletitle{方向性（讲义表4）}
+\begin{tabularx}{\textwidth}{cXXXX}
+\toprule
+复测&\makecell{$P_i$\\（$\mu$W）}&\makecell{$P_{\rm leak}$\\（$\mu$W）}&\makecell{测量下限\\（nW）}&\makecell{$D$或下限\\（dB）}\\
+\midrule
+1&&&&\blank\\2&&&&\blank\\3&&&&\blank\\
+\bottomrule
+\end{tabularx}\par
+注入分支：\lineblank{34mm}\quad 泄漏检测分支：\lineblank{34mm}\par
+公共端处理：\lineblank{109mm}\par
+{\small 按讲义图19从一分支反向注入，另一分支测泄漏。$D=10\lg(P_i/P_{\rm leak})$。}
+\notes{计算与异常记录：线性功率合计、标称值偏差、复测漂移等}
+\newpage
+\section*{五、光环形器（讲义表5）}
+波长（nm）：\lineblank{22mm}\quad 器件编号：\lineblank{42mm}\quad 测量时间：\lineblank{26mm}\par
+{\small 每次换输入端都重新测参考；正向与反向的输入功率分别记录。可在空白备注区追加复测。}
+\tabletitle{环形器正向插损与反向隔离度}
+\begin{tabularx}{\textwidth}{cXXXX}
+\toprule
+路径&\makecell{$P_i$\\（$\mu$W）}&\makecell{$P_o$\\（$\mu$W）}&\makecell{测量下限\\（nW）}&\makecell{$IL$或$ISO$\\（dB）}\\
+\midrule
+1$\to$2&&&&\blank\\
+2$\to$3&&&&\blank\\
+2$\to$1&&&&\blank\\
+3$\to$2&&&&\blank\\
+\bottomrule
+\end{tabularx}\par
+{\small 正向$IL=10\lg(P_{i,\rm f}/P_{o,\rm f})$；反向$ISO=10\lg(P_{i,\rm r}/P_{o,\rm r})$。}
+\section*{六、光隔离器正/反向测试（讲义表6）}
+波长（nm）：\lineblank{22mm}\quad 器件编号/箭头方向：\lineblank{80mm}
+\tabletitle{隔离器透射原始记录}
+\begin{tabularx}{\textwidth}{cXXXX}
+\toprule
+方向&\makecell{$P_i$\\（$\mu$W）}&\makecell{$P_o$\\（$\mu$W）}&\makecell{测量下限\\（nW）}&\makecell{$IL$或$ISO$\\（dB）}\\
+\midrule
+正向&&&&\blank\\
+反向&&&&\blank\\
+\bottomrule
+\end{tabularx}\par
+\tabletitle{隔离器结果汇总}
+\begin{tabularx}{\textwidth}{XX}
+\toprule
+正向插入损耗$IL$（dB）&反向隔离度$ISO$或下限（dB）\\
+\midrule
+\blank&\\
+\bottomrule
+\end{tabularx}\par
+\notes{端口连接、未使用端口处理与复测记录}
+\vspace{7mm}
+\notes{计算与现象：正反向功率差、背景、输入参考复核}
+\newpage
+\section*{七、光隔离器回波损耗（讲义表7）}
+{\small 光源$\to$Port1，Port2$\to$隔离器正向输入，Port3$\to$功率计。先在Port2末端测$P_i$，再接器件测$P_r$。}\par
+波长（nm）：\lineblank{20mm}\quad 隔离器远端状态：\lineblank{85mm}
+\tabletitle{回波损耗原始与结果记录}
+\begin{tabularx}{\textwidth}{cXXXXX}
+\toprule
+复测&\makecell{$P_i$\\（$\mu$W）}&\makecell{$P_r$\\（$\mu$W）}&\makecell{背景\\（nW）}&\makecell{测量下限\\（nW）}&\makecell{$RL$或下限\\（dB）}\\
+\midrule
+1&&&&&\blank\\2&&&&&\blank\\3&&&&&\blank\\
+\bottomrule
+\end{tabularx}\par
+{\small $RL_{\rm meas}=10\lg(P_i/P_r)$。讲义下限代入值0.1 nW=$10^{-4}$ $\mu$W；低于下限时记$RL\ge10\lg(P_i/P_{\rm lim})$，并确认实际仪器下限。}\par
+返回通路$L_{23}$（dB）：\lineblank{24mm}\quad 标定波长（nm）：\lineblank{23mm}\par
+修正条件/是否采用修正：\lineblank{109mm}\par
+{\small 背景可忽略且仅补偿返回通路时：$RL_{\rm device}=RL_{\rm meas}-L_{23}$。原始结果须保留。}
+\section*{八、光隔离器偏振相关损耗（讲义表8）}
+{\small 光源$\to$20 dB衰减器$\to$三环偏振控制器$\to$正向隔离器$\to$功率计。固定光源和衰减量，联合调三环搜索极值。}\par
+波长（nm）：\lineblank{21mm}\quad 功率计量程/衰减设置：\lineblank{80mm}
+\tabletitle{偏振扫描极值与PDL}
+\begin{tabularx}{\textwidth}{cXXXX}
+\toprule
+复测&\makecell{$P_{\max}$\\（$\mu$W）}&\makecell{$P_{\min}$\\（$\mu$W）}&\makecell{$PDL$\\（dB）}&极值可复现性\\
+\midrule
+1&&&&\blank\\2&&&&\blank\\3&&&&\blank\\
+\bottomrule
+\end{tabularx}\par
+{\small $PDL=10\lg(P_{\max}/P_{\min})$；如使用dBm表示，$PDL=p_{\max}-p_{\min}$。}\par
+扫描前输入参考（$\mu$W）：\lineblank{22mm}\quad 扫描后（$\mu$W）：\lineblank{22mm}
+\notes{偏振搜索过程、极值附近现象、背景与连接扰动}
+\newpage
+\section*{九、波分复用器插损和信道隔离度（讲义表9）}
+器件编号：\lineblank{33mm}\quad 跳线标识：\lineblank{78mm}\par
+{\small 光源接com；1550 nm正常输出为pass、泄漏为reflect；1310 nm正常输出为reflect、泄漏为pass。光源和功率计校准波长同步切换，每个波长单独测输入参考。}
+\tabletitle{双波长正常输出、泄漏输出与导出量}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccccc@{}}
+\toprule
+\makecell{波长\\（nm）}&复测&\makecell{$P_i$\\（$\mu$W）}&\makecell{$P_o$\\（$\mu$W）}&\makecell{$P'_o$\\（$\mu$W）}&\makecell{$IL$\\（dB）}&\makecell{$IS$或下限\\（dB）}\\
+\midrule
+1550&1&&&&&\blank\\1550&2&&&&&\blank\\1550&3&&&&&\blank\\
+1310&1&&&&&\blank\\1310&2&&&&&\blank\\1310&3&&&&&\blank\\
+\bottomrule
+\end{tabular*}
+\end{adjustbox}\par
+{\small $IL_\lambda=10\lg(P_{i,\lambda}/P_{o,\lambda})$；$IS_\lambda=10\lg(P_{i,\lambda}/P'_{o,\lambda})$。隔离度采用讲义的输入/泄漏定义。}\par
+1550 nm测量下限（nW）：\lineblank{20mm}\quad 1310 nm测量下限（nW）：\lineblank{20mm}
+\section*{十、波分复用器回波损耗（讲义表10）}
+{\small 光源$\to$Port1，Port2$\to$com，Port3$\to$功率计；$P_i$在Port2末端测。}
+\tabletitle{双波长回波功率与表观回损}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}ccccccc@{}}
+\toprule
+\makecell{波长\\（nm）}&复测&\makecell{$P_i$\\（$\mu$W）}&\makecell{$P_r$\\（$\mu$W）}&\makecell{背景\\（nW）}&\makecell{测量下限\\（nW）}&\makecell{$RL$或下限\\（dB）}\\
+\midrule
+1550&1&&&&&\blank\\1550&2&&&&&\blank\\1550&3&&&&&\blank\\
+1310&1&&&&&\blank\\1310&2&&&&&\blank\\1310&3&&&&&\blank\\
+\bottomrule
+\end{tabular*}
+\end{adjustbox}\par
+{\small $RL=10\lg(P_i/P_r)$。弱回波按实际下限报告；同波长返回通路损耗与背景应记录。}\par
+pass端状态：\lineblank{38mm}\quad reflect端状态：\lineblank{38mm}\par
+1550 nm返回通路$L_{23}$（dB）：\lineblank{20mm}\quad 1310 nm（dB）：\lineblank{20mm}
+\notes{正常端/泄漏端现象、环形器适用波段、回损修正条件}
+\newpage
+\section*{十一、计算、不确定度与现场补充}
+{\small 标称误差：$\Delta IL=IL-IL_{\rm nominal}$。损耗标准不确定度（独立、小相对误差假设）：}
+\[
+u(L)=\frac{10}{\ln10}\sqrt{\left[\frac{u(P_i)}{P_i}\right]^2+\left[\frac{u(P_o)}{P_o}\right]^2}.
+\]
+{\small 重复测量：$\bar x=\sum x_k/n$，$u_A(\bar x)=s(x)/\sqrt n$；仪器规格、相关性和背景另行考虑。}
+\tabletitle{固定衰减器标称偏差整理}
+\begin{tabularx}{\textwidth}{cXXX}
+\toprule
+标称值（dB）&实测均值（dB）&偏差（dB）&标准不确定度（dB）\\
+\midrule
+3&&&\blank\\5&&&\blank\\7&&&\blank\\10&&&\blank\\15&&&\blank\\20&&&\blank\\
+\bottomrule
+\end{tabularx}\par
+\notes{计算区：线性与dBm换算、功率比、背景/返回通路修正}
+\vspace{6mm}
+\notes{不确定度依据：仪器精度、重复插拔、输入漂移、偏振扫描等}
+\vspace{6mm}
+\notes{补测与异常：低于下限的读数及所得不等式、连接图或端口状态}
+\vfill
+\textbf{离台核对}\quad 波长/单位/方向记录齐全；低于下限已标注；先关闭光源输出再拆线；防尘帽、跳线和器件已归位。\par
+教师核验/签字：\lineblank{42mm}\quad 时间：\lineblank{32mm}
+\end{document}

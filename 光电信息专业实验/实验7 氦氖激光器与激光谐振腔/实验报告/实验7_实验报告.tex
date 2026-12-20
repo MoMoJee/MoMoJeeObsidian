@@ -1,0 +1,119 @@
+% !TeX program = xelatex
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[margin=24mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{fontspec,amsmath,graphicx,float,caption,setspace,fancyhdr}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}
+\setstretch{1.5}
+\setlength{\parskip}{0pt}
+\setlength{\intextsep}{7pt}
+\setlength{\emergencystretch}{1em}
+\ctexset{
+  section={name={,、},number=\chinese{section},aftername={},format=\heiti\zihao{4}\raggedright,beforeskip=11pt,afterskip=5pt},
+  subsection={format=\heiti\zihao{-4}\raggedright,beforeskip=8pt,afterskip=4pt}
+}
+\counterwithin{figure}{section}
+\renewcommand{\thefigure}{\arabic{section}-\arabic{figure}}
+\captionsetup{font=small,labelsep=space,skip=4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small 光电信息专业实验}
+\fancyhead[R]{\small 实验7\enspace 氦氖激光器与激光谐振腔}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\graphicspath{{../实验照片/}}
+\newcommand{\nm}{\,\mathrm{nm}}
+\newcommand{\mW}{\,\mathrm{mW}}
+\raggedbottom
+\begin{document}
+\begin{center}
+  {\heiti\zihao{2} 实验报告\par}
+  \vspace{3mm}
+  {\heiti\zihao{3} 实验7\quad 氦氖激光器与激光谐振腔\par}
+  \vspace{4mm}
+  姓名：叶哲昊\quad 学号：24012561\quad 同组成员：王章蕴、董文博
+\end{center}
+
+\section{实验目的}
+认识氦氖放电管、泵浦电源和谐振腔的作用。用准直光建立腔轴，通过返回光斑和出光现象调整腔镜，使激光器起振；用光功率计指导细调并测量输出功率。
+
+\section{实验仪器}
+氦氖放电管及直流高压电源、小功率准直氦氖激光器、高反镜（标称反射率 $100\%$）、输出镜（标称反射率 $80\%$）、光学导轨与可调镜架、漫反射观察面、HNJG-I 型光功率计及探头。
+
+\section{实验原理}
+\subsection{放电泵浦与红光增益}
+直流放电使氦原子进入亚稳态。激发态氦原子与氖原子碰撞，把能量转移给氖，使氖的激光上能级积累粒子。氖原子在上下能级之间产生粒子数反转后，对 $632.8\nm$ 红光产生受激辐射增益。毛细管既限定放电区域，也限定腔内光束往返通过的通道。
+
+\subsection{光反馈与起振}
+高反镜把光送回增益区，输出镜反射大部分腔内光，同时透出一部分作为输出。设增益段长度为 $\ell$，小信号光强增益系数为 $g$，两镜的功率反射率分别为 $R_{\mathrm H}$、$R_{\mathrm O}$，其余往返损耗合并为光强保留率 $\eta$，则光强每往返一周的倍率为
+\begin{equation}
+  G_{\mathrm{rt}}=R_{\mathrm H}R_{\mathrm O}\,\eta\,\mathrm e^{2g\ell}.
+  \label{eq:gain}
+\end{equation}
+达到起振阈值时 $G_{\mathrm{rt}}=1$。腔镜倾斜使往返光束偏离毛细管轴，增加截光损耗，使 $\eta$ 下降。调整腔镜，使光束沿原通道返回，有利于起振和提高输出功率。
+
+\subsection{谐振腔的模式}
+纵模由往返相位条件决定。腔内单程光程为 $L_{\mathrm{opt}}$ 时，同一横模的相邻纵模间隔约为 $\Delta\nu=c/(2L_{\mathrm{opt}})$。横模描述垂直于腔轴的光场分布，例如基横模 $\mathrm{TEM}_{00}$ 的光强在轴附近呈单峰分布。
+
+\clearpage
+\section{实验内容}
+\subsection{确定参考光轴并校准放电管}
+先安装高反镜，用小功率准直激光照射镜面，调节镜架，使返回光斑回到准直光源一侧的基准位置。记住光斑位置并固定准直光源，随后暂时移开高反镜，装入放电管。
+
+让准直光穿过玻璃管，在远处墙面观察透射光斑。远处光斑较大，且同样的角度偏差会形成更明显的位置变化，便于判断调节方向。先以远处光斑定方向，再回到近处检查光束是否沿毛细管通过。完成管轴粗调后，按先前的返回光斑位置复位高反镜。
+\begin{figure}[H]\centering
+  \includegraphics[trim=24bp 568bp 22bp 130bp,clip,width=.94\linewidth]{装置全貌.jpg}
+  \caption{沿光学导轨布置的氦氖放电管、腔镜和功率计}
+  \label{fig:setup}
+\end{figure}
+
+\subsection{调出激光并优化功率}
+装上 $80\%$ 输出镜，从粗调位置附近小幅调节镜架。松紧输出镜时出现一闪而过的红光，以闪光瞬间返回准直激光头附近的光斑位置为基准，微调输出镜，边锁紧边复查出光。
+
+起振后，将输出光引到功率计探头。对装置的十个调节旋钮交替细调，每次只作小幅改变，以功率计读数判断调节方向。关机后待放电管和电阻冷却，再收整器件。
+
+\clearpage
+\section{实验数据、现象与分析}
+\subsection{从短暂闪光到连续出光}
+输出镜松动时出现短暂闪光，锁紧会使光束偏离闪光位置。回调输出镜后出现连续红光。图~\ref{fig:beam} 中，放电管内可见明亮的放电光；管端与高反镜之间可见一束较细的红光，在镜面附近形成集中亮斑。
+\begin{figure}[H]\centering
+  \includegraphics[trim=50bp 433bp 35bp 298bp,clip,width=.88\linewidth]{激光射出.jpg}
+  \caption{起振后放电管端与高反镜之间的红色光束}
+  \label{fig:beam}
+\end{figure}
+短暂闪光说明输出镜在调节中经过了能提供足够反馈的位置。镜架锁紧时的微小转动会改变返回光的方向；镜面倾角变化 $\delta$ 时，反射光方向约改变 $2\delta$。以返回斑复位后，腔内光束与毛细管重合得更好，往返截光损耗减小，振荡得以持续。
+
+\subsection{功率计读数}
+\noindent
+\begin{minipage}[t]{.50\linewidth}\vspace{0pt}
+  \setlength{\parindent}{2\ccwd}
+  功率计置于 $25\mW$ 量程，表盘满刻度为 $50$。若指针在表盘上的示值为 $s$，换算关系为
+  \[
+     P=\frac{s}{50}\times 25\mW .
+  \]
+  图~\ref{fig:power} 中指针略高于 $20$，对应约 $10\mW$。交替细调腔镜与管轴后，最终记录输出功率为 $10.5\mW$。
+\end{minipage}\hfill
+\begin{minipage}[t]{.45\linewidth}\vspace{0pt}
+  \centering
+  \includegraphics[trim=206bp 240bp 478bp 367bp,clip,width=\linewidth]{光功率10.3mW.jpg}
+  \captionsetup{hypcap=false}
+  \captionof{figure}{功率计的表盘和量程旋钮}
+  \label{fig:power}
+\end{minipage}
+
+\clearpage
+\section{实验结论}
+用准直光建立参考轴并复现腔镜的返回光斑后，氦氖激光器由短暂闪光转为连续红光输出。以功率计读数为依据交替细调，获得 $10.5\mW$ 的输出。返回光斑用于判断反馈方向，输出功率用于判断调节后光束在腔内的往返损耗。
+
+\section{思考题}
+\subsection*{1.\ 氦氖激光管中的布儒斯特窗有什么作用？}
+布儒斯特窗封住放电管内的气体，并让腔内光束以接近布儒斯特角的方向通过窗口。对折射率分别为 $n_1$、$n_2$ 的透明介质界面，布儒斯特角满足
+\[
+  \tan\theta_{\mathrm B}=\frac{n_2}{n_1}.
+\]
+此时电场平行于入射面的 $p$ 偏振分量反射最弱，垂直于入射面的 $s$ 偏振分量仍有反射损耗。腔内光束每往返一次都要穿过窗片，反射损耗的差别逐次积累，使 $p$ 偏振方向的起振阈值更低，因此输出主要为沿该方向的线偏振光。
+
+\subsection*{2.\ 从谱线竞争角度说明在毛细管旁放置磁块的目的。}
+氖的 $632.8\nm$ 红光跃迁和 $3.39\,\mu\mathrm{m}$ 红外跃迁共用一个上能级。红外谱线增益较大，它的受激辐射会消耗上能级粒子，从而降低红光跃迁的增益。毛细管旁的磁块产生空间不均匀的磁场，使能级发生塞曼分裂；管内不同位置的分裂量不同，使红外线的增益分散在较宽的频率范围内，峰值增益降低。这样便能削弱红外线对上能级粒子的竞争，有利于维持红光振荡。
+
+\end{document}

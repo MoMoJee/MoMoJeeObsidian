@@ -1,0 +1,226 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[UTF8,zihao=-4]{ctex}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[top=1.9cm,bottom=1.8cm,left=2.1cm,right=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,makecell,adjustbox}
+\usepackage{fancyhdr,titlesec}
+\setlength{\headheight}{16pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\small 实验10\quad 固体激光器被动调Q\quad 数据记录单}
+\fancyfoot[C]{\small\thepage}
+\titleformat{\section}{\heiti\large}{\thesection}{0.6em}{}
+\titlespacing*{\section}{0pt}{8pt}{6pt}
+\newcommand{\fillline}[1]{\rule{#1}{0.4pt}}
+\newcommand{\blankrow}{\rule{0pt}{0.72cm}}
+\newcommand{\tallrow}{\rule{0pt}{0.9cm}}
+\newcommand{\notespace}[1]{\vspace{#1}}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=black]{hyperref}
+\begin{document}
+\begin{center}
+{\heiti\LARGE 固体激光器被动调Q}\par\vspace{5pt}
+{\large 空白实验数据记录单}
+\end{center}
+姓名\fillline{3cm}\quad 学号\fillline{4cm}\quad 班级\fillline{3.1cm}
+
+日期\fillline{3cm}\quad 同组者\fillline{4cm}\quad 教师\fillline{3.1cm}
+
+\section*{一、现场条件与仪器核对}
+室温（$^\circ$C）\fillline{2.2cm}\quad 实际腔长 $L$（mm）\fillline{2.2cm}\quad 输出镜 $R_2$（mm）\fillline{2.2cm}
+
+功率参考测量面\fillline{10.8cm}
+
+\small
+\begin{tabularx}{\textwidth}{p{3.15cm}YYY}
+\toprule
+器件/项目 & 型号或标识 & 现场设定/范围 & 分辨率/精度依据\\
+\midrule
+LD及驱动、温控 & \tallrow & & \\
+1064 nm功率测量 & \tallrow & & \\
+532 nm功率测量 & \tallrow & & \\
+光电探测器 & \tallrow & & \\
+示波器/采样条件 & \tallrow & & \\
+Cr$^{4+}$:YAG及KTP & \tallrow & & \\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+探测器响应波段（nm）\fillline{3cm}\quad 带宽（MHz）\fillline{3cm}
+
+示波器输入终端（$\Omega$）\fillline{2cm}\quad 衰减/滤光方法及系数\fillline{6.3cm}
+
+安全检查与温控状态记录\fillline{9.7cm}
+
+\section*{二、实际光路与位置草图}
+\small 标注泵浦焦点、Nd:YAG反射端、输出镜、腔长定义、光束终止器与测量参考面。图中间距仅作起始参考，实际距离填实测值。\normalsize
+\notespace{3.3cm}
+
+对准/稳定性观察\fillline{11cm}
+
+\newpage
+\section*{三、连续1064 nm输出：电流与功率原始记录}
+\small 讲义设定：电流由0到2.2 A，间隔0.2 A，共12点。表中所有测量格空白，由实验者填写。测量期间保持光路对准，并注明功率计波长和背景。\normalsize
+
+功率计波长（nm）\fillline{2cm}\quad 量程（mW/W）\fillline{2cm}\quad 背景功率（mW）\fillline{2cm}
+
+\begin{tabularx}{\textwidth}{p{2.35cm}p{3.0cm}Yp{4.2cm}}
+\toprule
+\makecell{LD电流\\$I_{\rm LD}$/A} & \makecell{输出平均功率\\$P_{1064}$/mW} & \makecell{读数波动范围\\mW} & 横模及稳定性现象\\
+\midrule
+\blankrow & & & \\
+\blankrow & & & \\
+\blankrow & & & \\
+\blankrow & & & \\
+\blankrow & & & \\
+\blankrow & & & \\
+\blankrow & & & \\
+\blankrow & & & \\
+\blankrow & & & \\
+\blankrow & & & \\
+\blankrow & & & \\
+\blankrow & & & \\
+\bottomrule
+\end{tabularx}
+
+\section*{四、I-P草图、阈值及横模记录}
+\small 横轴标电流（A），纵轴标功率（mW）；注明线性拟合区间与阈值判据。\normalsize
+\notespace{3.8cm}
+
+拟合区间（A）\fillline{2.6cm}\quad 斜率 $a$（mW/A）\fillline{2.6cm}\quad 截距 $b$（mW）\fillline{2.6cm}
+
+阈值 $I_{\rm th}=-b/a$（A）\fillline{3cm}\quad 首次出光区间（A）\fillline{3cm}
+
+横模草图或异常说明\fillline{10.3cm}
+
+\newpage
+\section*{五、被动调Q：原始功率与时间读数}
+\small 讲义电流设定为1.7 A、1.9 A、2.1 A。每点可用多行记录重复读数。$M$表示脉冲间隔数，$\Delta t$表示跨越这些间隔的总时间；脉宽采用半高全宽。\normalsize
+
+光路/Cr$^{4+}$:YAG位置\fillline{10.2cm}
+
+功率计波长（nm）\fillline{2cm}\quad 平均功率衰减修正\fillline{5.8cm}
+
+\small
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{p{1.75cm}p{2.05cm}p{1.6cm}p{2.0cm}p{2.0cm}p{2.1cm}p{2.25cm}}
+\toprule
+\makecell{电流\\$I_{\rm LD}$/A} & \makecell{平均功率\\$\overline P$/mW} & \makecell{间隔数\\$M$/个} & \makecell{总时间\\$\Delta t$/\,$\mu$s} & \makecell{左半高时刻\\$t_1$/ns} & \makecell{右半高时刻\\$t_2$/ns} & \makecell{波形/抖动\\备注}\\
+\midrule
+\tallrow & & & & & & \\
+\tallrow & & & & & & \\
+\tallrow & & & & & & \\
+\tallrow & & & & & & \\
+\tallrow & & & & & & \\
+\tallrow & & & & & & \\
+\tallrow & & & & & & \\
+\tallrow & & & & & & \\
+\tallrow & & & & & & \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\normalsize
+
+\section*{六、代表性波形与读数条件}
+\begin{minipage}[t]{0.48\textwidth}
+脉冲列草图（标时间刻度）
+\notespace{3.2cm}
+
+时基（$\mu$s/div）\fillline{2.3cm}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+单脉冲草图（标半高全宽）
+\notespace{3.2cm}
+
+时基（ns/div）\fillline{2.6cm}
+\end{minipage}
+
+纵向刻度（V/div）\fillline{2cm}\quad 基线（V）\fillline{2cm}\quad 峰值（V）\fillline{2cm}
+
+触发/耦合/饱和检查及波形文件标识\fillline{8.0cm}
+
+\newpage
+\section*{七、调Q参数整理与计算}
+\small $f=M/\Delta t$；$\tau=t_2-t_1$；$E_p=\overline P/f$；$P_{\rm pk,est}=E_p/\tau$。最后一式为等效矩形估算。若采用波形形状因子 $C$，注明依据并用 $P_{\rm pk}=E_p/(C\tau)$。\normalsize
+
+\begin{tabularx}{\textwidth}{YYYYYY}
+\toprule
+\makecell{电流\\$I_{\rm LD}$/A} & \makecell{平均功率\\$\overline P$/mW} & \makecell{重频\\$f$/kHz} & \makecell{FWHM\\$\tau$/ns} & \makecell{脉冲能量\\$E_p$/\,$\mu$J} & \makecell{峰值估算\\$P_{\rm pk}$/kW}\\
+\midrule
+\tallrow & & & & & \\
+\tallrow & & & & & \\
+\tallrow & & & & & \\
+\bottomrule
+\end{tabularx}
+
+\small 单位核对：$E_p[\mu{\rm J}]=\overline P[{\rm mW}]/f[{\rm kHz}]$；$P_{\rm pk,est}[{\rm kW}]=E_p[\mu{\rm J}]/\tau[{\rm ns}]$。\normalsize
+
+\section*{八、计算过程与不确定度依据}
+\small 写明平均功率是否扣背景/作衰减修正、仪器分辨率、重复性、时间读数方法、脉冲形状假设及带宽限制。\normalsize
+\notespace{5.5cm}
+
+\section*{九、泵浦电流对输出特性的影响}
+\small 比较平均功率、重频、脉宽、单脉冲能量和峰值功率；若出现异常，联系温控、横模、热透镜、漏脉冲或测量饱和分析。\normalsize
+\notespace{4.6cm}
+
+\newpage
+\section*{十、KTP腔内倍频与调Q作用比较}
+\small 每次改变晶体配置前停泵。两种配置的Cr$^{4+}$:YAG与KTP位置由教师确认。比较尽量保持电流、KTP位置方向和测量面相同，注明绿光与残余红外的分离方式。\normalsize
+
+功率计波长（nm）\fillline{2cm}\quad 532 nm滤光/分光方式\fillline{6.5cm}
+
+有、无调Q的实际光路及相对位置草图
+\notespace{2.9cm}
+
+\begin{tabularx}{\textwidth}{p{2.0cm}p{1.65cm}p{2.6cm}p{2.65cm}Y}
+\toprule
+调Q状态 & \makecell{电流\\A} & \makecell{KTP位置\\/方向} & \makecell{绿光平均功率\\$\overline P_{532}$/mW} & 脉冲状态/比较条件\\
+\midrule
+\tallrow & & & & \\
+\tallrow & & & & \\
+\tallrow & & & & \\
+\tallrow & & & & \\
+\bottomrule
+\end{tabularx}
+
+\section*{十一、KTP旋转过程的现象}
+\small 有可靠角度刻度时填写角度（$^\circ$）；无刻度时记录相对基准方向与现象，不虚构角度值。\normalsize
+
+\begin{tabularx}{\textwidth}{p{3.0cm}p{2.2cm}p{3.4cm}Y}
+\toprule
+\makecell{角度（$^\circ$）\\/方向记录} & \makecell{电流\\A} & \makecell{绿光平均功率\\mW} & 现象/返回基准状态\\
+\midrule
+\blankrow & & & \\
+\blankrow & & & \\
+\blankrow & & & \\
+\blankrow & & & \\
+\blankrow & & & \\
+\blankrow & & & \\
+\bottomrule
+\end{tabularx}
+
+比较时重新对准、温漂或其他条件差异\fillline{8.7cm}
+
+\newpage
+\section*{十二、思考题与实验分析}
+\textbf{1. 把倍频晶体放在激光谐振腔内，对提高倍频效率有何好处？}
+
+\small 可结合腔内基频强度、相位匹配、调Q瞬时强度以及KTP引入的腔损耗，引用本次测量或观察。\normalsize
+\notespace{5.2cm}
+
+\textbf{2. 被动调Q激光的脉宽、重复频率怎样随泵浦功率变化？为什么？}
+
+\small 用三个电流点的实测结果说明。讨论反转积累、触发、脉冲释放和热效应；电流未标定为泵浦光功率时，表述为随泵浦电流变化。\normalsize
+\notespace{5.2cm}
+
+\section*{十三、主要误差、异常与补充记录}
+\notespace{3.4cm}
+
+关机、输出停止及仪器罩复位检查\fillline{8.6cm}
+
+教师检查签字\fillline{3cm}\qquad 检查日期\fillline{3cm}
+\end{document}

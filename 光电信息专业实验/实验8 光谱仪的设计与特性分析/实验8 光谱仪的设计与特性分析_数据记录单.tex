@@ -1,0 +1,257 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[UTF8,zihao=5,fontset=windows]{ctex}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[margin=18mm,top=21mm,bottom=20mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,makecell,adjustbox}
+\usepackage{enumitem,fancyhdr}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small 实验8\quad 光谱仪的设计与特性分析}
+\fancyhead[R]{\small 现场数据记录单}
+\fancyfoot[C]{\thepage\,/\,7}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.55}
+\setlist[itemize]{nosep,leftmargin=1.6em}
+\newcommand{\blank}{\rule{28mm}{0.35pt}}
+\newcommand{\spacebox}[2]{\par\textbf{#1}\par\vspace{#2}}
+\newcommand{\pagetitle}[1]{{\Large\heiti #1}\par\medskip}
+\usepackage[hidelinks]{hyperref}
+\begin{document}
+\pagetitle{1\quad 基本信息与器件核对}
+姓名：\blank\quad 学号：\blank\quad 组号：\blank
+
+日期：\blank\quad 同组：\blank\quad 教师：\blank
+
+\textbf{填写说明：}所有测量与结果单元格均为空白，现场测后填写。无读数装置的项目写“无刻度”并描述档位；未配备、未测或软件未提供的项目据实注明。讲义标称参数不作为实测数据。
+
+\begin{center}
+\begin{tabular}{p{43mm}p{45mm}p{53mm}}
+\toprule
+器件/参数 & 铭牌或现场读数 & 型号、读数方法与备注\\
+\midrule
+光源及额定波长（nm） & & \\[3mm]
+透射光栅线密度（线/mm） & & \\[3mm]
+反射光栅线密度（线/mm） & & \\[3mm]
+闪耀波长（nm） & & \\[3mm]
+准直/成像焦距（mm） & & \\[3mm]
+凹面镜焦距（mm） & & \\[3mm]
+入射狭缝宽度（mm） & & \\[3mm]
+相机/镜头型号 & & \\[3mm]
+像元间距（$\mu$m/pixel） & & \\[3mm]
+位深与输出灰度单位 & & \\[3mm]
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{现场确认：}透射光栅参数、可用透镜数量、零级输入规则、光源预热与相机保护要求。
+\spacebox{确认结果与异常情况}{31mm}
+\newpage
+
+\pagetitle{2\quad 透射式光路与白屏观察}
+光源：\blank\quad 目标级次/侧别：\blank
+
+\textbf{光路参考：}光源 $\rightarrow$ 入射狭缝 $\rightarrow$ 准直透镜 $\rightarrow$ 透射光栅 $\rightarrow$ 会聚透镜 $\rightarrow$ 白屏。
+
+\begin{center}
+\begin{tabular}{p{57mm}p{32mm}p{51mm}}
+\toprule
+量/设置 & 现场记录 & 测量方法或备注\\
+\midrule
+准直焦距 $f_{\rm col}$（mm） & & \\[2mm]
+成像焦距 $f_{\rm cam}$（mm） & & \\[2mm]
+狭缝至准直镜距离（mm） & & \\[2mm]
+会聚镜至白屏距离（mm） & & \\[2mm]
+狭缝宽度（mm）或档位 & & \\[2mm]
+光束高度（mm）/光阑状态 & & \\[2mm]
+\bottomrule
+\end{tabular}
+\end{center}
+\spacebox{俯视光路草图：标方向、光栅法线、零级/一级、距离与坐标原点}{43mm}
+\textbf{白屏谱线：}颜色仅用于辅助辨认，参考波长必须有可靠依据。
+\begin{center}
+\begin{tabular}{p{29mm}p{24mm}p{30mm}p{32mm}p{25mm}}
+\toprule
+颜色/线标识 & 级次 & 位置（mm） & 清晰度/线宽 & 备注\\
+\midrule
+ & & & & \\[4mm]
+ & & & & \\[4mm]
+ & & & & \\[4mm]
+ & & & & \\[4mm]
+\bottomrule
+\end{tabular}
+\end{center}
+\spacebox{调焦、零级与左右光谱差异；光阑改变后的现象}{17mm}
+\newpage
+
+\pagetitle{3\quad 汞灯定标原始记录}
+结构/光栅：\blank\quad 狭缝/级次：\blank
+
+曝光（ms）：\blank\quad 增益及单位：\blank
+
+ROI/像素原点：\blank\quad 旋转/镜像设置：\blank
+
+原图/标定文件名：\rule{115mm}{0.35pt}
+
+\textbf{讲义参考值：}576.9、546.0、491.6 nm。将实际选用参考值及对应峰位填入下表。零级单独记录为几何参考，不自行当成物理波长0 nm。黄色线未分辨时注明选峰限制。
+
+零级像素位置（pixel）：\blank\quad 软件处理规则：\blank
+
+\begin{center}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{p{22mm}p{24mm}p{24mm}p{26mm}p{23mm}p{29mm}}
+\toprule
+\makecell{线标识/\\参考来源} & \makecell{$\lambda_{\rm ref}$\\（nm）} & \makecell{峰位 $p$\\（pixel）} & \makecell{拟合值\\（nm）} & \makecell{残差\\（nm）} & 选峰方法/备注\\
+\midrule
+ & & & & & \\[5mm]
+ & & & & & \\[5mm]
+ & & & & & \\[5mm]
+ & & & & & \\[5mm]
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{center}
+\textbf{拟合记录：}$\hat\lambda(p)=a_0+a_1p+a_2p^2+\cdots$；阶数：\blank
+\begin{center}
+\begin{tabular}{p{29mm}p{42mm}p{65mm}}
+\toprule
+系数 & 数值 & 单位（$a_j$为nm/pixel$^j$）\\
+\midrule
+ & & \\[3mm]
+ & & \\[3mm]
+ & & \\[3mm]
+ & & \\[3mm]
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{有效覆盖波段（nm）：}\blank\quad 标定残差RMSE（nm）：\blank
+\spacebox{独立谱线核验、饱和检查与拟合适用范围}{31mm}
+\newpage
+
+\pagetitle{4\quad LED测量与谱宽处理}
+结构/光栅：\blank\quad 标定文件：\blank
+
+白光LED曝光（ms）：\blank\quad 增益及单位：\blank
+
+ROI、自动曝光/白平衡状态：\rule{100mm}{0.35pt}
+
+\textbf{讲义要求采集白光LED；405 nm LED为课堂允许时的补充项目。}\par
+标定区间外的波长须注明外推。LED谱宽包含光源自身带宽。
+
+\begin{center}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{p{22mm}p{25mm}p{25mm}p{24mm}p{24mm}p{25mm}}
+\toprule
+光源/峰标识 & \makecell{峰位\\（pixel）} & \makecell{波长\\（nm）} & \makecell{峰灰度\\（a.u.）} & \makecell{背景 $B$\\（a.u.）} & \makecell{FWHM\\（nm）}\\
+\midrule
+ & & & & & \\[6mm]
+ & & & & & \\[6mm]
+ & & & & & \\[6mm]
+ & & & & & \\[6mm]
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{center}
+\textbf{谱宽计算参考：}半高值为$B+(I_{\max}-B)/2$，
+\[
+\mathrm{FWHM}_\lambda=|\hat\lambda(p_R)-\hat\lambda(p_L)|.
+\]
+\spacebox{左右半高像素、背景选择、峰位方法、计算与不确定度}{50mm}
+\spacebox{白屏与CCD显示差异：方向、颜色、亮度、线宽、饱和、细节}{27mm}
+原图/曲线文件名：\rule{115mm}{0.35pt}
+\newpage
+
+\pagetitle{5\quad 反射式设计与性能对比}
+\textbf{光路参考：}光源 $\rightarrow$ 狭缝 $\rightarrow$ 准直镜 $\rightarrow$ 反射光栅 $\rightarrow$ 沿目标级次布置的会聚镜 $\rightarrow$ 白屏/相机。
+
+\spacebox{现场俯视光路：法线、入射角、接收方向、级次及器件参数}{40mm}
+\textbf{每次改变光栅、焦距或几何后重新标定。}改变一个因素时保持其他设置一致；换光栅/焦距属于课堂允许时的性能拓展。
+
+\begin{center}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{p{28mm}p{30mm}p{30mm}p{50mm}}
+\toprule
+记录项目 & 配置A & 配置B & 控制条件/说明\\
+\midrule
+光源/结构 & & & \\[3mm]
+线密度（线/mm） & & & \\[3mm]
+级次/入射角（$^\circ$） & & & \\[3mm]
+成像焦距（mm） & & & \\[3mm]
+\makecell[l]{狭缝宽（mm）\\或档位} & & & \\[3mm]
+曝光（ms）/增益 & & & \\[3mm]
+\makecell[l]{局部采样\\（nm/pixel）} & & & \\[3mm]
+覆盖波段（nm） & & & \\[3mm]
+\makecell[l]{窄线FWHM\\（nm）} & & & \\[3mm]
+净峰/背景（a.u.） & & & \\[3mm]
+标定文件/原图 & & & \\[3mm]
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{center}
+\spacebox{理论与实测差异：色散、通量、焦点、像差、采样；参数缺失情况}{24mm}
+\newpage
+
+\pagetitle{6\quad 两凹面镜折返与遮光实验}
+\textbf{讲义明确要求：}使用反射光栅和两块凹面镜，比较加罩及改变罩上通光狭缝后的光谱效果。图8-1给出通用结构，具体角度与距离由现场设计，下方记录实际布局。
+
+\spacebox{俯视布局：狭缝、M1、光栅、M2、接收面及传播方向}{42mm}
+光源/光栅/级次：\rule{110mm}{0.35pt}
+
+狭缝位置与焦点、两镜离轴情况：\rule{95mm}{0.35pt}
+
+曝光（ms）：\blank\quad 增益/ROI：\blank
+
+\textbf{比较时固定相机与光源设置。}入射狭缝与罩上通光缝分别记录；缝宽无刻度时记录可重复的档位。灰度单位服从软件输出，可将a.u.改为实际单位。
+
+\begin{center}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{p{26mm}p{25mm}p{23mm}p{23mm}p{23mm}p{27mm}}
+\toprule
+遮光状态/档位 & \makecell{罩缝宽\\（mm）} & \makecell{背景 $B$\\（a.u.）} & \makecell{峰灰度\\（a.u.）} & \makecell{净峰\\（a.u.）} & \makecell{FWHM\\（nm）}\\
+\midrule
+ & & & & & \\[6mm]
+ & & & & & \\[6mm]
+ & & & & & \\[6mm]
+ & & & & & \\[6mm]
+ & & & & & \\[6mm]
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{center}
+\spacebox{是否截光、背景取样区、噪声、像差及遮光效果解释}{32mm}
+图像/数据文件名：\rule{112mm}{0.35pt}
+\newpage
+
+\pagetitle{7\quad 重复性、误差与思考题}
+\textbf{补测建议：}条件允许时，固定一条窄线重复定位，记录软件峰位与对应波长；讲义未规定重复次数。
+
+\begin{center}
+\begin{tabular}{p{23mm}p{36mm}p{36mm}p{44mm}}
+\toprule
+次数 & 峰位（pixel） & 波长（nm） & 设置/异常\\
+\midrule
+ & & & \\[3mm]
+ & & & \\[3mm]
+ & & & \\[3mm]
+ & & & \\[3mm]
+ & & & \\[3mm]
+\bottomrule
+\end{tabular}
+\end{center}
+\textbf{计算提示：}$u_A(\bar p)=s_p/\sqrt n$；局部传播可用
+\[
+u^2(\lambda)\simeq[\hat\lambda'(p)u(p)]^2+u_{\rm cal}^2+u_{\rm drift}^2.
+\]
+使用前说明独立性与各项来源，不把拟合残差为零当成测量无误差。
+\spacebox{均值、标准差、不确定度计算；主要误差的证据}{31mm}
+\textbf{思考1：}光栅转180$^\circ$、90$^\circ$的现象；先说明转轴及槽面朝向。
+\vspace{20mm}
+
+\textbf{思考2：}定标精度受哪些因素影响？本次主要因素的判断依据？
+\vspace{20mm}
+
+\textbf{思考3：}不同光栅、透镜与凹面镜的优势和限制？
+\vspace{20mm}
+
+\textbf{离台核对：}原图、曲线与标定保存；光源按规程关闭；相机保护；灯具冷却；器件归位。未完成项目及原因：\rule{57mm}{0.35pt}
+\end{document}

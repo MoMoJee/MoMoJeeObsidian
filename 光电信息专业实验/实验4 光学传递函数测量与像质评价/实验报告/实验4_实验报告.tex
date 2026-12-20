@@ -1,0 +1,177 @@
+% !TeX program = xelatex
+% 在本文件目录运行两遍 xelatex -interaction=nonstopmode 实验4_实验报告.tex。
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[margin=2.55cm,footskip=1.15cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{amsmath,amssymb}
+\usepackage{setspace}
+\usepackage{graphicx,float}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\setstretch{1.5}
+\pagestyle{plain}
+\raggedbottom
+\setlength{\parindent}{2\ccwd}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.2em}
+\ctexset{
+  section={format=\heiti\zihao{4},number=\chinese{section},aftername=、,
+    beforeskip=12pt,afterskip=5pt},
+  subsection={format=\heiti\zihao{-4},number=\arabic{subsection},aftername=\quad,
+    beforeskip=7pt,afterskip=3pt}
+}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\renewcommand{\thefigure}{\arabic{section}-\arabic{figure}}
+\renewcommand{\thetable}{\arabic{section}-\arabic{table}}
+\captionsetup{hypcap=false,font={small,stretch=1.2},labelsep=quad,skip=5pt}
+\graphicspath{{照片/}}
+\newcommand{\reportname}{叶哲昊}
+\newcommand{\reportnumber}{24012561}
+
+\newcommand{\trendphoto}[2]{%
+  \begin{minipage}[t]{0.49\linewidth}\centering
+    \includegraphics[width=\linewidth,height=3.8cm,keepaspectratio]{#1}\par
+    {\small #2}
+  \end{minipage}%
+}
+\begin{document}
+\begin{center}
+  {\heiti\zihao{2} 实\,验\,报\,告\par}
+  \vspace{4pt}
+  {\heiti\zihao{3} 实验4：光学传递函数测量与像质评价\par}
+\end{center}
+\vspace{0.20cm}
+\begin{center}\begin{minipage}{0.95\linewidth}
+姓名：\reportname\hfill 学号：\reportnumber\hfill 同组成员：王章蕴、董文博\par
+指导教师：张颖
+\end{minipage}\end{center}
+
+\section{实验目的}
+掌握由狭缝像求线扩散函数和连续调制传递函数的方法。用矩形光栅测定红光、绿光照明下不同空间频率的调制响应，比较子午和弧矢方向对条纹反差的保留程度。
+
+\section{实验仪器}
+\textbf{狭缝法。} 白色 LED 光源、\(25\,\mu\mathrm{m}\) 狭缝、辅助透镜（焦距 \(150\,\mathrm{mm}\)）、待测透镜（焦距 \(80\,\mathrm{mm}\)）、CMOS 相机、导轨和线扩散函数测量软件。
+
+\textbf{光栅法。} 红、绿 LED 光源、成像透镜、矩形光栅目标板、CMOS 相机、导轨、图像采集软件和光学系统传递函数测量软件。目标板包含 \(10\)、\(25\)、\(50\)、\(80\) 线对/mm 四个条纹单元。
+
+\section{实验原理}
+\subsection{由狭缝像计算连续 MTF}
+设光学系统的点扩散函数为 \(h(x,y)\)，狭缝沿 \(y\) 方向。理想细线的像在垂直于狭缝的方向形成线扩散函数 \(L(x)=\int h(x,y)\,\mathrm{d}y\)。实际狭缝有有限宽度，设其几何像的横向分布为 \(\eta(x)\)，则实测剖面 \(L_{\mathrm{m}}=L*\eta\)。狭缝足够窄时，对剖面作快速傅里叶变换并以零频分量归一化，可近似得到垂直于狭缝方向的 MTF
+\begin{equation}
+  \mathrm{MTF}_{x}(\nu) \simeq
+  \frac{\bigl|\mathcal{F}_{x}\{L_{\mathrm{m}}\}(\nu)\bigr|}
+       {\bigl|\mathcal{F}_{x}\{L_{\mathrm{m}}\}(0)\bigr|}.
+  \label{eq:slit}
+\end{equation}
+
+\subsection{由矩形光栅像估计离散 MTF}
+正弦光栅成像时，MTF 等于像的调制度与物的调制度之比。用矩形光栅测量时，在条纹像中垂直于条纹取样，从灰度分布确定代表亮、暗条纹的强度 \(A_{\max}\)、\(A_{\min}\)，用式~\eqref{eq:contrast} 估计像的调制度。近满幅目标的物方调制度约为 1，软件输出可用于比较各档条纹的反差。矩形波含有高次谐波，所得对比度是对基频 MTF 的近似估计。
+\begin{equation}
+  m_{\mathrm{i}}=\frac{A_{\max}-A_{\min}}{A_{\max}+A_{\min}}.
+  \label{eq:contrast}
+\end{equation}
+
+\newpage
+\section{实验内容}
+\subsection{狭缝成像与连续频率测量}
+沿导轨依次安装光源、狭缝、辅助透镜、待测透镜和相机，先调平光路，使各元件中心和传感器靶面中心等高。将狭缝置于辅助透镜前焦面，使待测透镜接收由辅助透镜出射的近似平行光。沿光轴前后移动相机，以画面中的亮线细而完整作为调焦判据。找到像后降低照明亮度，使亮线与背景仍能分开，同时避免亮线过曝。
+
+先用相机采集软件保存狭缝图像，再导入线扩散函数测量软件。在亮线中段选取包含两侧背景的区域，沿狭缝长度方向汇总灰度，得到垂直于狭缝的剖面。计算并显示归一化的 MTF 曲线。
+
+\subsection{光栅成像与离散频率测量}
+复核光源、目标板、透镜及 CMOS 靶面中心等高，将选中的条纹单元移至画面中央。每个正方形单元内，两块条纹区沿对角分布，一块是横条纹，另一块是竖条纹。将透镜靠近光栅，放大图像后重新调焦，以正方形四边完整保留、且几乎占满 CMOS 画幅作为采集判据。这样能让一个条纹周期覆盖更多像素，便于在两块条纹区中分别取样。
+
+先在相机采集软件中拍摄并保存正方形单元，再用光栅 MTF 测量软件分别选择两块条纹区。沿垂直于条纹的方向取样，按软件的子午、弧矢通道分别计算 MTF。红光和绿光各测量四档频率。
+
+\section{实验数据、现象与分析}
+\subsection{狭缝法的线扩散函数与连续 MTF}
+狭缝像的灰度集中在细亮线附近，图~\ref{fig:slit} 中的横向剖面呈单一窄峰，两侧迅速回到背景。由式~\eqref{eq:slit} 得到的曲线从零频处的 1 开始下降，在图示高频端接近零，表明细节的反差比大尺度明暗变化衰减得更快。狭缝宽度和传感器像素会对横向光强作平均，所得曲线包含这两项对高频反差的影响。
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.485\linewidth}\centering
+    \includegraphics[width=\linewidth]{slit-lsf.jpg}\par
+    {\small（a）狭缝像的横向灰度剖面}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.485\linewidth}\centering
+    \includegraphics[width=\linewidth]{slit-mtf.jpg}\par
+    {\small（b）剖面傅里叶变换后的归一化幅值}
+  \end{minipage}
+  \caption{狭缝法测得的线扩散函数与连续 MTF}
+  \label{fig:slit}
+\end{figure}
+
+\newpage
+\subsection{红光、绿光的离散 MTF}
+表~\ref{tab:grating} 汇总各次测量的 MTF 读数。以红光 \(25\) 线对/mm 的子午方向为例，归一化亮、暗强度分别为 \(0.788\) 和 \(0.035\)。按式~\eqref{eq:contrast} 算得 \(m_{\mathrm{i}}=(0.788-0.035)/(0.788+0.035)=0.915\)。四种条件下的实拍趋势图见图~\ref{fig:trends}。
+
+\begin{table}[H]
+  \centering
+  \caption{两种照明下各档光栅的 MTF}
+  \label{tab:grating}
+  \begin{tabular}{ccccc}
+    \toprule
+    频率（线对/mm） & 红光子午 & 红光弧矢 & 绿光子午 & 绿光弧矢 \\
+    \midrule
+    10 & 0.977 & 0.940 & 0.919 & 0.906 \\
+    25 & 0.915 & 0.585 & 0.844 & 0.395 \\
+    50 & 0.429 & 0.525 & 0.082 & 0.071 \\
+    80 & 0.065 & 0.456 & 0.034 & 0.018 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \trendphoto{red-meridional.jpg}{（a）红光，子午}\hfill
+  \trendphoto{red-sagittal.jpg}{（b）红光，弧矢}\par\smallskip
+  \trendphoto{green-meridional.jpg}{（c）绿光，子午}\hfill
+  \trendphoto{green-sagittal.jpg}{（d）绿光，弧矢}
+  \caption{红光和绿光的子午、弧矢 MTF 趋势图}
+  \label{fig:trends}
+\end{figure}
+
+\newpage
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\linewidth]{实验4_MTF叠加图.pdf}
+  \caption{红光与绿光在子午和弧矢方向的 MTF 叠加图}
+  \label{fig:mtf-overlay}
+\end{figure}
+
+图~\ref{fig:mtf-overlay} 将四组读数绘在同一坐标中，标记对应实测频点。四组测值在 \(80\) 线对/mm 时均低于各自在 \(10\) 线对/mm 时的读数。两种照明在 \(10\) 线对/mm 时仍能保留较强的条纹反差。到 \(80\) 线对/mm，绿光两个方向的读数均低于 \(0.04\)，红光子午读数降至 \(0.065\)，红光弧矢方向仍为 \(0.456\)。红光在 \(10\) 和 \(25\) 线对/mm 时子午值较高，在 \(50\) 和 \(80\) 线对/mm 时弧矢值较高，表明本次调节状态下的反差传递与方向有关。高频条纹的亮暗间隔小，焦面偏移和像素平均都会使条纹对比度下降。
+
+\section{实验结论}
+狭缝法给出连续频率响应，光栅法给出子午和弧矢方向在四档频率的响应。两种方法均观察到高频反差下降。
+
+\newpage
+\section{思考题}
+\subsection{为什么矩形光栅成像后会失真，且频率越高越明显？}
+矩形光栅的横向强度分布可分解为直流分量、基频 \(\nu_0\) 以及 \(3\nu_0,5\nu_0,\ldots\) 等奇次谐波。衍射、像差和离焦使光学系统优先衰减高次谐波，条纹边缘因而变圆。基频升高后，各次谐波也整体移向传递较弱的频区，基频本身的调制度亦下降。亮、暗条纹的灰度逐渐接近，成像的矩形波形更难辨认。
+
+\subsection{三种传递函数测量仪及其工作原理}
+\textbf{\href{https://www.terai-tidsp.com/Solution/show-19.html}{华太极光 TeraCheck-F150}。} 以狭缝作目标，探测器记录狭缝像并得到线扩散函数。对线扩散函数进行傅里叶变换，取归一化幅值，得到给定视场和方向的 MTF。
+
+\textbf{\href{https://asdoptics.com/product_detail.php?product_id=7}{武汉墨光光学系统 MTF 测量仪}。} 以针孔作点目标，用 CCD 显微成像组件记录针孔像。经背景校正得到点扩散函数，作二维傅里叶变换并归一化，可以提取两个正交方向的 MTF。
+
+\textbf{\href{https://www.phasics.com/en/applications/optics-systems-metrology/lens-and-assembly-testing/}{Phasics Kaleo MTF}。} 用横向剪切干涉波前传感器测量透镜的出射波前。利用光瞳振幅和相位计算点扩散函数，再换算为 MTF，可在轴上和轴外测量。
+
+\subsection{比较两款照相机镜头的 MTF 曲线}
+图~\ref{fig:nikon} 横坐标为像高。红、蓝分别表示 \(10\)、\(30\) 线对/mm，实线为弧矢方向，虚线为子午方向。光圈全开时，\(f/1.8\) S 在 \(30\) 线对/mm 的中心值约 \(0.81\)，像高 \(20\,\mathrm{mm}\) 处两方向约 \(0.61\)、\(0.66\)，细节反差高于 \(f/1.4\) 的对应值 \(0.73\)、\(0.49\)、\(0.42\)。\(f/1.4\) 的最大光圈较大，可获得更浅景深。
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[t]{0.47\linewidth}\centering
+    \href{https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_50mmf18s/index.html}{\includegraphics[height=3.7cm]{nikon-z50-f18s-mtf.jpg}}\par
+    {\small（a）NIKKOR Z 50mm \(f/1.8\) S}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.47\linewidth}\centering
+    \href{https://imaging.nikon.com/imaging/lineup/lens/z-mount/z_50mmf14/}{\includegraphics[height=3.7cm]{nikon-z50-f14-mtf.jpg}}\par
+    {\small（b）NIKKOR Z 50mm \(f/1.4\)}
+  \end{minipage}
+  \captionsetup{skip=3pt}\caption{两款尼克尔镜头在各自最大光圈下的 MTF 场幅曲线}
+  \label{fig:nikon}
+\end{figure}
+\end{document}

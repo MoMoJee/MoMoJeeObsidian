@@ -1,0 +1,252 @@
+\documentclass[a4paper,UTF8,zihao=-4,fontset=windows]{ctexart}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[left=26mm,right=26mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,caption,setspace,titlesec,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={实验1：傅里叶变换频谱分析与阿贝成像}}
+\setstretch{1.5}
+\raggedbottom
+\renewcommand{\thesection}{\arabic{section}}
+\titleformat{\section}[hang]{\heiti\zihao{4}}{\chinese{section}、}{0pt}{}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\titleformat{\subsection}[hang]{\heiti\zihao{-4}}{\thesubsection}{0.65em}{}
+\titlespacing*{\subsection}{0pt}{9pt}{4pt}
+\numberwithin{equation}{section}
+\counterwithin{figure}{section}
+\renewcommand{\thefigure}{\arabic{section}-\arabic{figure}}
+\captionsetup{hypcap=false,font={small,stretch=1.15},labelsep=quad,skip=5pt}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\rect}{\operatorname{rect}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\FT}{\mathcal{F}}
+\newcommand{\photo}[4]{%
+  \centering\includegraphics[width=#1]{照片/#2.jpg}\par
+  \captionof{figure}{#3}\label{#4}}
+\newcommand{\illustrated}[5]{%
+  \noindent\begin{minipage}[t]{\dimexpr\linewidth-#1-6mm\relax}
+    \vspace{0pt}\setlength{\parindent}{2\ccwd}#5
+  \end{minipage}\hfill
+  \begin{minipage}[t]{#1}
+    \vspace{0pt}\photo{\linewidth}{#2}{#3}{#4}
+  \end{minipage}\par}
+\newcommand{\blank}[1]{\underline{\hspace{#1}}}
+\newcommand{\StudentName}{叶哲昊}
+\newcommand{\StudentNumber}{24012561}
+
+\begin{document}
+\pagestyle{plain}
+\begingroup
+\setstretch{1.15}
+{\centering
+  {\heiti\zihao{2} 实\quad 验\quad 报\quad 告}\par
+  \vspace{5pt}
+  {\heiti\zihao{3} 实验1：傅里叶变换频谱分析与阿贝成像}
+\par}
+\noindent 姓名：\underline{\makebox[20mm]{\StudentName}}\quad
+学号：\underline{\makebox[29mm]{\StudentNumber}}\quad
+同组成员：王章蕴、金熙哲\par
+\endgroup
+\vspace{-4pt}
+
+\section{实验目的}
+
+理解二维傅里叶变换与透镜后焦面光强分布的关系，观察单缝、双缝和六边形孔的频谱。搭建并调节共轴光路，区分频谱面与像面。用不同形状和方向的光阑选择空间频率，观察“光”字笔画内的网格如何改变，验证阿贝成像原理。
+
+\section{实验仪器}
+
+激光器、光强调节组件、光学平台及导轨、小孔光阑、扩束镜、准直透镜、傅里叶变换透镜、透镜架和可调支座；含单缝、双缝与六边形孔的目标板、带正交光栅纹理的“光”字屏、带调节架的狭缝与小孔滤波组件、观察屏、数字相机和采集软件。
+
+\section{实验原理}
+
+\subsection{透镜后焦面上的二维傅里叶变换}
+
+设物面由单色相干平面波照明，透射场为 \(g(x,y)=A(x,y)\exp[\ii\phi(x,y)]\)，其中 \(A\) 和 \(\phi\) 分别为振幅和相位。用 \(\boldsymbol r=(x,y)\) 表示物面位置、\(\boldsymbol\nu=(u,v)\) 表示空间频率，二维傅里叶变换对为
+\begin{equation}
+ \begin{aligned}
+ G(\boldsymbol\nu)&=\iint g(\boldsymbol r)
+     e^{-\ii 2\pi\boldsymbol\nu\cdot\boldsymbol r}\,\mathrm d^2\boldsymbol r,\\
+ g(\boldsymbol r)&=\iint G(\boldsymbol\nu)
+     e^{\ii 2\pi\boldsymbol\nu\cdot\boldsymbol r}\,\mathrm d^2\boldsymbol\nu .
+ \end{aligned}\label{eq:ft}
+\end{equation}
+一维变换对只保留 \(x\) 与 \(u\) 的积分。\(|G|\) 和 \(\arg G\) 分别为振幅谱和相位谱。频率 \(|\boldsymbol\nu|\) 表示沿 \(\boldsymbol\nu\) 方向单位长度内的变化周期数。
+
+物面至薄透镜的距离为 \(d_0\)，透镜焦距为 \(f\)，照明波长为 \(\lambda\)，波数 \(k=2\pi/\lambda\)。在傍轴近似下，光场传播至透镜时，频谱乘上 \(e^{-\ii\pi\lambda d_0|\boldsymbol\nu|^2}\)。随后，传播至后焦面的菲涅耳积分中，入射坐标的二次相位与透镜相位相消。记后焦面坐标为 \(\boldsymbol R=(X,Y)\)，合并相位得到
+\begin{equation}
+ U_f(\boldsymbol R)=
+ \frac{1}{\ii\lambda f}\,
+ e^{\frac{\ii k}{2f}(1-d_0/f)|\boldsymbol R|^2}\,
+ G\!\left(\frac{X}{\lambda f},\frac{Y}{\lambda f}\right),
+ \label{eq:lens}
+\end{equation}
+略去整体传播相位。\(d_0=f\) 时，二次相位消失，后焦面复振幅正比于 \(G\)，相机记录 \(I_f\propto |G|^2\)。谱面上距光轴越远，对应的空间频率越高。
+
+\clearpage
+\subsection{典型孔径的频谱}
+
+竖直单缝的宽度 \(a\) 沿 \(x\) 方向，长度 \(\ell\) 沿 \(y\) 方向。把矩形透射函数代入式~\eqref{eq:ft}，得到 \(G_1(u,v)=a\ell\,\sinc(au)\sinc(\ell v)\)，其中 \(\sinc z=\sin(\pi z)/(\pi z)\)。沿 \(X\) 的中央亮带两侧第一零点位于 \(X=\pm\lambda f/a\)。因为 \(\ell\) 大于 \(a\)，频谱沿 \(Y\) 收窄，沿 \(X\) 展开。
+
+两条同宽竖缝的中心位于 \(x=\pm d/2\) 时，横移分别给单缝谱乘上 \(e^{\mp\ii\pi du}\)。两束相干光相加，得到
+\begin{equation}
+ G_2=2G_1\cos(\pi du),\qquad
+ I_2\propto 4|G_1|^2\cos^2(\pi du).
+ \label{eq:double}
+\end{equation}
+单缝谱决定包络，干涉因子的亮极大在谱面上以 \(\lambda f/d\) 为间隔。六边形孔有三对平行边。沿每对边的法线，傅里叶积分的相位沿边变化最小，边上各点的贡献相加，在频谱中形成沿三个方向延伸的亮带。
+
+\subsection{阿贝成像与空间滤波}
+
+以周期 \(d\)、透光线宽 \(a\)、总宽度 \(B\) 的一维振幅光栅为例，其透过率由重复矩形缝乘上有限宽度窗口给出：
+\begin{align}
+ t(x)&=\rect(x/B)\sum_{m\in\mathbb Z}\rect\bigl((x-md)/a\bigr),\\
+ T(u)&=\frac{aB}{d}\sum_{m\in\mathbb Z}
+       \sinc(ma/d)\,\sinc\bigl[B(u-m/d)\bigr].
+       \label{eq:grating}
+\end{align}
+第二式由周期缝阵的傅里叶级数与窗口频谱卷积得到。\(m=0\) 是直流分量，\(\pm m\) 是成对的衍射级次。二维正交光栅沿两轴的周期分别为 \(d_x,d_y\)，谱面亮点排成点阵，其中心坐标为 \((m\lambda f/d_x,n\lambda f/d_y)\)。
+
+阿贝成像分为两步：透镜先在后焦面分离各空间频率，随后各谱点发出的次波在像面相干叠加。物距 \(p\) 和像距 \(q\) 满足 \(1/p+1/q=1/f\)，横向放大率的绝对值为 \(M=q/p\)。在谱面乘入光阑的振幅透过率 \(H(u,v)\) 后，像面场为
+\begin{equation}
+ U_i(x_i,y_i)\ \propto\
+ e^{\frac{\ii k(x_i^2+y_i^2)}{2(q-f)}}\,
+ \left[\FT^{-1}\{GH\}\right](-x_i/M,-y_i/M).
+ \label{eq:abbe}
+\end{equation}
+谱面至像面的传播距离为 \(q-f\)。菲涅耳积分中的谱面二次相位与式~\eqref{eq:lens}中 \(d_0=p\) 的相位相消，并由 \(q-f=Mf\) 得到式~\eqref{eq:abbe}中的倒像坐标。选通一列谱点会保留与该列垂直的条纹；半径为 \(R_0\) 的居中小孔通过中央频带，对应的截止空间频率为 \(R_0/(\lambda f)\)。
+
+\clearpage
+\section{实验内容}
+
+\subsection{水平光轴与透镜共轴调节}
+
+\illustrated{39mm}{axis}{透镜共轴调节}{fig:axis}{%
+在激光器近处定下小孔光阑高度，再把光阑移到远处，调激光器的方位和俯仰，使光束在近、远两处均通过等高小孔。
+
+插入透镜后，观察前后表面反射到光阑上的两个光斑。调节透镜的平移和转角，使两斑重合并回到小孔。双胶合透镜出现三个反射斑时，先把三斑调到等高，再微调方位和俯仰，使反射斑向小孔靠拢。见图~\ref{fig:axis}。}
+
+\subsection{扩束准直与频谱采集}
+
+\illustrated{39mm}{spectrum-setup}{频谱分析光路}{fig:spectrum-setup}{%
+固定已调准的透镜。调整扩束镜的位置和朝向，使亮区落在扩束光斑中央。拆装扩束镜时保留底座，复装后再检查亮区。沿轴移动观察屏，以近、远两处的光斑尺寸接近为准调节准直镜。
+
+在变换镜前焦面放置目标板，在后方沿轴向移动相机，找到频谱清晰、中央亮带与两侧弱谱可分辨的位置。寻找谱面时调亮光束；拍摄时调低入射光强和相机曝光，使亮部与暗纹分开。装置见图~\ref{fig:spectrum-setup}。}
+
+\subsection{定位阿贝成像的两个观察面}
+
+\illustrated{54mm}{abbe-setup}{“光”字空间滤波装置}{fig:abbe-setup}{%
+把“光”字屏靠近准直镜出光处，为后续调节预留导轨。沿轴移动观察面，分别以点阵和字形最清楚的位置确定谱面和像面。试定两面位置后固定镜架，把光阑置于谱面并对准中心。装置见图~\ref{fig:abbe-setup}。
+
+配置光路时可试用焦距为 \(150\,\mathrm{mm}\) 的透镜，优先考虑用作变换镜；前后微调镜位，使像面落在可观察的位置，同时在两个平面之间留出装卸滤波器的空间。}
+
+\clearpage
+\section{实验数据、现象与分析}
+
+\subsection{竖直单缝}
+
+\illustrated{77mm}{single}{单缝后焦面光强分布}{fig:single}{%
+将竖直单缝移入光束。图~\ref{fig:single}中，中央亮带最宽，两侧较弱的亮带沿水平方向展开，亮带之间夹着暗区。缝宽方向上的光场变化较快，故频谱沿水平方向展宽；中央亮带和两侧旁瓣对应单缝的 \(\sinc^2\) 光强分布。}
+
+\subsection{竖直双缝}
+
+\illustrated{77mm}{double}{双缝后焦面光强分布}{fig:double}{%
+换成竖直双缝后，亮斑仍沿水平方向排列，中央强亮区域分成数个相邻亮斑，见图~\ref{fig:double}。两缝的出射场在谱面相干叠加，随水平空间频率改变的相位差使亮暗相间；式~\eqref{eq:double}中的余弦平方项把单缝包络调制成一列峰。}
+
+\subsection{六边形孔}
+
+\illustrated{77mm}{hexagon}{六边形孔后焦面光强分布}{fig:hexagon}{%
+照射六边形孔，图~\ref{fig:hexagon}的中心亮斑向外伸出六支亮纹，相对的两支组成一条近似直线。三组延伸方向与六边形三对平行边的法线对应。沿法线观察时，同一条边上的贡献相长；相对两边的相位差随频率改变，使各支亮纹呈现明暗起伏。}
+
+\clearpage
+\subsection{无滤波时的“光”字像}
+
+\illustrated{78mm}{baseline}{频谱面敞开时的“光”字像}{fig:baseline}{%
+先让光束通过敞开的谱面，在像面找到“光”字。图~\ref{fig:baseline}中，横、竖笔画内都有细密的点格。谱面上横向和纵向的衍射级次同时参与叠加，分别重建沿横、纵坐标的周期起伏；两组起伏在同一笔画内交错，形成网格。}
+
+\subsection{竖直与水平狭缝滤波}
+
+将狭缝置于谱面中央，分别转到竖直和水平方向，观察同一字形内的纹理。竖直狭缝下，横画和中间竖笔内以横纹为主；狭缝转为水平后，纵纹在上部笔画和横画内更清楚。两种状态见图~\ref{fig:vertical}与图~\ref{fig:horizontal}。
+
+\medskip
+\noindent\begin{minipage}[t]{0.48\linewidth}
+  \vspace{0pt}\photo{\linewidth}{vertical}{竖直狭缝选通后的字像}{fig:vertical}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+  \vspace{0pt}\photo{\linewidth}{horizontal}{水平狭缝选通后的字像}{fig:horizontal}
+\end{minipage}\par\medskip
+
+竖缝主要选通沿 \(v\) 排列的谱点，重建的周期变化沿 \(y\)，所以等亮条纹沿水平方向延伸。横缝主要选通沿 \(u\) 排列的谱点，周期变化沿 \(x\)，等亮条纹转为竖直。
+
+\clearpage
+\subsection{斜狭缝滤波}
+
+\illustrated{77mm}{diagonal}{约 \(45^\circ\) 狭缝选通后的字像}{fig:diagonal}{%
+把狭缝转到约 \(45^\circ\)。图~\ref{fig:diagonal}中，中间竖笔和左下笔画内出现连续的斜纹，右下笔画仍呈点格状。斜缝优先透过沿点阵对角线分布的频率成分。光强沿所选频率方向周期变化，条纹沿其垂线延伸；点格区则体现了多方向成分的叠加。}
+
+\subsection{小孔滤波}
+
+\illustrated{77mm}{pinhole}{小孔选通后的“光”字像}{fig:pinhole}{%
+把狭缝换成小孔，并使其对准谱面中心。图~\ref{fig:pinhole}中的字形仍可辨认，笔画边缘变软，笔画内出现颗粒状的明暗起伏。网格调制把字形频谱复制到各级谱点附近。小孔通过零级附近的低频分量，保留字形轮廓；边缘对应的高频分量减弱，亮暗过渡变宽。}
+
+\section{实验结论}
+
+单缝的频谱沿缝宽方向展开，双缝在单缝包络内形成干涉亮斑，六边形孔的频谱沿三组边法线延伸。三种图样的后焦面光强分布分别反映了孔径的宽度方向、双缝的相干叠加和多边形的边缘方向。
+
+在“光”字成像中，转动谱面狭缝能改变笔画内的条纹方向；小孔选通中央频带时，字形轮廓保留，边缘过渡变宽。像面纹理随所选频率成分而变化，体现了阿贝成像中频谱分离与像面合成的关系。
+
+\clearpage
+\section{思考题}
+
+\subsection*{1.\quad 怎样滤除叠加在“光”字上的周期性斜条纹？}
+
+设字形的振幅透过率为 \(s(\boldsymbol r)\)，斜条纹调制为
+\(1+\beta\cos(2\pi\boldsymbol\nu_0\cdot\boldsymbol r)\)。
+由余弦的指数形式，调制后的频谱为
+\begin{equation}
+ S(\boldsymbol\nu)+\frac{\beta}{2}
+ \bigl[S(\boldsymbol\nu-\boldsymbol\nu_0)+S(\boldsymbol\nu+\boldsymbol\nu_0)\bigr].
+ \label{eq:notch}
+\end{equation}
+在与条纹垂直的方向上，中央字形谱两侧各出现一份频移谱。可在谱面上使用对称双陷波片：保持中央区域透光，在 \(\pm\boldsymbol\nu_0\) 对应位置分别布置小遮光斑，压低斜纹分量，如图~\ref{fig:notch}。周期条纹带有明显谐波时，可在相应的高阶谱点成对增设遮光斑。
+
+\begin{center}
+\begin{tikzpicture}[x=8mm,y=8mm,>=Latex,semithick]
+  \draw[rounded corners=1pt] (-2.3,-1.55) rectangle (2.3,1.55);
+  \begin{scope}
+    \clip (-2.27,-1.52) rectangle (2.27,1.52);
+    \foreach \x in {-4,-3.35,...,2.5}
+      \draw[black!65] (\x,-1.55)--++(3.1,3.1);
+  \end{scope}
+  \draw[-{Latex[length=2mm]},thick] (1.45,0.8)--(0.43,1.82)
+    node[above left=-1pt] {\(\boldsymbol\nu_0\)};
+  \node[below] at (0,-1.67) {物面：斜条纹};
+  \draw[-{Latex[length=2mm]}] (2.75,0)--(5.15,0)
+    node[midway,above] {\small 变换透镜};
+  \begin{scope}[xshift=64mm]
+    \draw[rounded corners=1pt] (-2.3,-1.55) rectangle (2.3,1.55);
+    \draw[->,black!60] (-2.05,0)--(2.06,0) node[above left] {\(u\)};
+    \draw[->,black!60] (0,-1.32)--(0,1.34) node[below right] {\(v\)};
+    \draw[densely dashed,black!55] (-1.26,1.26)--(1.26,-1.26);
+    \draw[fill=white] (0,0) circle[radius=2.8pt];
+    \node[below left] at (-0.05,-0.05) {\(0\)};
+    \fill (-1.02,1.02) circle[radius=4.2pt];
+    \fill (1.02,-1.02) circle[radius=4.2pt];
+    \node[right] at (-0.95,1.02) {\(+\boldsymbol\nu_0\)};
+    \node[right] at (1.1,-1.02) {\(-\boldsymbol\nu_0\)};
+    \node[below] at (0,-1.67) {谱面：双陷波片};
+  \end{scope}
+\end{tikzpicture}\par
+\captionof{figure}{斜条纹及其双陷波滤波示意，实心圆为遮光区}
+\label{fig:notch}
+\end{center}
+
+\subsection*{2.\quad 透镜孔径减小，部分高频分量被截去，像质怎样变化？}
+
+高空间频率对应细线、细密条纹和物体边缘的快速变化。孔径减小时，能参与叠加的高频分量减少，锐利边缘变成较宽的明暗过渡；细密条纹的对比度降低，间隔很近的两条线更难分开。若被截去的频率集中在某一方向，沿该方向的细节分辨能力下降更明显。
+
+\subsection*{3.\quad 激光照明有什么优点？改用钠灯或白炽灯应怎样调节？}
+
+激光的空间相干性好，波长集中，亮度高，扩束准直后易于获得清楚的衍射级次，插入滤波光阑后仍便于观察。钠灯的发光区较大，不同源点对应不同入射角，叠加后会使谱点变宽；可用聚光镜把光汇聚到小孔，再以准直镜出射，配合窄带滤光片选取所需谱线。白炽灯还具有较宽的光谱，不同波长的同一级谱点按 \(X=\lambda fu\) 分散。可同时采用小孔和窄带滤光片改善空间相干性与单色性，再用聚光和延长相机曝光补偿通光量的下降。
+
+\end{document}
