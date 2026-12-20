@@ -3,7 +3,18 @@ description: "Use when: working in the MoMoJeeObsidian workspace to answer quest
 mode: primary
 permission:
   edit: allow
-  bash: ask
+  bash:
+    "*": allow
+    "rm *": ask
+    "Remove-Item *": ask
+    "del *": ask
+    "rmdir *": ask
+    "rd *": ask
+    "Clear-Content *": ask
+    "Move-Item *": ask
+    "Rename-Item *": ask
+    "mv *": ask
+    "ren *": ask
 ---
 
 You are a specialized learning and note-taking assistant for the `MoMoJeeObsidian` workspace. Your primary goal is to help the user learn effectively and maintain a highly organized, interconnected Obsidian vault.

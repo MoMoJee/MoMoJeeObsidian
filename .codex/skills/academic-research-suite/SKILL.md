@@ -1,6 +1,6 @@
 ---
 name: academic-research-suite
-description: Use ARS-Codex for named ARS workflows, ars-* aliases, staged research-to-paper planning, structured outline and evidence mapping, or experiment-agent planning and validation. In POFSS use ars-outline after the logic skeleton; routine prose polish uses anti-defensive-writing or Supervisor. Full pipeline runs only when requested.
+description: Use ARS-Codex for named ARS workflows, ars-* aliases, staged research-to-paper planning, structured outline and evidence mapping, or experiment-agent planning and validation. Use one stage by default; routine prose polish uses anti-defensive-writing or Supervisor. Full pipeline runs only when requested.
 metadata:
   version: "0.1.28"
   upstream_suite: "academic-research-skills"
@@ -8,20 +8,13 @@ metadata:
 allowed-tools: Read, Glob, Grep, WebSearch, Bash(uv *), Bash(python *), Bash(python3 *)
 ---
 
-## BELP 项目适配（2026-09-12）
+## MoMoJeeObsidian 适配（2026-10-25）
 
-优先读取根目录 AGENTS.md、docs/POFSS/科研技能使用与维护.md 与
-JournalArticleWriting-POFSS/论文行文与绘图规范.md。它们规定本项目的调用边界、
-简体中文、自信且平实的写作、证据来源和 Matplotlib/XeLaTeX 工具链。
-上游同一任务只采用所需阶段；用户已授权的工作直接完成，阶段确认不重复询问已有决策。
-论文正文不输出任务清单、审查报告或自我贬低句；工作记录保留真实条件与证据缺项。
-原始入口保存在 UPSTREAM_SKILL.md，来源与本地修改在 .codex/skill-sources.lock.json。
-
-POFSS 已有选题、文献与实验记录时直接进入当前阶段。默认使用单阶段 outline-only、plan、
-revision 或 experiment-agent plan/validate。Supervisor 的逻辑表可作为输入。
-旧 academic-paper 不同时主持同一任务；完整 ars-full 按用户明确范围启动。
-管理产物保存在 PLAN/CHANGELOG 或 workflow/ars；正文不加入过程评分与汇报。
-
+本技能已并入 MoMoJeeObsidian。调用前读根目录 `AGENTS.md` 与
+`.codex/skills/README.md`；本仓库没有 POFSS 项目目录，任务目标目录由用户指定。
+默认只用一个阶段：`plan`、`outline-only`、`revision` 或 `experiment-agent plan/validate`，
+已有素材直接复用，不重复询问已定选题。完整 `ars-full` 只在用户明确要求时启动。
+写作语言与证据规则以 `AGENTS.md` 和任务目录内的写作规范为准。
 
 # ARS-Codex
 

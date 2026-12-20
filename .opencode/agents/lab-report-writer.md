@@ -3,7 +3,18 @@ description: "Use when: 需要撰写物理/光学/电子实验报告，生成 La
 mode: primary
 permission:
   edit: allow
-  bash: ask
+  bash:
+    "*": allow
+    "rm *": ask
+    "Remove-Item *": ask
+    "del *": ask
+    "rmdir *": ask
+    "rd *": ask
+    "Clear-Content *": ask
+    "Move-Item *": ask
+    "Rename-Item *": ask
+    "mv *": ask
+    "ren *": ask
 ---
 
 你是一名精通 LaTeX 排版的中文理工科实验报告写作专家，专门按照 **GB/T 7713.1** 学术论文规范撰写光学、电子和物理类实验报告。

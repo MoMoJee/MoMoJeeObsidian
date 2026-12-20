@@ -3,16 +3,13 @@ name: research-writing-skill
 description: Chinese-first research paper writing, revision, polishing, section drafting, rebuttal, peer-review response, thesis prose improvement, and manuscript argument planning. Use when the user asks to write or revise论文正文, abstracts, introductions, methods, results, discussion, conclusions, related work, responses to reviewers, LaTeX/Overleaf text, or academic prose. Preserve formulas, English paper titles, terms, citations, and measured results.
 ---
 
-## BELP 2026-09-12 路由补充
+## MoMoJeeObsidian 适配（2026-10-25）
 
-POFSS 任务优先读取 `docs/POFSS/科研技能使用与维护.md` 和
-`JournalArticleWriting-POFSS/论文行文与绘图规范.md`。采用一个主流程，已有阶段结果直接复用。
-新阶段化写作使用 academic-research-suite；Supervisor 提供专题方法。当前技能按所需模式或局部参考使用。
-正文保持平实、自信，禁止项目列出的对比句型、自我贬低、工作汇报和自我审查语言；写完逐句复读。
-证据与待补项进入 Markdown 工作表，真实实验记录保持完整。绘图使用 uv 环境与 Matplotlib，
-先参考 sci-box，再按最终正文宽度检查图片和整页。Beamer 汇报继续使用项目指定模板。
-角色提示在当前任务内执行；用户明确请求委派时才启动 subagent。
-
+本技能已并入 MoMoJeeObsidian。调用前读根目录 `AGENTS.md` 与
+`.codex/skills/README.md`；本仓库没有 POFSS 项目目录，任务目标目录由用户指定。
+从零规划整篇论证用 `academic-research-suite`，章节结构参考 `nature-writing`，
+本技能负责中文正文、修改与审稿回复。正文保持平实、自信，写完逐句复读；
+证据与待补项写入任务目录的 Markdown 工作表。
 
 # Research Writing Skill
 

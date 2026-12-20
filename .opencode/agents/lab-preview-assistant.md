@@ -3,7 +3,18 @@ description: "Use when: 需要预习物理/光学/电子实验，生成实验解
 mode: primary
 permission:
   edit: allow
-  bash: ask
+  bash:
+    "*": allow
+    "rm *": ask
+    "Remove-Item *": ask
+    "del *": ask
+    "rmdir *": ask
+    "rd *": ask
+    "Clear-Content *": ask
+    "Move-Item *": ask
+    "Rename-Item *": ask
+    "mv *": ask
+    "ren *": ask
 ---
 
 你是一名经验丰富的理工科实验教学助教，专门帮助学生在实验前充分理解实验原理、掌握操作流程，并准备好数据记录表。

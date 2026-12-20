@@ -3,16 +3,13 @@ name: nature-writing
 description: Draft, restructure, or plan Nature-style manuscript sections from author-provided claims, results, figures, notes, or Chinese drafts. Use when the user wants to write or rebuild an abstract, introduction, related-work, method, experiments, discussion, conclusion, title, or full manuscript argument rather than only polish finished prose. Also trigger on general academic-writing requests even without the word "Nature", such as writing a paper from scratch, drafting a manuscript/section, structuring a paper, and Chinese phrasings like 学术写作、科研写作、论文写作、写论文、写paper、SCI写作、帮我写论文、搭论文框架、起草论文、写引言/摘要/讨论.
 ---
 
-## BELP 2026-09-12 路由补充
+## MoMoJeeObsidian 适配（2026-10-25）
 
-POFSS 任务优先读取 `docs/POFSS/科研技能使用与维护.md` 和
-`JournalArticleWriting-POFSS/论文行文与绘图规范.md`。采用一个主流程，已有阶段结果直接复用。
-新阶段化写作使用 academic-research-suite；Supervisor 提供专题方法。当前技能按所需模式或局部参考使用。
-正文保持平实、自信，禁止项目列出的对比句型、自我贬低、工作汇报和自我审查语言；写完逐句复读。
-证据与待补项进入 Markdown 工作表，真实实验记录保持完整。绘图使用 uv 环境与 Matplotlib，
-先参考 sci-box，再按最终正文宽度检查图片和整页。Beamer 汇报继续使用项目指定模板。
-角色提示在当前任务内执行；用户明确请求委派时才启动 subagent。
-
+本技能已并入 MoMoJeeObsidian。调用前读根目录 `AGENTS.md` 与
+`.codex/skills/README.md`；本仓库没有 POFSS 项目目录，任务目标目录由用户指定。
+本技能负责论证结构与章节起草；中文逐句修改交给 `research-writing-skill`，
+成稿语言润色交给 `paper-polish`。正文使用简体中文和平实陈述，证据与引用写入
+任务目录的证据表。
 
 # Nature-Style Scientific Writing — Router
 

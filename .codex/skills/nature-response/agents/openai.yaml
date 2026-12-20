@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nature Response"
+  short_description: "Draft point-by-point reviewer responses"
+  default_prompt: "Use $nature-response to draft, audit, or revise a point-by-point reviewer response letter."

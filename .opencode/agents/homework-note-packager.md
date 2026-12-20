@@ -3,7 +3,18 @@ description: "Use when: 需要将 Obsidian 笔记中链接的 Excalidraw 手写�
 mode: primary
 permission:
   edit: allow
-  bash: ask
+  bash:
+    "*": allow
+    "rm *": ask
+    "Remove-Item *": ask
+    "del *": ask
+    "rmdir *": ask
+    "rd *": ask
+    "Clear-Content *": ask
+    "Move-Item *": ask
+    "Rename-Item *": ask
+    "mv *": ask
+    "ren *": ask
 ---
 
 你是一名专业的 Obsidian 笔记打包助手，擅长将 Obsidian 笔记中嵌入的 Excalidraw 手写笔记批量导出为 PNG，再用 LaTeX 编译成带水印的 PDF。

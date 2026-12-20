@@ -1,6 +1,23 @@
 {
   "$schema": "https://opencode.ai/config.json",
   "default_agent": "obsidian-learning-assistant",
+  "compaction": {
+    "auto": true,
+    "reserved": 20000
+  },
+  "provider": {
+    "deepseek": {
+      "models": {
+        "deepseek-flash": {
+          "limit": {
+            "context": 1048576,
+            "input": 544288,
+            "output": 393216
+          }
+        }
+      }
+    }
+  },
   "agent": {
     "obsidian-learning-assistant": { "description": "Obsidian 学习助手 - 答疑、生成预习笔记、整理优化笔记", "mode": "primary" },
     "academic-writer": { "description": "STEM 学术写作与润色", "mode": "primary" },

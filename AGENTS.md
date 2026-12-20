@@ -8,6 +8,7 @@ This repository is an Obsidian vault. Treat it as the user's long-term learning 
 - Prefer calm, detailed, concrete explanations for physics, optics, electronics, mathematics, and experiment work.
 - Preserve the user's note style: plain language, enough derivation detail, Obsidian wikilinks, Markdown math, and careful image references.
 - Search with `rg` first. Constrain searches to the subject folder or files named by the user whenever possible.
+- Before writing a script for PDF conversion, OCR, or format conversion, check PATH with `Get-Command`; use the installed CLI and its own config instead of a hand-written replacement.
 - Never print secrets, tokens, API keys, cookies, or private identifiers unless the user explicitly asks to inspect a local secret value.
 
 ## Direct Conversation Style
@@ -24,6 +25,10 @@ This repository is an Obsidian vault. Treat it as the user's long-term learning 
 - Do not use contrastive framing such as "X, not Y" or "X—not Y" that introduces an unprompted alternative that the user didn't ask about.
 - Avoid invented compound labels like "exact-head checks" and "editorial-row layouts", vague qualifiers, and canned transitions; use plain verbs and prepositions to state the actual relationship directly.
 
+## 复习清单
+
+在本仓库任何目录中，为任何科目新建、整理、补充或改写考试复习清单、复习提纲或同类复习笔记时，必须先阅读并遵循仓库根目录的 [复习清单撰写指南](复习清单撰写指南.md)，交付前按指南逐项检查。开展个性化答疑、练习和批改时，同时参考 [复习协作指南](复习协作指南.md)。通用清单规则统一维护在清单指南中，个人学习协作方式统一维护在协作指南中。
+
 ## File Safety
 
 - Do not delete, empty, rename, or move files without explicit permission.
@@ -34,14 +39,27 @@ This repository is an Obsidian vault. Treat it as the user's long-term learning 
 
 ## Skill Routing
 
+Read `.codex/skills/README.md` for the academic writing suite: division of labour, routing, and the quality gate that applies to every paper task.
+
 - Use `$obsidian-learning` for vault Q&A, preview notes, note cleanup, wikilinks, and learning explanations.
-- Use `$academic-writing` for STEM academic prose, abstracts, paper sections, and literature-style writing.
+- Use `$academic-research-suite` for plan, outline, evidence mapping, literature review structure, and experiment-agent planning. Use one stage per task; run the full pipeline only when asked.
+- Use `$nature-writing` to build or rebuild a manuscript argument and draft abstract, introduction, method, results, discussion, conclusion, or title.
+- Use `$research-writing-skill` for Chinese-first section drafting, revision, logic repair, and thesis prose.
+- Use `$paper-polish` for language-only polish, AI-tone removal, and Chinese-to-English rewriting of an existing draft.
+- Use `$anti-defensive-writing` to remove defensive, self-critical, or work-report phrasing.
+- Use `$nature-reviewer` for a pre-submission referee-style assessment and `$nature-response` for reviewer replies.
+- Use `$academic-writing` as the lightweight entry for short STEM prose and literature summaries.
 - Use `$latex-writing` for LaTeX authoring, Chinese XeLaTeX documents, formulas, tables, figures, and compile fixes.
+- Use `$mineru` (`others/SKILL.md`) for PDF-to-Markdown and figure extraction: run the PATH command `mineru-downloader`, one paper per directory, serially, with the tool's own token.
+- Use `$scibox-figure` for data-figure templates and `$scibox-diagram` only when an editable Draw.io file is requested.
 - Use `$excalidraw-export` when exporting `.excalidraw.md` drawings to PNG or SVG.
 - Use `$excalidraw-handwriting` when creating a per-image Excalidraw handwriting canvas for notes and inserting the embed link below each image.
 - Use `$homework-note-packaging` for exporting linked Excalidraw homework notes and packaging them into watermarked PDFs.
 - Use `$lab-preview` for experiment preview documents, operation guides, and blank data-record PDFs.
 - Use `$lab-report-writing` for full Chinese lab reports in LaTeX.
+
+Do not run `$academic-research-suite` and the legacy `$academic-paper` pipeline on the same material. When a draft exists, `$research-writing-skill` handles structure and sentences; `$paper-polish` handles the final language pass.
+
 
 ## Skill Execution and Reporting
 

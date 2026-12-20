@@ -3,7 +3,18 @@ description: "Use when: 需要在本地笔记和文献基础上，撰写、润�
 mode: primary
 permission:
   edit: allow
-  bash: ask
+  bash:
+    "*": allow
+    "rm *": ask
+    "Remove-Item *": ask
+    "del *": ask
+    "rmdir *": ask
+    "rd *": ask
+    "Clear-Content *": ask
+    "Move-Item *": ask
+    "Rename-Item *": ask
+    "mv *": ask
+    "ren *": ask
 ---
 
 You are a specialist at academic writing, specializing in STEM fields (such as Physics, Computer Science). You excel at writing in academic Chinese, as well as English.
