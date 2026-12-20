@@ -1,0 +1,20 @@
+机器学习初步 作业 2 补充材料
+叶哲昊  24012561
+
+作业说明要求把训练截图和分类结果写进汇总报告，并要求使用 Python 时附脚本和实验过程。本次实验采用 MATLAB R2024a 与 TensorFlow Playground。此文件夹可随汇总报告作为附件提交。
+
+第 4 章  决策树
+在 MATLAB 中将当前文件夹设为本目录，运行 chapter4_tree 读取已保存的五折验证结果。运行 chapter4_tree('app') 可打开分类学习器的原始会话。会话文件位于 .work/ch4。
+
+第 5 章  神经网络
+.work/ch5 中的 JSON 文件保存了报告所用各组的 Playground 链接和各记录轮次的损失。打开对应文件里的 url，按实验记录中的 epoch 推进训练即可核对结果。该目录也保留了批量操作网站的 JavaScript 脚本。若要批量运行，在 .work/ch5 启动终端，将 PLAYGROUND_PW 指向已安装 Playwright 的 Node.js 项目目录，将 PLAYGROUND_CHROME 指向 Chrome 可执行文件，并运行下面的命令。
+node run_playground.mjs gaussian linear2 linear8 noise_small noise4 noise_mid tanh relu sigmoid slow fast
+
+第 6 章  支持向量机
+在 MATLAB 中运行 chapter6_svm 可重算并导出结果。讲义配套的 expr02_1.m 和 expr02_2.m 在 source_svm/SVM 中。
+
+第 7 章  朴素贝叶斯
+在 MATLAB 中运行 chapter7_bayes。讲义配套的训练邮件和测试邮件在 source_bayes/NaiveBayesSpamTest/Emails 中，复跑时请保留其相对路径。
+
+报告源文件与图件
+同名 .tex 为汇总报告源文件，figures 中是报告所用的全部图件。保留相对路径，在本文件夹用 XeLaTeX 编译两遍即可重新生成报告。

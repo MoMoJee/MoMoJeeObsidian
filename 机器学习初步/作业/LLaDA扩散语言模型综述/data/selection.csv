@@ -1,0 +1,100 @@
+section,slug,title,venue,has_figure
+S1 前史与理论,Deep_Unsupervised_Learning_using_Nonequilibrium_Thermodynamics,Sohl-Dickstein et al. 2015 — Deep Unsupervised Learning using Nonequilibrium Thermodynamics,,
+S1 前史与理论,Denoising_Diffusion_Probabilistic_Models,Ho et al. 2020 — Denoising Diffusion Probabilistic Models,,
+S1 前史与理论,Score_Based_Generative_Modeling_through_Stochastic_Differential_Equations,Song et al. 2021 — Score-Based Generative Modeling through Stochastic Differential Equations,,
+S1 前史与理论,Structured_Denoising_Diffusion_Models_in_Discrete_State_Spaces,Austin et al. 2021 — Structured Denoising Diffusion Models in Discrete State-Spaces,,yes
+S1 前史与理论,A_Continuous_Time_Framework_for_Discrete_Denoising_Models,Campbell et al. 2022 — A Continuous Time Framework for Discrete Denoising Models,,
+S1 前史与理论,Discrete_Diffusion_Modeling_by_Estimating_the_Ratios_of_the_Data_Distribution,Lou et al. 2024 — Discrete Diffusion Modeling by Estimating the Ratios of the Data Distribution,,
+S1 前史与理论,Simple_and_Effective_Masked_Diffusion_Language_Models,Sahoo et al. 2024 — Simple and Effective Masked Diffusion Language Models,,yes
+S1 前史与理论,Simplified_and_Generalized_Masked_Diffusion_for_Discrete_Data,Shi et al. 2024 — Simplified and Generalized Masked Diffusion for Discrete Data,,
+S1 前史与理论,Your_Absorbing_Discrete_Diffusion_Secretly_Models_the_Conditional_Distributions_of_Clean_D,Ou et al. 2025 — Your Absorbing Discrete Diffusion Secretly Models the Conditional Distributions of Clean Data,,yes
+S1 前史与理论,Why_Masking_Diffusion_Works_Condition_on_the_Jump_Schedule_for_Improved_Discrete_Diffusion,Amin et al. 2025 — Why Masking Diffusion Works: Condition on the Jump Schedule for Improved Discrete Diffusion,,
+S1 前史与理论,Diffusion_LM_Improves_Controllable_Text_Generation,Li et al. 2022 — Diffusion-LM Improves Controllable Text Generation,,
+S1 前史与理论,DiffuSeq_Sequence_to_Sequence_Text_Generation_with_Diffusion_Models,Gong et al. 2023 — DiffuSeq: Sequence to Sequence Text Generation with Diffusion Models,,
+S1 前史与理论,DiffuSeq_v2_Bridging_Discrete_and_Continuous_Text_Spaces_for_Accelerated_Seq2Seq_Diffusion,Gong et al. 2024 — DiffuSeq-v2: Bridging Discrete and Continuous Text Spaces for Accelerated Seq2Seq Diffusion,,
+S1 前史与理论,Diffusion_NAT_Self_Prompting_Discrete_Diffusion_for_Non_Autoregressive_Text_Generation,Zhou et al. 2023 — Diffusion-NAT: Self-Prompting Discrete Diffusion for Non-Autoregressive Text Generation,,
+S1 前史与理论,DiffusionBERT_Improving_Generative_Masked_Language_Models_with_Diffusion_Models,He et al. 2023 — DiffusionBERT: Improving Generative Masked Language Models with Diffusion Models,,
+S1 前史与理论,SSD_LM_Semi_autoregressive_Simplex_based_Diffusion_Language_Model_for_Text_Generation_and_,Han et al. 2023 — SSD-LM: Semi-autoregressive Simplex-based Diffusion Language Model for Text Generation and Modular Control,,
+S1 前史与理论,Likelihood_Based_Diffusion_Language_Models,﻿# Gulrajani & Hashimoto 2023 — Likelihood-Based Diffusion Language Models,,
+S1 前史与理论,Xu_2024_Energy_Based_Diffusion_Language_Models_for_Text_Generation,Xu et al. 2024 — Energy-Based Diffusion Language Models for Text Generation,,
+S1 前史与理论,Block_Diffusion_Interpolating_Between_Autoregressive_and_Diffusion_Language_Models,Arriola et al. 2025 — Block Diffusion: Interpolating Between Autoregressive and Diffusion Language Models,,
+S1 前史与理论,Scaling_Diffusion_Language_Models_via_Adaptation_from_Autoregressive_Models,﻿# Gong et al. 2025 — Scaling Diffusion Language Models via Adaptation from Autoregressive Models,,
+S1 前史与理论,Gupta_2026_Hierarchical_Masked_Diffusion_Language_Models,Gupta et al. 2026 — Hierarchical Masked Diffusion Language Models,,
+S1 前史与理论,Rout_2025_Anchored_Diffusion_Language_Model,Rout et al. 2025 — Anchored Diffusion Language Model,,
+S1 前史与理论,Feng_2025_Theoretical_Benefit_and_Limitation_of_Diffusion_Language_Model,Feng et al. 2025 — Theoretical Benefit and Limitation of Diffusion Language Model,,
+S1 前史与理论,Li_2025_Breaking_AR_s_Sampling_Bottleneck_Provable_Acceleration_via_Diffusion_Language_Mod,﻿# Li & Cai 2025 — Breaking AR's Sampling Bottleneck: Provable Acceleration via Diffusion Language Models,,
+S1 前史与理论,A_Cheaper_and_Better_Diffusion_Language_Model_with_Soft_Masked_Noise,Chen et al. 2023 — A Cheaper and Better Diffusion Language Model with Soft-Masked Noise,,
+S2 LLaDA 本体与家族,Nie_2025_Large_Language_Diffusion_Models,Nie et al. 2025 — Large Language Diffusion Models,,yes
+S2 LLaDA 本体与家族,Nie_2026_Improved_Large_Language_Diffusion_Models,Nie et al. 2026 — Improved Large Language Diffusion Models,,
+S2 LLaDA 本体与家族,Zhu_2026_LLaDA_1_5_Variance_Reduced_Preference_Optimization_for_Large_Language_Diffusion_M,Zhu et al. 2025 · LLaDA 1.5: Variance-Reduced Preference Optimization for Large Language Diffusion Models,,
+S2 LLaDA 本体与家族,Zhu_2025_LLaDA_MoE_A_Sparse_MoE_Diffusion_Language_Model,﻿# Zhu et al. 2025 · LLaDA-MoE: A Sparse MoE Diffusion Language Model,,yes
+S2 LLaDA 本体与家族,Zhu_2026_LLaDA_MoE_v2_Scaling_Mixture_of_Experts_Diffusion_Language_Models,Zhu et al. 2026 · LLaDA-MoE v2: Scaling Mixture-of-Experts Diffusion Language Models,,
+S2 LLaDA 本体与家族,You_2025_LLaDA_V_Large_Language_Diffusion_Models_with_Visual_Instruction_Tuning,You et al. 2025 — LLaDA-V: Large Language Diffusion Models with Visual Instruction Tuning,,yes
+S2 LLaDA 本体与家族,Dong_2025_LLaDA_MedV_Exploring_Large_Language_Diffusion_Models_for_Biomedical_Image_Unders,Dong et al. 2025 — LLaDA-MedV: Exploring Large Language Diffusion Models for Biomedical Image Understanding,,
+S2 LLaDA 本体与家族,Liu_2026_LongLLaDA_Unlocking_Long_Context_Capabilities_in_Diffusion_LLMs,﻿# Liu et al. 2026 — LongLLaDA: Unlocking Long Context Capabilities in Diffusion LLMs,,yes
+S2 LLaDA 本体与家族,Gu_2026_LLaDA_UI_Bringing_Block_wise_Diffusion_to_Vision_Language_GUI_Agents,Gu et al. 2026 — LLaDA-UI: Bringing Block-wise Diffusion to Vision-Language GUI Agents,,yes
+S2 LLaDA 本体与家族,LLaDA_TTS_Unifying_Speech_Synthesis_and_Zero_Shot_Editing_via_Masked_Diffusion_Modeling,﻿# Fan et al. 2025 — LLaDA-TTS: Unifying Speech Synthesis and Zero-Shot Editing via Masked Diffusion Modeling,,
+S2 LLaDA 本体与家族,Zhou_2026_DIFFA_Large_Language_Diffusion_Models_Can_Listen_and_Understand,Zhou et al. 2026 — DIFFA: Large Language Diffusion Models Can Listen and Understand,,yes
+S2 LLaDA 本体与家族,Yang_2025_MMaDA_Multimodal_Large_Diffusion_Language_Models,Yang et al. 2025 — MMaDA: Multimodal Large Diffusion Language Models,,yes
+S2 LLaDA 本体与家族,LaViDa_A_Large_Diffusion_Language_Model_for_Multimodal_Understanding,Li et al. 2025 — LaViDa: A Large Diffusion Language Model for Multimodal Understanding,,yes
+S2 LLaDA 本体与家族,Wan_2026_Efficient_Token_Pruning_for_LLaDA_V,Wan et al. 2026 — Efficient Token Pruning for LLaDA-V,,
+S2 LLaDA 本体与家族,Li_2026_Arg_LLaDA_Argument_Summarization_via_Large_Language_Diffusion_Models_and_Sufficien,﻿# Li et al. 2026 — Arg-LLaDA: Argument Summarization via Large Language Diffusion Models and Sufficiency-Aware Refinement,,
+S3 解码、缓存与系统,Wu_2025_Fast_dLLM_Training_free_Acceleration_of_Diffusion_LLM_by_Enabling_KV_Cache_and_Par,Wu et al. 2025 — Fast-dLLM: Training-free Acceleration of Diffusion LLM by Enabling KV Cache and Parallel Decoding,,yes
+S3 解码、缓存与系统,dLLM_Cache_Accelerating_Diffusion_Large_Language_Models_with_Adaptive_Caching,Liu et al. 2026 — dLLM-Cache: Accelerating Diffusion Large Language Models with Adaptive Caching,,yes
+S3 解码、缓存与系统,Sparse_dLLM_Accelerating_Diffusion_LLMs_with_Dynamic_Cache_Eviction,Song et al. 2025 — Sparse-dLLM: Accelerating Diffusion LLMs with Dynamic Cache Eviction,,yes
+S3 解码、缓存与系统,Dynamic_dLLM_Dynamic_Cache_Budget_and_Adaptive_Parallel_Decoding_for_Training_Free_Acceler,Wu et al. 2026 — Dynamic-dLLM: Dynamic Cache-Budget and Adaptive Parallel Decoding for Training-Free Acceleration of Diffusion LLM,,
+S3 解码、缓存与系统,dLLM_Accelerating_Diffusion_Large_Language_Models_via_Spatio_Temporal_Redundancy_Reduction,Du et al. 2026 — R²-dLLM: Accelerating Diffusion Large Language Models via Spatio-Temporal Redundancy Reduction,,
+S3 解码、缓存与系统,Breaking_Block_Boundaries_Anchor_based_History_stable_Decoding_for_Diffusion_Large_Languag,Zou et al. 2026 — Breaking Block Boundaries: Anchor-based History-stable Decoding for Diffusion Large Language Models,,
+S3 解码、缓存与系统,Ayoub_2026_Supportive_Token_Revealing_for_Fast_Diffusion_Language_Model_Decoding,Ayoub et al. 2026 — Supportive Token Revealing for Fast Diffusion Language Model Decoding,,
+S3 解码、缓存与系统,Towards_Efficient_and_Effective_Diffusion_Language_Model_Inference_via_Semantic_Aware_Adap,Li et al. — Towards Efficient and Effective Diffusion Language Model Inference via Semantic-Aware Adaptive Denoising,,
+S3 解码、缓存与系统,Shu_2026_Deferred_Commitment_Decoding_for_Diffusion_Language_Models,Shu et al. 2026 — Deferred Commitment Decoding for Diffusion Language Models,,
+S3 解码、缓存与系统,Zhou_2026_DOS_Dependency_Oriented_Sampler_for_Masked_Diffusion_Language_Models,Zhou et al. 2026 — DOS: Dependency-Oriented Sampler for Masked Diffusion Language Models,,
+S3 解码、缓存与系统,Bai_2026_Prism_Efficient_Test_Time_Scaling_via_Hierarchical_Search_and_Self_Verification_f,Bai et al. 2026 — PRISM: Efficient Test-Time Scaling via Hierarchical Search and Self-Verification for Discrete Diffusion Language Models,,
+S3 解码、缓存与系统,Diffusion_Language_Model_Inference_with_Monte_Carlo_Tree_Search,Huang et al. 2025 — Diffusion Language Model Inference with Monte Carlo Tree Search,,
+S3 解码、缓存与系统,Focus_dLLM_Accelerating_Long_Context_Diffusion_LLM_Inference_via_Confidence_Guided_Context,Long et al. 2026 — Focus-dLLM: Accelerating Long-Context Diffusion LLM Inference via Confidence-Guided Context Focusing,,
+S3 解码、缓存与系统,Zhang_2026_2ICCCVPRFTC_Efficient_Long_Context_Modeling_in_Diffu,Zhang et al. 2026 — Efficient Long-Context Modeling in Diffusion Language Models via Block Approximate Sparse Attention,,
+S3 解码、缓存与系统,Wang_2026_Efficient_On_Device_Diffusion_LLM_Inference_with_Mobile_NPU,Wang et al. 2026 — Efficient On-Device Diffusion LLM Inference with Mobile NPU,,
+S3 解码、缓存与系统,Amin_2026_Serving_Masked_Diffusion_LLMs_Characterization_and_Design_Principles_from_Real_H,Amin et al. 2026 — Serving Masked Diffusion LLMs: Characterization and Design Principles from Real Hardware,,
+S3 解码、缓存与系统,G_D1_dLLM_Simple_Diffusion_Language_Modeling,Zhou et al. 2026 — dLLM: Simple Diffusion Language Modeling,,
+S3 解码、缓存与系统,Chen_2026_TRIMS_Trajectory_Ranked_Instruction_Masked_Supervision_for_Diffusion_Language_Mo,Chen et al. 2026 — TRIMS: Trajectory-Ranked Instruction Masked Supervision for Diffusion Language Models,,
+S3 解码、缓存与系统,Kuang_2026_A_Few_More_Tokens_Ahead_Reinforcing_Parallelism_in_Diffusion_LLMs,Kuang et al. 2026 — A Few More Tokens Ahead: Reinforcing Parallelism in Diffusion LLMs,,
+S3 解码、缓存与系统,Wang_2026_x_Prediction_Flow_Efficient_Continuous_Decoding_for_Masked_Diffusion_Language_Mo,Wang et al. 2026 — x-Prediction Flow: Efficient Continuous Decoding for Masked Diffusion Language Models,,
+S3 解码、缓存与系统,T_star_Progressive_Block_Scaling_for_Masked_Diffusion_Language_Models_Throug,Xia et al. 2026 — T⋆: Progressive Block Scaling for Masked Diffusion Language Models Through Trajectory Aware Reinforcement Learning,,
+S4 后训练与推理,d1_Scaling_Reasoning_in_Diffusion_Large_Language_Models_via_Reinforcement_Learning,Zhao et al. 2025 — d1: Scaling Reasoning in Diffusion Large Language Models via Reinforcement Learning,,yes
+S4 后训练与推理,Advancing_Reasoning_in_Diffusion_Language_Models_with_Denoising_Process_Rewards,Xie et al. 2025 — Advancing Reasoning in Diffusion Language Models with Denoising Process Rewards,,
+S4 后训练与推理,Huang_2025_Reinforcing_the_Diffusion_Chain_of_Lateral_Thought_with_Diffusion_Language_Mode,Huang et al. 2025 — Reinforcing the Diffusion Chain of Lateral Thought with Diffusion Language Models,,
+S4 后训练与推理,Kim_2026_AG_GRPO_Answer_Guided_GRPO_for_Masked_Diffusion_Language_Models,Kim et al. 2026 — AG-GRPO: Answer-Guided GRPO for Masked Diffusion Language Models,,
+S4 后训练与推理,Pseudo_Likelihood_Training_for_Reasoning_Diffusion_Language_Models,Shankar — PADRE: Pseudo-Likelihood Training for Reasoning Diffusion Language Models,,
+S4 后训练与推理,Zhao_2026_SLIM_RL_Risk_Budgeted_Random_Masking_RL_for_Diffusion_LLMs_Without_Trajectory_Sl,Zhao et al. 2026 — SLIM-RL: Risk-Budgeted Random-Masking RL for Diffusion LLMs Without Trajectory Slicing,,
+S4 后训练与推理,Yu_2026_Introspective_Diffusion_Language_Models,Yu et al. 2026 — Introspective Diffusion Language Models,,yes
+S4 后训练与推理,Yu_2026_Revise_Don_t_Freeze_Sampler_Matched_Training_for_Self_Correcting_Masked_Diffusion_,"Yu et al. 2026 — Revise, Don't Freeze: Sampler-Matched Training for Self-Correcting Masked Diffusion Language Models",,yes
+S4 后训练与推理,Han_2026_C2DLM_Causal_Concept_Guided_Diffusion_Large_Language_Models,Han et al. 2026 — C²DLM: Causal Concept-Guided Diffusion Large Language Models,,
+S4 后训练与推理,Principled_Self_Correction_in_Discrete_Diffusion_A_UCB_Guided_Framework_for_Text_Generatio,Asada & Miwa 2026 — Principled Self-Correction in Discrete Diffusion: A UCB-Guided Framework for Text Generation,,
+S4 后训练与推理,Reward_Weighted_Sampling_Enhancing_Non_Autoregressive_Characteristics_in_Masked_Diffusion_,Gwak et al. 2025 — Reward-Weighted Sampling: Enhancing Non-Autoregressive Characteristics in Masked Diffusion LLMs,,
+S4 后训练与推理,Yao_2026_TimeROME_DLM_Temporal_Causal_Tracing_and_Low_Rank_Inference_Time_Knowledge_Editin,Yao et al. 2026 — TimeROME-DLM: Temporal Causal Tracing and Low-Rank Inference-Time Knowledge Editing for Masked Diffusion Language Models,,
+S5 评测、机理与安全,Zhong_2026_Parallelism_and_Generation_Order_in_Masked_Diffusion_Language_Models_Limits_Tod,"Zhong et al. 2026 — Parallelism and Generation Order in Masked Diffusion Language Models: Limits Today, Potential Tomorrow",,yes
+S5 评测、机理与安全,Frkovic_2026_Re_evaluating_Confidence_Remasking_in_Masked_Diffusion_Language_Models,Frkovic et al. 2026 — Re-evaluating Confidence Remasking in Masked Diffusion Language Models,,yes
+S5 评测、机理与安全,Jin_2025_On_the_Role_of_Discreteness_in_Diffusion_LLMs,Jin et al. 2025 — On the Role of Discreteness in Diffusion LLMs,,
+S5 评测、机理与安全,Gushchin_2026_Alpha_Diffusion_Language_Models_Factorization_Alone_Is_Not_the_Problem,Gushchin et al. 2026 — Alpha Diffusion Language Models: Factorization Alone Is Not the Problem,,
+S5 评测、机理与安全,The_Bitter_Lesson_of_Diffusion_Language_Models_for_Agentic_Workflows_A_Comprehe,Lu et al. — The Bitter Lesson of Diffusion Language Models for Agentic Workflows: A Comprehensive Reality Check,,yes
+S5 评测、机理与安全,Neyroud_2025_GCG_Attack_On_A_Diffusion_LLM,Neyroud & Corley 2025 — GCG Attack on a Diffusion LLM,,
+S5 评测、机理与安全,Bach_2026_Why_Jailbreaks_Succeed_in_Diffusion_Language_Models_An_Energy_Landscape_Analysis,Bach et al. 2026 — Why Jailbreaks Succeed in Diffusion Language Models: An Energy Landscape Analysis,,
+S5 评测、机理与安全,Rulli_2026_Attention_Sinks_in_Diffusion_Language_Models,Rulli et al. 2026 — Attention Sinks in Diffusion Language Models,,
+S5 评测、机理与安全,Conzelmann_2026_Layer_Collapse_in_Diffusion_Language_Models,Conzelmann et al. 2026 — Layer Collapse in Diffusion Language Models,,yes
+S5 评测、机理与安全,A_Comparative_analysis_of_Layer_wise_Representational_Capacity_in_AR_and_Diffusion_LLMs,Goel et al. 2026 — A Comparative Analysis of Layer-wise Representational Capacity in AR and Diffusion LLMs,,
+S5 评测、机理与安全,Prompt_Compression_in_Diffusion_Large_Language_Models_Evaluating_LLMLingua_2_on_LLaDA,Huang et al. 2026 — Prompt Compression in Diffusion Large Language Models: Evaluating LLMLingua-2 on LLaDA,,
+S5 评测、机理与安全,A_Diagnostic_Study_of_Faithfulness_in_Diffusion_Language_Models_for_Table_to_Text_Generati,Merimi et al. 2026 — A Diagnostic Study of Faithfulness in Diffusion Language Models for Table-to-Text Generation,,
+S5 评测、机理与安全,The_Confidence_Paradox_Unveiling_the_Latent_Discriminative_Power_of_Diffusion_Large_Langua,Li et al. — The Confidence Paradox: Unveiling the Latent Discriminative Power of Diffusion Large Language Models in Mathematical Reasoning,,yes
+S5 评测、机理与安全,Kumar_2026_Discrete_Diffusion_Language_Models_Are_Training_Free_Multi_Label_Classifiers,Kumar 2026 — Discrete Diffusion Language Models Are Training-Free Multi-Label Classifiers,,
+S5 评测、机理与安全,Jun_2026_JUMP_Efficient_Membership_Inference_on_Fine_Tuned_Diffusion_Language_Models,Jun & No 2026 — JUMP: Efficient Membership Inference on Fine-Tuned Diffusion Language Models,,
+S5 评测、机理与安全,STEAD_Robust_Provably_Secure_Linguistic_Steganography_with_Diffusion_Language_Model,Qi et al. 2025 — STEAD: Robust Provably Secure Linguistic Steganography with Diffusion Language Model,,
+S6 应用与替代路线,Pei_2025_LEAF_Large_Language_Diffusion_Model_for_Time_Series_Forecasting,Pei et al. 2025 — LEAF: Large Language Diffusion Model for Time Series Forecasting,,
+S6 应用与替代路线,Sun_2026_PerceptionDLM_Parallel_Region_Perception_with_Multimodal_Diffusion_Language_Model,Sun et al. 2026 — PerceptionDLM: Parallel Region Perception with Multimodal Diffusion Language Models,,
+S6 应用与替代路线,Wongso_2026_TrajDLM_Topology_Aware_Block_Diffusion_Language_Model_for_Trajectory_Generatio,Wongso et al. 2026 — TrajDLM: Topology-Aware Block Diffusion Language Model for Trajectory Generation,,
+S6 应用与替代路线,Liu_2026_Diffusion_Language_Model_for_Recommendation,﻿# Liu et al. 2026 — Diffusion Language Model for Recommendation,,
+S6 应用与替代路线,Sun_2026_Training_Diffusion_Language_Models_for_Black_Box_Optimization,Sun et al. 2026 — Training Diffusion Language Models for Black-Box Optimization,,
+S6 应用与替代路线,Tae_2025_TESS_2_A_Large_Scale_Generalist_Diffusion_Language_Model,Tae et al. 2025 — TESS 2: A Large-Scale Generalist Diffusion Language Model,,
+S6 应用与替代路线,Mercury_Ultra_Fast_Language_Models_Based_on_Diffusion,Khanna et al. 2025 — Mercury: Ultra-Fast Language Models Based on Diffusion,,
+S6 应用与替代路线,Seed_Diffusion_A_Large_Scale_Diffusion_Language_Model_with_High_Speed_Inference,Song et al. 2025 — Seed Diffusion: A Large-Scale Diffusion Language Model with High-Speed Inference,,
+S2 LLaDA 本体与家族,Dream_7B_Diffusion_Large_Language_Models,Ye et al. 2025 — Dream 7B: Diffusion Large Language Models,arXiv 2508.15487,yes
+S2 LLaDA 本体与家族,Yu_2026_DSL_LLaDA_Scaling_Continuous_Denoising_to_8B_Masked_Diffusion_LMs,Yu et al. 2026 — DSL-LLaDA: Scaling Continuous Denoising to 8B Masked Diffusion LMs,arXiv 2606.01024,

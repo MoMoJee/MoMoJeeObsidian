@@ -1,0 +1,338 @@
+\documentclass[UTF8,a4paper,12pt,fontset=windows]{ctexart}
+\usepackage[a4paper,top=2.54cm,bottom=2.54cm,left=3.0cm,right=3.0cm]{geometry}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{caption}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage[super,sort&compress]{natbib}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}
+\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi,BoldItalicFont=SimHei]
+\setCJKsansfont{SimHei}[BoldFont=SimHei,ItalicFont=SimHei,BoldItalicFont=SimHei]
+\setCJKmonofont{FangSong}[BoldFont=FangSong,ItalicFont=FangSong,BoldItalicFont=FangSong]
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=black}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\setstretch{1.5}
+\pagestyle{plain}
+\ctexset{section={format={\heiti\zihao{4}\raggedright},beforeskip=18pt,afterskip=8pt}}
+\DeclareCaptionFont{wuhao}{\zihao{5}}
+\captionsetup{font=wuhao,labelsep=quad,skip=6pt}
+\renewcommand{\arraystretch}{1.15}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.7}
+
+\begin{document}
+\nocite{sohl2015,ho2020,song2021,li2022,gong2023,gulrajani2023plaid,austin2021,campbell2022,lou2024,sahoo2024,shi2024,ou2024,nie2025,feng2025,jin2025,li2025bound,he2023,amin2025,arriola2025block,han2023ssdlm,zhu2025moe,zhu2026moev2,nie2026illada,ye2025dream,yu2026dsl,you2025v,li2025lavida,yang2025mmada,dong2025medv,wan2026prune,li2026arg,wu2025fast,liu2026cache,song2026sparse,wu2026dynamic,zhou2026dos,shu2026deferred,ayoub2026support,du2026r2,chen2026trims,zhong2026parallel,kuang2026repara,frkovic2026confidence,gushchin2026alpha,zhu2026vrpo,zhao2025d1,xie2025dpr,kim2026aggrpo,zhao2026slim,huang2025dcolt,shankar2026padre,yu2026scope,yu2026introspective,han2026c2dlm,asada2026ucb,gwak2025rws,yao2026timerome,huang2025mcts,bai2026prism,xia2026tstar,liu2026long,gu2026ui,zhou2026diffa,lu2026bitter,li2026paradox,conzelmann2026collapse}
+\sloppy
+
+\begin{center}
+{\heiti\zihao{-2} LLaDA 大规模掩码扩散语言模型的算法创新与应用研究综述\par}
+\vspace{10pt}
+{\songti\zihao{-4} 2026 年 10 月\par}
+\end{center}
+
+\vspace{6pt}
+\begin{center}
+{\heiti\zihao{4} 摘\quad 要}
+\end{center}
+
+\begingroup
+\zihao{-4}
+\setlength{\parindent}{2em}
+大语言模型的能力通常通过自回归训练获得，其对固定生成顺序的依赖促使研究者探索其他概率建模方法。中国人民大学与蚂蚁集团提出的 LLaDA，以随机掩码训练和逐步去噪生成实现大规模语言建模。本文梳理其技术来源、算法机制、应用表现与局限。原论文中，LLaDA 8B Base 在 GSM8K 4-shot（四示例提示）评测中达到 70.3\%，在古诗逆向补全中表现出较小的方向差异。这些结果支持掩码扩散的大规模建模可行性，实际效率与泛化表现仍受采样步数、训练数据及任务条件影响。
+\par\vspace{6pt}
+{\heiti 关键词：}LLaDA；掩码扩散；语言模型；双向注意力；并行解码
+\endgroup
+
+\section{扩散语言建模的发展背景与研究团队}
+
+扩散建模通过前向扰动与反向恢复学习数据分布。Sohl-Dickstein 等人在 2015 年提出相关生成框架，DDPM 与随机微分方程方法随后发展了连续数据的去噪训练与采样理论 \citep{sohl2015,ho2020,song2021}。文本由离散词元构成，连续扩散需要处理词元表示与离散输出之间的转换。Diffusion-LM、DiffuSeq 和基于似然的连续扩散分别研究了可控生成、条件文本生成与概率建模 \citep{li2022,gong2023,gulrajani2023plaid}。
+
+离散扩散使扰动直接作用于词元。Austin 等人在 2021 年提出 D3PM，其中吸收态转移可将词元替换为掩码符号 \citep{austin2021}。连续时间框架与分布比值估计完善了相关建模方法 \citep{campbell2022,lou2024}，MDLM、MD4 和 RADD 则将掩码训练目标与生成分布联系起来 \citep{sahoo2024,shi2024,ou2024}。这些研究为大规模掩码语言生成提供了理论基础。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.60\textwidth]{../figures/from_papers/f03.png}
+\caption{D3PM 的离散转移核及前向、反向过程。引自文献 \citep{austin2021} 原文 Fig. 1。}
+\label{fig:1}
+\end{figure}
+
+2025 年，中国人民大学高瓴人工智能学院与蚂蚁集团的 Nie、Zhu 等提出 LLaDA（Large Language Diffusion with mAsking）。模型以 80 亿参数、2.3 万亿词元从零预训练，随后进行监督微调，检验掩码扩散能否获得规模扩展、上下文学习和指令跟随能力 \citep{nie2025}。其研究重点由较小模型的概率估计进一步扩展到通用语言任务。
+
+\section{自回归生成的约束与 LLaDA 的创新定位}
+
+自回归模型按从左到右的顺序预测词元，其序列概率分解为
+
+\begin{equation}
+p_\theta(x)=\prod_{i=1}^{L}p_\theta(x^i\mid x^{<i}) .
+\label{eq:1}
+\end{equation}
+
+其中，$L$ 为序列长度，$x^{<i}$ 表示当前位置之前的词元。这种分解便于训练和缓存，但常规生成具有顺序依赖，指定位置的预测条件也受到因果注意力约束。扩散方法允许根据任意已知位置预测缺失内容，因而具有处理双向条件和并行生成的潜力。相关理论研究同时指出，这些优势受数据依赖结构与采样条件制约 \citep{feng2025,jin2025,li2025bound}。
+
+LLaDA 的创新集中在掩码扩散的大规模训练与能力验证。它继承已有离散去噪目标，采用双向 Transformer，将预训练、指令微调和文本生成统一到条件词元预测中 \citep{nie2025}。DiffusionBERT 已研究扩散与掩码语言建模的结合 \citep{he2023}，因此评价 LLaDA 时，需要明确其规模化贡献与已有机制之间的关系。
+
+这一研究问题涉及生成分布和网络结构两个层次。Transformer 可以采用不同注意力约束，同一网络类型也能服务于不同概率目标。LLaDA 保留成熟的 Transformer 结构，改变训练时的条件组织与推理时的词元确定方式，从而检验语言能力对具体生成顺序的依赖。其理论依据、规模验证与任务比较需要分别评价。
+
+\section{随机掩码训练与反向文本生成机制}
+
+LLaDA 首先将完整序列 $x_0$ 转换为掩码序列 $x_t$。训练时采样 $t\sim U(0,1)$，每个位置独立地以概率 $t$ 替换为掩码符号 $\mathrm{M}$。网络同时访问全部可见位置，预测被掩码词元。训练目标为
+
+\begin{equation}
+\mathcal{L}(\theta)=-\mathbb{E}_{t,x_0,x_t}\!\left[\frac{1}{t}\sum_{i=1}^{L}\mathbf{1}[x_t^i=\mathrm{M}]\log p_\theta(x_0^i\mid x_t)\right] .
+\label{eq:loss}
+\end{equation}
+
+其中，$\mathbf{1}[\cdot]$ 限定损失只计算被掩码位置，$\theta$ 为网络参数。随机掩码率使模型接触不同程度的信息缺失，$1/t$ 加权使该目标对应生成分布负对数似然的上界 \citep{sahoo2024,shi2024}。噪声日程与条件分布参数化进一步影响估计和采样方式 \citep{amin2025,ou2024}。
+
+当掩码率较低时，网络主要依据充分上下文恢复局部内容。掩码率较高时，可见信息减少，预测更依赖学习到的语言分布。不同掩码率的训练使模型学习相应条件分布，为从全掩码逐步生成提供训练基础。加权损失则将各噪声水平的预测任务联系到统一的概率目标。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{../figures/from_papers/f04.png}
+\caption{MDLM 的随机掩码率训练与 LM1B 困惑度比较。引自文献 \citep{sahoo2024} 原文 Fig. 1。}
+\label{fig:2}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.30\textwidth]{../figures/from_papers/f05.png}
+\caption{RADD 的条件分布预测与解析时间缩放结构。引自文献 \citep{ou2024} 原文 Fig. 1。}
+\label{fig:3}
+\end{figure}
+
+监督微调保留输入提示，仅对回复词元加掩码，使模型学习给定提示的条件生成分布。LLaDA 使用 450 万对样本完成这一阶段。推理时，提示保持可见，回复区域从全掩码状态开始，每轮同时预测尚未确定的位置，再将其中低置信度的预测恢复为掩码。对于时间步 $t$ 到 $s<t$，重新掩码的比例约为 $s/t$，其余预测被保留 \citep{nie2025}。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{../figures/from_papers/f01.png}
+\caption{LLaDA 的预训练、监督微调与反向生成流程。引自文献 \citep{nie2025} 原文 Fig. 2。}
+\label{fig:4}
+\end{figure}
+
+采样步数与时间步安排共同决定每轮确定的词元数量，从而影响质量与速度。多个位置的预测结果还需满足联合依赖。LLaDA 的常用采样主要处理当前待确定位置，已确定词元的再次修订需要额外设计。分块扩散和半自回归方法进一步研究了局部去噪与顺序生成的结合 \citep{arriola2025block,han2023ssdlm}。上述机制决定了后续评测应同时考察任务质量和解码条件。
+
+\section{大规模训练的实验证据与典型应用}
+
+规模实验首先检验掩码扩散能否随训练投入增加而改善。LLaDA 原论文在约 $10^{20}$ 至 $10^{23}$ FLOPs 范围内设置同数据自回归对照，六项任务的整体变化趋势具有可比性。公开模型比较则使用各模型已有权重，LLaDA 与 LLaMA3 的预训练量分别为 2.3T 和 15T 词元 \citep{nie2025}。这两类实验分别回答规模扩展与实际任务表现问题。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.84\textwidth]{../figures/from_papers/f02.png}
+\caption{LLaDA 与 LLaMA 系列基座及指令模型的基准表现。引自文献 \citep{nie2025} 原文 Fig. 1。}
+\label{fig:5}
+\end{figure}
+
+数学和代码任务体现了 LLaDA 的应用能力。原论文的基座评测中，GSM8K 4-shot 准确率为 70.3\%，LLaMA3 8B 为 48.7\%，HumanEval 零样本 pass@1分别为 35.4\% 和 34.8\%。LLaDA 在 BBH 上则为 49.7\%，低于后者的 62.1\%。由于训练数据不同，这些差异仅说明该协议下的表现。基座生成评测采用 1024 个位置和 1024 个采样步，也限制了从质量结果推断加速收益 \citep{nie2025}。
+
+古诗补全更直接检验了生成方向的影响。对 496 对名句，LLaDA-8B-Instruct 的正向、逆向得分为 51.8\% 和 45.6\%，GPT-4o 对应为 82.7\% 和 34.3\%。LLaDA 的方向差异较小，逆向得分较高，但正向得分仍有差距。该实验显示 LLaDA 在所测古诗逆向补全任务中的表现优势，其结论范围限于所测古诗补全设置 \citep{nie2025}。
+
+指令跟随构成第三类应用证据。监督微调后，原论文展示了翻译、受约束写作和多轮对话案例，说明掩码扩散能够在给定提示与历史上下文的条件下组织回复。案例展示主要回答功能能否实现，稳定的对话质量还需要覆盖更多输入和交互轮次的系统评测 \citep{nie2025}。
+
+模型扩展围绕训练效率与条件输入展开。LLaDA-MoE 及其后续版本研究稀疏专家结构，iLLaDA 继续改进训练与生成 \citep{zhu2025moe,zhu2026moev2,nie2026illada}。Dream 研究自回归权重适配，DSL-LLaDA 探索连续去噪适配，两者的初始化与训练方式均与原始 LLaDA 有别 \citep{ye2025dream,yu2026dsl}。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{../figures/from_papers/f07.png}
+\caption{LLaDA-MoE 的迭代生成与专家路由。引自文献 \citep{zhu2025moe} 原文 Fig. 2。}
+\label{fig:6}
+\end{figure}
+
+视觉扩展中，LLaDA-V 与 LaViDa 将视觉表示作为文本生成条件，MMaDA 进一步处理统一的多模态词元生成 \citep{you2025v,li2025lavida,yang2025mmada}。医学图像理解、视觉词元剪枝和论证摘要分别检验了领域适配、输入压缩与定向修订 \citep{dong2025medv,wan2026prune,li2026arg}。这些工作拓展了应用范围，也增加了对输入组织和解码控制的要求。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.72\textwidth]{../figures/from_papers/f16.png}
+\caption{LaViDa 的视觉编码与条件文本去噪结构。引自文献 \citep{li2025lavida} 原文 Fig. 2。}
+\label{fig:7}
+\end{figure}
+
+\section{双向去噪的计算代价与适用条件}
+
+双向注意力使已知位置能够参与缺失词元预测，同时增加重复计算。原始 LLaDA 无法直接采用自回归模型的标准键值缓存（KV cache），且需要预设回复采样区域的长度。结束符之后的内容会被删除，因此预设长度与实际回复长度应予区分 \citep{nie2025}。Fast-dLLM 通过近似缓存和置信度控制减少计算，dLLM-Cache、Sparse-dLLM 与 Dynamic-dLLM 进一步研究缓存复用和计算调度 \citep{wu2025fast,liu2026cache,song2026sparse,wu2026dynamic}。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.74\textwidth]{../figures/from_papers/f08.png}
+\caption{Fast-dLLM 在 GSM8K 5-shot（五示例提示）评测中的吞吐量与准确率比较。引自文献 \citep{wu2025fast} 原文 Fig. 1(a)。}
+\label{fig:8}
+\end{figure}
+
+加速结论需要绑定具体配置。Fast-dLLM 在单张 A100 80GB、GSM8K 5-shot、生成长度 256 的设置下，将吞吐量从 6.7 提高到 54.4 词元/秒，准确率从 79.3\% 变为 78.5\% \citep{wu2025fast}。该结果同时报告计算收益和质量变化，有助于判断近似缓存与并行解码的实际代价。
+
+并行预测的限制在于同一步内词元间的依赖。依赖导向采样、延迟确定与辅助词元选择据此调整生成顺序 \citep{zhou2026dos,shu2026deferred,ayoub2026support}，冗余计算压缩与掩码监督调整进一步改变计算分配 \citep{du2026r2,chen2026trims}。并行度评测和重掩码复核显示，扩大并行数量及增加修订操作的收益具有任务依赖性 \citep{zhong2026parallel,kuang2026repara,frkovic2026confidence}。训练目标差异也会影响少步生成质量 \citep{gushchin2026alpha}。
+
+后训练主要处理似然估计、奖励分配和修订能力。LLaDA 1.5 采用方差缩减偏好优化，d1 则研究扩散模型的强化学习推理训练 \citep{zhu2026vrpo,zhao2025d1}。过程奖励、答案引导及风险约束方法调整训练信号 \citep{xie2025dpr,kim2026aggrpo,zhao2026slim}，其他工作研究扩散推理链和伪似然训练 \citep{huang2025dcolt,shankar2026padre}。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{../figures/from_papers/f13.png}
+\caption{d1 的扩散生成、单步对数概率估计与提示随机掩码。引自文献 \citep{zhao2025d1} 原文 Fig. 2。}
+\label{fig:9}
+\end{figure}
+
+修订方法还需要协调训练与推理。SCOPE 训练模型处理自生成错误，I-DLM 分析预测一致性 \citep{yu2026scope,yu2026introspective}。概念条件与重掩码控制改变恢复过程的信息利用和词元选择 \citep{han2026c2dlm,asada2026ucb}，奖励加权与知识编辑则分别干预采样分布和模型知识 \citep{gwak2025rws,yao2026timerome}。推理搜索与渐进分块也可增加推理计算 \citep{huang2025mcts,bai2026prism,xia2026tstar}。这些方法使用不同模型、数据和预算，统一条件下的优劣仍需验证。
+
+应用评价因此需要进一步考察上下文长度和多轮状态处理。LongLLaDA、LLaDA-UI 与 DIFFA 分别研究长上下文、图形界面操作和语音理解 \citep{liu2026long,gu2026ui,zhou2026diffa}。智能体评测中的重复操作和工具调用错误表明，所测模型仍有多轮执行困难 \citep{lu2026bitter}。置信度校准与逐层表示分析则提供了额外的可靠性和计算诊断 \citep{li2026paradox,conzelmann2026collapse}，相关图件列于附录。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{../figures/from_papers/f22.png}
+\caption{具身任务中的重复操作与工具调用错误示例。引自文献 \citep{lu2026bitter} 原文 Fig. 2。}
+\label{fig:10}
+\end{figure}
+
+\section{算法创新的研究意义与后续发展问题}
+
+LLaDA 将掩码扩散扩展到大规模从零训练，通过规模对照、语言任务和古诗补全验证了其建模能力。随机掩码目标与双向预测共同支持灵活的条件生成，实际效果仍取决于训练数据和采样设置。后续研究需要在统一任务与计算预算下，检验缓存、并行确定和词元修订能否持续改善质量与速度的关系，并进一步评估长上下文及多轮应用的可靠性。
+
+\section{附录 相关算法结构与应用评测图件}
+
+以下图件补充第 3 至第 5 节的机制和评测讨论，分别说明权重适配、缓存、修订、多模态条件与可靠性诊断。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.70\textwidth]{../figures/from_papers/f06.png}
+\caption{Dream 的自回归建模与全注意力扩散建模。引自文献 \citep{ye2025dream} 原文 Fig. 2。}
+\label{fig:11}
+\end{figure}
+
+该结构比较说明权重适配涉及注意力方式与预测位置的调整。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.50\textwidth]{../figures/from_papers/f09.png}
+\caption{Sparse-dLLM 的缓存延迟、驱逐与刷新流程。引自文献 \citep{song2026sparse} 原文 Fig. 3。}
+\label{fig:12}
+\end{figure}
+
+该流程通过选择缓存状态减少重复计算，同时保留刷新步骤。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{../figures/from_papers/f10.png}
+\caption{相邻去噪步的注意力、前馈网络与键值表示相似性。引自文献 \citep{liu2026cache} 原文 Fig. 1。}
+\label{fig:13}
+\end{figure}
+
+不同模块与位置的变化程度不同，为近似复用提供了实证依据。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.60\textwidth]{../figures/from_papers/f11.png}
+\caption{掩码扩散与自回归模型的六类任务表现。引自文献 \citep{zhong2026parallel} 原文 Fig. 2。}
+\label{fig:14}
+\end{figure}
+
+多任务结果用于检验性能差异是否超出单一数学基准。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.74\textwidth]{../figures/from_papers/f12.png}
+\caption{WINO 与 Fast-dLLM 在不同块长下的准确率及网络评估次数。引自文献 \citep{frkovic2026confidence} 原文 Fig. 1。}
+\label{fig:15}
+\end{figure}
+
+不同块长下的结果说明，重掩码收益需要结合质量与计算次数评价。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\textwidth]{../figures/from_papers/f14.png}
+\caption{D3IM 的词元修订与 SCOPE 的自生成错误训练。引自文献 \citep{yu2026scope} 原文 Fig. 1。}
+\label{fig:16}
+\end{figure}
+
+已确定词元的再次修改需要相应的采样操作和训练支持。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\textwidth]{../figures/from_papers/f15.png}
+\caption{I-DLM 的跨解码步预测一致性。引自文献 \citep{yu2026introspective} 原文 Fig. 1。}
+\label{fig:17}
+\end{figure}
+
+相邻步骤的预测变化用于分析不确定位置及其稳定程度。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.64\textwidth]{../figures/from_papers/f17.png}
+\caption{MMaDA 的三阶段训练与多模态推理流程。引自文献 \citep{yang2025mmada} 原文 Fig. 2。}
+\label{fig:18}
+\end{figure}
+
+多模态统一生成需要同时考虑词元表示与阶段性训练目标。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.74\textwidth]{../figures/from_papers/f18.png}
+\caption{LLaDA-V 的视觉条件监督微调与反向生成。引自文献 \citep{you2025v} 原文 Fig. 2。}
+\label{fig:19}
+\end{figure}
+
+视觉输入作为条件参与文本去噪，掩码训练针对回复部分。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{../figures/from_papers/f19.png}
+\caption{LLaDA-8B-Base 在不同上下文长度与目标深度下的检索得分。引自文献 \citep{liu2026long} 原文 Fig. 2。}
+\label{fig:20}
+\end{figure}
+
+该热图刻画基座模型的检索限制，横轴覆盖至 32000 词元。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.55\textwidth]{../figures/from_papers/f20.png}
+\caption{LLaDA-UI 的图形界面视觉输入与 LLaDA 2.0 解码结构。引自文献 \citep{gu2026ui} 原文 Fig. 2。}
+\label{fig:21}
+\end{figure}
+
+该模型根据图形界面观测生成操作动作。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\textwidth]{../figures/from_papers/f21.png}
+\caption{DIFFA 的语音识别与语音问答两阶段适配训练。引自文献 \citep{zhou2026diffa} 原文 Fig. 2。}
+\label{fig:22}
+\end{figure}
+
+语音编码器与掩码预测网络保持冻结，语义及声学适配器参与训练。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\textwidth]{../figures/from_papers/f23.png}
+\caption{LLaDA-8B 与 Qwen2.5-7B 在 GSM8K 上的期望校准误差。引自文献 \citep{li2026paradox} 原文 Fig. 1(a)。}
+\label{fig:23}
+\end{figure}
+
+校准误差量化了预测置信度与实际正确率之间的偏离。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.68\textwidth]{../figures/from_papers/f24.png}
+\caption{LLaDA-8B 与 Llama-3.1-8B 的逐层通道激活分布。引自文献 \citep{conzelmann2026collapse} 原文 Fig. 1。}
+\label{fig:24}
+\end{figure}
+
+逐层激活分布补充了任务分数之外的表示特征分析。
+
+\bibliographystyle{unsrtnat}
+\renewcommand{\bibfont}{\zihao{5}}
+\zihao{5}
+\setstretch{1.15}
+\setlength{\bibsep}{0pt}
+\bibliography{references}
+
+\end{document}

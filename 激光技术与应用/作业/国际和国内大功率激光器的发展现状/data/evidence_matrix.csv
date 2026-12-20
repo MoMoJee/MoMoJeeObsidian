@@ -1,0 +1,19 @@
+claim_id,section,claim_text,ref_id,source_locator,evidence_type,measurement_condition,confidence,verification_status,notes
+C-001,引言,大功率激光器的比较需按连续与脉冲运行方式分别报告平均功率或脉冲能量，并结合脉宽、重复频率和光束质量,P0-08,PDF p.1; abstract and introduction,review-synthesis,连续波与脉冲光纤激光器,high,fulltext_checked,作为全文的指标口径
+C-002,光纤激光器,在可任意增大模场直径的理想假设下，衍射极限光纤激光器或放大器的热与非线性联合限制对应约36 kW,P0-03,PDF p.1; abstract,theoretical-analysis,衍射极限输出；模场直径不受限制的尺度分析,high,fulltext_checked,该数值不是现有装置纪录
+C-003,光纤激光器,长增益长度使SBS、SRS、非线性相移和光纤端面损伤成为高功率光纤激光器的主要约束,P0-01,PDF p.2; power-scaling discussion,review-synthesis,高平均功率光纤激光器,high,fulltext_checked,与模式不稳定性共同讨论
+C-004,薄片与碟片固体激光器,薄盘一面贴合热沉并采用平顶泵浦可形成近一维热流，从而降低热畸变,P0-06,PDF p.1; abstract,original-result,二极管泵浦Yb:YAG薄盘,high,fulltext_checked,结构与热管理原理
+C-005,薄片与碟片固体激光器,Giesen等以二极管泵浦Yb:YAG演示4.4 W和68%最大斜率效率，并预测单晶体高光束质量连续输出可达100 W（300 K）,P0-06,PDF p.1; abstract,original-result,单纵向泵浦Yb:YAG薄盘；300 K,high,fulltext_checked,历史论文中的实验值与预测需区分
+C-006,CPA与超快路线,CPA采用先展宽再放大并以双光栅压缩的路径，使放大阶段可避免短脉冲直接放大时的自聚焦限制,P0-04,PDF p.1; introduction and experimental description,original-theory,1.06 μm脉冲；光纤展宽和Nd:glass再生放大,high,fulltext_checked,原始CPA论文
+C-007,CPA与超快路线,大模场掺镱光纤CPA以2.2 mJ、11 W近500 fs脉冲实现3.8 GW峰值功率,P0-09,PDF p.1; abstract,original-result,105 μm模场直径；主动相位整形与非线性相位控制,high,fulltext_checked,光纤CPA实例
+C-008,光束合成,波长合成和相干合成均可用于功率与亮度扩展；综述报道100单元半导体阵列实现35 W且M²约1.3的近衍射极限输出,P0-10,PDF p.1; abstract,review-synthesis,100单元半导体二极管阵列,high,fulltext_checked,为2005年综述中的代表性例子
+C-009,国际高能系统,NIF在2021年8月实验（2022年论文）报告约1.92 MJ激光能量、1.37 MJ聚变能量、0.72靶增益和5.8胶囊增益,P1-01,PDF p.1; abstract,original-result,间接驱动惯性约束聚变实验,high,fulltext_checked,靶增益未达到1；胶囊增益超过1
+C-010,国际高能系统,Hurricane等的高足脉冲实验中NIF的192束激光可向金腔输运最高1.9 MJ光能，并报告燃料增益超过1,P1-02,PDF p.1; introduction,original-result,高足脉冲内爆；金腔间接驱动,high,fulltext_checked,2014年阶段性结果
+C-011,国际高能系统,Perry等的混合Ti:sapphire-Nd:glass系统产生超过1.5 PW峰值功率，压缩脉冲为660 J和440±20 fs，使用94 cm主光栅,P1-05,PDF p.1; abstract,original-result,混合Ti:sapphire-Nd:glass CPA系统,high,fulltext_checked,早期拍瓦系统历史基线
+C-012,国内高能系统,神光III在48束三倍频输出测试中实现180 kJ/3 ns和60 TW，并对应351 nm紫外输出,P1-CN-02,PDF p.1; first paragraph,original-result,2015-09-15完成的48束三倍频输出测试,high,fulltext_checked,2016论文中的时点性指标
+C-013,国内高功率光纤,1035 nm简单MOPA光纤激光器实现2.04 kW输出，放大级光光效率约69.5%，最大功率下Mx²=1.33且My²=1.22,P1-CN-04,PDF p.2; abstract and PDF p.4; conclusion,original-result,1035 nm反向泵浦MOPA,high,fulltext_checked,近单模输出
+C-014,国内高功率光纤,981 nm后向泵浦MOPA在15 kW总泵浦下实现12.94 kW输出和M²约2.85,P1-CN-05,PDF p.2; abstract and PDF p.3; experiment,original-result,自研大模场增益光纤；981 nm后向泵浦,high,fulltext_checked,PDF p.3同时报告光光效率86.3%
+C-015,国内高功率光纤,低NA约0.05且模场面积约237 μm²的保偏掺镱光纤实现5.09 kW窄线宽线偏振输出，并得到89 GHz谱宽、PER大于19.6 dB和M²小于1.2,P2-CN-01,PDF p.2; abstract and PDF p.4; experiment,original-result,低NA大模场保偏Yb光纤；89 GHz相位调制种子,high,fulltext_checked,PDF p.4报告泵浦6.6 kW和斜率效率76.9%
+C-016,国际高能系统,LLNL官方页面列出2025年8.6 MJ聚变能量与靶增益大于4,P1-03,官方页面里程碑条目,official-web-page,间接驱动惯性约束聚变；页面未给出完整实验条件,medium,metadata_checked,需标注发布时间与统计口径
+C-017,国际拍瓦装置,ELI ERIC由捷克、匈牙利和罗马尼亚三个设施组成，超短脉冲系统在高重复频率下运行并以用户终端开放,P1-06,官方设施概览页面,official-web-page,终端级参数需引用对应技术页面,medium,metadata_checked,不替代装置技术论文
+C-018,国内超强超短装置,SULF于2016年获批、2020年通过验收，主体包括10 PW主系统与1 PW高重复频率束线并开放三个用户终端,P1-CN-01,官方概览页面,official-web-page,峰值功率、脉宽、对比度和重复频率需以运行论文补充,medium,metadata_checked,建设节点来自官方页面

@@ -1,0 +1,53 @@
+{
+  "config": {
+    "name": "gaussian",
+    "activation": "linear",
+    "shape": "2",
+    "lr": 0.03,
+    "dataset": "gauss",
+    "shot": true
+  },
+  "url": "https://playground.tensorflow.org/#activation=linear&batchSize=10&dataset=gauss&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=2&seed=0.38301&showTestData=true&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false",
+  "data": [
+    {
+      "epoch": 0,
+      "train": 0.312,
+      "test": 0.311
+    },
+    {
+      "epoch": 10,
+      "train": 0.002,
+      "test": 0.003
+    },
+    {
+      "epoch": 50,
+      "train": 0.001,
+      "test": 0.001
+    },
+    {
+      "epoch": 100,
+      "train": 0,
+      "test": 0.001
+    },
+    {
+      "epoch": 200,
+      "train": 0,
+      "test": 0
+    },
+    {
+      "epoch": 280,
+      "train": 0,
+      "test": 0
+    },
+    {
+      "epoch": 290,
+      "train": 0,
+      "test": 0
+    },
+    {
+      "epoch": 300,
+      "train": 0,
+      "test": 0
+    }
+  ]
+}

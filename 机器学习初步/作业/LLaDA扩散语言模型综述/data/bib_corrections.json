@@ -1,0 +1,24 @@
+{
+  "he2023": {
+    "pages": "4521--4534"
+  },
+  "han2023ssdlm": {
+    "pages": "11575--11596"
+  },
+  "huang2025mcts": {
+    "author": "Zheng Huang and Kiran Ramnath and Yueyan Chen and Aosong Feng and Sangmin Woo and Balasubramaniam Srinivasan and Zhichao Xu and Kang Zhou and Shuai Wang and Haibo Ding and Lin Lee Cheong",
+    "booktitle": "Findings of the Association for Computational Linguistics: EACL 2026",
+    "year": "2026",
+    "pages": "3493--3512",
+    "doi": "10.18653/v1/2026.findings-eacl.180"
+  },
+  "xie2025dpr": {
+    "author": "Shaoan Xie and Lingjing Kong and Xiangchen Song and Xinshuai Dong and Guangyi Chen and Eric P. Xing and Kun Zhang",
+    "booktitle": "Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)",
+    "pages": "42703--42720",
+    "doi": "10.18653/v1/2026.acl-long.1978"
+  },
+  "lu2026bitter": {
+    "doi": "10.18653/v1/2026.acl-long.2036"
+  }
+}

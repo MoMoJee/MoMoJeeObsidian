@@ -1,0 +1,25 @@
+﻿id,section,slug,figure_no,caption,file
+f01,S2,Nie_2025_Large_Language_Diffusion_Models,图 2,LLaDA 的预训练、监督微调与反向生成流程,f01.png
+f02,S2,Nie_2025_Large_Language_Diffusion_Models,图 1,LLaDA 与 LLaMA 系列基座及指令模型的基准表现,f02.png
+f03,S1,Structured_Denoising_Diffusion_Models_in_Discrete_State_Spaces,图 1,D3PM 的离散转移核及前向、反向过程,f03.png
+f04,S1,Simple_and_Effective_Masked_Diffusion_Language_Models,图 1,MDLM 的随机掩码率训练与 LM1B 困惑度比较,f04.png
+f05,S1,Your_Absorbing_Discrete_Diffusion_Secretly_Models_the_Conditional_Distributions_of_Clean_D,图 1,RADD 的条件分布预测与解析时间缩放结构,f05.png
+f06,S2,Dream_7B_Diffusion_Large_Language_Models,图 2,Dream 的自回归建模与全注意力扩散建模,f06.png
+f07,S2,Zhu_2025_LLaDA_MoE_A_Sparse_MoE_Diffusion_Language_Model,图 2,LLaDA-MoE 的迭代生成与专家路由,f07.png
+f08,S3,Wu_2025_Fast_dLLM_Training_free_Acceleration_of_Diffusion_LLM_by_Enabling_KV_Cache_and_Par,图 1(a),Fast-dLLM 在 GSM8K 5-shot（五示例提示）评测中的吞吐量与准确率比较,f08.png
+f09,S3,Sparse_dLLM_Accelerating_Diffusion_LLMs_with_Dynamic_Cache_Eviction,图 3,Sparse-dLLM 的缓存延迟、驱逐与刷新流程,f09.png
+f10,S3,dLLM_Cache_Accelerating_Diffusion_Large_Language_Models_with_Adaptive_Caching,图 1,相邻去噪步的注意力、前馈网络与键值表示相似性,f10.png
+f11,S5,Zhong_2026_Parallelism_and_Generation_Order_in_Masked_Diffusion_Language_Models_Limits_Tod,图 2,掩码扩散与自回归模型的六类任务表现,f11.png
+f12,S5,Frkovic_2026_Re_evaluating_Confidence_Remasking_in_Masked_Diffusion_Language_Models,图 1,WINO 与 Fast-dLLM 在不同块长下的准确率及网络评估次数,f12.png
+f13,S4,d1_Scaling_Reasoning_in_Diffusion_Large_Language_Models_via_Reinforcement_Learning,图 2,d1 的扩散生成、单步对数概率估计与提示随机掩码,f13.png
+f14,S4,Yu_2026_Revise_Don_t_Freeze_Sampler_Matched_Training_for_Self_Correcting_Masked_Diffusion_,图 1,D3IM 的词元修订与 SCOPE 的自生成错误训练,f14.png
+f15,S4,Yu_2026_Introspective_Diffusion_Language_Models,图 1,I-DLM 的跨解码步预测一致性,f15.png
+f16,S2,LaViDa_A_Large_Diffusion_Language_Model_for_Multimodal_Understanding,图 2,LaViDa 的视觉编码与条件文本去噪结构,f16.png
+f17,S2,Yang_2025_MMaDA_Multimodal_Large_Diffusion_Language_Models,图 2,MMaDA 的三阶段训练与多模态推理流程,f17.png
+f18,S2,You_2025_LLaDA_V_Large_Language_Diffusion_Models_with_Visual_Instruction_Tuning,图 2,LLaDA-V 的视觉条件监督微调与反向生成,f18.png
+f19,S2,Liu_2026_LongLLaDA_Unlocking_Long_Context_Capabilities_in_Diffusion_LLMs,图 2,LLaDA-8B-Base 在不同上下文长度与目标深度下的检索得分,f19.png
+f20,S2,Gu_2026_LLaDA_UI_Bringing_Block_wise_Diffusion_to_Vision_Language_GUI_Agents,图 2,LLaDA-UI 的图形界面视觉输入与 LLaDA 2.0 解码结构,f20.png
+f21,S2,Zhou_2026_DIFFA_Large_Language_Diffusion_Models_Can_Listen_and_Understand,图 2,DIFFA 的语音识别与语音问答两阶段适配训练,f21.png
+f22,S5,The_Bitter_Lesson_of_Diffusion_Language_Models_for_Agentic_Workflows_A_Comprehe,图 2,具身任务中的重复操作与工具调用错误示例,f22.png
+f23,S5,The_Confidence_Paradox_Unveiling_the_Latent_Discriminative_Power_of_Diffusion_Large_Langua,图 1(a),LLaDA-8B 与 Qwen2.5-7B 在 GSM8K 上的期望校准误差,f23.png
+f24,S5,Conzelmann_2026_Layer_Collapse_in_Diffusion_Language_Models,图 1,LLaDA-8B 与 Llama-3.1-8B 的逐层通道激活分布,f24.png

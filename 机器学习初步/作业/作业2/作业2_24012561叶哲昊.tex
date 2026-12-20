@@ -1,0 +1,225 @@
+\documentclass[UTF8,zihao=-4,fontset=windows,a4paper]{ctexart}
+\usepackage[top=1.9cm,bottom=2.0cm,left=2.4cm,right=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,caption,setspace}
+\usepackage[unicode,hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={机器学习初步作业 2 实验报告},pdfauthor={叶哲昊}}
+\setmainfont{Times New Roman}
+\setstretch{1.5}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\ctexset{
+  section/name={第,章},
+  section/number=\arabic{section},
+  section/format={\heiti\zihao{4}\raggedright},
+  section/beforeskip=0.8ex,
+  section/afterskip=0.45ex,
+  subsection/format={\heiti\zihao{-4}\raggedright},
+  subsection/beforeskip=0.8ex,
+  subsection/afterskip=0.45ex
+}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+\renewcommand{\thefigure}{\thesection-\arabic{figure}}
+\renewcommand{\thetable}{\thesection-\arabic{table}}
+\captionsetup{font=small,labelsep=quad,skip=3pt,position=bottom,hypcap=false}
+\captionsetup[table]{position=top}
+\graphicspath{{figures/}}
+\pagestyle{plain}
+\newcommand{\pagelead}[1]{\noindent{\heiti\zihao{4}#1}\par\vspace{3pt}}
+\newcommand{\panel}[3]{\begin{minipage}[t]{#1\linewidth}\centering\includegraphics[width=\linewidth]{#2}\par\small #3\end{minipage}}
+\newcommand{\resultfig}[3]{\par\noindent\begin{minipage}{\linewidth}\centering\includegraphics[width=#1\linewidth]{#2}\captionof{figure}{#3}\end{minipage}\par}
+\begin{document}
+\begin{center}
+  \setstretch{1.12}
+  {\zihao{-4} 机器学习初步\par}
+  {\heiti\zihao{2} 作业 2\quad 实验报告\par}
+  \vspace{0.3em}
+  \small 姓名\enspace\underline{\makebox[2.3cm]{叶哲昊}}\quad
+  学号\enspace\underline{\makebox[2.7cm]{24012561}}
+\end{center}
+\setcounter{section}{3}
+\section{使用决策树对鸢尾花数据进行分类}
+\subsection*{实验原理与操作}
+在 MATLAB R2024a 中载入 \texttt{fisheriris} 的 150 条记录，三类各 50 条。将花瓣长度和宽度设为预测变量，将 \texttt{Species} 设为分类响应。决策树逐节点选择特征和阈值，使划分后按样本数加权的基尼不纯度 $G=1-\sum_k p_k^2$ 尽量小，叶节点按其中占比最大的类预测。
+
+在分类学习器中建立会话，选用基尼不纯度，训练粗糙树和精细树。两种预设的最大分裂数分别为 4 和 100。使用同一五折交叉验证划分，按四折拟合、一折预测的顺序轮换，把五折预测汇总为混淆矩阵。
+
+\noindent\begin{minipage}{\linewidth}\centering
+\panel{0.56}{ch4_app_confusion.jpg}{（a）分类学习器的训练结果与验证矩阵}\hfill
+\panel{0.32}{ch4_app_scatter_crop.png}{（b）粗糙树的验证散点图}
+\captionof{figure}{分类学习器中的鸢尾花预测结果}\label{fig:app}
+\end{minipage}
+
+\subsection*{结果与分析}
+两种树的五折验证混淆矩阵相同，均判对 $141/150$ 条，准确率为 $94.00\%$。图~\ref{fig:app} 中，setosa 全部判对，5 条 versicolor 被判为 virginica，4 条 virginica 被判为 versicolor。散点图的错分标记集中在花瓣长约 $4.5$ 至 $5.1\,\mathrm{cm}$ 的重叠区域。第 71、127、139 条的花瓣长宽同为 $(4.8,1.8)\,\mathrm{cm}$，却分属两个类别。
+
+\noindent\begin{minipage}{\linewidth}\centering
+\captionof{table}{粗糙树与精细树的复杂度和准确率}\label{tab:tree}
+\small
+\begin{tabular}{lrrrr}
+\toprule 模型 & 分裂数上限 & 实际分裂数 & 回代准确率 & 五折验证准确率\\
+\midrule 粗糙树 & 4 & 3 & 97.33\% & 94.00\%\\ 精细树 & 100 & 4 & 98.00\% & 94.00\%\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+
+在全部样本上重新拟合时，精细树多出一个分支，回代多判对一条。
+\clearpage
+\section{调整神经网络参数}
+\subsection*{线性激活与异或数据}
+在 TensorFlow Playground 中做二分类，输入为坐标 $x_1,x_2$，随机种子设为 \texttt{0.38301}。每组生成 500 个样本，批大小为 10，关闭正则化。无噪声实验取 250 个样本训练，其余 250 个用于测试。各组从第 0 轮开始记录训练和测试损失，损失为预测误差平方均值的一半。
+
+先以两团高斯点为对照。用单隐藏层、2 个 Linear 神经元及学习率 $0.03$ 训练，测试损失从第 0 轮的 $0.311$ 降至第 10 轮的 $0.003$，输出图出现一条近似直线的分界。换成异或数据，分别用 2 个和 8 个 Linear 神经元训练 300 轮。两组最终训练损失均为 $0.486$，测试损失均为 $0.514$。
+
+\noindent\begin{minipage}{\linewidth}\centering
+\panel{0.286}{ch5_gaussian_panel.png}{（a）高斯数据，Linear 2 个} \hfill
+\panel{0.286}{ch5_linear2_panel.png}{（b）异或数据，Linear 2 个} \hfill
+\panel{0.286}{ch5_linear8_panel.png}{（c）异或数据，Linear 8 个}
+\captionof{figure}{第 300 轮的 Linear 分类输出}
+\end{minipage}
+
+线性隐藏层的输出为 $\boldsymbol{h}=W\boldsymbol{x}+\boldsymbol{b}$。Playground 在分类输出端使用 Tanh，按输出正负分两类，零等值线满足
+\[
+\tanh(\boldsymbol{v}^{\mathsf T}\boldsymbol{h}+c)=0
+\quad\Longleftrightarrow\quad
+\boldsymbol{v}^{\mathsf T}W\boldsymbol{x}+\boldsymbol{v}^{\mathsf T}\boldsymbol{b}+c=0.
+\]
+增加 Linear 神经元仍只得到一条直线分界。异或数据的同标签样本位于对角象限，因而两种规模都无法把四个象限正确分开。
+
+\clearpage
+\pagelead{第 5 章\quad 噪声与隐藏层宽度}
+\subsection*{加噪声后的模型容量}
+将异或数据的噪声参数调至 45，训练比例设为 $10\%$，即 50 个训练点、450 个测试点。用单层 Tanh，学习率设为 $0.03$，比较 2、4、8 个隐藏神经元。表~\ref{tab:noise} 的每个单元格依次列出训练损失和测试损失。
+
+\noindent\begin{minipage}{\linewidth}\centering\small
+\captionof{table}{不同隐藏层宽度的训练损失和测试损失}\label{tab:noise}
+\begin{tabular}{rrrr}
+\toprule 隐藏神经元数 & 第 100 轮 & 第 200 轮 & 第 600 轮\\
+\midrule
+2 & 0.375 / 0.481 & 0.294 / 0.423 & 0.263 / 0.413\\
+4 & 0.210 / 0.323 & 0.123 / 0.285 & 0.091 / 0.280\\
+8 & 0.124 / 0.260 & 0.061 / 0.258 & 0.034 / 0.284\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+
+\medskip
+\noindent\begin{minipage}{\linewidth}\centering
+\panel{0.286}{ch5_noise_small_panel.png}{（a）2 个隐藏神经元} \hfill
+\panel{0.286}{ch5_noise4_panel.png}{（b）4 个隐藏神经元} \hfill
+\panel{0.286}{ch5_noise_mid_panel.png}{（c）8 个隐藏神经元}
+\captionof{figure}{噪声设为 45 时第 600 轮的分类输出}
+\end{minipage}
+
+2 个神经元的训练和测试损失都偏高，输出区域未能充分表达异或的四象限结构。8 个神经元从第 200 轮继续训练到第 600 轮，训练损失下降 $0.027$，测试损失却上升 $0.026$，说明后续更新更贴合这批训练点，在测试点上的表现变差。训练到 600 轮时，缩减到 4 个神经元的测试损失略低于 8 个神经元，但在第 200 轮，8 个神经元的测试损失为三组该轮读数中最低。隐藏层宽度要和训练轮数一起判断。
+
+\clearpage
+\pagelead{第 5 章\quad 激活函数与学习率}
+\subsection*{激活函数对收敛和边界的影响}
+回到无噪声异或数据，固定单层 8 个神经元和学习率 $0.03$。以测试损失低于 $0.1$ 为比较标准，在记录轮次中 ReLU 和 Tanh 到第 50 轮已经达到，Sigmoid 到第 200 轮达到。表~\ref{tab:activation} 列出测试损失的变化。ReLU 的隐藏单元在各自折点两侧采用不同的线性表达，多单元叠加后的零等值线可以由多段直线组成。Tanh 和 Sigmoid 的分类图在边界附近呈连续过渡。
+
+\noindent\begin{minipage}{\linewidth}\centering\small
+\captionof{table}{无噪声异或数据在不同激活函数下的测试损失}\label{tab:activation}
+\begin{tabular}{lrrrrr}
+\toprule 隐藏层激活 & 第 10 轮 & 第 50 轮 & 第 100 轮 & 第 200 轮 & 第 300 轮\\
+\midrule
+ReLU & 0.108 & 0.033 & 0.020 & 0.014 & 0.013\\
+Tanh & 0.410 & 0.052 & 0.031 & 0.021 & 0.018\\
+Sigmoid & 0.506 & 0.497 & 0.284 & 0.076 & 0.049\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+
+\medskip
+\resultfig{0.83}{ch5_playground.png}{Playground 第 300 轮训练界面（单层 8 个 Tanh 神经元）}
+
+\subsection*{学习率对训练的影响}
+固定 Tanh 和 8 个神经元，从相同权重开始比较三档学习率。第 300 轮，学习率 $0.0001$、$0.03$、$3$ 对应的训练损失分别为 $0.544$、$0.007$、$0.416$，测试损失为 $0.523$、$0.018$、$0.528$。小步长下的损失持续缓慢下降。大步长下从第 10 轮到第 300 轮的采样读数保持在 $0.528$，停留在高损失状态。本组设置中，$0.03$ 获得了更低的训练与测试损失。
+
+\clearpage
+\section{使用支持向量机对鸢尾花数据进行分类}
+\subsection*{线性支持向量机二分类}
+在 MATLAB R2024a 运行 \texttt{expr02\_1.m}。从 \texttt{fisheriris} 去掉 setosa，保留 versicolor 和 virginica 各 50 条。取花瓣长度、宽度为输入，使用 \texttt{fitcsvm} 的默认线性核训练。模型以 $f(\boldsymbol{x})=\boldsymbol{w}^{\mathsf T}\boldsymbol{x}+b$ 的符号决定类别，零得分线为分类边界。软间隔模型在控制错分与间隔违例的同时扩大分类间隔。
+
+\noindent\begin{minipage}{\linewidth}\centering
+\panel{0.54}{ch6_binary_classification.pdf}{（a）线性决策边界和支持向量} \hfill
+\panel{0.40}{ch6_binary_confusion.pdf}{（b）回代混淆矩阵}
+\captionof{figure}{花瓣长宽的线性 SVM 二分类结果}
+\end{minipage}
+
+模型选出 24 个支持向量，两类各 12 个。将 100 条训练样本送回模型，95 条判对。versicolor 有 3 条被判成 virginica，virginica 有 2 条被判成 versicolor。错分落在两类散点交叠处，例如花瓣长 $5.0\,\mathrm{cm}$、宽 $1.7\,\mathrm{cm}$ 的 versicolor 被判为 virginica。
+
+\subsection*{一对多三分类的实现}
+运行 \texttt{expr02\_2.m}，保留全部 150 条样本，仍以花瓣长、宽为特征。依次把每个物种设为正类、其余两个物种合为负类，分别拟合一个 SVM。三次拟合均对输入特征标准化，并采用 RBF 核和惩罚参数 $C=1$。设三个二分类器的正类得分为 $f_1,f_2,f_3$，样本归入得分最高的类别 $\hat y=\arg\max_k f_k(\boldsymbol{x})$。在花瓣测量范围内以 $0.02\,\mathrm{cm}$ 为步长生成 35\,816 个网格点，逐点预测后绘制分类区域。
+
+\clearpage
+\pagelead{第 6 章\quad 三分类结果}
+\noindent\begin{minipage}{\linewidth}\centering
+\panel{0.54}{ch6_multiclass_classification.pdf}{（a）一对多 SVM 分类区域} \hfill
+\panel{0.40}{ch6_multiclass_confusion.pdf}{（b）一对多 SVM 回代混淆矩阵}
+\captionof{figure}{花瓣长宽的一对多 RBF SVM 三分类结果}
+\end{minipage}
+
+\medskip
+三分类 SVM 回代判对 144 条，准确率为 $96.00\%$。setosa 的 50 条全部判对，另外两类各有 3 条被判入对方类别。数据中同为 $(4.8,1.8)\,\mathrm{cm}$ 的花瓣测量对应两种物种，因此改变核函数仍不能凭这两个输入区分这些重合样本。
+
+\subsection*{萼片长宽的线性判别分析}
+\texttt{expr02\_2.m} 的最后一段使用 $\mathtt{meas}(:,1:2)$ 拟合线性判别分析模型。以萼片长宽回代分类，150 条中判对 120 条，准确率为 $80.00\%$。错误主要出现在 versicolor 与 virginica 之间，分别有 14 条和 15 条被判入对方类别。
+
+\resultfig{0.46}{ch6_lda_confusion.pdf}{基于萼片长宽的线性判别分析回代混淆矩阵}
+
+\clearpage
+\section{基于朴素贝叶斯算法实现垃圾邮件分类}
+\subsection*{分词、平滑与评分}
+在 MATLAB R2024a 读取英文邮件，将正文转为小写，按连续字母或数字提取词元，保留词内撇号。用多项式朴素贝叶斯模型统计各类的邮件数和词频。设 $N_c$ 是类别 $c$ 的邮件数，$N$ 是训练邮件总数，$n_{cw}$ 是词 $w$ 在该类中的出现次数，$V$ 是训练词表，则
+\[
+ P(c)=\frac{N_c}{N},\qquad
+ P(w\mid c)=\frac{n_{cw}+1}{\sum_{v\in V}n_{cv}+|V|},\qquad
+ S_c(d)=\log P(c)+\sum_{w\in V} t_w(d)\log P(w\mid c).
+\]
+$t_w(d)$ 为邮件 $d$ 内词 $w$ 的次数。加一平滑使只在其中一类出现的词也有有限的对数概率。在对数域累加可避免长邮件上许多小概率连乘造成的数值下溢。定义 $\Delta=S_{\mathrm{spam}}-S_{\mathrm{normal}}$，$\Delta>0$ 时判为垃圾邮件。
+
+\subsection*{数据划分与训练}
+原训练目录有 48 封邮件，按分词后完全相同的序列去重，得到 24 封正常邮件和 15 封垃圾邮件。同一类别中，词集合的 Jaccard 相似度达到 $0.80$ 的邮件归组，组内邮件进入同一折。固定随机种子 \texttt{24012561} 做分组五折验证。每一折在其余四折上建立词表、估计参数，再对本折评分。验证邮件中的词表外词不参与累加。五折结束后，用全部 39 封邮件重训，对另附的两封邮件预测。
+
+\resultfig{1}{ch7_bayes_validation.pdf}{五折验证混淆矩阵与逐封邮件的垃圾类对数后验优势}
+
+五折合计判对 $35/39$ 封，准确率为 $89.74\%$。以垃圾邮件为正类，精确率为 $100.00\%$，召回率为 $73.33\%$，$F_1$ 为 $84.62\%$。4 封错误均为垃圾邮件漏判。
+
+\clearpage
+\pagelead{第 7 章\quad 漏判样本与独立测试}
+\subsection*{漏判样本分析}
+\noindent\begin{minipage}{\linewidth}\centering\small
+\captionof{table}{五折验证中的垃圾邮件漏判样本}\label{tab:spamerrors}
+\begin{tabular}{lrrr}
+\toprule 邮件文件 & 验证折 & 词表外词元数 / 总词元数 & 对数后验优势 $\Delta$\\
+\midrule
+\texttt{spam/3.txt} & 2 & 31 / 53 & $-7.752$\\
+\texttt{spam/8.txt} & 2 & 26 / 45 & $-4.887$\\
+\texttt{spam/17.txt} & 2 & 19 / 43 & $-19.285$\\
+\texttt{spam/20.txt} & 3 & 35 / 55 & $-0.836$\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+
+第 2 折的 \texttt{3.txt} 和 \texttt{8.txt} 属于同组广告，\texttt{incredib1e} 等拼写变体未进入该折词表。两封邮件中已收录的 \texttt{of}、\texttt{in} 和 \texttt{to} 对正常类提供了较大的累计权重，把预测推向正常类。\texttt{17.txt} 中的 \texttt{business}、\texttt{opportunity} 和 \texttt{income} 也未进入本折词表，实际参与评分的词把 $\Delta$ 推至 $-19.285$。\texttt{20.txt} 的得分最接近阈值，该封邮件有 35 个词元未被词表收录，其中包括 \texttt{watches}。
+
+\subsection*{附带测试邮件的预测}
+重训后的词表含 751 个词项。附带的正常邮件与垃圾邮件均判对，结果见表~\ref{tab:mailtest}。垃圾邮件的得分仅略高于零，其中 \texttt{buy} 和 \texttt{save} 的垃圾类对数优势贡献分别约为 $2.45$ 和 $2.16$，为这封邮件提供了主要的正向证据。
+
+\noindent\begin{minipage}{\linewidth}\centering\small
+\captionof{table}{用全部去重训练邮件拟合后的独立测试结果}\label{tab:mailtest}
+\begin{tabular}{lllr}
+\toprule 文件 & 真实类别 & 预测类别 & 对数后验优势 $\Delta$\\
+\midrule
+\texttt{test/normal.txt} & 正常 & 正常 & $-12.276$\\
+\texttt{test/spam.txt} & 垃圾 & 垃圾 & $+0.387$\\
+\bottomrule
+\end{tabular}
+\end{minipage}
+\end{document}
+
+
+
+

@@ -1,0 +1,18 @@
+﻿输出文件,参考文献,原始图号与内容,MinerU 来源
+figures/fig2_double_clad_amplifier.jpg,[11],Figure 2 双包层高功率光纤放大器结构示意,data/processed/P0-01__jauregui2013__high-power-fibre-lasers/images/427005e0d223e0b7e319b9dfbcaa6f53213c78776f11bb2edd1342b4723d6b31.jpg
+figures/fig3_fibre_power_growth.jpg,[11],Figure 1 近衍射极限光纤激光器平均输出功率的增长,data/processed/P0-01__jauregui2013__high-power-fibre-lasers/images/462b2fe4dcde9f6eec3697e7d1dbe0dc146dd7a49c5d00345db49115e961e4cf.jpg
+figures/fig4_power_limits_contour.jpg,[4],Fig. 1 六项物理功率限制的等值线图,data/processed/P0-03__dawson2008__scalability-of-fibre-lasers/images/b0f363858832f00d250898b7d780e6a394667dd44f0ae6756e53b75877b1f93a.jpg
+figures/fig5_thin_disk_setup.jpg,[9],Fig. 4 二极管泵浦薄片激光器结构示意,data/processed/P0-06__giesen1994__thin-disk-laser/images/2f2e757075bc4414ba3a8e4fa2b9b88fa82d10572c0abd2cef12eaf579aab2f7.jpg
+figures/fig6_nif_target.jpg,[1],FIG. 1 NIF 间接驱动点火靶结构剖面,data/processed/P1-01__abu-shawareb2022__lawson-criterion-ignition/images/4306727b7b9d6966a3ef7a1c162371087d7c97ebd819f2d95d33a5eacb4a2de4.jpg
+figures/fig7_cpa_system.jpg,[18],Fig. 1 放大器与压缩系统配置,data/processed/P0-04__strickland1985__chirped-pulse-amplification/images/e0775c63cd684fee1edced5dbd5aaf6f9daae373045894491068adefbd8dfc3e.jpg
+figures/fig8a_beam_combining_classes.jpg,[7],Fig. 1 光束合成的三大类别示意,data/processed/P0-10__fan2005__laser-beam-combining/images/6e0f3344f9764f78b42bdfab2905783294d38130b5a9bc52db07f4d70fe922c7.jpg
+figures/fig8b_beam_combining_power.jpg,[7],Fig. 7 合成输出功率与光束质量随驱动电流的变化,data/processed/P0-10__fan2005__laser-beam-combining/images/c4198ba9172da1cfd928e4e73128a7ab049dcad505350c3f8b708174f0720bce.jpg
+figures/fig9a_nova_compressor.jpg,[3],Figure 1 NOVA 拍瓦脉冲压缩器内部,data/processed/P1-04__danson2015__petawatt-class-lasers-worldwide/images/027b5aaebcf2b1f0646bb92c3340961e1013fff24f89e397f650bed5537c26ba.jpg
+figures/fig9b_nif_target_chamber.jpg,[3],Figure 6 NIF 靶室内部,data/processed/P1-04__danson2015__petawatt-class-lasers-worldwide/images/6171714d3559c1f2eff13e3a1bc004a36496db0e6bf17c6483f551b53ec79659.jpg
+figures/fig9c_bella.jpg,[3],Figure 10 BELLA 高重复频率拍瓦装置,data/processed/P1-04__danson2015__petawatt-class-lasers-worldwide/images/bb686188e87c20c7a10073f98be00430a28d0e075abe0b3d4df92aa8f30c55b5.jpg
+figures/fig10a_sgiii_layout.jpg,[21],Fig. 1 神光 III 总体布局,data/processed/P1-CN-02__zheng2016__sgiii-60tw-180kj/images/a1d1631a126f891f077e1b67620cbe897d02259157a10b05aa4b3bb496c7f547.jpg
+figures/fig10b_sgiii_target.jpg,[21],Fig. 2 神光 III 靶球与终端光学组件,data/processed/P1-CN-02__zheng2016__sgiii-60tw-180kj/images/2911f0c4a0a5450fb61638e271d161e4583a84a644679aa872374cd80ebffcd4.jpg
+figures/fig10c_siom_10pw.jpg,[3],Figure 11 上海光机所 10 PW 超强超短激光装置,data/processed/P1-04__danson2015__petawatt-class-lasers-worldwide/images/6a2aaf6b24885504feb12b91b6ada33e65230e84ef21ecbbd0740d8cc870c556.jpg
+figures/fig11a_mopa_1035nm_power.jpg,[20],图 2(a) 1035 nm MOPA 输出功率与光光效率,data/processed/P1-CN-04__wang2025__2kw-1035nm-mopa-fibre-laser/images/d47ce1af043e088a1b44a54c1f4fb743ff2d403de31a48e24565efafbf1bef90.jpg
+figures/fig11b_13kw_amplifier_power.jpg,[19],图 2(a) 13 kW 放大器输出功率与光光效率,data/processed/P1-CN-05__wang2022__13kw-high-beam-quality-fibre-amplifier/images/cb56fa4147d2cf0724a5ed659577d4947d1c0b39415e07e0b60e8435276cccce.jpg
+figures/fig11c_5kw_lowna_power.jpg,[17],图 3(a) 5 kW 低数值孔径光纤输出功率随泵浦功率的变化,data/processed/P2-CN-01__shu2026__5kw-low-na-pm-fibre-laser/images/4dec99c1959874cad58cc2bacc57bc6b343be681fa740ddae3e351323c55ca93.jpg

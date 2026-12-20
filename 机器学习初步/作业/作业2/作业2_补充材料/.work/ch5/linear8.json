@@ -1,0 +1,52 @@
+{
+  "config": {
+    "name": "linear8",
+    "activation": "linear",
+    "shape": "8",
+    "lr": 0.03,
+    "shot": true
+  },
+  "url": "https://playground.tensorflow.org/#activation=linear&batchSize=10&dataset=xor&regDataset=reg-plane&learningRate=0.03&regularizationRate=0&noise=0&networkShape=8&seed=0.38301&showTestData=true&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false",
+  "data": [
+    {
+      "epoch": 0,
+      "train": 0.886,
+      "test": 0.735
+    },
+    {
+      "epoch": 10,
+      "train": 0.496,
+      "test": 0.532
+    },
+    {
+      "epoch": 50,
+      "train": 0.487,
+      "test": 0.517
+    },
+    {
+      "epoch": 100,
+      "train": 0.486,
+      "test": 0.515
+    },
+    {
+      "epoch": 200,
+      "train": 0.486,
+      "test": 0.514
+    },
+    {
+      "epoch": 280,
+      "train": 0.486,
+      "test": 0.514
+    },
+    {
+      "epoch": 290,
+      "train": 0.486,
+      "test": 0.514
+    },
+    {
+      "epoch": 300,
+      "train": 0.486,
+      "test": 0.514
+    }
+  ]
+}

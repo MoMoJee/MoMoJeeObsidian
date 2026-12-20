@@ -1,0 +1,6 @@
+Fold,TrainNormal,TrainSpam,TestNormal,TestSpam,VocabularySize,Correct,Accuracy
+1,19,12,5,3,557,8,1
+2,19,12,5,3,670,5,0.625
+3,19,12,5,3,641,7,0.875
+4,19,12,5,3,631,8,1
+5,20,12,4,3,666,7,1

@@ -1,0 +1,5 @@
+File,Fold,Group,TrueLabel,Prediction,Tokens,KnownTokens,UnknownTokens,SpamLogOdds,TopPredictedTerms
+Training/spam/3.txt,2,27,spam,normal,53,22,31,-7.7518020997632,of=+4.67; in=+4.10; to=+3.62; the=+2.56; that=+2.13
+Training/spam/8.txt,2,27,spam,normal,45,19,26,-4.88657034479095,of=+4.67; in=+4.10; to=+3.62; you=+1.93; have=+0.95
+Training/spam/17.txt,2,34,spam,normal,43,24,19,-19.2845167333701,your=+2.85; this=+2.13; can=+1.96; you=+1.93; a=+1.57
+Training/spam/20.txt,3,36,spam,normal,55,20,35,-0.836389219773181,you=+1.58; will=+1.39; and=+1.21; get=+1.20; to=+0.95

@@ -1,0 +1,52 @@
+{
+  "config": {
+    "name": "slow",
+    "activation": "tanh",
+    "shape": "8",
+    "lr": 0.0001,
+    "shot": true
+  },
+  "url": "https://playground.tensorflow.org/#activation=tanh&batchSize=10&dataset=xor&regDataset=reg-plane&learningRate=0.0001&regularizationRate=0&noise=0&networkShape=8&seed=0.38301&showTestData=true&discretize=false&percTrainData=50&x=true&y=true&xTimesY=false&xSquared=false&ySquared=false&cosX=false&sinX=false&cosY=false&sinY=false&collectStats=false&problem=classification&initZero=false&hideText=false",
+  "data": [
+    {
+      "epoch": 0,
+      "train": 0.796,
+      "test": 0.682
+    },
+    {
+      "epoch": 10,
+      "train": 0.785,
+      "test": 0.675
+    },
+    {
+      "epoch": 50,
+      "train": 0.743,
+      "test": 0.648
+    },
+    {
+      "epoch": 100,
+      "train": 0.695,
+      "test": 0.615
+    },
+    {
+      "epoch": 200,
+      "train": 0.611,
+      "test": 0.561
+    },
+    {
+      "epoch": 280,
+      "train": 0.555,
+      "test": 0.529
+    },
+    {
+      "epoch": 290,
+      "train": 0.549,
+      "test": 0.526
+    },
+    {
+      "epoch": 300,
+      "train": 0.544,
+      "test": 0.523
+    }
+  ]
+}

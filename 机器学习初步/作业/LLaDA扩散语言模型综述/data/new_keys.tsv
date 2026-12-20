@@ -1,0 +1,39 @@
+Han2026C2DLMCausalConceptGu	Han et al. 2026 — C²DLM: Causal Concept-Guided Diffusion Large Language Models	
+Shankar2026PseudoLikelihoodTrai	Shankar — PADRE: Pseudo-Likelihood Training for Reasoning Diffusion Language Models	
+Gong2023DiffuSeqv2BridgingDi	Gong et al. 2024 — DiffuSeq-v2: Bridging Discrete and Continuous Text Spaces for Accelerated Seq2Seq Diffusion	
+Zhou2024DiffusionNATSelfProm	Zhou et al. 2023 — Diffusion-NAT: Self-Prompting Discrete Diffusion for Non-Autoregressive Text Generation	
+Han2023SSDLMSemiautoregress	Han et al. 2023 — SSD-LM: Semi-autoregressive Simplex-based Diffusion Language Model for Text Generation and Modular Control	
+Gulrajani2023LikelihoodBasedDiffu	﻿# Gulrajani & Hashimoto 2023 — Likelihood-Based Diffusion Language Models	
+Xu2024EnergyBasedDiffusion	Xu et al. 2024 — Energy-Based Diffusion Language Models for Text Generation	
+arXiv2024ScalingDiffusionLanguage	﻿# Gong et al. 2025 — Scaling Diffusion Language Models via Adaptation from Autoregressive Models	
+Gupta2026HierarchicalMaskedDi	Gupta et al. 2026 — Hierarchical Masked Diffusion Language Models	
+Rout2025AnchoredDiffusionLan	Rout et al. 2025 — Anchored Diffusion Language Model	
+Li2025BreakingARsSamplingB	﻿# Li & Cai 2025 — Breaking AR's Sampling Bottleneck: Provable Acceleration via Diffusion Language Models	
+Chen2023ACheaperandBetterDif	Chen et al. 2023 — A Cheaper and Better Diffusion Language Model with Soft-Masked Noise	
+Nie2026ImprovedLargeLanguag	Nie et al. 2026 — Improved Large Language Diffusion Models	
+anon2026dLLMAcceleratingDiff	Du et al. 2026 — R²-dLLM: Accelerating Diffusion Large Language Models via Spatio-Temporal Redundancy Reduction	
+Zou2026BreakingBlockBoundar	Zou et al. 2026 — Breaking Block Boundaries: Anchor-based History-stable Decoding for Diffusion Large Language Models	
+Li2026TowardsEfficientandE	Li et al. — Towards Efficient and Effective Diffusion Language Model Inference via Semantic-Aware Adaptive Denoising	
+Bai2026PrismEfficientTestTi	Bai et al. 2026 — PRISM: Efficient Test-Time Scaling via Hierarchical Search and Self-Verification for Discrete Diffusion Language Models	
+2026DiffusionLanguageMod	Huang et al. 2025 — Diffusion Language Model Inference with Monte Carlo Tree Search	
+Long2026FocusdLLMAcceleratin	Long et al. 2026 — Focus-dLLM: Accelerating Long-Context Diffusion LLM Inference via Confidence-Guided Context Focusing	
+Zhang2026EfficientLongContext	Zhang et al. 2026 — Efficient Long-Context Modeling in Diffusion Language Models via Block Approximate Sparse Attention	
+Wang2026EfficientOnDeviceDif	Wang et al. 2026 — Efficient On-Device Diffusion LLM Inference with Mobile NPU	
+2026GD1dLLMSimpleDiffusi	Zhou et al. 2026 — dLLM: Simple Diffusion Language Modeling	
+Chen2026TRIMSTrajectoryRanke	Chen et al. 2026 — TRIMS: Trajectory-Ranked Instruction Masked Supervision for Diffusion Language Models	
+Xia2026TProgressiveBlockSca	Xia et al. 2026 — T⋆: Progressive Block Scaling for Masked Diffusion Language Models Through Trajectory Aware Reinforcement Learning	
+2026AdvancingReasoningin	Xie et al. 2025 — Advancing Reasoning in Diffusion Language Models with Denoising Process Rewards	
+Yu2026ReviseDontFreezeSamp	Yu et al. 2026 — Revise, Don't Freeze: Sampler-Matched Training for Self-Correcting Masked Diffusion Language Models	
+Asada2026PrincipledSelfCorrec	Asada & Miwa 2026 — Principled Self-Correction in Discrete Diffusion: A UCB-Guided Framework for Text Generation	
+Gwak2025RewardWeightedSampli	Gwak et al. 2025 — Reward-Weighted Sampling: Enhancing Non-Autoregressive Characteristics in Masked Diffusion LLMs	
+Yao2026TimeROMEDLMTemporalC	Yao et al. 2026 — TimeROME-DLM: Temporal Causal Tracing and Low-Rank Inference-Time Knowledge Editing for Masked Diffusion Language Models	
+Gushchin2026AlphaDiffusionLangua	Gushchin et al. 2026 — Alpha Diffusion Language Models: Factorization Alone Is Not the Problem	
+anon2026AComparativeanalysis	Goel et al. 2026 — A Comparative Analysis of Layer-wise Representational Capacity in AR and Diffusion LLMs	
+anon2026PromptCompressioninD	Huang et al. 2026 — Prompt Compression in Diffusion Large Language Models: Evaluating LLMLingua-2 on LLaDA	
+anon2026ADiagnosticStudyofFa	Merimi et al. 2026 — A Diagnostic Study of Faithfulness in Diffusion Language Models for Table-to-Text Generation	
+Jun2026JUMPEfficientMembers	Jun & No 2026 — JUMP: Efficient Membership Inference on Fine-Tuned Diffusion Language Models	
+Qi2025STEADRobustProvablyS	Qi et al. 2025 — STEAD: Robust Provably Secure Linguistic Steganography with Diffusion Language Model	
+Sun2026TrainingDiffusionLan	Sun et al. 2026 — Training Diffusion Language Models for Black-Box Optimization	
+Tae2025TESS2ALargeScaleGene	Tae et al. 2025 — TESS 2: A Large-Scale Generalist Diffusion Language Model	
+arXiv2025MercuryUltraFastLanguage	Khanna et al. 2025 — Mercury: Ultra-Fast Language Models Based on Diffusion	
+arXiv2025SeedDiffusionALargeScale	Song et al. 2025 — Seed Diffusion: A Large-Scale Diffusion Language Model with High-Speed Inference	
