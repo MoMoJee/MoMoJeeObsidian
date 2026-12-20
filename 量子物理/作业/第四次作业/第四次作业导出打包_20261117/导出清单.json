@@ -1,0 +1,47 @@
+[
+  {
+    "question": 1,
+    "title": "角动量、动量算符的对易子",
+    "note": "第一题.md",
+    "source": "第四次作业 第一题 手写.excalidraw.md",
+    "image": "手写原图/第一题.png",
+    "image_size": [5357, 9157],
+    "source_sha256": "05272985cdabba6b65caffe8568bafa052d2bd834119a19303c8d7d76a56e4c1"
+  },
+  {
+    "question": 2,
+    "title": "谐振子的能量测量、平均值与时间演化",
+    "note": "第二题.md",
+    "source": "第四次作业 第二题 手写.excalidraw.md",
+    "image": "手写原图/第二题.png",
+    "image_size": [2416, 3445],
+    "source_sha256": "42ffba25190af1276c95a9a6dd00695177099197bd2901f1396138a2a247ef1f"
+  },
+  {
+    "question": 3,
+    "title": "势阱叠加态的能量测量与平均值",
+    "note": "第三题.md",
+    "source": "第四次作业 第三题 手写.excalidraw.md",
+    "image": "手写原图/第三题.png",
+    "image_size": [2838, 4567],
+    "source_sha256": "7fd6f56f98b27cd02fc2f8469b768f52bdcc8b60915bc845fe07fbf65149c99d"
+  },
+  {
+    "question": 4,
+    "title": "多项式势阱态的归一化、投影与平均能量",
+    "note": "第四题.md",
+    "source": "第四次作业 第四题 手写.excalidraw.md",
+    "image": "手写原图/第四题.png",
+    "image_size": [3277, 5391],
+    "source_sha256": "5a9ab59ea50f8a53cf73b9e2ed4b0eef7612a57c5430610812d7f7e097ace2ce"
+  },
+  {
+    "question": 5,
+    "title": "谐振子基态的平均值、涨落与动量分布",
+    "note": "第五题.md",
+    "source": "第四次作业 第五题 手写.excalidraw.md",
+    "image": "手写原图/第五题.png",
+    "image_size": [2995, 9841],
+    "source_sha256": "628809bb2f19811103ce5fe9a486178a8afed0e4a95ebec1f84fa2235c597bc3"
+  }
+]
