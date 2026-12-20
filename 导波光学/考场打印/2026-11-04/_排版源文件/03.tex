@@ -1,0 +1,4928 @@
+\documentclass[11pt,a4paper,twoside,openany]{ctexart}
+\usepackage[inner=24mm,outer=18mm,top=21mm,bottom=21mm,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}[Scale=0.88]
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{unicode-math}
+\setmathfont{Cambria Math}
+\usepackage{graphicx,adjustbox,booktabs,longtable,array,multirow,calc,caption}
+\setkeys{Gin}{keepaspectratio}
+\usepackage{enumitem,setspace,titlesec,fancyhdr,xcolor,needspace}
+\usepackage[normalem]{ulem}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
+\usepackage{xurl}
+\usepackage{framed}
+\definecolor{shadecolor}{gray}{0.96}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\newcommand{\pandocbounded}[1]{\begin{adjustbox}{max width=\linewidth,max totalheight=.60\textheight,keepaspectratio}#1\end{adjustbox}}
+\newcommand{\PrintMath}[1]{\par\nobreak\vspace{3pt}\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}$\displaystyle #1$\end{adjustbox}}\par\vspace{3pt}}
+\providecommand{\xRightarrow}[2][]{\mathrel{\mathop{\Rightarrow}\limits^{#2}_{#1}}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setstretch{1.16}
+\setlength{\emergencystretch}{3em}
+\setlist{nosep,leftmargin=1.7em,topsep=3pt}
+\newcounter{none}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{1}
+\titleformat{\section}{\Large\bfseries\sffamily}{}{0pt}{}
+\titleformat{\subsection}{\large\bfseries\sffamily}{}{0pt}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\sffamily}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2pt}{10pt}
+\titlespacing*{\subsection}{0pt}{12pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{3pt}
+\titleformat{\paragraph}[block]{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{8pt}{4pt}
+\titleformat{\subparagraph}[block]{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subparagraph}{0pt}{8pt}{4pt}
+\setlength{\LTpre}{5pt}\setlength{\LTpost}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{29pt}
+\makeatletter
+\newcommand{\PrintLocation}{\expandafter\@secondoftwo\botmark}
+\makeatother
+\fancyhead[L]{\parbox[b]{\textwidth}{\fontsize{9}{11}\selectfont\begin{adjustbox}{max width=\textwidth}\strut\nouppercase{\leftmark}\end{adjustbox}\\[-1pt]\fontsize{8}{10}\selectfont\begin{adjustbox}{max width=\textwidth}\strut\nouppercase{\PrintLocation}\end{adjustbox}}}
+\fancyfoot[C]{\small 03册\quad·\quad\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\usepackage[hidelinks,unicode,bookmarksopen=false,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={导波光学 · 第一、二章正文与补充推导},pdfauthor={MoMoJee},pdfsubject={开卷考试打印资料，2026年11月4日}}
+\pdfstringdefDisableCommands{\def\PrintMath#1{#1}}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{16mm}
+{\sffamily\large 导波光学\par}
+\vspace{5mm}\hrule height .8pt\vspace{10mm}
+{\sffamily\bfseries\Huge 03\par}
+\vspace{7mm}
+{\sffamily\bfseries\LARGE 第一、二章正文与补充推导\par}
+\vspace{7mm}
+{\large 第一章15篇与第二章14篇；按小节逻辑安排正文和补充推导\par}
+\vspace{15mm}
+{\normalsize 按现有笔记与复习资料编排，公式、图表和答案完整展开。第三章范围至3.3；范围外方法不纳入。\par}
+\vfill
+{\small 现有资料汇编\quad·\quad2026年11月4日\par}
+\vspace{3mm}
+{\small A4双面打印\quad 左侧装订\quad 每册独立页码\par}
+\clearpage
+\markboth{03册 · 第一、二章正文}{目录}
+\tableofcontents
+\clearpage
+
+\clearpage\section{1.1.1 导波光学的研究对象与光波导（预习笔记）}\label{srcfc7bebf5e88c}\markboth{1.1.1 导波光学的研究对象与光波导}{篇首}
+
+\begin{quote}
+\textbf{提示 · 章节导读与知识脉络}
+\end{quote}
+
+\begin{quote}
+导行电磁波的基本假设与场分解 已经介绍了沿指定方向传播的导行波。本节把研究对象转到光频段，重点理解介质结构怎样约束光场。 来源：第一章讲义1.1``定义''，并参考教材第1章绪论。三级编号为预习整理编号。
+\end{quote}
+
+\subsection{一、导波光学研究什么}\label{ux4e00ux5bfcux6ce2ux5149ux5b66ux7814ux7a76ux4ec0ux4e48}
+
+\markright{一、导波光学研究什么}
+
+\textbf{导波光学}以电磁波理论为基础，研究光以及携带信息的光信号在光波导中的传播特性。
+
+这里有两个层次：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{光场本身}：横截面上的电场、磁场如何分布；沿传播方向相位怎样改变；存在哪些模式与偏振状态。
+\item
+  \textbf{光信号}：一个光脉冲经过波导后，功率减小多少、到达时间如何变化、脉冲是否展宽。
+\end{enumerate}
+
+光是电磁波，所以原来的麦克斯韦方程仍然适用。变化主要在于工作频率、材料响应和约束光场的边界结构。
+
+\subsection{二、光波导的定义}\label{ux4e8cux5149ux6ce2ux5bfcux7684ux5b9aux4e49}
+
+\markright{二、光波导的定义}
+
+\textbf{光波导}是将光波限制在其内部或表面附近，并引导光沿确定方向传播的结构。
+
+普通介质光波导通常包含：
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{芯区}：光场主要集中的区域，折射率记为 \(n_1\)。
+\item
+  \textbf{包层或衬底}：周围介质，参与形成约束光场的边界，折射率常记为 \(n_2\)。
+\end{itemize}
+
+对于普通依靠全反射导光的阶跃结构，通常要求：
+
+\PrintMath{
+n_1>n_2.
+}
+
+这只是常见折射率导引结构的条件。空芯波导等结构可以依靠其他机制导光，不能把这个不等式当成所有光波导的定义。
+
+\subsection{三、结合教材图片认识结构}\label{ux4e09ux7ed3ux5408ux6559ux6750ux56feux7247ux8ba4ux8bc6ux7ed3ux6784}
+
+\markright{三、结合教材图片认识结构}
+
+\includegraphics[width=0.85\linewidth,height=110mm]{images/95c440f759e176eada99.jpg}
+
+\textbf{读图方法}：先找到芯区，再找到周围介质，最后沿芯区延伸的方向判断传播方向。左上是三层平板结构，右上是埋入型矩形结构，下方是圆形和椭圆形芯区。
+
+``光被限制''不表示包层中电场严格为零。普通介质导模在包层中通常仍有随距离衰减的场，其作用见 {全反射与倏逝波\allowbreak{}\textsuperscript{〔第\pageref*{src608dd52bc355}页〕}\allowbreak{}}。
+
+\subsection{四、纵向与横向怎样区分}\label{ux56dbux7eb5ux5411ux4e0eux6a2aux5411ux600eux6837ux533aux5206}
+
+\markright{四、纵向与横向怎样区分}
+
+以直波导为例，约定传播方向为 \(z\)：
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{纵向}：沿 \(z\) 轴的方向。
+\item
+  \textbf{横向}：垂直于 \(z\) 轴的 \(x\)-\(y\) 平面内的方向。
+\end{itemize}
+
+场分量可写成：
+
+\PrintMath{
+\vec{E}=\vec{E}_t+\vec{e}_zE_z,
+\qquad
+\vec{H}=\vec{H}_t+\vec{e}_zH_z.
+}
+
+其中下标 \(t\) 表示横向分量。波沿 \(z\) 传播，并不要求 \(E_z\) 或 \(H_z\) 一定为零；是否为零由模式决定。
+
+\subsection{五、控制光能流是什么意思}\label{ux4e94ux63a7ux5236ux5149ux80fdux6d41ux662fux4ec0ux4e48ux610fux601d}
+
+\markright{五、控制光能流是什么意思}
+
+回顾 坡印廷矢量，瞬时能流密度为：
+
+\PrintMath{
+\vec{S}=\vec{E}\times\vec{H}.
+}
+
+使用峰值复振幅时，平均能流密度及沿波导传输的功率为：
+
+\PrintMath{
+\langle\vec{S}\rangle=\frac12\operatorname{Re}(\vec{E}\times\vec{H}^{*}),
+\qquad
+P=\iint_A\langle\vec{S}\rangle\cdot\vec{e}_z\,\mathrm dA.
+}
+
+这里 \(A\) 为横截面，单位分别是 \(\mathrm{W/m^2}\) 和 \(\mathrm W\)。因此讲义所说的``控制方向、模式及能量分布''，具体就是通过结构改变场分布及其能流。
+
+\subsection{六、与金属波导知识的联系}\label{ux516dux4e0eux91d1ux5c5eux6ce2ux5bfcux77e5ux8bc6ux7684ux8054ux7cfb}
+
+\markright{六、与金属波导知识的联系}
+
+旧笔记中的理想金属波导常使用壁面切向电场为零的条件。介质光波导通常使用两介质交界面的连续条件，不能直接套用金属壁条件。
+
+对应知识见 理想介质分界面的边界条件。两类问题都需要``场方程＋边界条件''，但具体的边界条件不同。
+
+\begin{quote}
+\textbf{结论}：导波光学研究的是受结构约束的电磁场及光信号。预习时先确定芯区、包层、传播方向，再讨论模式、相位、功率和信号失真。
+\end{quote}
+
+\textbf{自查}：为什么光波导包层中的场不必为零？为什么``沿 \(z\) 传播''不能推出电场没有纵向分量？
+
+\clearpage\section{1.1.2 光纤通信的发展背景（预习笔记）}\label{src2478d5502e3c}\markboth{1.1.2 光纤通信的发展背景}{篇首}
+
+\begin{quote}
+\textbf{提示 · 章节导读与知识脉络}
+\end{quote}
+
+\begin{quote}
+{上一节\allowbreak{}\textsuperscript{〔第\pageref*{srcfc7bebf5e88c}页〕}\allowbreak{}}说明了光波导的作用。本节沿讲义的六个阶段，理解光纤怎样从``能够导光''发展到``能够传送通信信号''。 来源：第一章讲义1.1全部``背景''页。涉及史实的更正附有外部来源。
+\end{quote}
+
+\subsection{一、理论奠基：先认识光是电磁波}\label{ux4e00ux7406ux8bbaux5960ux57faux5148ux8ba4ux8bc6ux5149ux662fux7535ux78c1ux6ce2}
+
+\markright{一、理论奠基：先认识光是电磁波}
+
+讲义将1860年代至20世纪前半叶列为理论奠基阶段，依次提到麦克斯韦、瑞利和德拜对电磁理论及导波问题的研究。
+
+这一阶段需要理解的是：既然光是电磁波，就能用电磁场方程研究它在介质边界附近的传播。相关基础见 麦克斯韦方程组。
+
+``满足波动方程''还不够，必须同时满足材料交界面的边界条件，才能判断结构是否支持受约束的传播状态。
+
+\subsection{二、技术探索：光源和损耗是两个问题}\label{ux4e8cux6280ux672fux63a2ux7d22ux5149ux6e90ux548cux635fux8017ux662fux4e24ux4e2aux95eeux9898}
+
+\markright{二、技术探索：光源和损耗是两个问题}
+
+包层光纤利用芯区与包层的折射率差约束光。早期玻璃的杂质吸收、结构缺陷和散射很强，即使可以导光，也不适合长距离通信。
+
+激光技术解决了获得高方向性、高亮度光源的重要问题，但不能自动解决传输介质的损耗。
+
+\begin{quote}
+\textbf{史实更正}：讲义写``1958年激光器发明''。应区分1958年的理论方案与1960年迈曼实现首台工作激光器这两件事。\href{https://www.aps.org/apsnews/2010/05/physics-history}{APS激光器历史}
+\end{quote}
+
+\subsection{三、1966年：明确降低损耗的方向}\label{ux4e091966ux5e74ux660eux786eux964dux4f4eux635fux8017ux7684ux65b9ux5411}
+
+\markright{三、1966年：明确降低损耗的方向}
+
+高锟与 Hockham 的工作指出，当时玻璃光纤的高损耗有相当部分来自可以改善的材料杂质等因素，约 \(20\,\mathrm{dB/km}\) 是实用通信的重要目标量级。这使材料提纯成为明确的研究方向。\href{https://www.nobelprize.org/uploads/2018/06/kao-lecture-slides.pdf}{高锟诺贝尔演讲资料}
+
+\textbf{物理意义}：若高损耗完全不可改变，改进光纤加工就难以实现长距离传输；若主要障碍可以通过提纯降低，光纤通信就具有工程实现的可能。
+
+不能把讲义中的 \(0.2\,\mathrm{dB/km}\) 当成所有玻璃、所有波长的统一理论极限，也不把它直接归为1966年论文的结论。
+
+\subsection{四、1970年代：低损耗光纤与通信系统实现}\label{ux56db1970ux5e74ux4ee3ux4f4eux635fux8017ux5149ux7ea4ux4e0eux901aux4fe1ux7cfbux7edfux5b9eux73b0}
+
+\markright{四、1970年代：低损耗光纤与通信系统实现}
+
+1970年康宁制成损耗低于 \(20\,\mathrm{dB/km}\) 的光纤，使低损耗介质波导从设想转向实际材料与器件。\href{https://www.corning.com/optical-communications/emea/en/home/products/fiber/optical-fiber-innovation.html}{康宁光纤发展史}
+
+随后，材料提纯、拉丝、光源、探测器和连接技术共同改进，光纤通信系统逐步投入实际使用。讲义中的1975、1977年例子用于说明这一阶段，不把未经逐项核实的``全球首个''表述作为背诵结论。
+
+\begin{quote}
+\textbf{工艺更正}：讲义把1970年康宁成果与 MCVD 直接相连。MCVD，即改进化学气相沉积法，应与贝尔实验室 MacChesney 团队1974年的工作区分开。\href{https://www.candc.or.jp/kensyo/2007/group_a.html}{NEC C\&C奖技术说明}
+\end{quote}
+
+\subsection{五、1980年代至2000年代：容量与距离增长}\label{ux4e941980ux5e74ux4ee3ux81f32000ux5e74ux4ee3ux5bb9ux91cfux4e0eux8dddux79bbux589eux957f}
+
+\markright{五、1980年代至2000年代：容量与距离增长}
+
+讲义列举的几项技术解决的是不同问题：
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+技术
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+主要作用
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+不能由此推出的结论
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+单模光纤 & 避免不同空间模式之间的模间时延差 & 所有色散都为零 \\
+掺铒光纤放大器 EDFA & 在适用波段直接放大光信号，减少反复光电转换 & 损耗和放大噪声完全消失 \\
+波分复用 WDM & 不同波长信道共用同一根光纤 & 任意增加信道都没有限制 \\
+密集波分复用 DWDM & 更密集地安排波长信道，提高频谱利用 & 无须控制串扰和频率稳定性 \\
+海底光缆系统 & 将光纤、中继和系统工程用于跨区域通信 & 只需要一根低损耗光纤即可实现 \\
+\end{longtable}
+}
+
+\endgroup
+
+单模、色散的区别见 {V数与单模条件\allowbreak{}\textsuperscript{〔第\pageref*{srce7469d400462}页〕}\allowbreak{}}和 {群速度与色散\allowbreak{}\textsuperscript{〔第\pageref*{srca27b12f627a6}页〕}\allowbreak{}}。
+
+\subsection{六、微结构光纤与集成光子学}\label{ux516dux5faeux7ed3ux6784ux5149ux7ea4ux4e0eux96c6ux6210ux5149ux5b50ux5b66}
+
+\markright{六、微结构光纤与集成光子学}
+
+讲义最后列举光子晶体光纤、空芯光纤和硅基光电子集成。预习时把它们分别理解为：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{设计微结构}：改变导光条件、模场大小、色散及非线性。
+\item
+  \textbf{减少光与玻璃的重叠}：空芯结构可以减弱部分玻璃材料效应，但仍可能有泄漏、表面散射和弯曲损耗。
+\item
+  \textbf{缩小系统体积}：在芯片上集成波导、耦合器、调制器等器件，实现连接和功能组合。
+\end{enumerate}
+
+不能把所有光子晶体光纤概括为``低非线性''：小模场实芯结构也能用于增强非线性。\href{https://opg.optica.org/ol/abstract.cfm?uri=ol-25-1-25}{微结构光纤超连续谱原始实验}
+
+\subsection{七、把历史问题转成可计算的问题}\label{ux4e03ux628aux5386ux53f2ux95eeux9898ux8f6cux6210ux53efux8ba1ux7b97ux7684ux95eeux9898}
+
+\markright{七、把历史问题转成可计算的问题}
+
+旧笔记 传播参数与衰减用衰减常数描述场振幅变化。光纤工程常用 \(\mathrm{dB/km}\) 描述功率损耗，两者必须区分。
+
+接下来在 {分贝与光功率的计算\allowbreak{}\textsuperscript{〔第\pageref*{srcb899a2e66612}页〕}\allowbreak{}}中，把``损耗很大''换成明确的输入、输出功率比。
+
+\begin{quote}
+\textbf{结论}：本节需要掌握电磁理论、光源、低损耗材料和通信系统之间的联系。建议先记住1960年工作激光器、1966年低损耗光纤通信论证、1970年低损耗光纤这三个节点，再理解后续技术分别解决什么问题。
+\end{quote}
+
+\clearpage\section{1.1.3 分贝与光功率的计算（预习笔记）}\label{srcb899a2e66612}\markboth{1.1.3 分贝与光功率的计算}{篇首}
+
+\begin{quote}
+\textbf{提示 · 章节导读与知识脉络}
+\end{quote}
+
+\begin{quote}
+平均能流密度说明了光功率与场量的关系。本节讨论怎样用对数表示功率及功率变化，计算{光纤损耗\allowbreak{}\textsuperscript{〔第\pageref*{src2478d5502e3c}页〕}\allowbreak{}}。 来源：第一章讲义1.1之后的``分贝''\,``dBm''全部补充页。链路计算为理解定义所作的补充。
+\end{quote}
+
+\subsection{一、dB表示功率比（重点）}\label{ux4e00dbux8868ux793aux529fux7387ux6bd4ux91cdux70b9}
+
+\markright{一、dB表示功率比（重点）}
+
+设输入功率为 \(P_1\)，输出功率为 \(P_2\)，定义功率增益：
+
+\PrintMath{
+G_{\mathrm{dB}}=10\lg\frac{P_2}{P_1},
+\qquad
+\frac{P_2}{P_1}=10^{G_{\mathrm{dB}}/10}.
+}
+
+其中 \(\lg\) 为以10为底的对数。比值中的两个功率必须采用相同单位。
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{功率比 \(P_2/P_1\)}：增益/dB；\textbf{\(10^N\)}：\(10N\)
+
+\textbf{10}：10；\textbf{2}：约3；\textbf{1}：0
+
+\textbf{0.5}：约−3；\textbf{0.1}：−10
+
+\textbf{\(10^{-N}\)}：\(-10N\)
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{物理意义}：\(G>0\) 表示功率增大，\(G<0\) 表示功率减小。\(0\,\mathrm{dB}\) 表示输出等于输入，不表示功率为零。
+
+\subsection{二、损耗通常取正数}\label{ux4e8cux635fux8017ux901aux5e38ux53d6ux6b63ux6570}
+
+\markright{二、损耗通常取正数}
+
+把功率减小量写成正的损耗 \(A\) 时，定义顺序与增益相反：
+
+\PrintMath{
+A_{\mathrm{dB}}=10\lg\frac{P_{\mathrm{in}}}{P_{\mathrm{out}}}=-G_{\mathrm{dB}},
+\qquad
+P_{\mathrm{out}}=P_{\mathrm{in}}10^{-A_{\mathrm{dB}}/10}.
+}
+
+所以``增益为 \(-3\,\mathrm{dB}\)''与``损耗为 \(3\,\mathrm{dB}\)''描述同一个功率变化。
+
+\subsubsection{1. 讲义题：光纤损耗6 dB}\label{ux8bb2ux4e49ux9898ux5149ux7ea4ux635fux80176-db}
+
+\markright{1. 讲义题：光纤损耗6 dB}
+
+\PrintMath{
+\frac{P_{\mathrm{out}}}{P_{\mathrm{in}}}=10^{-6/10}\approx0.2512.
+}
+
+即输出约为输入的四分之一，损失约为输入的 \(74.9\%\)。不要写成``减小了四分之一''。
+
+\subsubsection{2. 讲义题：连接器损耗1 dB}\label{ux8bb2ux4e49ux9898ux8fdeux63a5ux5668ux635fux80171-db}
+
+\markright{2. 讲义题：连接器损耗1 dB}
+
+\PrintMath{
+\frac{P_{\mathrm{out}}}{P_{\mathrm{in}}}=10^{-1/10}\approx0.7943.
+}
+
+即剩下约 \(79.4\%\)，损失约 \(20.6\%\)。
+
+\subsection{三、dBm表示有固定基准的功率}\label{ux4e09dbmux8868ux793aux6709ux56faux5b9aux57faux51c6ux7684ux529fux7387}
+
+\markright{三、dBm表示有固定基准的功率}
+
+\textbf{dBm}以 \(1\,\mathrm{mW}\) 为参考功率：
+
+\PrintMath{
+P_{\mathrm{dBm}}=10\lg\frac{P}{1\,\mathrm{mW}},
+\qquad
+P=(1\,\mathrm{mW})10^{P_{\mathrm{dBm}}/10}.
+}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllllllll@{}}
+\toprule\noalign{}
+功率/mW & 100 & 10 & 2 & 1 & 0.5 & 0.1 & 0.01 & 0.001 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+功率/dBm & 20 & 10 & 约3 & 0 & 约−3 & −10 & −20 & −30 \\
+\end{longtable}
+}
+
+\endgroup
+
+\(0\,\mathrm{dBm}=1\,\mathrm{mW}\)，而 \(-30\,\mathrm{dBm}=1\,\mu\mathrm W\)。负的 dBm 不表示负功率，只表示小于参考功率。
+
+\subsection{\texorpdfstring{四、\textbf{串联器件}为什么\textbf{可以直接加损耗}}{四、串联器件为什么可以直接加损耗}}\label{ux56dbux4e32ux8054ux5668ux4ef6ux4e3aux4ec0ux4e48ux53efux4ee5ux76f4ux63a5ux52a0ux635fux8017}
+
+\markright{四、串联器件为什么可以直接加损耗}
+
+若两个器件的功率透过率为 \(T_1,T_2\)，则总透过率为 \(T_1T_2\)。取对数后：
+
+\PrintMath{
+A_{\mathrm{tot}}=-10\lg(T_1T_2)=A_1+A_2.
+}
+
+因此，以 dBm 表示输入、输出功率时：
+
+\PrintMath{
+P_{\mathrm{out,dBm}}=P_{\mathrm{in,dBm}}+G_{\mathrm{dB}}-A_{\mathrm{dB}}.
+}
+
+这里 \(G\) 为放大器增益，\(A\) 为各项损耗之和。两个功率电平相减得到 dB；两个独立光源的功率相加，通常应先转回 mW，不能直接相加 dBm 数值。
+
+\subsection{五、每千米损耗与总损耗}\label{ux4e94ux6bcfux5343ux7c73ux635fux8017ux4e0eux603bux635fux8017}
+
+\markright{五、每千米损耗与总损耗}
+
+若单位长度损耗为 \(\alpha_{\mathrm{dB}}\)，长度为 \(L\)，且损耗沿程均匀，则：
+
+\PrintMath{
+A_{\mathrm{fiber}}=\alpha_{\mathrm{dB}}L,
+\qquad
+P(L)=P(0)10^{-\alpha_{\mathrm{dB}}L/10}.
+}
+
+当 \(\alpha_{\mathrm{dB}}\) 用 \(\mathrm{dB/km}\) 时，\(L\) 必须用 km。
+
+\textbf{补充算例}：输入 \(0\,\mathrm{dBm}\)，光纤长 \(10\,\mathrm{km}\)、损耗 \(0.2\,\mathrm{dB/km}\)，另有两个各 \(1\,\mathrm{dB}\) 的连接器，则总损耗为 \(4\,\mathrm{dB}\)，输出为 \(-4\,\mathrm{dBm}\approx0.398\,\mathrm{mW}\)。这些数值是计算示例，不是所有光纤的固定参数。
+
+\subsection{六、与场振幅衰减的关系（好像没讲）}\label{ux516dux4e0eux573aux632fux5e45ux8870ux51cfux7684ux5173ux7cfbux597dux50cfux6ca1ux8bb2}
+
+\markright{六、与场振幅衰减的关系（好像没讲）}
+
+旧笔记中的衰减常数若定义为 \(E(z)\propto e^{-\alpha_Ez}\)，在模式形状与阻抗不变时，功率满足 \(P(z)\propto e^{-2\alpha_Ez}\)。
+
+\PrintMath{
+\alpha_{\mathrm{dB}}=\frac{20}{\ln10}\alpha_E\approx8.686\alpha_E.
+}
+
+换算时长度单位也必须一致。只有在功率与幅值平方成正比且比例系数相同的条件下，幅值比才可用 \(20\lg\)；光功率比直接使用 \(10\lg\)。
+
+\begin{quote}
+\textbf{结论}：dB比较两个功率，dBm表示相对于1 mW的功率电平，dB/km表示单位长度损耗。先判断量的类型，再代入公式。
+\end{quote}
+
+\clearpage\section{1.2.1 电磁场分析方法与模式概念（预习笔记）}\label{src754a04e2d327}\markboth{1.2.1 电磁场分析方法与模式概念}{篇首}
+
+\begin{quote}
+\textbf{提示 · 章节导读与知识脉络}
+\end{quote}
+
+\begin{quote}
+导波分类与纵向场方程已介绍 TE、TM 和横截面方程。本节将这些知识用于理解光波导中的模式。 来源：讲义1.2``电磁场理论的分析方法''。下面的公式是参考教材2.1所作的基础补充，不要求在绪论中完成所有模式的求解。
+\end{quote}
+
+\subsection{一、先明确分析步骤}\label{ux4e00ux5148ux660eux786eux5206ux6790ux6b65ux9aa4}
+
+\markright{一、先明确分析步骤}
+
+讲义给出的路线是：\textbf{麦克斯韦方程 → 波动方程 → 模式理论}。
+
+实际计算还必须指定材料与边界：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  给出波导的形状、尺寸、折射率分布和工作频率。
+\item
+  写出各介质区域中的场方程。
+\item
+  在界面上施加边界条件，并要求导模在横向远处衰减。
+\item
+  求允许存在的场分布和传播常数。
+\item
+  由场分布计算功率、偏振与耦合等性质。
+\end{enumerate}
+
+\subsection{二、基本方程与材料关系}\label{ux4e8cux57faux672cux65b9ux7a0bux4e0eux6750ux6599ux5173ux7cfb}
+
+\markright{二、基本方程与材料关系}
+
+一般的宏观麦克斯韦方程为：
+
+\PrintMath{
+\nabla\times\vec{E}=-\frac{\partial\vec{B}}{\partial t},\qquad
+\nabla\times\vec{H}=\vec{J}+\frac{\partial\vec{D}}{\partial t},
+} \PrintMath{
+\nabla\cdot\vec{D}=\rho,\qquad \nabla\cdot\vec{B}=0.
+}
+
+对于线性、各向同性介质，使用 \(\vec{D}=\varepsilon\vec{E}\)、\(\vec{B}=\mu\vec{H}\)；若还考虑简单欧姆导电，则 \(\vec{J}=\sigma\vec{E}\)。见 麦克斯韦方程组。
+
+在无自由电荷、无传导电流的理想介质中，取时间因子 \(e^{j\omega t}\)，可得：
+
+\PrintMath{
+\nabla\times\vec{E}=-j\omega\mu\vec{H},\qquad
+\nabla\times\vec{H}=j\omega\varepsilon\vec{E}.
+}
+
+相量约定可回看 复矢量麦克斯韦方程。
+
+\subsection{三、波动方程不是额外的独立定律}\label{ux4e09ux6ce2ux52a8ux65b9ux7a0bux4e0dux662fux989dux5916ux7684ux72ecux7acbux5b9aux5f8b}
+
+\markright{三、波动方程不是额外的独立定律}
+
+在每一块空间均匀、线性、无源且忽略材料色散的介质内，对电场旋度方程再取旋度，并用 \(\nabla\cdot\vec{E}=0\)，得到：
+
+\PrintMath{
+\nabla^2\vec{E}-\mu\varepsilon\frac{\partial^2\vec{E}}{\partial t^2}=0.
+}
+
+取时谐形式后，电场和磁场满足：
+
+\PrintMath{
+\nabla^2\vec{E}+k^2\vec{E}=0,\qquad
+\nabla^2\vec{H}+k^2\vec{H}=0,
+\qquad k=\omega\sqrt{\mu\varepsilon}=n k_0.
+}
+
+其中 \(k_0=\omega/c=2\pi/\lambda_0\)。对于色散介质，单频分析仍可使用该频率的 \(\varepsilon(\omega),\mu(\omega)\) 写出亥姆霍兹方程，但不能直接套用上述常系数时域波动方程。推导见 亥姆霍兹方程。
+
+\textbf{适用范围}：这是均匀区域内的简式。折射率连续变化时，完整矢量方程会出现材料梯度项，不能把这里的简式直接当成全空间的精确方程。
+
+\subsection{四、边界条件怎样限制场}\label{ux56dbux8fb9ux754cux6761ux4ef6ux600eux6837ux9650ux5236ux573a}
+
+\markright{四、边界条件怎样限制场}
+
+无自由面电荷、无面电流的理想介质交界面满足：
+
+\PrintMath{
+E_{1t}=E_{2t},\quad H_{1t}=H_{2t},\quad
+D_{1n}=D_{2n},\quad B_{1n}=B_{2n}.
+}
+
+这里 \(t,n\) 相对于界面定义，分别为切向和法向，不能与相对于波导轴的横向、纵向混淆。
+
+尤其当 \(\varepsilon_1\ne\varepsilon_2\) 时，由 \(\varepsilon_1E_{1n}=\varepsilon_2E_{2n}\) 可知，法向电场一般不连续。详见 理想介质边界条件。
+
+\subsection{五、模式与传播常数}\label{ux4e94ux6a21ux5f0fux4e0eux4f20ux64adux5e38ux6570}
+
+\markright{五、模式与传播常数}
+
+对沿 \(z\) 不变的直波导，一个无损模式可写为：
+
+\PrintMath{
+\vec{E}_m(x,y,z,t)=\operatorname{Re}\!\left[\vec{e}_m(x,y)e^{j\omega t-j\beta_m z}\right].
+}
+
+\(\vec{e}_m(x,y)\) 描述横截面上的场形状，\(\beta_m\) 描述沿轴向每单位长度的相位变化，下标 \(m\) 标记模式。
+
+教材采用与之配套的 \(e^{-j\omega t+j\beta z}\) 约定；本章笔记沿用旧笔记的 \(e^{j\omega t-j\beta z}\)。两者都能表示沿 \(+z\) 传播，但不能混用符号。
+
+将传播因子代入均匀区域的亥姆霍兹方程，可得分量方程：
+
+\PrintMath{
+\nabla_t^2\psi_m+(n^2k_0^2-\beta_m^2)\psi_m=0,
+\qquad \nabla_t^2=\partial_x^2+\partial_y^2.
+}
+
+\textbf{模式}是满足场方程及边界条件的一种允许的场分布。对于束缚导模，允许的 \(\beta_m\) 通常离散；开放波导还可能有连续的辐射态，不能说全部电磁场解都离散。
+
+\subsection{六、TE、TM与混合模式}\label{ux516dtetmux4e0eux6df7ux5408ux6a21ux5f0f}
+
+\markright{六、TE、TM与混合模式}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+类型 & 沿波导轴的纵向分量 & 含义 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+TE & \(E_z=0\)，\(H_z\ne0\) & 电场完全横向 \\
+TM & \(H_z=0\)，\(E_z\ne0\) & 磁场完全横向 \\
+TEM & \(E_z=H_z=0\) & 电场、磁场均横向 \\
+混合模 & \(E_z\ne0\)，\(H_z\ne0\) & 两者均有纵向分量 \\
+\end{longtable}
+}
+
+\endgroup
+
+平面波导常可严格分为 TE、TM 两类；圆介质光纤还存在 HE、EH 混合模。不能只因讲义提到 TE/TM，就认为所有光波导模式都属于这两类。
+
+\subsection{七、本节应掌握到什么程度}\label{ux4e03ux672cux8282ux5e94ux638cux63e1ux5230ux4ec0ux4e48ux7a0bux5ea6}
+
+\markright{七、本节应掌握到什么程度}
+
+电磁场方法的优点是能同时处理场分布、相位和边界条件；代价是常需解本征方程或进行数值计算。``精确''指在所采用的材料与结构模型内，不表示忽略的损耗、粗糙度自动被计算进去。
+
+\begin{quote}
+\textbf{结论}：给定频率后，边界条件会筛选允许的场分布和传播常数。模式不是任意画出的一条光线，而是一组相互配套的电场、磁场及传播规律。
+\end{quote}
+
+\clearpage\section{1.2.2 射线分析方法与全反射（预习笔记）}\label{src608dd52bc355}\markboth{1.2.2 射线分析方法与全反射}{篇首}
+
+\begin{quote}
+\textbf{提示 · 章节导读与知识脉络}
+\end{quote}
+
+\begin{quote}
+任意方向平面波引入了波矢。本节用波矢方向理解射线，并说明全反射为什么仍伴有包层场。 来源：讲义1.2``射线分析方法''全部内容；全反射公式与图片补充自教材2.2.1。
+\end{quote}
+
+\subsection{一、什么情况下可以用射线}\label{ux4e00ux4ec0ux4e48ux60c5ux51b5ux4e0bux53efux4ee5ux7528ux5c04ux7ebf}
+
+\markright{一、什么情况下可以用射线}
+
+当光在介质中的波长远小于波导横向特征尺寸 \(d\) 时，可使用短波长近似：
+
+\PrintMath{
+\lambda=\frac{\lambda_0}{n}\ll d.
+}
+
+此时可以用曲线描述局部传播方向。连续渐变介质中还要求折射率在一个波长尺度上变化足够缓慢。
+
+\textbf{适用边界}：当芯区只有几个波长甚至更小，衍射、偏振与边界场占重要地位，不能只靠折线轨迹准确判断模式，应使用 {电磁场分析方法\allowbreak{}\textsuperscript{〔第\pageref*{src754a04e2d327}页〕}\allowbreak{}}。
+
+\subsection{二、讲义中的光线与波矢}\label{ux4e8cux8bb2ux4e49ux4e2dux7684ux5149ux7ebfux4e0eux6ce2ux77e2}
+
+\markright{二、讲义中的光线与波矢}
+
+讲义把光线定义为\textbf{波矢的场线}，即曲线任一点的切线沿当地波矢 \(\vec{k}\) 的方向。
+
+在各向同性、无损介质的局部平面波近似下，波矢方向与平均能流方向一致。若讨论各向异性介质，则不能不加条件地认为两者总是平行。
+
+本课程的射线分析还保留传播相位、反射相移和相干叠加等概念。因此它不只是画出几何路径，还要判断沿路径积累的相位是否满足模式条件。
+
+\subsection{三、反射、折射和角度约定}\label{ux4e09ux53cdux5c04ux6298ux5c04ux548cux89d2ux5ea6ux7ea6ux5b9a}
+
+\markright{三、反射、折射和角度约定}
+
+\includegraphics[width=0.85\linewidth,height=110mm]{images/e7612e31016a891001c8.jpg}
+
+\textbf{读图方法}：界面沿 \(z\) 方向，法线沿 \(x\) 方向。\(\theta_i,\theta_r,\theta_t\) 均从法线量起，不能从界面量起。
+
+入射、反射、透射波的频率相同，界面切向的相位变化必须一致，得到：
+
+\PrintMath{
+\theta_r=\theta_i,\qquad n_1\sin\theta_i=n_2\sin\theta_t.
+}
+
+后一式是斯涅耳定律，等价于切向波矢连续。它与 电磁场边界条件相容。
+
+\subsection{四、全反射的两个条件}\label{ux56dbux5168ux53cdux5c04ux7684ux4e24ux4e2aux6761ux4ef6}
+
+\markright{四、全反射的两个条件}
+
+从高折射率介质射向低折射率介质，即 \(n_1>n_2\)，临界角为：
+
+\PrintMath{
+\sin\theta_c=\frac{n_2}{n_1}.
+}
+
+若 \(\theta_i>\theta_c\)，斯涅耳定律将给出 \(\sin\theta_t>1\)，不存在向低折射率介质内部传播的普通折射射线，发生全反射。
+
+例如，取 \(n_1=1.50,n_2=1.45\)，则 \(\theta_c\approx75.2^\circ\)。这里要求入射方向与法线夹角较大，也就是与界面夹角较小。
+
+\textbf{注意}：高折射率芯区并不保证所有入射光都被导引，还必须满足相应的角度与模式条件。
+
+\subsection{五、为什么全反射时包层中仍有场}\label{ux4e94ux4e3aux4ec0ux4e48ux5168ux53cdux5c04ux65f6ux5305ux5c42ux4e2dux4ecdux6709ux573a}
+
+\markright{五、为什么全反射时包层中仍有场}
+
+记界面切向传播常数为 \(\beta=n_1k_0\sin\theta_i\)，透射侧的波矢分量应满足：
+
+\PrintMath{
+k_{2x}^2+\beta^2=n_2^2k_0^2.
+}
+
+全反射时 \(\beta>n_2k_0\)，所以 \(k_{2x}^2<0\)。法向不再对应振荡传播，而对应指数衰减。
+
+在低折射率侧 \(x>0\)，场可写成：
+
+\PrintMath{
+\vec{E}_2(x,z,t)=\operatorname{Re}\!\left[\vec{E}_{20}e^{-\kappa x}e^{j\omega t-j\beta z}\right],
+\qquad
+\kappa=\sqrt{\beta^2-n_2^2k_0^2}.
+}
+
+这就是\textbf{倏逝场}，也称消逝场。场沿界面有相位推进，沿离开界面的方向按指数衰减。
+
+幅值降至界面处 \(1/e\) 时的距离为：
+
+\PrintMath{
+\delta_E=\frac1\kappa.
+}
+
+强度按 \(e^{-2\kappa x}\) 衰减，其 \(1/e\) 距离为 \(1/(2\kappa)\)，不要与幅值穿透深度混用。
+
+\subsection{六、全反射中的能流和相位}\label{ux516dux5168ux53cdux5c04ux4e2dux7684ux80fdux6d41ux548cux76f8ux4f4d}
+
+\markright{六、全反射中的能流和相位}
+
+对无损、无限延伸的单个平面界面，全反射时穿过界面的平均法向能流为零，但切向平均能流可以不为零。判断能流应使用 平均坡印廷矢量，不能只看电场是否存在。
+
+若在倏逝场范围内放入另一波导或介质，原边界问题改变，能量可以耦合过去。这是 {棱镜耦合及邻近波导耦合\allowbreak{}\textsuperscript{〔第\pageref*{srccd6dba0ff5dd}页〕}\allowbreak{}}的基础。
+
+全反射振幅反射系数满足 \(\vert{}r\vert{}=1\)，但一般有非零相位。分析两界面之间反复反射时，需要同时累计传播相位与反射相移；仅满足全反射条件还不足以确定一个模式。
+
+\begin{quote}
+\textbf{结论}：射线法直观地说明导光路径，电磁场法说明界面附近的场。全反射约束的是平均法向功率传输，不意味着包层场为零。
+\end{quote}
+
+\clearpage\section{1.2.3 折射率分布与归一化频率（预习笔记）}\label{srce7469d400462}\markboth{1.2.3 折射率分布与归一化频率}{篇首}
+
+\begin{quote}
+\textbf{提示 · 章节导读与知识脉络}
+\end{quote}
+
+\begin{quote}
+矩形波导单模传输通过截止条件判断允许的模式。光纤也有模式截止，但具体公式依赖光纤结构，不能套用金属矩形波导的截止波长。 来源：讲义1.2``关键参数''。折射率图与圆光纤的 V 数、截止条件补充自教材第6章，仅用于建立概念。
+\end{quote}
+
+\subsection{一、折射率分布决定什么}\label{ux4e00ux6298ux5c04ux7387ux5206ux5e03ux51b3ux5b9aux4ec0ux4e48}
+
+\markright{一、折射率分布决定什么}
+
+折射率不仅是一个材料数值，还可能是位置的函数 \(n(x,y,z)\)。它决定光在不同区域的相位变化和场约束条件。
+
+ε\_r 的根号≈n，介电常数随着位置（比如双折射），频率（即色散）等变化
+
+以下取圆光纤为例，\(r\) 为距轴心的距离，\(a\) 为\textbf{纤芯半径}，\(\lambda_0\) 为真空波长。
+
+\subsection{二、阶跃型与渐变型}\label{ux4e8cux9636ux8dc3ux578bux4e0eux6e10ux53d8ux578b}
+
+\markright{二、阶跃型与渐变型}
+
+\subsubsection{1. 阶跃型}\label{ux9636ux8dc3ux578b}
+
+\markright{1. 阶跃型}
+
+\PrintMath{
+n(r)=\begin{cases}n_1,&0\le r<a,\\n_2,&r>a,\end{cases}
+\qquad n_1>n_2.
+}
+
+\includegraphics[width=0.85\linewidth,height=110mm]{images/9ccadf5a98391bdcc81a.jpg}
+
+\textbf{读图}：横轴是半径，纵轴是折射率。芯区与包层内部各自为常数，在界面处突变。``阶跃''指这个突变，不是指光路一定有阶梯形状。
+
+\subsubsection{2. 渐变型}\label{ux6e10ux53d8ux578b}
+
+\markright{2. 渐变型}
+
+\includegraphics[width=0.85\linewidth,height=110mm]{images/e70d7c13f61eedb0f5bb.jpg}
+
+芯区折射率随半径连续变化，图中从轴心向外下降。射线传播方向随位置逐渐改变，不再只在芯包界面改变方向。
+
+适当设计分布可减小不同模式的时延差，但``渐变型''本身不保证完全无色散。相关时延概念见 {群速度与色散\allowbreak{}\textsuperscript{〔第\pageref*{srca27b12f627a6}页〕}\allowbreak{}}。
+
+\subsection{三、V数把尺寸、波长和折射率差合并}\label{ux4e09vux6570ux628aux5c3aux5bf8ux6ce2ux957fux548cux6298ux5c04ux7387ux5deeux5408ux5e76}
+
+\markright{三、V数把尺寸、波长和折射率差合并}
+
+对于理想二层阶跃圆光纤，常用归一化频率：
+
+\PrintMath{
+\boxed{V=k_0a\sqrt{n_1^2-n_2^2}
+=\frac{2\pi a}{\lambda_0}\sqrt{n_1^2-n_2^2}.}
+}
+
+它是\textbf{无量纲参数}，不是以 Hz 为单位的实际频率。在端面入射的常用射线模型中，数值孔径 \(\mathrm{NA}=\sqrt{n_1^2-n_2^2}\)，故也写成 \(V=2\pi a\,\mathrm{NA}/\lambda_0\)。
+
+在其他条件不变时：
+
+\begin{itemize}
+\tightlist
+\item
+  半径增大，\(V\) 增大，通常能支持更多模式。
+\item
+  折射率反差增大，\(V\) 增大，约束通常增强。
+\item
+  波长增大，\(V\) 减小，高阶模式可能先后截止。
+\end{itemize}
+
+这里暂忽略 \(n_1,n_2\) 自身随波长变化的影响。
+
+\subsection{四、传播常数与导模范围}\label{ux56dbux4f20ux64adux5e38ux6570ux4e0eux5bfcux6a21ux8303ux56f4}
+
+\markright{四、传播常数与导模范围}
+
+对该阶跃结构中的束缚导模，通常有：
+
+\PrintMath{
+n_2k_0<\beta<n_1k_0,
+\qquad
+n_{\mathrm{eff}}=\frac{\beta}{k_0},
+\qquad n_2<n_{\mathrm{eff}}<n_1.
+}
+
+\(n_{\mathrm{eff}}\) 称为\textbf{有效折射率}，是整个模式的传播参数，不是芯包两种折射率的简单平均值。
+
+下限保证包层中的横向场衰减，见 {倏逝场衰减常数\allowbreak{}\textsuperscript{〔第\pageref*{src608dd52bc355}页〕}\allowbreak{}}。高阶模趋近截止时，\(\beta\to n_2k_0\)，包层衰减变慢，场向外扩展。
+
+\subsection{五、单模条件与截止波长}\label{ux4e94ux5355ux6a21ux6761ux4ef6ux4e0eux622aux6b62ux6ce2ux957f}
+
+\markright{五、单模条件与截止波长}
+
+在理想、弱导近似的二层阶跃圆光纤中，第一组高阶模式的截止值约为 \(2.405\)，因此常用空间单模条件为：
+
+\PrintMath{
+\boxed{0<V<2.405.}
+}
+
+这里留下的基模为 \(\mathrm{HE}_{11}\)，在弱导近似下记作 \(\mathrm{LP}_{01}\)。通常所说的空间单模仍可含两个偏振自由度，不等于只允许一种偏振。
+
+忽略材料色散时，高阶模式截止波长为：
+
+\PrintMath{
+\lambda_c\approx\frac{2\pi a\sqrt{n_1^2-n_2^2}}{2.405}.
+}
+
+工作波长大于 \(\lambda_c\) 时，高阶模截止。在理想无限包层模型中，基模没有非零 V 值截止；实际很长波长下约束会变弱，弯曲与泄漏等问题仍需考虑。
+
+\textbf{不能推广}：\(2.405\) 不是平板波导、矩形波导或所有渐变光纤通用的阈值。平板波导还要注意 V 数使用全厚度还是半厚度。
+
+\subsection{六、补充算例}\label{ux516dux8865ux5145ux7b97ux4f8b}
+
+\markright{六、补充算例}
+
+设 \(a=4\,\mu\mathrm m\)、\(\mathrm{NA}=0.12\)、\(\lambda_0=1.55\,\mu\mathrm m\)：
+
+\PrintMath{
+V=\frac{2\pi\times4\times0.12}{1.55}\approx1.95<2.405.
+}
+
+在上述模型内满足空间单模条件。计算时半径与波长采用相同长度单位，切勿把直径 \(2a\) 代入半径的位置。
+
+\begin{quote}
+\textbf{结论}：先说明结构，再定义 V 数，最后使用对应的截止条件。单模只限制空间模式数量，并不消除材料色散、波导色散或偏振效应。
+\end{quote}
+
+\clearpage\section{1.2.4 群速度与色散的基本概念（预习笔记）}\label{srca27b12f627a6}\markboth{1.2.4 群速度与色散的基本概念}{篇首}
+
+\begin{quote}
+\textbf{提示 · 章节导读与知识脉络}
+\end{quote}
+
+\begin{quote}
+色散与群速区分了载波和包络。本节将它用于光纤中的脉冲，并把讲义的场分布、偏振、模式耦合与信号传播问题联系起来。 来源：讲义1.2``光波导的一般问题''及``色散''；公式补充参考教材6.5。
+\end{quote}
+
+\subsection{一、光场问题与光信号问题}\label{ux4e00ux5149ux573aux95eeux9898ux4e0eux5149ux4fe1ux53f7ux95eeux9898}
+
+\markright{一、光场问题与光信号问题}
+
+对一个给定频率，先研究模式场形状、传播常数 \(\beta\) 和偏振；对一个有限宽度的光脉冲，还要研究其中不同频率及不同模式的到达时间。
+
+有限时间宽度的脉冲不可能只有单一频率。频谱各部分经历的相位变化不同，就可能改变合成脉冲的形状。
+
+\subsection{二、相速度与群速度}\label{ux4e8cux76f8ux901fux5ea6ux4e0eux7fa4ux901fux5ea6}
+
+\markright{二、相速度与群速度}
+
+采用 \(e^{j\omega t-j\beta z}\)，等相位点满足 \(\omega t-\beta z=\text{\text{常数}}\)，相速度为：
+
+\PrintMath{
+v_p=\frac{\omega}{\beta}.
+}
+
+窄带、畸变较弱的波包，其包络传播速度为：
+
+\PrintMath{
+v_g=\frac{\mathrm d\omega}{\mathrm d\beta}
+=\left(\frac{\mathrm d\beta}{\mathrm d\omega}\right)^{-1}.
+}
+
+\includegraphics[width=0.85\linewidth,height=110mm]{images/7af6c792da92ff2887cc.jpg}
+
+\textbf{读图}：红线是快速振荡的载波，蓝色虚线给出缓慢变化的包络。两者各自移动，速度不必相同；图来自原电磁场笔记所用教材材料。
+
+不能在强吸收或严重波形重塑情况下，把群速度不加条件地等同于信息传播速度。
+
+\subsection{三、群时延与有效群折射率}\label{ux4e09ux7fa4ux65f6ux5ef6ux4e0eux6709ux6548ux7fa4ux6298ux5c04ux7387}
+
+\markright{三、群时延与有效群折射率}
+
+对长度为 \(L\) 的均匀波导，总群时延为：
+
+\PrintMath{
+\tau_g=\frac{L}{v_g}=L\frac{\mathrm d\beta}{\mathrm d\omega}.
+}
+
+教材有时用 \(\tau\) 表示单位长度群时延，单位为时间/长度；本笔记用 \(\tau_g\) 表示整段波导的总时延，避免混淆。
+
+由 \(\beta=n_{\mathrm{eff}}\omega/c\)，得到：
+
+\PrintMath{
+n_g=c\frac{\mathrm d\beta}{\mathrm d\omega}
+=n_{\mathrm{eff}}+\omega\frac{\mathrm dn_{\mathrm{eff}}}{\mathrm d\omega}
+=n_{\mathrm{eff}}-\lambda_0\frac{\mathrm dn_{\mathrm{eff}}}{\mathrm d\lambda_0},
+\qquad v_g=\frac{c}{n_g}.
+}
+
+这里 \(n_g\) 为模式的有效群折射率，不必等于 {有效折射率\allowbreak{}\textsuperscript{〔第\pageref*{srce7469d400462}页〕}\allowbreak{}} \(n_{\mathrm{eff}}\)。
+
+\subsection{四、色散为什么会影响脉冲}\label{ux56dbux8272ux6563ux4e3aux4ec0ux4e48ux4f1aux5f71ux54cdux8109ux51b2}
+
+\markright{四、色散为什么会影响脉冲}
+
+若不同频率成分具有不同的群时延，它们传播后不能保持原来的相对位置，脉冲可能展宽或变形。
+
+对一个模式，在中心频率附近展开：
+
+\PrintMath{
+\beta(\omega)\approx\beta_0+\beta_1(\omega-\omega_0)
++\frac12\beta_2(\omega-\omega_0)^2,
+} \PrintMath{
+\beta_1=\left.\frac{\mathrm d\beta}{\mathrm d\omega}\right|_{\omega_0},
+\qquad \beta_2=\left.\frac{\mathrm d^2\beta}{\mathrm d\omega^2}\right|_{\omega_0}.
+}
+
+\(\beta_1\) 决定整体延时，\(\beta_2\) 描述群速度色散。常用的波长色散参数为：
+
+\PrintMath{
+D=\frac1L\frac{\mathrm d\tau_g}{\mathrm d\lambda_0}
+=-\frac{2\pi c}{\lambda_0^2}\beta_2.
+}
+
+\(D\) 常用单位是 \(\mathrm{ps/(nm\cdot km)}\)。窄光谱内群时延差的量级可估算为 \(\Delta\tau\approx\vert{}D\vert{}L\Delta\lambda_0\)；实际输出脉宽还取决于输入脉宽和啁啾，不能总把它当作精确脉宽。
+
+\subsection{五、几种色散分别来自什么}\label{ux4e94ux51e0ux79cdux8272ux6563ux5206ux522bux6765ux81eaux4ec0ux4e48}
+
+\markright{五、几种色散分别来自什么}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+类型 & 原因 & 空间单模是否自动消除 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+材料色散 & 材料折射率随频率变化 & 否 \\
+波导色散 & 模场分布及有效折射率随频率变化 & 否 \\
+模间色散 & 不同空间模式有不同群速度 & 理想仅激励一个空间模时可避免 \\
+偏振模色散 PMD & 两个偏振态的群时延不同 & 否 \\
+\end{longtable}
+}
+
+\endgroup
+
+因此，单模光纤改善的是模间色散，不是让所有脉冲完全不展宽。
+
+\subsection{六、偏振与模式耦合}\label{ux516dux504fux632fux4e0eux6a21ux5f0fux8026ux5408}
+
+\markright{六、偏振与模式耦合}
+
+\textbf{偏振}描述固定位置处电场矢量随时间的变化，旧笔记称为``极化''，见 波的极化定义。它与材料的电介质极化不是同一个概念。
+
+实际光纤可能因几何不对称或应力而产生双折射，使两个偏振态的传播常数及其频率导数不同。均匀段中两者的时延差可写成：
+
+\PrintMath{
+\Delta\tau_g=L\left|\frac{\mathrm d\beta_x}{\mathrm d\omega}
+-\frac{\mathrm d\beta_y}{\mathrm d\omega}\right|.
+}
+
+\textbf{模式耦合}则表示功率可以在不同模式之间转移。弯曲、结构变化或邻近波导会改变原来的传播条件；耦合不等于损耗，功率也可能只是转移到另一被导引模式。
+
+\subsection{七、对应讲义的学习要求}\label{ux4e03ux5bf9ux5e94ux8bb2ux4e49ux7684ux5b66ux4e60ux8981ux6c42}
+
+\markright{七、对应讲义的学习要求}
+
+讲义强调``思路、概念和方法、结论''。本节可按以下顺序检查：先确定传播的是单频场还是脉冲，再区分相位、包络、空间模式与偏振，最后选用对应的传播参数。
+
+\begin{quote}
+\textbf{结论}：损耗回答功率剩多少，群时延回答何时到达，色散回答不同成分是否同时到达。它们是不同指标，不能互相代替。
+\end{quote}
+
+\clearpage\section{1.3.1 按几何结构划分光波导（预习笔记）}\label{srcb869e2aeb1d4}\markboth{1.3.1 按几何结构划分光波导}{篇首}
+
+\begin{quote}
+\textbf{提示 · 章节导读与知识脉络}
+\end{quote}
+
+\begin{quote}
+{光波导的定义\allowbreak{}\textsuperscript{〔第\pageref*{srcfc7bebf5e88c}页〕}\allowbreak{}}强调约束与引导。本节根据横截面的形状，判断约束发生在哪些方向，以及适合采用哪种坐标。 来源：讲义1.3``光波导的概念''\,``按照几何结构''，并参考教材第1章图1-1。
+\end{quote}
+
+\subsection{一、先固定传播方向}\label{ux4e00ux5148ux56faux5b9aux4f20ux64adux65b9ux5411}
+
+\markright{一、先固定传播方向}
+
+取波导沿 \(z\) 方向延伸，观察与 \(z\) 垂直的截面。分类关注的是芯区截面及其周围介质，不能只看器件外壳的形状。
+
+\includegraphics[width=0.85\linewidth,height=110mm]{images/95c440f759e176eada99.jpg}
+
+图中分别是三层平板介质波导、埋入型矩形波导、圆光波导和椭圆光波导。阅读时将芯区的延伸方向视为 \(z\)，再比较垂直于它的截面。
+
+\subsection{二、平面或平板介质波导}\label{ux4e8cux5e73ux9762ux6216ux5e73ux677fux4ecbux8d28ux6ce2ux5bfc}
+
+\markright{二、平面或平板介质波导}
+
+典型三层结构是覆盖层、薄膜芯区和衬底。令 \(x\) 为厚度方向，\(y\) 为薄膜宽度方向，则理想模型通常写成：
+
+\PrintMath{
+n=n(x),\qquad \frac{\partial n}{\partial y}=0,
+\qquad \frac{\partial n}{\partial z}=0.
+}
+
+主要约束发生在厚度方向 \(x\)；理想模型沿 \(y\) 无限延伸，不在 \(y\) 方向形成有限宽度的通道。
+
+\textbf{为什么先学习它}：当取场对 \(y\) 不变时，横向场问题主要化成关于 \(x\) 的常微分方程，更容易看清边界条件、本征值与模式的关系。
+
+对于常规折射率导引的束缚模式，芯区折射率需高于覆盖层和衬底。上下介质相同时称为对称结构，不同时为非对称结构。
+
+\subsection{三、矩形或条形介质波导}\label{ux4e09ux77e9ux5f62ux6216ux6761ux5f62ux4ecbux8d28ux6ce2ux5bfc}
+
+\markright{三、矩形或条形介质波导}
+
+矩形芯区同时具有有限的宽度和厚度，通常需要：
+
+\PrintMath{
+n=n(x,y).
+}
+
+与平板相比，光在 \(x,y\) 两个横向方向均受到约束，因此可以形成芯片上的有限宽度光通道。
+
+教材右上图为\textbf{埋入型矩形波导}：矩形芯区四周被包层包围。``埋入型''说明包覆形式，``矩形''说明芯区截面，两者描述不同的结构特征。
+
+相关数学背景可回看 金属矩形波导场分布。但介质边界允许场进入包层，不能直接使用金属壁上切向电场为零的条件。
+
+\subsection{四、圆光波导与光纤}\label{ux56dbux5706ux5149ux6ce2ux5bfcux4e0eux5149ux7ea4}
+
+\markright{四、圆光波导与光纤}
+
+圆形芯区的直波导通常使用柱坐标：
+
+\PrintMath{
+r=\sqrt{x^2+y^2},\qquad n=n(r)
+}
+
+后一个式子还要求折射率具有圆对称性。其好处是边界 \(r=a\) 与坐标面一致，可利用角向、径向分离处理场方程。
+
+这与 圆柱金属波导中使用柱坐标的理由相同；但是金属圆波导和介质圆光纤的材料、边界条件与模式谱不同。
+
+讲义中的``二层阶跃光纤''是芯区与包层两层光学介质，不是说实际光纤只有两层机械结构。外部涂覆层通常还承担保护作用。
+
+\subsection{五、非圆截面与偏振}\label{ux4e94ux975eux5706ux622aux9762ux4e0eux504fux632f}
+
+\markright{五、非圆截面与偏振}
+
+教材还画出了椭圆芯区。非圆形状改变横向对称性，两个横向方向的场可能经历不同传播条件。
+
+这为理解双折射与偏振相关效应提供了结构依据，见 {偏振模色散\allowbreak{}\textsuperscript{〔第\pageref*{srca27b12f627a6}页〕}\allowbreak{}}。不能仅根据外包层画成圆形，就认定芯区及其模场一定圆对称。
+
+\subsection{六、比较三种基本结构}\label{ux516dux6bd4ux8f83ux4e09ux79cdux57faux672cux7ed3ux6784}
+
+\markright{六、比较三种基本结构}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+结构 & 典型折射率形式 & 主要横向约束 & 分析特点 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+理想平板 & \(n(x)\) & 厚度方向 & 便于建立一维横向模型 \\
+矩形通道 & \(n(x,y)\) & 两个横向方向 & 二维边界，通常更复杂 \\
+圆对称光纤 & \(n(r)\) & 径向 & 柱坐标，利用圆对称性 \\
+\end{longtable}
+}
+
+\endgroup
+
+\begin{quote}
+\textbf{结论}：几何分类首先决定边界形状和坐标选择。模式数还取决于尺寸、折射率反差和波长，不能仅凭``圆形''或``矩形''判断单模、多模。
+\end{quote}
+
+\textbf{自查}：平板波导为什么只在一个横向方向形成约束？埋入型矩形波导与金属矩形波导能否直接使用相同的场解？
+
+\clearpage\section{1.3.2 按折射率性质划分光波导（预习笔记）}\label{srceedd41b54a46}\markboth{1.3.2 按折射率性质划分光波导}{篇首}
+
+\begin{quote}
+\textbf{提示 · 章节导读与知识脉络}
+\end{quote}
+
+\begin{quote}
+媒质分类提醒我们先说明材料模型。本节进一步根据折射率依赖哪些变量来分类，而不只看截面形状。 来源：讲义1.3``按照折射率''整页，分类关系对照教材第1章原文。
+\end{quote}
+
+\subsection{一、三个问题要分别判断}\label{ux4e00ux4e09ux4e2aux95eeux9898ux8981ux5206ux522bux5224ux65ad}
+
+\markright{一、三个问题要分别判断}
+
+按以下顺序阅读折射率表达式：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  折射率是否随所传播光场的强弱改变？对应线性与非线性。
+\item
+  折射率分布是否沿传播方向 \(z\) 改变？对应正规与非正规。
+\item
+  芯区、包层各自内部的折射率是否随横向位置改变？对应分区均匀与横向非均匀。
+\end{enumerate}
+
+这些问题不能互相代替。渐变折射率光纤完全可能既是线性的，又是正规的。
+
+\subsection{二、线性与非线性光波导}\label{ux4e8cux7ebfux6027ux4e0eux975eux7ebfux6027ux5149ux6ce2ux5bfc}
+
+\markright{二、线性与非线性光波导}
+
+\subsubsection{1. 线性光波导}\label{ux7ebfux6027ux5149ux6ce2ux5bfc}
+
+\markright{1. 线性光波导}
+
+在给定频率与环境条件下，折射率不依赖于光场强弱，可写为：
+
+\PrintMath{
+n=n(x,y,z).
+}
+
+``线性''描述材料响应，不表示光路必须为直线，也不要求折射率处处相同。折射率与波长有关的线性介质还可以有色散。
+
+\subsubsection{2. 非线性光波导}\label{ux975eux7ebfux6027ux5149ux6ce2ux5bfc}
+
+\markright{2. 非线性光波导}
+
+折射率还依赖所传播光场，可写为：
+
+\PrintMath{
+n=n(x,y,z,E).
+}
+
+这里 \(E\) 表示与光场强弱有关的变量。对于常见的克尔效应，可用简化关系说明：
+
+\PrintMath{
+n\approx n_0+n_{2,\mathrm K}I.
+}
+
+\(I\) 为光强，\(n_{2,\mathrm K}\) 为非线性折射率系数，不能与其他笔记中的包层折射率 \(n_2\) 混淆。这一公式只是常见示例，不代表所有非线性效应。
+
+讲义的文字提取把两个公式与类别交错排出；应按上述含义配对，而不是按文本出现顺序机械对应。
+
+\subsection{三、正规与非正规光波导}\label{ux4e09ux6b63ux89c4ux4e0eux975eux6b63ux89c4ux5149ux6ce2ux5bfc}
+
+\markright{三、正规与非正规光波导}
+
+\subsubsection{1. 纵向均匀，即正规光波导}\label{ux7eb5ux5411ux5747ux5300ux5373ux6b63ux89c4ux5149ux6ce2ux5bfc}
+
+\markright{1. 纵向均匀，即正规光波导}
+
+\PrintMath{
+n=n(x,y),\qquad \frac{\partial n}{\partial z}=0.
+}
+
+沿 \(z\) 平移后，横截面上的折射率分布不变。普通等直径、材料沿轴向不变的直光纤是例子。
+
+这种平移不变性使模式能够写成固定横截面场乘以传播因子，见 {模式与传播常数\allowbreak{}\textsuperscript{〔第\pageref*{src754a04e2d327}页〕}\allowbreak{}}。
+
+\subsubsection{2. 纵向非均匀，即非正规光波导}\label{ux7eb5ux5411ux975eux5747ux5300ux5373ux975eux6b63ux89c4ux5149ux6ce2ux5bfc}
+
+\markright{2. 纵向非均匀，即非正规光波导}
+
+\PrintMath{
+n=n(x,y,z),\qquad \frac{\partial n}{\partial z}\not\equiv0.
+}
+
+例如芯区尺寸沿 \(z\) 改变的锥形波导，或折射率沿 \(z\) 周期变化的光纤光栅。这种变化可能引起反射、模式转换或辐射。
+
+\includegraphics[width=0.85\linewidth,height=110mm]{images/d04a6dbded99be780c10.jpg}
+
+\textbf{读图}：黑白交替区域表示沿长度方向周期变化的结构，\(\Lambda\) 为周期。图中的选择性反射说明这种变化能够影响波长选择；即使外部轮廓不变，内部折射率仍可纵向非均匀。 有点像多层覆膜做偏振光
+
+\subsection{四、横向分区均匀与横向非均匀}\label{ux56dbux6a2aux5411ux5206ux533aux5747ux5300ux4e0eux6a2aux5411ux975eux5747ux5300}
+
+\markright{四、横向分区均匀与横向非均匀}
+
+\subsubsection{1. 本教材所说的均匀光波导}\label{ux672cux6559ux6750ux6240ux8bf4ux7684ux5747ux5300ux5149ux6ce2ux5bfc}
+
+\markright{1. 本教材所说的均匀光波导}
+
+对正规波导，如果芯区、包层等区域各自内部的折射率为常数，就称为均匀光波导。不同区域的常数不必相等。
+
+因此，阶跃光纤虽然在芯包界面有折射率跳变，仍属于这里的分区均匀结构。若全空间完全相同，则不会仅靠芯包折射率差形成普通导光约束。
+
+\subsubsection{2. 横向非均匀光波导}\label{ux6a2aux5411ux975eux5747ux5300ux5149ux6ce2ux5bfc}
+
+\markright{2. 横向非均匀光波导}
+
+在芯区或包层内部，折射率随 \(x,y\) 连续变化。例如 {渐变折射率光纤\allowbreak{}\textsuperscript{〔第\pageref*{srce7469d400462}页〕}\allowbreak{}}的芯区折射率随半径改变。
+
+``横向非均匀''不意味着``纵向非均匀''：如果每一处 \(z\) 的径向分布相同，它仍是正规波导。
+
+\subsection{五、用实例检查分类}\label{ux4e94ux7528ux5b9eux4f8bux68c0ux67e5ux5206ux7c7b}
+
+\markright{五、用实例检查分类}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+例子与假设 & 光场依赖 & 沿 \(z\) 是否变化 & 横向分布 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+低功率、等直径阶跃直光纤 & 线性近似 & 不变，正规 & 芯包分别为常数 \\
+低功率、固定渐变分布直光纤 & 线性近似 & 不变，正规 & 芯区连续变化 \\
+低功率光纤布拉格光栅 & 线性近似 & 周期变化，非正规 & 另行判断 \\
+强度足以产生显著克尔效应的波导 & 非线性 & 另行判断 & 另行判断 \\
+\end{longtable}
+}
+
+\endgroup
+
+\begin{quote}
+\textbf{结论}：分类时逐项问``依赖光场吗、依赖纵向吗、各区域内部依赖横向吗''。同一个波导可以同时具有多个互不矛盾的分类名称。
+\end{quote}
+
+\clearpage\section{1.3.3 材料与特殊导光结构（预习笔记）}\label{src2dd0f614f5f2}\markboth{1.3.3 材料与特殊导光结构}{篇首}
+
+\begin{quote}
+\textbf{提示 · 章节导读与知识脉络}
+\end{quote}
+
+\begin{quote}
+{几何分类\allowbreak{}\textsuperscript{〔第\pageref*{srcb869e2aeb1d4}页〕}\allowbreak{}}说明横截面形状，{折射率分类\allowbreak{}\textsuperscript{〔第\pageref*{srceedd41b54a46}页〕}\allowbreak{}}说明参数的依赖关系。本节再区分材料及导光机制。 来源：讲义1.3``按材料''\,``特殊结构''，并参考教材第4章的金属光频特性与表面波。
+\end{quote}
+
+\subsection{一、介质波导}\label{ux4e00ux4ecbux8d28ux6ce2ux5bfc}
+
+\markright{一、介质波导}
+
+普通介质波导依靠芯区与周围介质的折射率分布约束光。常见材料示例包括二氧化硅 \(\mathrm{SiO_2}\)、氮化硅 \(\mathrm{Si_3N_4}\)，以及在合适透明波段工作的硅等。
+
+讲义提取文本中的``sin2、sin''不是可直接使用的规范化学式；这里列出常见材料名称作为解释，不据残缺文字断定原幻灯片究竟写了哪两个式子。
+
+判断材料是否适合某个波段，至少要考虑：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{折射率及其反差}：能否形成所需约束和尺寸。
+\item
+  \textbf{吸收与散射}：能否满足传输损耗要求。
+\item
+  \textbf{色散及非线性}：会怎样影响脉冲或器件功能。
+\item
+  \textbf{加工条件}：能否形成低粗糙度、尺寸可控的结构。
+\end{enumerate}
+
+``介质''不等于完全无损耗，材料响应与频率有关，见 复电容率和损耗。
+
+\subsection{二、光频金属不能直接视为理想导体}\label{ux4e8cux5149ux9891ux91d1ux5c5eux4e0dux80fdux76f4ux63a5ux89c6ux4e3aux7406ux60f3ux5bfcux4f53}
+
+\markright{二、光频金属不能直接视为理想导体}
+
+在部分微波计算中，可以把金属壁近似为理想导体。进入光频范围，金属的频率响应和吸收通常必须通过复电容率来描述。
+
+因此，旧笔记的 理想导体边界条件只是一种特定近似，不能不加检查地用于金属光波导。
+
+讲义插入了金属矩形波导照片作为结构示例；照片本身不能证明其中传播的就是光频表面等离子体模式。
+
+\subsection{三、金属与介质界面上的表面波}\label{ux4e09ux91d1ux5c5eux4e0eux4ecbux8d28ux754cux9762ux4e0aux7684ux8868ux9762ux6ce2}
+
+\markright{三、金属与介质界面上的表面波}
+
+某些频段内，金属电容率的实部为负，适当条件下可与介质形成表面束缚模式。表面等离子体激元涉及光场与金属表面电子响应的耦合。
+
+对于各向同性、非磁性材料构成的单个平面界面，忽略吸收时，常规束缚表面等离子体模式为 TM 型，并要求 \(\varepsilon_m<-\varepsilon_d\)，其中 \(\varepsilon_d>0\) 为介质电容率、\(\varepsilon_m\) 为金属电容率。有损情况需使用复电容率分析，不能仅凭实部为负就判断模式存在。
+
+\includegraphics[width=0.85\linewidth,height=110mm]{images/03279ca6dcf94f353da7.jpg}
+
+\textbf{读图}：竖直方向是离开界面的法向 \(x\)，水平轴是场幅值 \(\vert{}E\vert{}\)。模式沿界面传播，场在界面两侧衰减。电场法向分量还可能在界面跳变，不能把整张图理解为所有分量都连续。
+
+强约束有利于小尺度器件及增强表面相互作用，但金属吸收会限制传播距离。不是所有带金属的波导都只能支持这一种表面模式。
+
+\subsection{四、光子晶体光纤}\label{ux56dbux5149ux5b50ux6676ux4f53ux5149ux7ea4}
+
+\markright{四、光子晶体光纤}
+
+\textbf{光子晶体光纤 PCF}利用包层中的微结构，例如空气孔阵列，调节导光和色散性质。需要根据具体结构进一步区分：
+
+\begin{itemize}
+\tightlist
+\item
+  某些实芯结构通过改变包层有效折射率形成折射率导引。
+\item
+  某些空芯结构通过光子带隙等机制约束光，不能只用高折射率芯区全反射来解释。
+\end{itemize}
+
+PCF也不必具有低非线性。小模场实芯微结构光纤可用于强非线性和超连续谱产生；减小玻璃中场的占比则可减弱部分材料非线性。\href{https://opg.optica.org/ol/abstract.cfm?uri=ol-25-1-25}{实芯微结构光纤实验}、\href{https://www.nature.com/articles/nature01849}{空芯光纤原始研究}
+
+\subsection{五、空芯与反谐振结构}\label{ux4e94ux7a7aux82afux4e0eux53cdux8c10ux632fux7ed3ux6784}
+
+\markright{五、空芯与反谐振结构}
+
+\textbf{空芯}描述芯区主要为空气或气体，不是某一种唯一的导光机制。其约束可来自光子带隙、反谐振结构或其他边界设计。
+
+\includegraphics[width=0.85\linewidth,height=110mm]{images/de51b88c42e8ab3737a5.jpg}
+
+\textbf{读图}：讲义标为低损耗反谐振空芯光纤。中心彩色区域表示场主要集中的位置，周围薄壁管构成约束结构；外侧亮线不能当作全部光都在玻璃中传输的证据。
+
+反谐振导引利用薄壁结构的波动干涉性质，在一定波段减少向外泄漏。空芯折射率低于玻璃，不能解释为``光从空气芯向玻璃全反射''。相关结构与导光窗口可参见\href{https://www.nature.com/articles/s41467-020-19910-7}{反谐振空芯光纤原始研究}。
+
+\subsection{六、把分类与机制分开}\label{ux516dux628aux5206ux7c7bux4e0eux673aux5236ux5206ux5f00}
+
+\markright{六、把分类与机制分开}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+名称 & 主要描述 & 不能自动推出 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+介质、金属波导 & 材料及电磁响应 & 所有频段都低损耗 \\
+平板、矩形、圆波导 & 几何结构 & 采用哪一种材料 \\
+光子晶体光纤 & 微结构设计 & 一定空芯、一定低非线性 \\
+空芯光纤 & 芯区组成 & 一定依靠普通全反射 \\
+\end{longtable}
+}
+
+\endgroup
+
+\begin{quote}
+\textbf{结论}：先辨认材料，再判断导光机制。普通折射率导引、金属界面表面波和微结构空芯导光需要不同的模型，不能都简化为同一个全反射条件。
+\end{quote}
+
+\clearpage\section{1.3.4 通信波段与传输媒介（预习笔记）}\label{srcf518965d4001}\markboth{1.3.4 通信波段与传输媒介}{篇首}
+
+\begin{quote}
+\textbf{提示 · 章节导读与知识脉络}
+\end{quote}
+
+\begin{quote}
+平面波的传播特点给出了频率、波长与相速度的关系。本节用这些量读懂讲义中的频谱示意图。 来源：讲义1.3``通信波段划分及相应传输媒介''。以下换算和典型光通信窗口是预习补充，不是最新产品性能表。
+\end{quote}
+
+\subsection{一、频率与真空波长}\label{ux4e00ux9891ux7387ux4e0eux771fux7a7aux6ce2ux957f}
+
+\markright{一、频率与真空波长}
+
+在自由空间中：
+
+\PrintMath{
+c=f\lambda_0,\qquad \omega=2\pi f,
+\qquad k_0=\frac{2\pi}{\lambda_0}.
+}
+
+\(c\approx3.00\times10^8\,\mathrm{m/s}\)。频率越高，真空波长越短。
+
+均匀介质中的波长为 \(\lambda=\lambda_0/n\)。光通过静止、线性界面时频率保持不变，变化的是传播速度和波长。
+
+讲义下轴写的是\textbf{自由空间波长}，不要先除以光纤折射率再去对照该轴。
+
+\subsection{二、怎样阅读讲义图}\label{ux4e8cux600eux6837ux9605ux8bfbux8bb2ux4e49ux56fe}
+
+\markright{二、怎样阅读讲义图}
+
+\includegraphics[width=0.85\linewidth,height=110mm]{images/50070f025113ceeaec42.jpg}
+
+图上方给出频率数量级，下方给出自由空间波长数量级，中间标出通信用途及部分传输媒介。
+
+\textbf{读图顺序}：先选择频率的大致位置，再向下看对应波长和常见传输方式。横轴按数量级变化，不是均匀增加同样的 Hz 数值。
+
+这是一张示意图，频段边界、媒介箭头和上下轴标注不宜作为精确工程限值；严格换算应使用 \(c=f\lambda_0\)，具体系统范围还要查其工作条件。
+
+\subsection{三、不同传输媒介的作用}\label{ux4e09ux4e0dux540cux4f20ux8f93ux5a92ux4ecbux7684ux4f5cux7528}
+
+\markright{三、不同传输媒介的作用}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+方式 & 基本结构或传播环境 & 与导波概念的联系 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+双绞线 & 两根导线及周围介质 & 导体结构引导电磁能流 \\
+同轴电缆 & 内外导体之间的介质区 & 常用模式是 TEM，见旧笔记 \\
+金属波导 & 由金属壁限定的通道 & 通过边界条件形成 TE、TM 等模式 \\
+无线电、卫星链路 & 天线之间的空间传播 & 不是沿一根连续光纤传播 \\
+光纤 & 芯区、包层及相应折射率结构 & 光频段的介质导波系统 \\
+\end{longtable}
+}
+
+\endgroup
+
+同轴线的场与功率可回看 同轴波导中的TEM波。材料、尺寸、损耗和器件实现决定某种媒介适用于哪些频率。
+
+\subsection{四、典型光通信窗口的数量级}\label{ux56dbux5178ux578bux5149ux901aux4fe1ux7a97ux53e3ux7684ux6570ux91cfux7ea7}
+
+\markright{四、典型光通信窗口的数量级}
+
+石英光纤通信常讨论约 \(0.85\,\mu\mathrm m\)、\(1.3\,\mu\mathrm m\) 和 \(1.55\,\mu\mathrm m\) 附近的窗口，它们属于近红外区域。
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+真空波长
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+近似光频率
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+预习时关注的特点
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(850\,\mathrm{nm}\) & \(353\,\mathrm{THz}\) & 常见于短距离多模应用的讨论 \\
+\(1310\,\mathrm{nm}\) & \(229\,\mathrm{THz}\) & 普通常规单模石英光纤零色散波长附近 \\
+\(1550\,\mathrm{nm}\) & \(194\,\mathrm{THz}\) & 石英光纤低损耗窗口的重要波段 \\
+\end{longtable}
+}
+
+\endgroup
+
+这些是典型量级。具体损耗与零色散位置由材料和波导设计决定，不能把``1310 nm零色散''推广到所有光波导。
+
+``低损耗''与``低色散''分别对应 {功率衰减\allowbreak{}\textsuperscript{〔第\pageref*{srcb899a2e66612}页〕}\allowbreak{}}和 {脉冲时延差\allowbreak{}\textsuperscript{〔第\pageref*{srca27b12f627a6}页〕}\allowbreak{}}，不必出现在相同波长。
+
+\subsection{五、光频率不是通信速率}\label{ux4e94ux5149ux9891ux7387ux4e0dux662fux901aux4fe1ux901fux7387}
+
+\markright{五、光频率不是通信速率}
+
+以 \(1550\,\mathrm{nm}\) 为例，光场每秒振荡约 \(1.94\times10^{14}\) 次；通信速率表示每秒传送多少比特，两者不是同一个量。
+
+实际速率取决于调制、可用带宽、噪声、色散、接收器等条件。不能仅用 \(f=c/\lambda_0\) 就算出一条光纤能传多少比特。
+
+波分复用则在同一光纤中使用不同中心波长的信道，见 {WDM的发展背景\allowbreak{}\textsuperscript{〔第\pageref*{src2478d5502e3c}页〕}\allowbreak{}}。
+
+\subsection{六、与波导尺寸的联系}\label{ux516dux4e0eux6ce2ux5bfcux5c3aux5bf8ux7684ux8054ux7cfb}
+
+\markright{六、与波导尺寸的联系}
+
+同样的几何尺寸，在不同波长下所对应的 V 数不同。频率升高、波长减小，通常会改变允许的模式数和约束程度，见 {归一化频率\allowbreak{}\textsuperscript{〔第\pageref*{srce7469d400462}页〕}\allowbreak{}}。
+
+这解释了为什么不能把微波金属波导简单地保持尺寸不变，再直接用于光频段。
+
+\begin{quote}
+\textbf{结论}：读频谱图先分清频率、自由空间波长与信息速率，再看材料和结构在该频段是否适用。图提供数量级认识，精确判断依赖具体模型与参数。
+\end{quote}
+
+\clearpage\section{1.4.1 光耦合与调制开关（预习笔记）}\label{srccd6dba0ff5dd}\markboth{1.4.1 光耦合与调制开关}{篇首}
+
+\begin{quote}
+\textbf{提示 · 章节导读与知识脉络}
+\end{quote}
+
+\begin{quote}
+{模式理论\allowbreak{}\textsuperscript{〔第\pageref*{src754a04e2d327}页〕}\allowbreak{}}说明波导允许哪些场存在。本节研究如何把外部光送入这些模式，以及如何控制已经进入波导的光。 来源：讲义1.4``核心技术''；棱镜原理补充自教材7.3，调制公式用于建立基本物理联系。
+\end{quote}
+
+\subsection{一、耦合不只是让光照到波导上}\label{ux4e00ux8026ux5408ux4e0dux53eaux662fux8ba9ux5149ux7167ux5230ux6ce2ux5bfcux4e0a}
+
+\markright{一、耦合不只是让光照到波导上}
+
+\textbf{光耦合}是光功率从外部光束或一个模式转移到另一个模式的过程。照到芯区附近的光，不一定都进入目标导模。
+
+有效耦合通常要同时考虑：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{空间重叠}：入射场与目标模式分布重合多少。
+\item
+  \textbf{偏振匹配}：电场方向能否激励目标模式。
+\item
+  \textbf{相位匹配}：不同位置激励的场能否持续相干累积。
+\end{enumerate}
+
+耦合效率与耦合损耗常定义为：
+
+\PrintMath{
+\eta_c=\frac{P_{\mathrm{\text{目标模式}}}}{P_{\mathrm{\text{入射}}}},
+\qquad A_c=-10\lg\eta_c.
+}
+
+对无源输入耦合，\(0\le\eta_c\le1\)。损耗计算见 {分贝与功率\allowbreak{}\textsuperscript{〔第\pageref*{srcb899a2e66612}页〕}\allowbreak{}}。
+
+\subsection{二、棱镜耦合：通过倏逝场交换能量}\label{ux4e8cux68f1ux955cux8026ux5408ux901aux8fc7ux500fux901dux573aux4ea4ux6362ux80fdux91cf}
+
+\markright{二、棱镜耦合：通过倏逝场交换能量}
+
+\includegraphics[width=0.85\linewidth,height=110mm]{images/27cfa99b06c4865f981a.jpg}
+
+\textbf{读图}：左侧棱镜负责输入，右侧负责输出；棱镜与薄膜之间保留很薄的低折射率间隙，薄膜下方是衬底。
+
+在棱镜底面满足全反射条件时，间隙中出现 {倏逝场\allowbreak{}\textsuperscript{〔第\pageref*{src608dd52bc355}页〕}\allowbreak{}}。间隙足够小时，场能到达薄膜并激励导模。
+
+设棱镜折射率为 \(n_p\)，棱镜内光线与底面法线夹角为 \(\theta_p\)，同步条件为：
+
+\PrintMath{
+\boxed{n_pk_0\sin\theta_p=\beta_m.}
+}
+
+左边是入射场沿界面的波矢分量，右边是目标模式的传播常数。不同模式的 \(\beta_m\) 不同，因此其耦合角也不同。
+
+满足相位匹配还不等于100\%耦合；间隙、光束宽度、偏振和作用长度也会影响效率。
+
+\subsection{三、光栅耦合：用周期结构补偿相位差}\label{ux4e09ux5149ux6805ux8026ux5408ux7528ux5468ux671fux7ed3ux6784ux8865ux507fux76f8ux4f4dux5dee}
+
+\markright{三、光栅耦合：用周期结构补偿相位差}
+
+在波导表面设置周期为 \(\Lambda\) 的结构，周期性散射可以改变光场的切向相位匹配关系。一种常用写法为：
+
+\PrintMath{
+\beta_m=n_{\mathrm{ext}}k_0\sin\theta+q\frac{2\pi}{\Lambda},
+\qquad q\in\mathbb Z.
+}
+
+\(\theta\) 从表面法线量起，\(q\) 为带正负号的衍射级次；具体符号还取决于传播方向约定。该式表达了入射场、光栅周期与导模传播常数之间的关系。\href{https://www.nature.com/articles/s41598-022-19352-9}{光栅耦合原始研究}
+
+它不是把光``随意折向''波导，而是使各周期散射出的场在目标模式中相干加强。不要把表面输入光栅与 {光纤布拉格反射光栅\allowbreak{}\textsuperscript{〔第\pageref*{srceedd41b54a46}页〕}\allowbreak{}}当成相同器件。
+
+\subsection{四、调制通常从改变相位开始}\label{ux56dbux8c03ux5236ux901aux5e38ux4eceux6539ux53d8ux76f8ux4f4dux5f00ux59cb}
+
+\markright{四、调制通常从改变相位开始}
+
+均匀波导长 \(L\)，累积相位量为 \(\phi=\beta L\)。固定波长、固定长度时，小的有效折射率变化对应：
+
+\PrintMath{
+\Delta\phi=k_0L\Delta n_{\mathrm{eff}}
+=\frac{2\pi L}{\lambda_0}\Delta n_{\mathrm{eff}}.
+}
+
+这个式子说明，折射率的微小变化经过一定长度积累，也可能产生可测的相位变化。
+
+\subsection{五、电光效应与热光效应}\label{ux4e94ux7535ux5149ux6548ux5e94ux4e0eux70edux5149ux6548ux5e94}
+
+\markright{五、电光效应与热光效应}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+控制方式 & 直接改变的条件 & 对光场的影响 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+电光调制 & 外加电场及材料电光响应 & 改变折射率，进而改变相位 \\
+热光调制 & 温度 & 通过热光系数改变折射率 \\
+\end{longtable}
+}
+
+\endgroup
+
+热光的小变化近似为 \(\Delta n\approx(\mathrm dn/\mathrm dT)\Delta T\)；完整器件还要考虑模场重叠、热膨胀和热扩散。
+
+并非所有材料都有显著的线性电光效应。例如不能因为器件是``硅光调制器''，就认定它采用体硅的线性电光效应；硅器件还可利用载流子引起的折射率变化。铌酸锂则是常见电光材料。\href{https://www.nature.com/articles/s41566-019-0378-6}{硅与铌酸锂混合集成调制器研究}
+
+\subsection{六、把相位变化转成强度变化或端口切换}\label{ux516dux628aux76f8ux4f4dux53d8ux5316ux8f6cux6210ux5f3aux5ea6ux53d8ux5316ux6216ux7aefux53e3ux5207ux6362}
+
+\markright{六、把相位变化转成强度变化或端口切换}
+
+马赫---曾德干涉实验已经展示了两臂相位差控制合束后的强度。波导版本可以使用同样的干涉原理。
+
+对于使用理想50:50分束器和合束器、双臂相干且无损的马赫---曾德干涉仪，在合适端口约定下，输出功率满足：
+
+\PrintMath{
+P_{\mathrm{out}}=\frac{P_{\mathrm{in}}}{2}(1+\cos\Delta\phi)
+=P_{\mathrm{in}}\cos^2\frac{\Delta\phi}{2}.
+}
+
+当相位差改变约 \(\pi\) 时，一个端口可由强输出变为弱输出。在理想两端口器件中，另一端口的功率相应增加，不能把一个端口变暗等同于全部能量被吸收。
+
+\begin{quote}
+\textbf{结论}：耦合决定光功率进入哪个模式，调制决定光的相位或幅度怎样变化，开关决定光主要从哪个端口输出。三者都依赖场分布与相位控制。
+\end{quote}
+
+\clearpage\section{1.4.2 光通信、传感与集成光子学（预习笔记）}\label{src512d8dbf50b2}\markboth{1.4.2 光通信传感与集成光子学}{篇首}
+
+\begin{quote}
+\textbf{提示 · 章节导读与知识脉络}
+\end{quote}
+
+\begin{quote}
+{上一节\allowbreak{}\textsuperscript{〔第\pageref*{srccd6dba0ff5dd}页〕}\allowbreak{}}说明耦合、调制与开关的作用。本节把这些器件放进通信、传感和集成光子系统中，理解系统各部分分别完成什么任务。 来源：讲义1.4全部``应用''内容；传感原理为概念补充，不涉及具体产品指标。
+\end{quote}
+
+\subsection{一、光纤通信：传输承载信息的光}\label{ux4e00ux5149ux7ea4ux901aux4fe1ux4f20ux8f93ux627fux8f7dux4fe1ux606fux7684ux5149}
+
+\markright{一、光纤通信：传输承载信息的光}
+
+\includegraphics[width=0.85\linewidth,height=110mm]{images/dea5dbeb0d9e11ae5df7.jpg}
+
+\textbf{读图}：从左到右依次是光源与调制器、光纤链路、中继、光电二极管、放大及判决。红色线段表示光信号通道，接收端转换后再恢复电信号。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{光源}提供光载波，能量来自其驱动或泵浦。
+\item
+  \textbf{调制器}使载波的强度、相位等参量按信息变化。
+\item
+  \textbf{光纤}提供受约束的传输路径。
+\item
+  \textbf{中继或放大环节}根据系统方案补偿衰减或再生信号，不能仅凭图中符号判断其内部原理。
+\item
+  \textbf{接收机}将光转换为电信号并恢复信息。
+\end{enumerate}
+
+讲义图展示的是简化链路，不是所有通信系统都使用完全相同的接收结构。
+
+\subsection{二、通信为什么同时关心损耗与色散}\label{ux4e8cux901aux4fe1ux4e3aux4ec0ux4e48ux540cux65f6ux5173ux5fc3ux635fux8017ux4e0eux8272ux6563}
+
+\markright{二、通信为什么同时关心损耗与色散}
+
+损耗会使接收功率下降，见 {链路损耗计算\allowbreak{}\textsuperscript{〔第\pageref*{srcb899a2e66612}页〕}\allowbreak{}}；色散会使不同频率或不同模式的成分错开，见 {群时延与色散\allowbreak{}\textsuperscript{〔第\pageref*{srca27b12f627a6}页〕}\allowbreak{}}。
+
+提高发射功率可能改善接收功率，但不能直接恢复已经展宽的脉冲，还可能增强非线性。增加放大器也不等于消除了噪声和色散。
+
+WDM把多个波长信道送入同一光纤，可提高总容量，但仍需处理信道分离、串扰及各信道的功率与时延问题。
+
+\subsection{三、光纤传感：利用外界变化改变光场}\label{ux4e09ux5149ux7ea4ux4f20ux611fux5229ux7528ux5916ux754cux53d8ux5316ux6539ux53d8ux5149ux573a}
+
+\markright{三、光纤传感：利用外界变化改变光场}
+
+传感器的基本过程是：被测量改变波导或周围介质，波导的相位、强度、偏振或谱线随之变化，再通过检测反推出被测量。
+
+例如，作用长度固定时，环境引起的有效折射率变化产生：
+
+\PrintMath{
+\Delta\phi\approx\frac{2\pi L}{\lambda_0}\Delta n_{\mathrm{eff}}.
+}
+
+若长度也改变，还要加上相应的几何光程变化。这个思路与 用干涉测折射率变化直接相连。
+
+\subsubsection{1. 光纤陀螺}\label{ux5149ux7ea4ux9640ux87ba}
+
+\markright{1. 光纤陀螺}
+
+将光分为沿同一光纤环顺、逆两个方向传播的部分，再合束比较相位。环路旋转时，两束光产生与旋转有关的相位差，即萨格纳效应。
+
+测量目标是旋转角速度，而不是简单测量光纤温度或功率。实际系统仍需控制温漂、偏振与背向散射等干扰。
+
+\subsubsection{2. 波导生物传感}\label{ux6ce2ux5bfcux751fux7269ux4f20ux611f}
+
+\markright{2. 波导生物传感}
+
+波导表面的倏逝场能够与周围介质或附着物相互作用。若表面结合过程改变局部折射率，可能改变模式有效折射率，进而引起相位或谐振波长变化。
+
+这解释了为何 {包层中的倏逝场\allowbreak{}\textsuperscript{〔第\pageref*{src608dd52bc355}页〕}\allowbreak{}}不仅与泄漏和耦合有关，也能用于感知波导外部变化。
+
+光学响应本身不自动保证生物选择性：要判断检测的是哪种目标，还需要表面识别设计、对照和标定。
+
+\subsection{四、集成光子学：将多个功能放到同一芯片}\label{ux56dbux96c6ux6210ux5149ux5b50ux5b66ux5c06ux591aux4e2aux529fux80fdux653eux5230ux540cux4e00ux82afux7247}
+
+\markright{四、集成光子学：将多个功能放到同一芯片}
+
+\textbf{集成光子学}在芯片上形成波导及功能器件，使光在不同器件间传输和处理。常见功能包括分束、合束、滤波、相位调节、调制与检测。
+
+硅光芯片是其中一种材料平台。芯片中的光路不是一条普通金属导线，而是由折射率分布与边界条件决定的模式通道。
+
+讲义中的硅光调制器照片是器件实现的历史示例；``40G''不能用作本笔记对当前技术上限的判断，照片也不足以确定其内部调制机制。
+
+\subsection{五、波导与激光器是什么关系}\label{ux4e94ux6ce2ux5bfcux4e0eux6fc0ux5149ux5668ux662fux4ec0ux4e48ux5173ux7cfb}
+
+\markright{五、波导与激光器是什么关系}
+
+被动波导主要约束和引导光，本身不必提供增益。激光振荡器还需增益、泵浦与反馈，并满足阈值及相位条件。
+
+可联系 光学谐振腔的作用和 激光振荡阈值：波导结构可以参与限制激光的横向场，但``有波导''并不等于``有激光振荡''。
+
+因此，在集成系统中应分别辨认光源、被动波导、调制器和探测器，不能认为它们都能由一段同样的无源材料自动完成。
+
+\subsection{六、应用对应的核心参数}\label{ux516dux5e94ux7528ux5bf9ux5e94ux7684ux6838ux5fc3ux53c2ux6570}
+
+\markright{六、应用对应的核心参数}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+应用
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+首先关注的问题
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+对应的导波知识
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+光通信 & 功率能否到达、信号是否失真 & 损耗、模式、群时延、色散 \\
+光纤陀螺 & 旋转引起多少相位差 & 双向传播、相干、偏振 \\
+表面传感 & 外界变化如何影响光场 & 倏逝场、有效折射率、耦合 \\
+集成光子系统 & 各器件能否有效连接并稳定工作 & 模式匹配、相位、尺寸与损耗 \\
+\end{longtable}
+}
+
+\endgroup
+
+\begin{quote}
+\textbf{结论}：同一套场方程、模式和传播参数可以服务于不同应用。区别在于要保留什么信号、测量什么变化，以及允许多大的功率损耗和相位误差。
+\end{quote}
+
+\clearpage\section{1.5.1 新材料、拓扑与量子导波光学（预习笔记）}\label{srcef0ed0c295e5}\markboth{1.5.1 新材料拓扑与量子导波光学}{篇首}
+
+\begin{quote}
+\textbf{提示 · 章节导读与知识脉络}
+\end{quote}
+
+\begin{quote}
+{材料与导光机制\allowbreak{}\textsuperscript{〔第\pageref*{src2dd0f614f5f2}页〕}\allowbreak{}}说明了结构和材料共同决定传播。本节按讲义列出的方向，理解研究者希望改进什么，以及需要哪些已有知识。 来源：讲义1.5``前沿方向''。以下为入门概念解释，不是截至某日的最新纪录汇总；核查与补充资料列在对应段落。
+\end{quote}
+
+\subsection{一、低损耗材料首先要说明工作波段}\label{ux4e00ux4f4eux635fux8017ux6750ux6599ux9996ux5148ux8981ux8bf4ux660eux5de5ux4f5cux6ce2ux6bb5}
+
+\markright{一、低损耗材料首先要说明工作波段}
+
+降低损耗的目标是让光在较长距离或较多器件之间传播后，仍保留足够的可用功率。
+
+但是，材料在一个波段透明，不代表在所有波段都透明。评价``低损耗''至少需要说明材料组成、工作波长、波导结构，以及数值单位是 \(\mathrm{dB/m}\) 还是 \(\mathrm{dB/km}\)。
+
+单位关系为：
+
+\PrintMath{
+1\,\mathrm{dB/m}=1000\,\mathrm{dB/km}.
+}
+
+相同的数值如果单位不同，实际每千米损耗相差一千倍，见 {单位长度损耗\allowbreak{}\textsuperscript{〔第\pageref*{srcb899a2e66612}页〕}\allowbreak{}}。
+
+\subsection{二、怎样理解讲义中的硫系玻璃}\label{ux4e8cux600eux6837ux7406ux89e3ux8bb2ux4e49ux4e2dux7684ux786bux7cfbux73bbux7483}
+
+\markright{二、怎样理解讲义中的硫系玻璃}
+
+硫系玻璃是一类含硫、硒、碲等硫族元素的玻璃材料。讲义将其列为新材料例子，预习时重点理解它能提供不同于石英的透明波段和非线性响应。
+
+\begin{quote}
+\textbf{表述修正}：不能仅由``硫系玻璃''推出``在光通信窗口比石英更低损耗''。它在中红外传输及非线性器件方面具有研究价值，实际损耗必须结合材料纯度与结构判断。
+\end{quote}
+
+例如，已有硫系微结构光纤研究报告的是中红外约 \(0.1\,\mathrm{dB/m}\) 的量级。此处只用来说明评价必须带上波段和单位，不把它当作普适指标或最新纪录。\href{https://opg.optica.org/abstract.cfm?uri=ofc-2012-OM3D.2}{原始研究摘要}
+
+材料的较强非线性可以用于频率转换，也可能在通信中增加信号失真，相关权衡见 {非线性与损耗\allowbreak{}\textsuperscript{〔第\pageref*{srcc40b250bb8da}页〕}\allowbreak{}}。
+
+\subsection{三、拓扑光波导研究什么}\label{ux4e09ux62d3ux6251ux5149ux6ce2ux5bfcux7814ux7a76ux4ec0ux4e48}
+
+\markright{三、拓扑光波导研究什么}
+
+普通模式分析研究``给定结构允许哪些场分布和传播常数''。拓扑光子学进一步研究周期结构或耦合系统的整体模式性质，以及不同结构交界处可能存在的边缘态。
+
+在合适设计下，某些边缘态对特定扰动更不敏感，可以用于研究较稳定的导光。这里的重点是\textbf{系统的模式性质与边界传播之间的联系}，不只是把波导画成特殊形状。\href{https://arxiv.org/abs/1802.04173}{拓扑光子学综述}
+
+可以先按三个层次理解：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  多个波导或周期单元之间存在耦合。
+\item
+  整个系统形成具有特定结构的模式频谱。
+\item
+  系统边界上可能出现与内部传播状态不同的模式。
+\end{enumerate}
+
+``具有拓扑保护''不等于对所有缺陷都免疫，更不等于材料吸收消失。保护效果取决于相应的带隙、对称性和扰动类型，不能替代 {场方程与边界条件\allowbreak{}\textsuperscript{〔第\pageref*{src754a04e2d327}页〕}\allowbreak{}}的具体分析。
+
+\subsection{四、量子导波光学研究什么}\label{ux56dbux91cfux5b50ux5bfcux6ce2ux5149ux5b66ux7814ux7a76ux4ec0ux4e48}
+
+\markright{四、量子导波光学研究什么}
+
+光子笔记给出了单光子能量：
+
+\PrintMath{
+E_{\mathrm{ph}}=h\nu=\frac{hc}{\lambda_0}.
+}
+
+经典导波理论可以确定空间模式和器件间的传播关系；量子导波光学还要研究这些模式中光的量子状态，例如单光子态、叠加和纠缠，以及它们怎样被产生、操控和测量。
+
+集成量子光子系统把光源、波导、干涉网络和检测功能结合起来，用于量子通信、模拟或信息处理。不是把一束普通光无限减弱，就自动获得理想的确定单光子源。\href{https://www.nature.com/articles/s41566-019-0532-1}{集成量子光子技术综述}
+
+\subsection{五、已有知识怎样用于量子光路}\label{ux4e94ux5df2ux6709ux77e5ux8bc6ux600eux6837ux7528ux4e8eux91cfux5b50ux5149ux8def}
+
+\markright{五、已有知识怎样用于量子光路}
+
+{耦合器与相位调制器\allowbreak{}\textsuperscript{〔第\pageref*{srccd6dba0ff5dd}页〕}\allowbreak{}}在量子光路中仍然重要：耦合器连接不同空间模式，相位调节改变不同路径之间的相对相位。
+
+不过，经典的平均强度不能完整描述量子态。即使平均功率相同，不同光场的光子数统计和关联也可以不同。
+
+损耗同样重要：在理想无噪声衰减模型中，若某一路透过率为 \(\eta\)，一个输入光子通过该路的概率为 \(\eta\)；涉及多个光子的事件通常更易受损耗影响。
+
+\subsection{六、预习时需要掌握的程度}\label{ux516dux9884ux4e60ux65f6ux9700ux8981ux638cux63e1ux7684ux7a0bux5ea6}
+
+\markright{六、预习时需要掌握的程度}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+方向 & 需要先理解的问题 & 后续基础 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+新材料 & 哪个波段有用，损耗与非线性如何 & 材料响应、色散、吸收 \\
+拓扑导波 & 整体模式性质如何影响边界传播 & 模式、周期结构、耦合 \\
+量子导波 & 模式中的量子态如何传播与测量 & 光子、相干、干涉、量子理论 \\
+\end{longtable}
+}
+
+\endgroup
+
+\begin{quote}
+\textbf{结论}：本节先掌握各方向的研究对象和限制条件。基础模式理论仍然必要，但不足以单独替代材料科学、拓扑理论或量子理论。
+\end{quote}
+
+\clearpage\section{1.5.2 制造精度、非线性与损耗（预习笔记）}\label{srcc40b250bb8da}\markboth{1.5.2 制造精度非线性与损耗}{篇首}
+
+\begin{quote}
+\textbf{提示 · 章节导读与知识脉络}
+\end{quote}
+
+\begin{quote}
+{耦合与调制\allowbreak{}\textsuperscript{〔第\pageref*{srccd6dba0ff5dd}页〕}\allowbreak{}}说明器件依赖有效折射率、间隙和相位。本节理解实际加工偏差为什么会改变这些量，以及为什么增强光场作用也可能增加不利效应。 来源：讲义1.5``制造工艺精度''\,``非线性与损耗的平衡''；损耗分类补充参考教材6.6。
+\end{quote}
+
+\subsection{一、为什么小尺寸器件在意加工精度}\label{ux4e00ux4e3aux4ec0ux4e48ux5c0fux5c3aux5bf8ux5668ux4ef6ux5728ux610fux52a0ux5de5ux7cbeux5ea6}
+
+\markright{一、为什么小尺寸器件在意加工精度}
+
+模式由尺寸和折射率分布共同决定。波导宽度、厚度或耦合间隙改变，就可能改变场分布、传播常数及耦合效率。
+
+以宽度 \(w\) 的小偏差为例，在其他参数固定时：
+
+\PrintMath{
+\Delta\beta\approx\frac{\partial\beta}{\partial w}\Delta w,
+\qquad
+\Delta\phi\approx L\Delta\beta.
+}
+
+这说明很小的尺寸误差也可能在较长传播距离上积累成明显相位误差。但敏感程度取决于 \(\partial\beta/\partial w\)，不能说所有纳米级偏差都产生相同后果。
+
+\subsection{二、平滑尺寸偏差与粗糙度不同}\label{ux4e8cux5e73ux6ed1ux5c3aux5bf8ux504fux5deeux4e0eux7c97ux7cd9ux5ea6ux4e0dux540c}
+
+\markright{二、平滑尺寸偏差与粗糙度不同}
+
+\textbf{整体尺寸偏差}可能使有效折射率、截止条件、谐振位置或耦合长度偏离设计值。器件仍可导光，但功能参数发生变化。
+
+\textbf{沿程随机粗糙度}会产生空间扰动，使导模与其他模式或辐射场耦合。功率离开目标导模后，形成传输或散射损失。
+
+因此，加工要求不只是``平均宽度正确''，还包括厚度一致性、侧壁平滑度、间隙控制和接口对准。相关模式概念见 {模式与边界条件\allowbreak{}\textsuperscript{〔第\pageref*{src754a04e2d327}页〕}\allowbreak{}}。
+
+\subsection{三、损耗主要分为哪些来源}\label{ux4e09ux635fux8017ux4e3bux8981ux5206ux4e3aux54eaux4e9bux6765ux6e90}
+
+\markright{三、损耗主要分为哪些来源}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+来源
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+基本过程
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+常见改进方向
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+材料吸收 & 光能转入材料内部激发或热等通道 & 选工作波段、提高纯度 \\
+体散射与界面散射 & 微观不均匀或粗糙度改变传播方向 & 控制缺陷、改进界面 \\
+弯曲或结构泄漏 & 原导模约束受影响，功率进入非目标通道 & 合理选弯曲半径和过渡结构 \\
+接口与耦合损耗 & 位置、角度、模场或偏振不匹配 & 对准、设计模式转换 \\
+\end{longtable}
+}
+
+\endgroup
+
+散射损耗不一定表示能量全部变成热；对目标导模而言，光离开该模式就可能表现为损耗。
+
+教材6.6给出 \(\alpha=(10/L)\lg(P_{\mathrm{in}}/P_{\mathrm{out}})\)。它是单位长度损耗，单位必须随 \(L\) 写成 dB/km 或 dB/m；原文随后只写``dB''不够完整。
+
+\subsection{四、为何光场越集中，非线性可能越强}\label{ux56dbux4e3aux4f55ux5149ux573aux8d8aux96c6ux4e2dux975eux7ebfux6027ux53efux80fdux8d8aux5f3a}
+
+\markright{四、为何光场越集中，非线性可能越强}
+
+在相同光功率 \(P\) 下，模场有效面积 \(A_{\mathrm{eff}}\) 越小，典型光强量级越大：
+
+\PrintMath{
+I\sim\frac{P}{A_{\mathrm{eff}}}.
+}
+
+若存在克尔非线性 \(\Delta n\approx n_{2,\mathrm K}I\)，则在简单的均匀作用近似下：
+
+\PrintMath{
+\Delta\phi_{\mathrm{NL}}\sim k_0Ln_{2,\mathrm K}\frac{P}{A_{\mathrm{eff}}}.
+}
+
+这是量级关系；精确计算还需考虑模场分布、材料重叠和沿程功率变化。\(n_{2,\mathrm K}\) 是非线性系数，不是包层折射率。
+
+光场集中对频率转换或光控器件可能有利，但在通信中也可能使相位随功率变化，导致失真或信道相互影响。因而非线性强弱要结合任务评价。
+
+\subsection{五、为什么延长器件不能无限增强作用}\label{ux4e94ux4e3aux4ec0ux4e48ux5ef6ux957fux5668ux4ef6ux4e0dux80fdux65e0ux9650ux589eux5f3aux4f5cux7528}
+
+\markright{五、为什么延长器件不能无限增强作用}
+
+若功率损耗系数为 \(\alpha_P\)，均匀被动波导满足：
+
+\PrintMath{
+\frac{\mathrm dP}{\mathrm dz}=-\alpha_PP,
+\qquad P(z)=P(0)e^{-\alpha_Pz}.
+}
+
+这里 \(\alpha_P\) 的单位是 \(\mathrm{m^{-1}}\)，不是 dB/m，也不是场幅衰减系数。它与 激光课程中的指数传播方程形式相同，但这里描述净损耗而非受激增益。
+
+如果所需作用与局部功率成正比，则有效作用长度为：
+
+\PrintMath{
+L_{\mathrm{eff}}=\int_0^L e^{-\alpha_Pz}\,\mathrm dz
+=\frac{1-e^{-\alpha_PL}}{\alpha_P}.
+}
+
+当 \(\alpha_PL\ll1\) 时，\(L_{\mathrm{eff}}\approx L\)；当长度远大于衰减长度时，增加物理长度带来的有效作用增长有限，而输出功率仍会下降。
+
+\subsection{六、设计时的几组权衡}\label{ux516dux8bbeux8ba1ux65f6ux7684ux51e0ux7ec4ux6743ux8861}
+
+\markright{六、设计时的几组权衡}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{更紧的场约束}：有利于减小器件尺寸，但可能提高边界场占比及对粗糙度的敏感性。
+\item
+  \textbf{更强的非线性}：有利于某些转换功能，也可能使传输信号失真。
+\item
+  \textbf{更长的作用距离}：有利于累计相位或相互作用，同时累计损耗和环境扰动。
+\item
+  \textbf{更强的外界场重叠}：有利于 {表面传感\allowbreak{}\textsuperscript{〔第\pageref*{src512d8dbf50b2}页〕}\allowbreak{}}，也可能增加外界吸收和温度敏感性。
+\end{itemize}
+
+这些是需要联合评估的趋势，不是每一种结构都遵循相同数值关系。
+
+\subsection{七、本章预习自查}\label{ux4e03ux672cux7ae0ux9884ux4e60ux81eaux67e5}
+
+\markright{七、本章预习自查}
+
+能否说明光波导的作用、两种分析方法、模式与传播常数的意义？能否区分 dB/dBm、相速/群速、阶跃/渐变、正规/非正规？能否解释全反射时包层仍有场，以及单模为何仍有色散？
+
+\begin{quote}
+\textbf{结论}：实际波导设计需要同时检查约束、相位、耦合、损耗和加工容差。不能只把某一个参数做到极大或极小，就认为器件性能一定更好。
+\end{quote}
+
+\clearpage\section{2.1.1 麦克斯韦方程组、物质方程与边值关系（预习笔记）}\label{src577f4bcb66db}\markboth{2.1.1 麦克斯韦方程组物质方程与边值关系}{篇首}
+
+\begin{quote}
+\textbf{提示 · 章节导读与知识脉络}
+\end{quote}
+
+\begin{quote}
+这一节是整章的起点。后面要写的亥姆霍兹方程、模式场方程和射线方程，都是从这里出发。 可联系 麦克斯韦方程组、两种理想介质分界面边界条件、{第一章中电磁场分析方法与模式概念\allowbreak{}\textsuperscript{〔第\pageref*{src754a04e2d327}页〕}\allowbreak{}}。 对应讲义：第二章讲义``2.1 电磁场的基本方程''的起始部分。
+\end{quote}
+
+\subsection{一、本节在做什么}\label{ux4e00ux672cux8282ux5728ux505aux4ec0ux4e48}
+
+\markright{一、本节在做什么}
+
+讲义先列出三类关系：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{麦克斯韦方程组}：描述电场和磁场本身怎样相互联系。
+\item
+  \textbf{物质方程}：描述场进入具体介质后，\(\vec{D},\vec{B},\vec{J}\) 与 \(\vec{E},\vec{H}\) 怎样对应。
+\item
+  \textbf{边值关系}：描述场跨过介质分界面时哪些量连续，哪些量可能跳变。
+\end{enumerate}
+
+只有把这三部分放在一起，才能开始具体分析某个光波导。
+
+\subsection{二、麦克斯韦方程组给出场的基本规律}\label{ux4e8cux9ea6ux514bux65afux97e6ux65b9ux7a0bux7ec4ux7ed9ux51faux573aux7684ux57faux672cux89c4ux5f8b}
+
+\markright{二、麦克斯韦方程组给出场的基本规律}
+
+先认清场量：\(\vec E\) 是电场强度（V/m），\(\vec H\) 是磁场强度（A/m）；\(\vec D\) 是把材料电极化响应计入后的电位移（C/m²），\(\vec B\) 是磁感应强度（T）。\(\vec J\) 是自由电流密度（A/m²），\(\rho\) 是自由体电荷密度（C/m³），\(t\) 是时间。矢量箭头表示这些量既有大小又有方向，不能只拿它们的大小相加。
+
+\(\partial/\partial t\) 表示在同一位置看场随时间怎样变。\(\nabla\cdot\) 是散度，可理解为一个很小体积中``向外流出减去流入''的程度；\(\nabla\times\) 是旋度，描述绕一个小闭合回路的环流。它们都是\textbf{对空间坐标求导的运算}，不是另外三个材料参数。
+
+讲义从宏观形式的麦克斯韦方程组出发： \PrintMath{
+\nabla\times\vec{E}=-\frac{\partial \vec{B}}{\partial t}
+} \PrintMath{
+\nabla\times\vec{H}=\vec{J}+\frac{\partial \vec{D}}{\partial t}
+} \PrintMath{
+\nabla\cdot\vec{D}=\rho
+} \PrintMath{
+\nabla\cdot\vec{B}=0
+}
+
+这四个式子分别说明：
+
+\begin{itemize}
+\tightlist
+\item
+  变化的磁场会激发旋电场。
+\item
+  电流和变化的电场都会激发磁场。
+\item
+  电荷是电位移矢量散度的源。
+\item
+  不存在孤立磁荷，所以磁感应强度线不从某点单独发出或终止。
+\end{itemize}
+
+两个旋度方程描述电磁场的相互联系。对磁场旋度式取散度，并用电荷守恒 \(\nabla\cdot\vec J=-\partial\rho/\partial t\)，得到 \(\partial_t(\nabla\cdot\vec D-\rho)=0\)：若最初满足电场的散度方程，之后会一直满足。这里还需要初始条件，不能仅靠旋度方程就凭空确定全部电荷分布。
+
+\subsection{三、物质方程把``场''放进具体介质里}\label{ux4e09ux7269ux8d28ux65b9ux7a0bux628aux573aux653eux8fdbux5177ux4f53ux4ecbux8d28ux91cc}
+
+\markright{三、物质方程把“场”放进具体介质里}
+
+对线性、静止、各向同性介质，讲义使用： \PrintMath{
+\vec{D}=\varepsilon \vec{E}
+} \PrintMath{
+\vec{B}=\mu \vec{H}
+} \PrintMath{
+\vec{J}=\sigma \vec{E}
+}
+
+其中：
+
+\begin{itemize}
+\tightlist
+\item
+  \(\varepsilon\) 是电容率，也叫介电率，单位 F/m；\(\varepsilon_r=\varepsilon/\varepsilon_0\) 是无单位的相对值，\(\varepsilon_0\) 是真空电容率。
+\item
+  \(\mu\) 是磁导率，单位 H/m；无磁性材料通常取真空值 \(\mu_0\)。
+\item
+  \(\sigma\) 是电导率，单位 S/m，越大表示同样的电场能驱动越大的传导电流。
+\end{itemize}
+
+这三式说明，同样的电场或磁场，在不同材料里会对应不同的位移电流、磁响应和传导电流。
+
+\textbf{物理意义}：麦克斯韦方程组本身适用于很多介质，但如果不补充材料参数，就还不能算出某个具体波导里的场分布。
+
+\subsection{四、为什么讲义说``对于光场，物质方程要做修正''}\label{ux56dbux4e3aux4ec0ux4e48ux8bb2ux4e49ux8bf4ux5bf9ux4e8eux5149ux573aux7269ux8d28ux65b9ux7a0bux8981ux505aux4feeux6b63}
+
+\markright{四、为什么讲义说“对于光场，物质方程要做修正”}
+
+讲义在物质方程和边值关系旁标出``静态场或者变化很慢的场适用''，并指出``对于光场，物质方程要做修正''。这里需要分清两层意思：麦克斯韦方程组仍然成立，需要修正的是描述介质响应的简单物质方程。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  光频很高，介质的极化不能总是瞬时跟随电场，所以 \(\varepsilon\) 往往随频率变化，即存在\textbf{色散}。
+\item
+  有吸收时，频域中的 \(\varepsilon\) 可以是复数；各向异性介质中的 \(\varepsilon\) 还需要写成张量。
+\item
+  光强较高时，介质响应可能具有非线性，此时 \(\vec{D}\) 不再与 \(\vec{E}\) 简单成正比。
+\end{enumerate}
+
+本章后续推导仍采用线性介质模型，但应把 \(\varepsilon\) 理解为与工作频率和材料有关的参数。这样既保留讲义的基本分析框架，也能正确理解它在光频条件下的适用范围。
+
+\subsection{五、边值关系决定界面上怎样``接起来''}\label{ux4e94ux8fb9ux503cux5173ux7cfbux51b3ux5b9aux754cux9762ux4e0aux600eux6837ux63a5ux8d77ux6765}
+
+\markright{五、边值关系决定界面上怎样“接起来”}
+
+两种介质分界面附近，微分形式不方便直接跨界使用，所以要改看积分形式导出的边值关系。
+
+想象一个跨界面的很薄小盒子：厚度趋于零时，侧面的通量趋于零，只剩上下两个面的通量差，这给出 \(D_n\)、\(B_n\) 的条件。再想象跨界面的很窄矩形回路：高度趋于零时，两条短边的积分趋于零，只剩界面两侧切向场的差，这给出 \(E_t\)、\(H_t\) 的条件。\(n\) 指垂直界面的\textbf{法向分量}，\(t\) 指平行界面的\textbf{切向分量}，不是此处的时间下标；下标 1、2 表示材料两侧。
+
+讲义列出的四条关系为： \PrintMath{
+\hat{n}\cdot(\vec{D}_2-\vec{D}_1)=\sigma
+}
+
+\PrintMath{
+\hat{n}\cdot(\vec{B}_2-\vec{B}_1)=0
+}
+
+\PrintMath{
+\hat{n}\times(\vec{E}_2-\vec{E}_1)=0
+}
+
+\PrintMath{
+\hat{n}\times(\vec{H}_2-\vec{H}_1)=\vec{\alpha}
+}
+
+其中：
+
+\begin{itemize}
+\tightlist
+\item
+  \(\hat{n}\) 是从介质 1 指向介质 2 的单位法向量。
+\item
+  \(\sigma\) 是讲义采用的界面自由面电荷密度符号；它与物质方程中的电导率同字母，需要根据所在公式区分。
+\item
+  \(\vec{\alpha}\) 是界面自由面电流密度。讲义写成 \(\alpha\)，由于它出现在叉乘方程右侧，应把它理解为沿界面的矢量。
+\end{itemize}
+
+在通常的无源介质光波导中，芯层与包层界面上没有外加自由面电荷和自由面电流，于是边值关系化成：（背诵）
+
+\PrintMath{
+D_{2n}=D_{1n},\quad B_{2n}=B_{1n},\quad E_{2t}=E_{1t},\quad H_{2t}=H_{1t}
+}
+
+\subsection{六、连续的是哪一个量，要分清楚}\label{ux516dux8fdeux7eedux7684ux662fux54eaux4e00ux4e2aux91cfux8981ux5206ux6e05ux695a}
+
+\markright{六、连续的是哪一个量，要分清楚}
+
+这一点很容易混：
+
+\begin{itemize}
+\tightlist
+\item
+  连续的是 \(D_n\)，不是一般情况下的 \(E_n\)。
+\item
+  连续的是 \(B_n\)，不是一般情况下的 \(H_n\)。
+\item
+  连续的是 \(E_t\) 和 \(H_t\)。
+\end{itemize}
+
+所以当两侧电容率不同、又没有自由面电荷时，
+
+\PrintMath{
+\varepsilon_1 E_{1n}=\varepsilon_2 E_{2n}
+}
+
+这表示法向电场分量往往会跳变，只是电位移法向分量连续。这个区别在分析波导芯层和包层交界面时非常重要。
+
+\subsection{七、这些关系在导波光学里怎么用}\label{ux4e03ux8fd9ux4e9bux5173ux7cfbux5728ux5bfcux6ce2ux5149ux5b66ux91ccux600eux4e48ux7528}
+
+\markright{七、这些关系在导波光学里怎么用}
+
+对于光波导，我们通常已知：
+
+\begin{itemize}
+\tightlist
+\item
+  波导的几何形状。
+\item
+  各区域的折射率或 \(\varepsilon\) 分布。
+\item
+  光的工作频率或波长。
+\end{itemize}
+
+接下来要做的事就是：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  在各区域写出场方程。
+\item
+  用边值关系把各区域解连接起来。
+\item
+  从中筛出允许传播的场分布与传播常数。
+\end{enumerate}
+
+这就是后面``模式''的来源。模式不是随便假设出来的光路，而是满足方程和边界条件的一组场解。
+
+\subsection{八、本节先记住什么}\label{ux516bux672cux8282ux5148ux8bb0ux4f4fux4ec0ux4e48}
+
+\markright{八、本节先记住什么}
+
+本节最核心的不是死背四个方程，而是记住分析链条：
+
+\PrintMath{
+\text{\text{麦克斯韦方程组}}+\text{\text{物质方程}}+\text{\text{边值关系}}
+\Longrightarrow \text{\text{具体波导中的场方程与模式}}
+}
+
+\begin{quote}
+\textbf{结论}：麦克斯韦方程组给出电磁场的一般规律，物质方程把规律落到具体介质，边值关系把不同介质区域连接起来。三者合在一起，才构成导波光学后续全部理论推导的出发点。
+\end{quote}
+
+\clearpage\section{2.1.2 亥姆霍兹方程（预习笔记）}\label{srcbb84c2b3bf13}\markboth{2.1.2 非均匀介质中的矢量亥姆霍兹方程}{篇首}
+
+\begin{quote}
+\textbf{提示 · 章节导读与知识脉络}
+\end{quote}
+
+\begin{quote}
+本节对应讲义``亥姆霍兹方程''和``场可时空分离''。它把时谐场问题从含时间的麦克斯韦方程，转成只看空间分布的方程。 可联系 复矢量的麦克斯韦方程、时谐场的亥姆霍兹方程、{2.1.1 麦克斯韦方程组、物质方程与边值关系\allowbreak{}\textsuperscript{〔第\pageref*{src577f4bcb66db}页〕}\allowbreak{}}。 公式校核：第二章公式推导 第一个推导块。 \#\# 一、本节的目标 前一节给出的是最一般的场方程。现在要进一步回答两个问题： 1. 如果入射的是\textbf{单色光}，场能不能把时间部分和空间部分分开写？ 2. 分开之后，空间分布满足什么方程？ 答案就是本节的\textbf{矢量亥姆霍兹方程}。
+\end{quote}
+
+\subsection{二、先固定时间变化形式}\label{ux4e8cux5148ux56faux5b9aux65f6ux95f4ux53d8ux5316ux5f62ux5f0f}
+
+\markright{二、先固定时间变化形式}
+
+本页的 \(\vec r=(x,y,z)\) 是空间位置，\(t\) 是时间，\(\vec E\)、\(\vec H\) 分别是电场与磁场。\(\omega=2\pi f\) 是角频率（rad/s），\(f\) 是频率（Hz），\(i^2=-1\)。物理场是下面复数表达式的\textbf{实部}；例如 \(E_0e^{-i\omega t}\) 对应 \(E_0\cos\omega t\)（\(E_0\) 为实数时）。这样写是为了用乘法 \(-i\omega\) 代替反复的时间求导。对单色光，讲义写成： \PrintMath{
+\vec{E}(\vec{r},t)=\vec{E}(\vec{r})e^{-i\omega t}
+} \PrintMath{
+\vec{H}(\vec{r},t)=\vec{H}(\vec{r})e^{-i\omega t}
+} 这里的意思是： - 所有场量都以同一个角频率 \(\omega\) 振荡。 - 时间变化统一放在 \(e^{-i\omega t}\) 里。 - \(\vec{E}(\vec{r})\)、\(\vec{H}(\vec{r})\) 只负责描述空间中的方向、幅度和相位分布。 这就叫\textbf{时空分离}。以后求场时，重点就从 \(\vec{E}(\vec{r},t)\) 转成 \(\vec{E}(\vec{r})\)。
+
+\subsection{三、本节采用的介质假设}\label{ux4e09ux672cux8282ux91c7ux7528ux7684ux4ecbux8d28ux5047ux8bbe}
+
+\markright{三、本节采用的介质假设}
+
+结合讲义给出的方程，可以看出这里采用了以下介质条件： 1. 波导中没有自由电荷，即 \(\rho=0\)。 2. 波导中没有自由电流，即 \(\vec{J}=0\)。 3. 波导介质无磁性，即 \(\mu=\mu_0\)。 4. 电容率 \(\varepsilon\) 可以随位置变化，所以允许介质是\textbf{非均匀}的。 前 3 条是为了突出导波光学里最常见的介质波导模型，第 4 条是为了保留折射率分布对场的影响。
+
+\subsection{四、单频形式的麦克斯韦方程（重要）}\label{ux56dbux5355ux9891ux5f62ux5f0fux7684ux9ea6ux514bux65afux97e6ux65b9ux7a0bux91cdux8981}
+
+\markright{四、单频形式的麦克斯韦方程（重要）}
+
+把时谐形式代入上一节方程后，得到： \PrintMath{
+\nabla\times\vec{E}=i\omega\mu_0\vec{H}
+} \PrintMath{
+\nabla\times\vec{H}=-i\omega\varepsilon\vec{E}
+} \PrintMath{
+\nabla\cdot\vec{E}=-\frac{\nabla\varepsilon}{\varepsilon}\cdot\vec{E}
+} 这个式子由 \(\nabla\cdot(\varepsilon\vec{E})=0\) 使用乘法求导规则后移项得到。 \PrintMath{
+\nabla\cdot\vec{H}=0
+} 这里第三式很值得注意。若 \(\varepsilon\) 是常数，它会退化成 \(\nabla\cdot\vec{E}=0\)；但在非均匀介质中，电场散度一般不再为零。\textbf{理解方法}：这并不是说空间里出现了自由电荷，而是说材料参数随位置变化后，\(\nabla\cdot(\varepsilon\vec{E})=0\) 不能再直接写成 \(\varepsilon\nabla\cdot\vec{E}=0\)。
+
+\subsection{五、电场的矢量亥姆霍兹方程怎样来}\label{ux4e94ux7535ux573aux7684ux77e2ux91cfux4ea5ux59c6ux970dux5179ux65b9ux7a0bux600eux6837ux6765}
+
+\markright{五、电场的矢量亥姆霍兹方程怎样来}
+
+这页反复用到的 \(\nabla\) 是空间求导算子：\(\nabla g\) 给出标量 \(g\) 增长最快的方向及变化率，\(\nabla\cdot\vec E\) 是散度，\(\nabla\times\vec E\) 是旋度。\(\nabla^2=\partial_x^2+\partial_y^2+\partial_z^2\) 是拉普拉斯算子，对矢量的每个分量分别求二阶导数。\(\varepsilon(\vec r)\) 是电容率（F/m），\(\mu_0\) 是真空磁导率，\(n\) 是局部材料折射率，\(c\) 是真空光速；\(k_0=\omega/c\)、\(k=nk_0\) 的单位都是 \(\mathrm{m^{-1}}\)。这一步与 无源区波动方程的推导 使用相同的旋度运算。对 \PrintMath{
+\nabla\times\vec{E}=i\omega\mu_0\vec{H}
+} 两边再取旋度，并使用恒等式 \PrintMath{
+\nabla\times(\nabla\times\vec{E})=\nabla(\nabla\cdot\vec{E})-\nabla^2\vec{E}
+} 再代入 \PrintMath{
+\nabla\times\vec{H}=-i\omega\varepsilon\vec{E}
+} 和 \PrintMath{
+\nabla\cdot\vec{E}=-\frac{\nabla\varepsilon}{\varepsilon}\cdot\vec{E}
+} 可得 \PrintMath{
+\nabla^2\vec{E}+k^2\vec{E}+\nabla\left(\vec{E}\cdot\frac{\nabla\varepsilon}{\varepsilon}\right)=0
+} 中间的符号可以这样核对： \PrintMath{
+\nabla\times(\nabla\times\vec E) =i\omega\mu_0\nabla\times\vec H =\omega^2\mu_0\varepsilon\vec E=k^2\vec E.
+} 另一方面，双旋度恒等式给出 \PrintMath{
+\nabla\times(\nabla\times\vec E) =-\nabla\left(\vec E\cdot\frac{\nabla\varepsilon}{\varepsilon}\right)-\nabla^2\vec E.
+} 令这两个结果相等并把各项移到同一边，就得到上式。这样可以看清附加梯度项来自\(\nabla\cdot\vec E\)，并非额外加入的修正项。其中 \PrintMath{
+k=\omega\sqrt{\mu_0\varepsilon}=nk_0,\qquad k_0=\frac{\omega}{c}
+} 这就是讲义给出的电场矢量亥姆霍兹方程。
+
+\subsection{六、磁场的矢量亥姆霍兹方程}\label{ux516dux78c1ux573aux7684ux77e2ux91cfux4ea5ux59c6ux970dux5179ux65b9ux7a0b}
+
+\markright{六、磁场的矢量亥姆霍兹方程}
+
+同理，对 \PrintMath{
+\nabla\times\vec{H}=-i\omega\varepsilon\vec{E}
+} 取旋度，可以得到： \PrintMath{
+\nabla^2\vec{H}+k^2\vec{H}+\frac{\nabla\varepsilon}{\varepsilon}\times(\nabla\times\vec{H})=0
+} 这就是讲义给出的磁场矢量亥姆霍兹方程。第二章公式推导 的第一个推导块给出了它的具体推导。这里不能把 \(\varepsilon\) 直接移到旋度外，因为它随位置变化。先由第二个旋度方程写成 \PrintMath{
+\vec E=\frac{i}{\omega\varepsilon}\nabla\times\vec H,
+} 再代入第一个旋度方程。使用\(\nabla\times(f\vec A)=\nabla f\times\vec A+f\nabla\times\vec A\) 和\(\nabla(1/\varepsilon)=-(\nabla\varepsilon)/\varepsilon^2\)，整理后才会出现\((\nabla\varepsilon/\varepsilon)\times(\nabla\times\vec H)\)。若 \(\varepsilon\) 为常数，这一乘积求导产生的项自然为零。把上述乘积求导完整写出：\(\nabla\times\vec E=\frac{i}{\omega\varepsilon}[\nabla\times(\nabla\times\vec H)-(\nabla\varepsilon/\varepsilon)\times(\nabla\times\vec H)]\)。又由 \(\nabla\cdot\vec H=0\) 得双旋度为 \(-\nabla^2\vec H\)。令这个结果等于 \(i\omega\mu_0\vec H\)，两边乘 \(\omega\varepsilon/i\) 后，把负号整体移项，就得到磁场方程；这里 \(k^2=\omega^2\mu_0\varepsilon\)。
+
+\subsubsection{补充：什么时候能使用矢量三重积公式}\label{ux8865ux5145ux4ec0ux4e48ux65f6ux5019ux80fdux4f7fux7528ux77e2ux91cfux4e09ux91cdux79efux516cux5f0f}
+
+\markright{补充：什么时候能使用矢量三重积公式}
+
+下面三个式子的外形很接近，但 \(\nabla\) 在其中所处的状态不同，不能使用同一种方法处理。
+
+\paragraph{1. 三个量都是普通矢量时}\label{ux4e09ux4e2aux91cfux90fdux662fux666eux901aux77e2ux91cfux65f6}
+
+设 \PrintMath{
+\vec{A}=\frac{\nabla_t\varepsilon}{\varepsilon}.
+} 这里 \(\nabla_t\) 已经作用在 \(\varepsilon\) 上，\(\vec{A}\) 是一个普通矢量场。因此下标 \(t\) 表示横向 \(xy\) 平面，\(\nabla_t=\hat x\partial_x+\hat y\partial_y\)；\(\hat x,\hat y,\hat z\) 是三个坐标方向的单位矢量，\(\vec A,\vec B,\vec C\) 是用于说明恒等式的任意矢量，不是本页的新电磁场。 \PrintMath{
+\vec{A}\times(\hat{z}\times\vec{H})
+} 中的 \(\vec{A}\)、\(\hat{z}\) 和 \(\vec{H}\) 都是普通矢量，可以逐点使用 \PrintMath{
+\boxed{ \vec{A}\times(\vec{B}\times\vec{C}) =\vec{B}(\vec{A}\cdot\vec{C}) -\vec{C}(\vec{A}\cdot\vec{B}) }.
+} 由于 \(\vec{A}\) 只有横向分量，\(\vec{A}\cdot\hat{z}=0\)，所以 \PrintMath{
+\vec{A}\times(\hat{z}\times\vec{H}) =\left(\vec{A}\cdot\vec{H}\right)\hat{z}.
+}
+
+\paragraph{\texorpdfstring{2. 出现 \(\nabla\times(\nabla\times\vec{H})\) 时}{2. 出现 \textbackslash nabla\textbackslash times(\textbackslash nabla\textbackslash times\textbackslash vec\{H\}) 时}}\label{ux51faux73b0-nablatimesnablatimesvech-ux65f6}
+
+公式 \PrintMath{
+\boxed{ \nabla\times(\nabla\times\vec{H}) =\nabla(\nabla\cdot\vec{H})-\nabla^2\vec{H} }
+} 是已经考虑了偏导数作用次序的\textbf{矢量微分恒等式}。它的外形与普通三重积相似，但使用时应把它作为一条专门的微分恒等式，而不是把 \(\nabla\) 当作普通矢量代入三重积公式。
+
+\paragraph{\texorpdfstring{3. 出现 \(\vec{A}\times(\nabla\times\vec{H})\) 时}{3. 出现 \textbackslash vec\{A\}\textbackslash times(\textbackslash nabla\textbackslash times\textbackslash vec\{H\}) 时}}\label{ux51faux73b0-vecatimesnablatimesvech-ux65f6}
+
+这里的 \(\nabla\) 仍是正在对 \(\vec{H}\) 求导的微分算子，不能直接套用普通三重积公式。若强行移动 \(\nabla\)，偏导数还会作用在随位置变化的 \(\vec{A}\) 上。完整展开为 \PrintMath{
+\begin{aligned} \vec{A}\times(\nabla\times\vec{H}) ={}&\nabla(\vec{A}\cdot\vec{H}) -(\vec{A}\cdot\nabla)\vec{H}\\ &-(\vec{H}\cdot\nabla)\vec{A} -\vec{H}\times(\nabla\times\vec{A}). \end{aligned}
+} 因此，在模式场推导中更稳妥的做法是先计算 \PrintMath{
+\nabla\times\left[\vec{H}(x,y)e^{i\beta z}\right],
+} 等旋度运算完成后，再与 \(\nabla_t\varepsilon/\varepsilon\) 作叉乘。 \textgreater{} \textbf{判断方法}：\(\nabla_t\varepsilon\) 表示求导已经完成后得到的矢量；\(\nabla_t\times\vec{H}\) 表示微分算子正在对 \(\vec{H}\) 求旋度。前者可以作为普通三重积中的矢量，后者不能把 \(\nabla_t\) 单独当作普通矢量。
+
+\subsection{七、为什么这里会多出梯度项（重要）}\label{ux4e03ux4e3aux4ec0ux4e48ux8fd9ux91ccux4f1aux591aux51faux68afux5ea6ux9879ux91cdux8981}
+
+\markright{七、为什么这里会多出梯度项（重要）}
+
+很多先修课里常见的是 \PrintMath{
+\nabla^2\vec{E}+k^2\vec{E}=0,\qquad \nabla^2\vec{H}+k^2\vec{H}=0
+} 那是\textbf{均匀介质}中的简化式。本章多出来的两项 \PrintMath{
+\nabla\left(\vec{E}\cdot\frac{\nabla\varepsilon}{\varepsilon}\right),\qquad \frac{\nabla\varepsilon}{\varepsilon}\times(\nabla\times\vec{H})
+} 都来自 \(\varepsilon\) 的空间变化。所以： - 若折射率分布是变化的，这些项不能随便删。 - 若某一块区域内 \(\varepsilon\) 为常数，这些项在该区域内就消失。 这也是后面平板波导、光纤、渐变折射率波导会出现不同方程形式的原因。
+
+\subsection{\texorpdfstring{八、波数 \(k\) 的含义}{八、波数 k 的含义}}\label{ux516bux6ce2ux6570-k-ux7684ux542bux4e49}
+
+\markright{八、波数 k 的含义}
+
+这里的 \PrintMath{
+k=nk_0
+} 表示介质中的\textbf{波数}。它反映的是单色波在该介质中的空间相位变化快慢。不要把这里的 \(k\) 和后面模式里的传播常数 \(\beta\) 混为一谈： - \(k\) 是均匀介质中平面波波矢的大小。 - \(\beta\) 是波导中模式沿导波方向的传播常数。 后面从三维场转到模式场时，就会把二者同时放进同一个方程里。
+
+\subsection{九、这一节和先修课有什么差别}\label{ux4e5dux8fd9ux4e00ux8282ux548cux5148ux4feeux8bfeux6709ux4ec0ux4e48ux5deeux522b}
+
+\markright{九、这一节和先修课有什么差别}
+
+和 时谐场的亥姆霍兹方程 对比，本节多出两层信息： 1. 这里不是只讨论均匀介质，而是允许 \(\varepsilon=\varepsilon(\vec{r})\)。 2. 这里是为光波导服务，所以特别保留了折射率空间分布的影响。 因此，不能把先修课里的均匀介质结论直接当作本章总公式。
+
+\subsection{十、本节先记住什么}\label{ux5341ux672cux8282ux5148ux8bb0ux4f4fux4ec0ux4e48}
+
+\markright{十、本节先记住什么}
+
+这一节最重要的不是把推导全背下来，而是记住下面这条逻辑： \PrintMath{
+\text{\text{时谐假设}} \Longrightarrow \text{\text{单频麦克斯韦方程}} \Longrightarrow \text{\text{矢量亥姆霍兹方程}}
+} 并且要分清： - 非均匀介质用一般式。 - 均匀介质才退化成简化式。 \textgreater{} \textbf{结论}：在单色、无自由电荷、无自由电流、无磁性的介质波导中，电磁场的空间分布满足矢量亥姆霍兹方程。若折射率随位置变化，方程中必须保留由 \(\nabla\varepsilon\) 引入的附加项。
+
+\clearpage\section{2.1.3 正规光波导中模式场的亥姆霍兹方程及模式的概念（预习笔记）}\label{src069222f4c95f}\markboth{2.1.3 正规光波导的模式场方程与模式概念}{篇首}
+
+\begin{quote}
+\textbf{提示 · 章节导读与知识脉络}
+\end{quote}
+
+\begin{quote}
+本节把三维矢量亥姆霍兹方程化为横截面上的特征值问题，由此给出``模式''的严格含义。 可联系 {非均匀介质中的矢量亥姆霍兹方程\allowbreak{}\textsuperscript{〔第\pageref*{srcbb84c2b3bf13}页〕}\allowbreak{}}、{电磁场分析方法与模式概念\allowbreak{}\textsuperscript{〔第\pageref*{src754a04e2d327}页〕}\allowbreak{}} 和 直角坐标系中的分离变量法。 对应讲义：第二章讲义``正规光波导中模式场的亥姆霍兹方程及模式的概念''。 \#\# 一、什么是正规光波导
+\end{quote}
+
+取波导纵向为 \(z\) 轴。正规光波导满足
+
+\PrintMath{
+n(x,y,z)=n(x,y),\qquad \varepsilon(x,y,z)=\varepsilon(x,y).
+}
+
+即波导横截面的材料和几何结构沿 \(z\) 方向保持不变。这里的``正规''表示纵向均匀，不表示横截面一定均匀。
+
+这种平移不变性使场可以分离为``横向分布''和``纵向相位因子''。
+
+\subsection{二、模式场的时空表示}\label{ux4e8cux6a21ux5f0fux573aux7684ux65f6ux7a7aux8868ux793a}
+
+\markright{二、模式场的时空表示}
+
+本页 \(x,y\) 是横截面坐标，\(z\) 是传播方向，\(t\) 是时间；\(\boldsymbol E,\boldsymbol H\) 是电场、磁场矢量。\(n(x,y)\) 是材料折射率，\(\varepsilon(x,y)\) 是电容率；在无磁性材料中 \(\varepsilon=\varepsilon_0n^2\)，\(\varepsilon_0\) 是真空电容率。\(i^2=-1\)，\(\omega=2\pi f\) 是光的角频率，复数式的实部才是随时间振荡的实际场。下面 \(\beta\) 的单位是 \(\mathrm{m^{-1}}\)，不是电子阻尼率。
+
+讲义采用时间因子 \(e^{-i\omega t}\)，沿 \(+z\) 传播的单频场写成
+
+\PrintMath{
+\boldsymbol E(x,y,z,t)=\boldsymbol E(x,y)e^{i(\beta z-\omega t)},
+}
+
+\PrintMath{
+\boldsymbol H(x,y,z,t)=\boldsymbol H(x,y)e^{i(\beta z-\omega t)}.
+}
+
+省略公共时间因子后，复振幅为
+
+\PrintMath{
+\boldsymbol E(x,y,z)=\boldsymbol E(x,y)e^{i\beta z},\qquad
+\boldsymbol H(x,y,z)=\boldsymbol H(x,y)e^{i\beta z}.
+}
+
+其中 \(\boldsymbol E(x,y)\)、\(\boldsymbol H(x,y)\) 是\textbf{模式场}，表示波导横截面上的矢量场分布；\(\beta\) 是该模式的传播常数。
+
+\subsection{\texorpdfstring{三、传播常数 \(\beta\) 的含义}{三、传播常数 \textbackslash beta 的含义}}\label{ux4e09ux4f20ux64adux5e38ux6570-beta-ux7684ux542bux4e49}
+
+\markright{三、传播常数 \textbackslash{}beta 的含义}
+
+沿 \(z\) 方向前进距离 \(\Delta z\)，复振幅增加的相位为
+
+\PrintMath{
+\Delta\varphi=\beta\Delta z.
+}
+
+因此
+
+\PrintMath{
+v_{\mathrm p,z}=\frac{\omega}{\beta},\qquad
+n_{\mathrm{eff}}=\frac{\beta}{k_0},\qquad k_0=\frac{\omega}{c}.
+}
+
+\(n_{\mathrm{eff}}\) 是模式有效折射率。它是整个横截面场分布对应的传播参数，一般不等于某一点的材料折射率 \(n(x,y)\)。 \(c\) 是真空光速，\(k_0\) 是真空波数；\(v_{\mathrm p,z}\) 是沿 \(z\) 的相速度。为何是 \(\omega/\beta\)？跟踪同一个相位点 \(\beta z-\omega t=\text{\text{常数}}\)，求时间导数得到 \(\beta\,dz/dt-\omega=0\)。它描述相位点怎样走，不直接等于能量传输速度。
+
+还要区分：
+
+\begin{itemize}
+\tightlist
+\item
+  \(k=nk_0\) 是某一均匀材料区域中的波数；
+\item
+  \(\beta\) 是一个完整波导模式沿 \(z\) 方向的传播常数；
+\item
+  同一频率下，不同模式可以具有不同的 \(\beta\)。
+\end{itemize}
+
+\subsection{四、怎样从三维方程得到横截面方程}\label{ux56dbux600eux6837ux4eceux4e09ux7ef4ux65b9ux7a0bux5f97ux5230ux6a2aux622aux9762ux65b9ux7a0b}
+
+\markright{四、怎样从三维方程得到横截面方程}
+
+把 \(e^{i\beta z}\) 代入三维亥姆霍兹方程。由于
+
+\PrintMath{
+\frac{\partial}{\partial z}\rightarrow i\beta,\qquad
+\frac{\partial^2}{\partial z^2}\rightarrow-\beta^2,
+}
+
+并且正规波导中 \(\partial\varepsilon/\partial z=0\)，三维问题就变成只含 \(x,y\) 的二维问题。
+
+这里的替换不是记忆规则。以任意横向函数 \(F(x,y)\) 为例： \PrintMath{
+\frac{\partial}{\partial z}[F(x,y)e^{i\beta z}]
+=i\beta F(x,y)e^{i\beta z},\qquad
+\frac{\partial^2}{\partial z^2}[F(x,y)e^{i\beta z}]
+=-\beta^2F(x,y)e^{i\beta z}.
+} 每一项都有公共因子 \(e^{i\beta z}\)，约去以后就只剩横向函数。之所以能先设这种形式，是因为 波导结构沿 \(z\) 平移后没有变化；相应微分算符与 \(z\) 平移相容，可以选取具有确定纵向相位变化率 \(\beta\) 的场作为基本解。任意输入场随后再由这些基本解叠加。
+
+令
+
+\PrintMath{
+\nabla_t=\hat{\boldsymbol x}\frac{\partial}{\partial x}
++\hat{\boldsymbol y}\frac{\partial}{\partial y},\qquad
+\nabla_t^2=\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}.
+}
+
+电场的模式场方程为
+
+\PrintMath{
+\begin{aligned}
+\nabla_t^2\boldsymbol E+(k_0^2n^2-\beta^2)\boldsymbol E
+&+\nabla_t\!\left(\boldsymbol E\cdot\frac{\nabla_t\varepsilon}{\varepsilon}\right)\\
+&+i\beta\left(\boldsymbol E\cdot\frac{\nabla_t\varepsilon}{\varepsilon}\right)\hat{\boldsymbol z}=0.
+\end{aligned}
+}
+
+第一行中的 \(-\beta^2\) 来自纵向二阶导数。最后一项则来自对标量 \(\boldsymbol E\cdot\nabla_t\varepsilon/\varepsilon\) 求三维梯度： \PrintMath{
+\nabla=[\nabla_t+\hat{\boldsymbol z}\,\partial_z],\qquad
+\partial_z\to i\beta.
+} 因此它同时产生横向梯度项和沿 \(z\) 的 \(i\beta\) 项，这解释了讲义中两项为何成对出现。
+
+磁场的模式场方程为
+
+磁场附加项的展开也要做一次：记 \(\vec A=\nabla_t\varepsilon/\varepsilon\)，它没有 \(z\) 分量。\(\nabla\times\boldsymbol H\) 去掉公共因子后为 \(\nabla_t\times\boldsymbol H+i\beta\hat z\times\boldsymbol H\)。其中 \(\vec A\times(\hat z\times\boldsymbol H)=\hat z(\vec A\cdot\boldsymbol H)\)，因此恰好产生下式最后一项；这里 \(\hat z\) 是沿 \(z\) 的单位矢量。
+
+\PrintMath{
+\begin{aligned}
+\nabla_t^2\boldsymbol H+(k_0^2n^2-\beta^2)\boldsymbol H
+&+\frac{\nabla_t\varepsilon}{\varepsilon}\times(\nabla_t\times\boldsymbol H)\\
+&+i\beta\left(\boldsymbol H\cdot\frac{\nabla_t\varepsilon}{\varepsilon}\right)\hat{\boldsymbol z}=0.
+\end{aligned}
+}
+
+这两式就是讲义给出的电场、磁场模式场亥姆霍兹方程。它们把纵向相位变化归入 \(\beta\)，把待求问题集中到横截面上的 \(\boldsymbol E(x,y)\) 和 \(\boldsymbol H(x,y)\)。
+
+\subsection{五、为什么这是特征值问题}\label{ux4e94ux4e3aux4ec0ux4e48ux8fd9ux662fux7279ux5f81ux503cux95eeux9898}
+
+\markright{五、为什么这是特征值问题}
+
+固定频率 \(\omega\)、折射率分布 \(n(x,y)\) 和边界条件后，不能任意指定 \(\beta\)。只有某些 \(\beta\) 能使场同时满足：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  模式场的亥姆霍兹方程；
+\item
+  各材料分界面的电磁边界条件；
+\item
+  外部区域的衰减条件或适当的辐射条件。
+\end{enumerate}
+
+因此可以把问题概括为
+
+\PrintMath{
+\text{\text{横向微分算符}}\,[\boldsymbol E,\boldsymbol H]
+=\text{\text{含} }\beta\text{ \text{的特征值关系}}.
+}
+
+允许的 \(\beta\) 是特征值，对应的横向场分布是特征函数。它与先修课的分离变量法相同：分离常数最终由边界条件确定。
+
+\subsection{六、模式的数学与物理含义}\label{ux516dux6a21ux5f0fux7684ux6570ux5b66ux4e0eux7269ux7406ux542bux4e49}
+
+\markright{六、模式的数学与物理含义}
+
+\textbf{数学上}，模式是满足模式场方程和全部边界条件的一组特解，每个模式对应自己的传播常数 \(\beta_\mu\)。
+
+\textbf{物理上}，模式是正规光波导中一种允许存在的稳定场分布。它沿纵向传播时，横截面形状不变，只积累相位：
+
+\PrintMath{
+\boldsymbol E_\mu(x,y,z)=\boldsymbol E_\mu(x,y)e^{i\beta_\mu z}.
+}
+
+这里``形状不变''指理想、纵向均匀、线性的波导。在有损介质中，\(\beta\) 可以是复数，此时场还会随 \(z\) 衰减。
+
+\subsection{七、离散模式和总场}\label{ux4e03ux79bbux6563ux6a21ux5f0fux548cux603bux573a}
+
+\markright{七、离散模式和总场}
+
+对于受约束的导模，边界条件通常给出一组离散的 \(\beta_\mu\)。线性方程允许把多个模式叠加：
+
+\PrintMath{
+\boldsymbol E=\sum_\mu c_\mu\boldsymbol E_\mu(x,y)e^{i\beta_\mu z}.
+}
+
+系数 \(c_\mu\) 由输入场或初始条件决定。严格地说，开放波导除离散导模外还可能有连续的辐射模；讲义此处先强调离散特征解，是为后续导模分析建立基本概念。 \(\mu\) 只是列举模式的编号，\(c_\mu\) 是该模式的复权重，兼有幅度和初相位；\(\sum_\mu\) 表示把所需模式逐个相加。单个模式的形状不变，不保证多个模式叠加后的光强图也不变，因为不同 \(\beta_\mu\) 会使相对相位随 \(z\) 改变。
+
+\subsection{八、本节自查}\label{ux516bux672cux8282ux81eaux67e5}
+
+\markright{八、本节自查}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  正规光波导要求哪个方向上的折射率不变？
+\item
+  为什么场可以写成横向分布乘 \(e^{i\beta z}\)？
+\item
+  \(k\)、\(\beta\) 和 \(n_{\mathrm{eff}}\) 分别表示什么？
+\item
+  为什么模式的传播常数不能任意取值？
+\item
+  ``模式传播时形状不变''需要哪些理想条件？
+\end{enumerate}
+
+\begin{quote}
+\textbf{结论}：正规光波导的纵向平移不变性把三维场问题化为横截面特征值问题。每一组满足方程与边界条件的横向场及其传播常数构成一个模式，实际场可以由这些模式线性叠加得到。
+\end{quote}
+
+\clearpage\section{2.1.4 电磁场和模式场的横向分量与纵向分量的关系（预习笔记）}\label{srce5a07cdeae0d}\markboth{2.1.4 模式场横向分量与纵向分量的关系}{篇首}
+
+\begin{quote}
+\textbf{提示 · 本节要解决的问题}
+\end{quote}
+
+\begin{quote}
+一个电磁场共有 \(E_x,E_y,E_z,H_x,H_y,H_z\) 六个分量。本节证明：\textbf{已知某个模式的纵向场 \(E_z(x,y),H_z(x,y)\)，以及频率、传播常数和材料参数，就能用公式算出另外四个横向分量，补全这个模式的电磁场。} 本节的最终结果是两条模式场的横向分量与纵向分量的关系式。中间的拆分、叉乘、消元都为得到它们服务。 对应 第二章讲义``电磁场和模式场的横向分量与纵向分量的关系''；前置内容见 {2.1.3\_正规光波导的模式场方程与模式概念\allowbreak{}\textsuperscript{〔第\pageref*{src069222f4c95f}页〕}\allowbreak{}}。
+\end{quote}
+
+\subsection{一、先弄清已知什么、要求什么}\label{ux4e00ux5148ux5f04ux6e05ux5df2ux77e5ux4ec0ux4e48ux8981ux6c42ux4ec0ux4e48}
+
+\markright{一、先弄清已知什么、要求什么}
+
+假设前面的场方程及边界条件已经给出某个模式的传播常数 \(\beta\) 和两个纵向场函数 \(E_z(x,y),H_z(x,y)\)。现在想知道同一个模式的其他四个分量。
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5692}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4308}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+本节计算需要的已知量
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+本节要求出的量
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+两个纵向场函数 \(E_z(x,y),H_z(x,y)\) & 两个横向电场分量 \(E_x(x,y),E_y(x,y)\) \\
+角频率 \(\omega\)、传播常数 \(\beta\) & 两个横向磁场分量 \(H_x(x,y),H_y(x,y)\) \\
+所在位置的绝对电容率 \(\varepsilon\)，磁导率取 \(\mu_0\) & 合起来得到完整的六个场分量 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{本节的模式场的横向分量与纵向分量的关系式不会单独确定允许的 \(\beta\)。} \(\beta\) 和纵向场函数仍要满足模式场方程、材料界面条件及远处条件；本节负责说明这些量给定后，其他分量怎样随之确定。
+
+也可以按题目所给的主场选择求解顺序。例如第三章平板TE题常先求横向电场 \(E_y\)，再从Maxwell方程求 \(H_x,H_z\)。本节提供的是以 \(E_z,H_z\) 为起点的通用恢复关系，做题时根据已知场选择方便的路线。
+
+\subsection{二、把六个分量分成横向和纵向}\label{ux4e8cux628aux516dux4e2aux5206ux91cfux5206ux6210ux6a2aux5411ux548cux7eb5ux5411}
+
+\markright{二、把六个分量分成横向和纵向}
+
+取 \(z\) 为波导轴线，\(x,y\) 为横截面方向。``纵向''指沿 \(z\) 的方向，``横向''指 \(x,y\) 所在的平面。因此 \PrintMath{
+\vec E=\underbrace{E_x\hat x+E_y\hat y}_{\vec E_t}
++\underbrace{E_z\hat z}_{\text{\text{纵向电场}}},
+\qquad
+\vec H=\underbrace{H_x\hat x+H_y\hat y}_{\vec H_t}
++\underbrace{H_z\hat z}_{\text{\text{纵向磁场}}}.
+}
+
+\(\hat x,\hat y,\hat z\) 是三个方向的单位矢量。\(E_z\) 是一个标量分量，乘 \(\hat z\) 后才成为有方向的矢量；讲义有时直接用粗体 \(\boldsymbol E_z\) 表示这个纵向矢量。
+
+例如某点 \(\vec E=3\hat x+4\hat y+2\hat z\ \mathrm{V/m}\)，则该点 \(\vec E_t=3\hat x+4\hat y\ \mathrm{V/m}\)、\(E_z=2\ \mathrm{V/m}\)。这里只是在按方向分组。
+
+下面的 \(E_x,E_y,E_z\) 等均表示模式振幅，完整时空场还应乘 \(e^{i\beta z-i\omega t}\)，实际场取实部。\textbf{纵向分量 \(E_z(x,y)\) 仍可随横截面位置变化；``纵向''说的是它的方向。} \(\vec E_t\) 的下标 \(t\) 表示横向，指数中的 \(t\) 才表示时间。
+
+横向微分算子 \PrintMath{
+\nabla_t=\hat x\frac{\partial}{\partial x}+\hat y\frac{\partial}{\partial y}
+} 只对横截面位置求导。比如 \PrintMath{
+\nabla_tE_z=\hat x\frac{\partial E_z}{\partial x}+\hat y\frac{\partial E_z}{\partial y}.
+} 完整算子则为 \(\nabla=\nabla_t+\hat z\,\partial_z\)。它们仍按同样的``横向加纵向''方式拆分。
+
+\subsection{三、先看最终结果：由两个函数算出另外四个函数}\label{ux4e09ux5148ux770bux6700ux7ec8ux7ed3ux679cux7531ux4e24ux4e2aux51fdux6570ux7b97ux51faux53e6ux5916ux56dbux4e2aux51fdux6570}
+
+\markright{三、先看最终结果：由两个函数算出另外四个函数}
+
+取无源、各向同性、非磁性正规波导，时间因子为 \(e^{-i\omega t}\)。\(\varepsilon\) 是绝对电容率，单位 \(\mathrm{F/m}\)，\(\mu_0\) 是真空磁导率，\(\omega\) 单位为 \(\mathrm{s^{-1}}\)。
+
+为缩短公式，记 \PrintMath{
+k_t^2=\omega^2\mu_0\varepsilon-\beta^2=k_0^2n^2-\beta^2,\qquad
+k_0=\frac{\omega}{c},\qquad \varepsilon=\varepsilon_0n^2.
+} \(c\) 为真空光速，\(\varepsilon_0\) 为真空电容率，\(n\) 为本区域的材料折射率。\(k_t^2\) 单位为 \(\mathrm{m^{-2}}\)；它可能为负，符号上的``平方''不代表必须为正。
+
+当 \(k_t^2\ne0\) 时，模式场的横向分量与纵向分量的关系式为 \PrintMath{
+\boxed{
+\vec E_t=\frac{i}{k_t^2}
+\left[-\omega\mu_0\hat z\times\nabla_tH_z+\beta\nabla_tE_z\right]
+}
+} \PrintMath{
+\boxed{
+\vec H_t=\frac{i}{k_t^2}
+\left[\omega\varepsilon\hat z\times\nabla_tE_z+\beta\nabla_tH_z\right].
+}
+}
+
+它们右边只含已知的纵向场及其横向导数，因此可以直接计算左边的横向场。\(i^2=-1\)，来自本节所用的复数时谐表示。
+
+若矢量式不容易读，可以先把它们展开为四个普通分量公式。利用 \(\hat z\times\hat x=\hat y\)、\(\hat z\times\hat y=-\hat x\)，得到 \PrintMath{
+\boxed{
+\begin{aligned}
+E_x&=\frac{i}{k_t^2}\left(\beta\,\partial_xE_z+\omega\mu_0\,\partial_yH_z\right),\\
+E_y&=\frac{i}{k_t^2}\left(\beta\,\partial_yE_z-\omega\mu_0\,\partial_xH_z\right),\\
+H_x&=\frac{i}{k_t^2}\left(\beta\,\partial_xH_z-\omega\varepsilon\,\partial_yE_z\right),\\
+H_y&=\frac{i}{k_t^2}\left(\beta\,\partial_yH_z+\omega\varepsilon\,\partial_xE_z\right).
+\end{aligned}
+}
+}
+
+实际代入就是三步：\textbf{求 \(E_z,H_z\) 对 \(x,y\) 的导数 → 算 \(k_t^2\) → 代入上述四式。} 不需要在每一道计算题中重新做后面的消元证明。
+
+\subsection{四、例题：由纵向场求出其余四个分量}\label{ux56dbux4f8bux9898ux7531ux7eb5ux5411ux573aux6c42ux51faux5176ux4f59ux56dbux4e2aux5206ux91cf}
+
+\markright{四、例题：由纵向场求出其余四个分量}
+
+\textbf{题目（教学示例）}：某均匀区域中，已知一个模式的纵向场为 \PrintMath{
+E_z=0,\qquad H_z=H_0\sin(\kappa x),
+} 不随 \(y\) 变化。\(H_0\) 是磁场振幅，单位 \(\mathrm{A/m}\)；\(\kappa>0\) 是横向波数，单位 \(\mathrm{m^{-1}}\)。给定 \(\omega,\varepsilon,\beta\) 且满足 \PrintMath{
+\kappa^2=\omega^2\mu_0\varepsilon-\beta^2>0.
+} 求其余四个分量。
+
+这里 \(k_t^2=\kappa^2\)。两个纵向场的横向导数为 \PrintMath{
+\nabla_tE_z=0,\qquad
+\nabla_tH_z=\kappa H_0\cos(\kappa x)\hat x.
+} 进一步 \PrintMath{
+\hat z\times\nabla_tH_z
+=\kappa H_0\cos(\kappa x)\hat y.
+}
+
+代入横向电场的表达式： \PrintMath{
+\vec E_t
+=-\frac{i\omega\mu_0}{\kappa}H_0\cos(\kappa x)\hat y,
+} 所以 \PrintMath{
+\boxed{E_x=0,\qquad E_y=-\frac{i\omega\mu_0H_0}{\kappa}\cos(\kappa x).}
+}
+
+代入横向磁场的表达式： \PrintMath{
+\vec H_t
+=\frac{i\beta}{\kappa}H_0\cos(\kappa x)\hat x,
+} 所以 \PrintMath{
+\boxed{H_x=\frac{i\beta H_0}{\kappa}\cos(\kappa x),\qquad H_y=0.}
+}
+
+至此，原来只给出的 \(E_z,H_z\) 已经补全成六个分量：
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+电场 & 磁场 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(E_x=0\) & \(H_x=i\beta H_0\cos(\kappa x)/\kappa\) \\
+\(E_y=-i\omega\mu_0H_0\cos(\kappa x)/\kappa\) & \(H_y=0\) \\
+\(E_z=0\) & \(H_z=H_0\sin(\kappa x)\) \\
+\end{longtable}
+}
+
+\endgroup
+
+这是TE型场，因为纵向电场恒为零。磁场同时具有横向的 \(H_x\) 和纵向的 \(H_z\)。所有分量还应乘 \(e^{i\beta z-i\omega t}\)。
+
+本例只给定并恢复了一个均匀区域内的场；若要证明它是某个完整波导允许的模式，还需连接其他材料区域并检查界面条件。完整平板例题见 {3-C09\_对称平板TE0数值求根与偶对称模场\allowbreak{}\textsuperscript{〔07册·第61页〕}\allowbreak{}}。
+
+\subsection{五、这些公式从哪里来：先拆开Maxwell方程}\label{ux4e94ux8fd9ux4e9bux516cux5f0fux4eceux54eaux91ccux6765ux5148ux62c6ux5f00maxwellux65b9ux7a0b}
+
+\markright{五、这些公式从哪里来：先拆开Maxwell方程}
+
+下面推导第三节的模式场的横向分量与纵向分量的关系式。整个推导始终以 \(\vec E_t,\vec H_t\) 为待消去、待求出的横向未知量，以 \(E_z,H_z\) 为已知起点。
+
+采用 \(e^{-i\omega t}\) 时，\(\partial_t\to-i\omega\)，Maxwell旋度方程写成 \PrintMath{
+\nabla\times\vec E=i\omega\mu_0\vec H,\qquad
+\nabla\times\vec H=-i\omega\varepsilon\vec E.
+}
+
+先看第一条方程的三个普通分量： \PrintMath{
+\begin{aligned}
+\partial_yE_z-\partial_zE_y&=i\omega\mu_0H_x,\\
+\partial_zE_x-\partial_xE_z&=i\omega\mu_0H_y,\\
+\partial_xE_y-\partial_yE_x&=i\omega\mu_0H_z.
+\end{aligned}
+}
+
+把前两行合成一个横向矢量式，第三行单独写成纵向矢量式，就得到两条关系。对磁场同样拆分，共有四条： \PrintMath{
+\underbrace{\nabla_t\times\vec E_t=i\omega\mu_0H_z\hat z}_{\text{\text{电场旋度方程的纵向部分}}},
+\qquad\text{(1)}
+} \PrintMath{
+\underbrace{\nabla_tE_z\times\hat z+\hat z\times\partial_z\vec E_t
+=i\omega\mu_0\vec H_t}_{\text{\text{电场旋度方程的横向部分}}},
+\qquad\text{(2)}
+} \PrintMath{
+\underbrace{\nabla_t\times\vec H_t=-i\omega\varepsilon E_z\hat z}_{\text{\text{磁场旋度方程的纵向部分}}},
+\qquad\text{(3)}
+} \PrintMath{
+\underbrace{\nabla_tH_z\times\hat z+\hat z\times\partial_z\vec H_t
+=-i\omega\varepsilon\vec E_t}_{\text{\text{磁场旋度方程的横向部分}}}.
+\qquad\text{(4)}
+}
+
+例如式（2）左边的 \(x\) 分量正是 \(\partial_yE_z-\partial_zE_y\)，\(y\) 分量正是 \(\partial_zE_x-\partial_xE_z\)。这说明四条式子只是把两条Maxwell矢量方程按方向重新分组。
+
+\textbf{后面的消元主要使用横向关系（2）、（4）。} 纵向关系（1）、（3）仍须满足，可用来检查所得场是否相容。讲义中的 \(\nabla_t\times\boldsymbol E_z\) 表示对纵向矢量 \(E_z\hat z\) 取旋度，也就是这里的 \(\nabla_tE_z\times\hat z\)。
+
+\subsection{\texorpdfstring{六、把纵向导数换成 \(i\beta\)，再联立消元}{六、把纵向导数换成 i\textbackslash beta，再联立消元}}\label{ux516dux628aux7eb5ux5411ux5bfcux6570ux6362ux6210-ibetaux518dux8054ux7acbux6d88ux5143}
+
+\markright{六、把纵向导数换成 i\textbackslash{}beta，再联立消元}
+
+\subsubsection{1. 先得到两个便于消元的关系}\label{ux5148ux5f97ux5230ux4e24ux4e2aux4fbfux4e8eux6d88ux5143ux7684ux5173ux7cfb}
+
+\markright{1. 先得到两个便于消元的关系}
+
+单个正规模式的所有分量均带 \(e^{i\beta z}\)，所以 \PrintMath{
+\partial_z[\vec E_t(x,y)e^{i\beta z}]=i\beta\vec E_t(x,y)e^{i\beta z}.
+} 约去公共因子后，式（2）、（4）中的 \(\partial_z\) 都变成 \(i\beta\)。
+
+接下来对式（2）的两边作 \(\hat z\times\)。这里表示``用 \(\hat z\) 从左侧叉乘两边''。对于任意横向矢量 \(\vec A_t\)， \PrintMath{
+\hat z\times(\hat z\times\vec A_t)=-\vec A_t,
+\qquad
+\hat z\times(\vec A_t\times\hat z)=\vec A_t.
+} 例如 \(\vec A_t=A_x\hat x+A_y\hat y\)，第一次 \(\hat z\times\) 将它变成 \(-A_y\hat x+A_x\hat y\)，再叉乘一次便得到 \(-\vec A_t\)。
+
+于是式（2）变为 \PrintMath{
+\nabla_tE_z-i\beta\vec E_t=i\omega\mu_0\hat z\times\vec H_t.
+} 移项并用 \(1/i=-i\)，得到 \PrintMath{
+\boxed{\beta\vec E_t+\omega\mu_0\hat z\times\vec H_t=-i\nabla_tE_z.}
+\qquad\text{(A)}
+} 对式（4）作同样处理，得到 \PrintMath{
+\boxed{\beta\vec H_t-\omega\varepsilon\hat z\times\vec E_t=-i\nabla_tH_z.}
+\qquad\text{(B)}
+}
+
+这时已经没有对 \(z\) 的导数。可以把（A）、（B）看成两个联立的线性关系：右边是已知的纵向场导数，左边是要解出的横向场。
+
+\subsubsection{\texorpdfstring{2. 消去 \(\vec H_t\)，求 \(\vec E_t\)}{2. 消去 \textbackslash vec H\_t，求 \textbackslash vec E\_t}}\label{ux6d88ux53bb-vec-h_tux6c42-vec-e_t}
+
+\markright{2. 消去 \textbackslash{}vec H\_t，求 \textbackslash{}vec E\_t}
+
+先对（B）两边作 \(\hat z\times\)： \PrintMath{
+\beta\hat z\times\vec H_t+\omega\varepsilon\vec E_t
+=-i\hat z\times\nabla_tH_z.
+} 由（A）得到 \PrintMath{
+\hat z\times\vec H_t
+=\frac{-i\nabla_tE_z-\beta\vec E_t}{\omega\mu_0}.
+} 代入上一式，乘 \(\omega\mu_0\)： \PrintMath{
+-i\beta\nabla_tE_z-\beta^2\vec E_t
++\omega^2\mu_0\varepsilon\vec E_t
+=-i\omega\mu_0\hat z\times\nabla_tH_z.
+} 将 \(\vec E_t\) 的系数合并，得到 \PrintMath{
+(\omega^2\mu_0\varepsilon-\beta^2)\vec E_t
+=i[-\omega\mu_0\hat z\times\nabla_tH_z+\beta\nabla_tE_z].
+} 当括号内非零，除以它，就得到第三节的横向电场的表达式。分母来自收集未知量的系数。
+
+\subsubsection{\texorpdfstring{3. 消去 \(\vec E_t\)，求 \(\vec H_t\)}{3. 消去 \textbackslash vec E\_t，求 \textbackslash vec H\_t}}\label{ux6d88ux53bb-vec-e_tux6c42-vec-h_t}
+
+\markright{3. 消去 \textbackslash{}vec E\_t，求 \textbackslash{}vec H\_t}
+
+对（A）两边作 \(\hat z\times\)： \PrintMath{
+\beta\hat z\times\vec E_t-\omega\mu_0\vec H_t
+=-i\hat z\times\nabla_tE_z.
+} 由（B）得到 \PrintMath{
+\hat z\times\vec E_t
+=\frac{\beta\vec H_t+i\nabla_tH_z}{\omega\varepsilon}.
+} 代入并乘 \(\omega\varepsilon\)： \PrintMath{
+(\beta^2-\omega^2\mu_0\varepsilon)\vec H_t
+=-i\omega\varepsilon\hat z\times\nabla_tE_z-i\beta\nabla_tH_z.
+} 两边变号： \PrintMath{
+(\omega^2\mu_0\varepsilon-\beta^2)\vec H_t
+=i[\omega\varepsilon\hat z\times\nabla_tE_z+\beta\nabla_tH_z].
+} 再除以同一个非零系数，就得到横向磁场的表达式。电、磁两式已分别完成消元，不需要靠交换符号猜另一条结果。
+
+\subsection{\texorpdfstring{七、为什么求 \(E_z,H_z\) 还能帮助区分模式}{七、为什么求 E\_z,H\_z 还能帮助区分模式}}\label{ux4e03ux4e3aux4ec0ux4e48ux6c42-e_zh_z-ux8fd8ux80fdux5e2eux52a9ux533aux5206ux6a21ux5f0f}
+
+\markright{七、为什么求 E\_z,H\_z 还能帮助区分模式}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+模式类型
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+纵向场条件
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+恢复其他分量时怎样用
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+TE & \(E_z\equiv0\)，\(H_z\)不恒为零 & 所有 \(E_z\) 的导数项为零，由 \(H_z\) 恢复横向场 \\
+TM & \(H_z\equiv0\)，\(E_z\)不恒为零 & 所有 \(H_z\) 的导数项为零，由 \(E_z\) 恢复横向场 \\
+混合模 & \(E_z,H_z\)都不恒为零 & 两种纵向场的导数项都保留 \\
+TEM & \(E_z=H_z\equiv0\) & 必须另外检查 \(k_t^2=0\) 的例外，不能直接套除法式 \\
+\end{longtable}
+}
+
+\endgroup
+
+``恒为零''指整个场函数为零，不能只凭某个节点处 \(E_z=0\) 就判断为TE。介质光纤中的HE、EH混合模将在后续章节进一步区分。相关先修内容可联系 7.1.1\_导行电磁波的基本假设与场分解、7.1.2\_导波分类与纵向场方程、7.2.1\_矩形波导中的TM波和TE波场分布。
+
+\subsection{八、使用限制与TEM例外}\label{ux516bux4f7fux7528ux9650ux5236ux4e0etemux4f8bux5916}
+
+\markright{八、使用限制与TEM例外}
+
+模式场的横向分量与纵向分量的关系式采用 \(e^{i\beta z-i\omega t}\) 约定，适用于 \(k_t^2\ne0\) 的位置。分层波导须在每个材料区域取对应的 \(\varepsilon\)，再用 {界面边界条件\allowbreak{}\textsuperscript{〔第\pageref*{src577f4bcb66db}页〕}\allowbreak{}} 连接；不能用一侧的材料参数代表整个波导。若 \(k_t^2=0\)，应回到未除法的关系（A）、（B）或Maxwell方程处理。
+
+\subsubsection{正规介质光波导中为什么没有严格TEM束缚模}\label{ux6b63ux89c4ux4ecbux8d28ux5149ux6ce2ux5bfcux4e2dux4e3aux4ec0ux4e48ux6ca1ux6709ux4e25ux683ctemux675fux7f1aux6a21}
+
+\markright{正规介质光波导中为什么没有严格TEM束缚模}
+
+对应 新版第二章讲义 第 8 页的思考题。这里先限定研究对象：芯层和包层由不同折射率的普通介质组成，没有用两根独立导体提供电压，寻找的是横向受束缚的导模。
+
+\textbf{在这种介质光波导中，不存在严格的 TEM 束缚导模。} ``正规''只说明结构沿传播方向不变，单凭这个词不能排除 TEM；均匀介质中的同轴传输线也沿传播方向不变，却可以支持 TEM。
+
+\paragraph{1. 为什么不能把两个纵向分量直接置零就结束}\label{ux4e3aux4ec0ux4e48ux4e0dux80fdux628aux4e24ux4e2aux7eb5ux5411ux5206ux91cfux76f4ux63a5ux7f6eux96f6ux5c31ux7ed3ux675f}
+
+若设 \(E_z=H_z=0\)，模式场的横向分量与纵向分量的关系式的分子为零。在 \(k_t^2\ne0\) 时，这确实只能给出零场；但模式场的横向分量与纵向分量的关系式不能用于 \(k_t^2=0\)，所以还必须回到除法之前的方程检查这一情形。
+
+使用上文未除以 \(k_t^2\) 的两条关系，得到
+
+\PrintMath{
+(\omega^2\mu_0\varepsilon-\beta^2)\vec E_t=0,
+\qquad
+(\omega^2\mu_0\varepsilon-\beta^2)\vec H_t=0.
+}
+
+若某个均匀区域中的 TEM 场不为零，就必须满足
+
+\PrintMath{
+\beta^2=\omega^2\mu_0\varepsilon=k_0^2n^2.
+}
+
+这里 \(n\) 是该区域的材料折射率，而 \(\beta\) 是整个模式共用的传播常数。不同折射率区域要求不同的 \(\beta\)，无法让同一非零 TEM 模式在各区同时满足这一关系和界面边界条件。
+
+\paragraph{2. 用平板波导的束缚条件再检查一次}\label{ux7528ux5e73ux677fux6ce2ux5bfcux7684ux675fux7f1aux6761ux4ef6ux518dux68c0ux67e5ux4e00ux6b21}
+
+在后续三层介质平板波导中，芯层折射率为 \(n_1\)，外侧折射率较低。束缚导模在芯层需要横向起伏，在外侧需要横向衰减，因此各区的 \(k_t^2=k_0^2n^2-\beta^2\) 一般并不为零。芯层和外侧的场共同接成一个模式，也就不能都取成严格 TEM。
+
+相比之下，均匀介质中传播的平面波可以有 \(\beta=k_0n\)、\(E_z=H_z=0\)，但它没有被横向束缚在芯层附近；同轴线的 TEM 则依靠两导体边界维持横向电场。它们的结构与本题的介质芯层---包层不同。
+
+\begin{quote}
+\textbf{重点 · 作答时要交代的条件}
+\end{quote}
+
+\begin{quote}
+对本课程讨论的普通介质折射率导引光波导，严格 TEM 束缚导模不能满足各材料区域及界面的要求。不能仅以``纵向场为零，所以横向场为零''作证明，因为反求横向场的公式在 \(k_t^2=0\) 时不能直接使用。后续光纤中的弱导近似场可以近似横向，仍须与严格 TEM 区分。
+\end{quote}
+
+\subsection{九、读完本节应当能回答的问题}\label{ux4e5dux8bfbux5b8cux672cux8282ux5e94ux5f53ux80fdux56deux7b54ux7684ux95eeux9898}
+
+\markright{九、读完本节应当能回答的问题}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  本节的已知量、待求量分别是什么？为什么模式场的横向分量与纵向分量的关系式不能单独求出允许的 \(\beta\)？
+\item
+  纵向场 \(H_z(x,y)\) 可以对横向坐标求导吗？\(\nabla_tH_z\) 表示什么？
+\item
+  已知 \(E_z=0,H_z=H_0\sin(\kappa x)\)，能否用四个分量公式直接恢复其余场？
+\item
+  四条Maxwell拆分式中，哪两条直接用于模式场的横向分量与纵向分量的关系式的消元？
+\item
+  分母 \(\omega^2\mu_0\varepsilon-\beta^2\) 是怎样在消元中出现的？何时不能除以它？
+\end{enumerate}
+
+学习时先通第一至四节的``给什么、算什么、怎样代入''，再做第五、六节的推导证明。公式及开卷题可对照 {第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}、{2-D09\_推导模式场的横向分量与纵向分量的关系式\allowbreak{}\textsuperscript{〔06册·第37页〕}\allowbreak{}}。
+
+\clearpage\section{2.1 模式的正交性与模式展开（讲义未编号内容）}\label{src34e0f88fd9ea}\markboth{2.1.5 模式的正交性与模式展开}{篇首}
+
+\begin{quote}
+\textbf{提示 · 章节导读与知识脉络}
+\end{quote}
+
+\begin{quote}
+这是讲义在 2.1 中单独讲授的内容块，但讲义没有给它编号。它说明正、反向模式的场分量关系，以及不同模式怎样通过横截面积分彼此区分。讲义标题还包含``模式展开''，正文只给出正交关系，因此笔记在最后补充模式展开的基本含义。 可联系 {模式是横截面特征解\allowbreak{}\textsuperscript{〔第\pageref*{src069222f4c95f}页〕}\allowbreak{}}、{模式场的横纵分量关系\allowbreak{}\textsuperscript{〔第\pageref*{srce5a07cdeae0d}页〕}\allowbreak{}} 和 {模式耦合的基本概念\allowbreak{}\textsuperscript{〔第\pageref*{srccd6dba0ff5dd}页〕}\allowbreak{}}。 对应讲义：第二章讲义``模式的正交性与模式展开''。
+\end{quote}
+
+\subsection{一、先说明适用条件}\label{ux4e00ux5148ux8bf4ux660eux9002ux7528ux6761ux4ef6}
+
+\markright{一、先说明适用条件}
+
+本页 \(x,y\) 是横截面坐标，\(z\) 是传播方向；\(\boldsymbol E,\boldsymbol H\) 是电场、磁场的复振幅，实际场还带公共时间因子 \(e^{-i\omega t}\)，\(\omega\) 是角频率，\(i^2=-1\)。下标 \(t\) 表示横向分量，\(z\) 表示纵向分量。\(\mu,\nu\) 是两个\textbf{模式编号}，不是这里的磁导率；\(\beta_\mu,\beta_\nu\) 是各自纵向相位变化率（\(\mathrm{m^{-1}}\)）。写介质参数时 \(\varepsilon\) 是电容率、\(\mu\) 才是磁导率，需依据公式区分。
+
+讲义中的正交关系针对同一频率下的正规光波导模式。通常还默认：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  介质线性、无源、无损，\(\varepsilon\) 和 \(\mu\) 为实数；
+\item
+  波导沿 \(z\) 不变，横截面边界条件使积分边界项消失；
+\item
+  比较的模式传播常数不同，即 \(\beta_\mu\ne\beta_\nu\)。
+\end{enumerate}
+
+若介质有损、非互易或模式属于开放系统，所用内积和伴随模式需要重新定义，不能直接套用本节形式。
+
+\subsection{二、正向模与反向模}\label{ux4e8cux6b63ux5411ux6a21ux4e0eux53cdux5411ux6a21}
+
+\markright{二、正向模与反向模}
+
+正向传播模式写成
+
+\PrintMath{
+\boldsymbol E_\mu(x,y)e^{i\beta_\mu z},\qquad
+\boldsymbol H_\mu(x,y)e^{i\beta_\mu z}.
+}
+
+反向传播时把 \(\beta_\mu\) 换成 \(-\beta_\mu\)。为了使反向场仍满足麦克斯韦方程，电场和磁场的某些分量必须改变符号。
+
+讲义给出两种等价的整体相位选取：
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+反向模的相位约定
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+横向分量
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+纵向分量
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+取 \(\widetilde{\boldsymbol E}_t=\boldsymbol E_t\) & \(\widetilde{\boldsymbol H}_t=-\boldsymbol H_t\) & \(\widetilde E_z=-E_z,\ \widetilde H_z=H_z\) \\
+整体再乘 \(-1\) & \(\widetilde{\boldsymbol E}_t=-\boldsymbol E_t,\ \widetilde{\boldsymbol H}_t=\boldsymbol H_t\) & \(\widetilde E_z=E_z,\ \widetilde H_z=-H_z\) \\
+\end{longtable}
+}
+
+\endgroup
+
+两列只差一个无物理影响的整体负号。两种约定都满足 为什么不能只把指数中的 \(\beta\) 改号？例如 \(\nabla_t\times\boldsymbol E_t=i\omega\mu_0\hat zH_z\) 不含 \(\beta\)，要求 \(E_t\) 不变时 \(H_z\) 也不变；而含纵向导数的横向关系中 \(\partial_z=i\beta\) 变号，需要同时使 \(H_t\)、\(E_z\) 变号，才能继续满足方程。这便得到表中第一行。\(\mu_0\) 是真空磁导率，\(\hat z\) 是传播方向的单位矢量，波浪号表示对应的反向模。
+
+\PrintMath{
+\widetilde{\boldsymbol E}_t\times\widetilde{\boldsymbol H}_t
+=-\boldsymbol E_t\times\boldsymbol H_t,
+}
+
+所以纵向坡印廷矢量反向，表示功率传播方向改变。坡印廷矢量的含义可联系 坡印廷矢量。
+
+\subsection{三、什么叫模式正交}\label{ux4e09ux4ec0ux4e48ux53ebux6a21ux5f0fux6b63ux4ea4}
+
+\markright{三、什么叫模式正交}
+
+对模式 \(\mu\) 和 \(\nu\)，定义与纵向复功率有关的重叠积分
+
+\PrintMath{
+\langle\mu,\nu\rangle
+=\iint_A
+\left(\boldsymbol E_{t\mu}\times\boldsymbol H_{t\nu}^{*}\right)
+\cdot\hat{\boldsymbol z}\,\mathrm dA.
+}
+
+若 \(\beta_\mu\ne\beta_\nu\)，则
+
+\PrintMath{
+\iint_A
+\left(\boldsymbol E_{t\mu}\times\boldsymbol H_{t\nu}^{*}\right)
+\cdot\hat{\boldsymbol z}\,\mathrm dA=0,
+}
+
+同时有互易形式
+
+\PrintMath{
+\iint_A
+\left(\boldsymbol E_{t\nu}^{*}\times\boldsymbol H_{t\mu}\right)
+\cdot\hat{\boldsymbol z}\,\mathrm dA=0.
+}
+
+积分区域 \(A\) 是整个横截面；开放波导通常把横截面扩展到无穷远。星号表示复共轭。 \(\mathrm dA=dx\,dy\) 是微小面积。\(\boldsymbol E\times\boldsymbol H^*\) 是叉乘，取 \(\hat z\) 分量是在看沿波导方向的复能流。共轭把 \(a+ib\) 换成 \(a-ib\)；于是场的纵向因子相乘为 \(e^{i\beta_\mu z}e^{-i\beta_\nu z}\)，记录的是两种模式的相位差。\(\langle\mu,\nu\rangle\) 是这个积分的简写，不是模式在几何空间中的夹角。
+
+这两个零不是人为规定的。以无损互易介质为例，对模式 \(\mu\) 的方程和模式 \(\nu\) 的共轭方程使用恒等式 \PrintMath{
+\nabla\cdot(\boldsymbol E\times\boldsymbol H)
+=\boldsymbol H\cdot(\nabla\times\boldsymbol E)
+-\boldsymbol E\cdot(\nabla\times\boldsymbol H),
+} 可得互易关系 \PrintMath{
+\nabla\cdot\left(\boldsymbol E_\mu\times\boldsymbol H_\nu^*
++\boldsymbol E_\nu^*\times\boldsymbol H_\mu\right)=0.
+} 对整个横截面积分。束缚模在无穷远衰减，或封闭边界使横向边界通量为零，于是只剩纵向通量对 \(z\) 的导数。交叉项的纵向因子都是 \(e^{i(\beta_\mu-\beta_\nu)z}\)，因此会出现 \PrintMath{
+(\beta_\mu-\beta_\nu)\times\text{\text{横截面交叉积分}}=0.
+} 当 \(\beta_\mu\ne\beta_\nu\) 时，交叉积分只能为零。再把其中一个模式换成相应的反向传播伙伴，可分别得到讲义列出的两种正交积分。这个推导也说明了为何必须使用边界条件，以及为何简并时不能从同一步骤推出正交。
+
+\subsection{四、正交性的物理理解}\label{ux56dbux6b63ux4ea4ux6027ux7684ux7269ux7406ux7406ux89e3}
+
+\markright{四、正交性的物理理解}
+
+交叉积分为零不表示两个模式在每一点都互相垂直。不同模式的场可以在空间上重叠，但它们的复功率重叠在整个横截面上相互抵消。
+
+因此，理想正规波导中的不同本征模式可以独立传播。若波导出现纵向扰动、折射率变化或界面粗糙，不同模式之间才可能发生耦合，见 {粗糙度导致的模式耦合\allowbreak{}\textsuperscript{〔第\pageref*{srcc40b250bb8da}页〕}\allowbreak{}}。
+
+\subsection{五、相同传播常数时怎么办}\label{ux4e94ux76f8ux540cux4f20ux64adux5e38ux6570ux65f6ux600eux4e48ux529e}
+
+\markright{五、相同传播常数时怎么办}
+
+当 \(\beta_\mu=\beta_\nu\) 时，上述推导不能推出积分为零。这种情况称为简并。
+
+简并模式仍可能线性独立。通常可在简并子空间内重新选取线性组合，使选出的模式彼此正交。正交性是合适基底的性质，不是说相同 \(\beta\) 的两个任意写法必然正交。
+
+\subsection{六、模式归一化}\label{ux516dux6a21ux5f0fux5f52ux4e00ux5316}
+
+\markright{六、模式归一化}
+
+对于同一个模式，积分一般不为零。可定义
+
+\PrintMath{
+N_\mu=\iint_A
+\left(\boldsymbol E_{t\mu}\times\boldsymbol H_{t\mu}^{*}\right)
+\cdot\hat{\boldsymbol z}\,\mathrm dA.
+}
+
+其实际功率与 \(\operatorname{Re}N_\mu/2\) 有关。可以调整模式场的整体倍数，使 \(N_\mu=1\)，也可以归一化为单位功率；使用时必须说明所选约定。
+
+\subsection{七、模式展开}\label{ux4e03ux6a21ux5f0fux5c55ux5f00}
+
+\markright{七、模式展开}
+
+在完备的模式集合中，横向输入场可表示为
+
+\PrintMath{
+\boldsymbol E_t(x,y,0)=\sum_\mu c_\mu\boldsymbol E_{t\mu}(x,y),
+}
+
+传播到 \(z\) 处后
+
+\PrintMath{
+\boldsymbol E_t(x,y,z)=
+\sum_\mu c_\mu\boldsymbol E_{t\mu}(x,y)e^{i\beta_\mu z}.
+}
+
+利用正交性，可用输入场与第 \(\nu\) 个模式的重叠积分提取 \(c_\nu\)；具体分母取决于归一化约定。开放波导的完整展开还应包括辐射模的连续积分。
+
+按本页定义的 \(N_\nu\)，若输入由所讨论的正交导模完备表示，把展开式与 \(\boldsymbol H_{t\nu}^*\) 叉乘再积分，只有 \(\mu=\nu\) 的项留下。因此 \(c_\nu=\iint_A(\boldsymbol E_{t,\mathrm{in}}\times\boldsymbol H_{t\nu}^*)\cdot\hat z\,dA/N_\nu\)。\(c_\nu\) 是复幅度权重，\(N_\nu\) 是本页的复功率归一化常数，\textbf{不是有效折射率}；\(\operatorname{Re}\) 表示取实部，实际平均功率为 \(\operatorname{Re}N_\nu/2\)。例如只输入 \(2\boldsymbol E_{t\nu}\)，投影便给 \(c_\nu=2\)，功率是该归一化模式的 4 倍。
+
+这与傅里叶展开的思路相同：正弦、余弦换成波导本征模式，空间频率换成相应的传播常数。
+
+\subsection{八、本节自查}\label{ux516bux672cux8282ux81eaux67e5-1}
+
+\markright{八、本节自查}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  反向传播时为什么横向坡印廷矢量要反号？
+\item
+  模式正交是逐点正交，还是横截面重叠积分为零？
+\item
+  \(\beta_\mu=\beta_\nu\) 时能否直接使用讲义的正交结论？
+\item
+  模式归一化和模式展开系数有什么关系？
+\end{enumerate}
+
+\begin{quote}
+\textbf{结论}：在理想无损正规波导中，不同传播常数的模式关于复功率内积正交。正交性使总场能够按模式展开，并允许从输入场中分别求出各模式的激励系数。
+\end{quote}
+
+\clearpage\section{2.2 反射定律、折射定律与全反射（第一部分：方向定律与菲涅耳公式）}\label{srcd116ae53bf15}\markboth{2.2.1 1 反射折射定律与菲涅耳公式}{篇首}
+
+\begin{quote}
+\textbf{提示 · 章节导读与知识脉络}
+\end{quote}
+
+\begin{quote}
+本篇对应讲义``反射定律、折射定律与全反射''的前半部分。括号中的``第一部分''只是笔记分篇说明，不是讲义小节编号。 可联系 理想介质分界面的边界条件、理想介质斜入射的计算方法 和 {射线分析与全反射\allowbreak{}\textsuperscript{〔第\pageref*{src608dd52bc355}页〕}\allowbreak{}}。 对应讲义：第二章讲义中反射、折射定律和菲涅耳公式部分。
+\end{quote}
+
+\subsection{一、问题设置}\label{ux4e00ux95eeux9898ux8bbeux7f6e}
+
+\markright{一、问题设置}
+
+设两种无损、非磁性、均匀介质的折射率分别为 \(n_1,n_2\)。平面波从介质 1 入射到平面界面，角度均从\textbf{界面法线}量起：
+
+\begin{itemize}
+\tightlist
+\item
+  入射角为 \(\theta_1\)；
+\item
+  反射角为 \(\theta_r\)；
+\item
+  折射角为 \(\theta_2\)。
+\end{itemize}
+
+\includegraphics[width=0.85\linewidth,height=110mm]{images/3c896f7a763938f16ce4.jpg}
+
+图中界面为 \(z\) 方向，法线为 \(x\) 方向。坐标选取可以改变，但角度必须始终相对法线定义。 本篇 \(\boldsymbol E,\boldsymbol H\) 是电场、磁场；\(E_0,H_0\) 是入射波复振幅，加撇的 \(E_0',H_0'\) 是反射波复振幅，不是求导。下标 \(i,r,t\) 在波矢或频率中分别指入射、反射、透射；\(\omega=2\pi f\) 是角频率，\(f\) 是频率，时间因子为 \(e^{-i\omega t}\)，\(i^2=-1\)。\(k_0=\omega/c=2\pi/\lambda_0\) 是真空波数，\(c\) 为真空光速，\(\lambda_0\) 为真空波长，\(k_j=n_jk_0\)（\(j=1,2\)）是材料中的波数。波矢是方向沿传播、长度等于波数的矢量，\(\parallel\) 表示沿界面的分量；\(\hat{\boldsymbol n}\) 是界面单位法向量。
+
+\subsection{二、为什么三个波的频率相同}\label{ux4e8cux4e3aux4ec0ux4e48ux4e09ux4e2aux6ce2ux7684ux9891ux7387ux76f8ux540c}
+
+\markright{二、为什么三个波的频率相同}
+
+界面处的切向场要在任意时刻连续（哪个公式？下面回答）。对应的就是无自由面电流时的两条切向边界条件： \PrintMath{
+\hat{\boldsymbol n}\times(\boldsymbol E_2-\boldsymbol E_1)=0,\qquad
+\hat{\boldsymbol n}\times(\boldsymbol H_2-\boldsymbol H_1)=0.
+} 这里介质 1 一侧的总场是``入射场 + 反射场''，介质 2 一侧是折射场。若三者含有不同的 \(e^{-i\omega t}\)，同一等式就无法对任意时刻都成立。因此
+
+\PrintMath{
+\omega_i=\omega_r=\omega_t.
+}
+
+频率由光源决定，跨越静止界面时不变；波长则因介质中的波数不同而改变。
+
+\subsection{三、相位匹配给出方向定律}\label{ux4e09ux76f8ux4f4dux5339ux914dux7ed9ux51faux65b9ux5411ux5b9aux5f8b}
+
+\markright{三、相位匹配给出方向定律}
+
+界面上的相位必须处处相等，所以三个波矢的切向分量相等：
+
+\PrintMath{
+k_{i\parallel}=k_{r\parallel}=k_{t\parallel}.
+}
+
+更具体地，在界面上任选切向位置 \(\boldsymbol r_\parallel\)，三个相位因子分别含 \(e^{i\boldsymbol k_{i\parallel}\cdot\boldsymbol r_\parallel}\)、 \(e^{i\boldsymbol k_{r\parallel}\cdot\boldsymbol r_\parallel}\) 和 \(e^{i\boldsymbol k_{t\parallel}\cdot\boldsymbol r_\parallel}\)。边界条件必须在界面每一点成立，所以这些指数对 \(\boldsymbol r_\parallel\) 的变化率必须相同，便得到切向波矢守恒。
+
+利用 \(k_j=n_jk_0\)，得到
+
+\PrintMath{
+\theta_r=\theta_1,
+}
+
+\PrintMath{
+n_1\sin\theta_1=n_2\sin\theta_2.
+}
+
+第一式是反射定律，第二式是斯涅耳折射定律。入射波、反射波、折射波和界面法线位于同一入射面内。
+
+\subsection{四、TE 与 TM 偏振}\label{ux56dbte-ux4e0e-tm-ux504fux632f}
+
+\markright{四、TE 与 TM 偏振}
+
+斜入射时要先区分偏振：
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+名称 & 与入射面垂直的场 & 常见别名 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+TE & 电场 \(\boldsymbol E\) & s 偏振、垂直偏振 \\
+TM & 磁场 \(\boldsymbol H\) & p 偏振、平行偏振 \\
+\end{longtable}
+}
+
+\endgroup
+
+``TE''表示电场对入射面横向；``TM''表示磁场对入射面横向。不要把这里的入射面与波导横截面混为一谈。
+
+完整推导分为两篇笔记保存：
+
+\begin{itemize}
+\tightlist
+\item
+  {平面波关系、界面相位匹配与方向定律\allowbreak{}\textsuperscript{〔第\pageref*{src614ac95e0183}页〕}\allowbreak{}}
+\item
+  {TE、TM 菲涅耳系数的边界条件推导\allowbreak{}\textsuperscript{〔第\pageref*{srce741e8cc0399}页〕}\allowbreak{}}
+\end{itemize}
+
+主笔记下面直接沿讲义顺序理解两个反射系数及其物理含义。
+
+\subsection{五、TE 波的反射系数}\label{ux4e94te-ux6ce2ux7684ux53cdux5c04ux7cfbux6570}
+
+\markright{五、TE 波的反射系数}
+
+讲义以电场振幅定义
+
+\PrintMath{
+r_{\mathrm{TE}}=\frac{E_0'}{E_0}.
+}
+
+由切向电场、磁场连续可得 先用两条边界式看清比值：TE 的切向电场给 \(E_0+E_0'=E_{0t}\)；切向磁场给 \(n_1\cos\theta_1(E_0-E_0')=n_2\cos\theta_2E_{0t}\)。\(E_{0t}\) 是透射电场振幅。把第一式代入第二式，收集 \(E_0'\)，得到 \(r=(a-b)/(a+b)\)，其中 \(a=n_1\cos\theta_1\)、\(b=n_2\cos\theta_2\)。反射波前的负号来自它法向传播方向反转。
+
+\PrintMath{
+r_{\mathrm{TE}}=
+\frac{n_1\cos\theta_1-
+\sqrt{n_2^2-n_1^2\sin^2\theta_1}}
+{n_1\cos\theta_1+
+\sqrt{n_2^2-n_1^2\sin^2\theta_1}}.
+}
+
+因为 \(n_2\cos\theta_2=\sqrt{n_2^2-n_1^2\sin^2\theta_1}\)，它等价于常见形式
+
+\PrintMath{
+r_{\mathrm{TE}}=
+\frac{n_1\cos\theta_1-n_2\cos\theta_2}
+{n_1\cos\theta_1+n_2\cos\theta_2}.
+}
+
+\subsection{六、TM 波的反射系数}\label{ux516dtm-ux6ce2ux7684ux53cdux5c04ux7cfbux6570}
+
+\markright{六、TM 波的反射系数}
+
+讲义特别用\textbf{磁场振幅}定义
+
+\PrintMath{
+r_{\mathrm{TM}}^{(H)}=\frac{H_0'}{H_0},
+}
+
+于是 TM 则由 \(H_0+H_0'=H_{0t}\) 和 \((\cos\theta_1/n_1)(H_0-H_0')=(\cos\theta_2/n_2)H_{0t}\) 联立。先消去透射磁场振幅 \(H_{0t}\)，再把分子分母同乘 \(n_1n_2\)，得 \((n_2\cos\theta_1-n_1\cos\theta_2)/(n_2\cos\theta_1+n_1\cos\theta_2)\)；用折射定律替换 \(\cos\theta_2\) 后，就是下式。
+
+\PrintMath{
+r_{\mathrm{TM}}^{(H)}=
+\frac{n_2^2\cos\theta_1-
+n_1\sqrt{n_2^2-n_1^2\sin^2\theta_1}}
+{n_2^2\cos\theta_1+
+n_1\sqrt{n_2^2-n_1^2\sin^2\theta_1}}.
+}
+
+若改用 TM 波的电场振幅定义 \(r_{\mathrm{TM}}^{(E)}\)，由于反射后传播方向改变，在相同极化基约定下
+
+\PrintMath{
+r_{\mathrm{TM}}^{(E)}=-r_{\mathrm{TM}}^{(H)}.
+}
+
+比较不同资料前必须先看它用的是 \(E_0'/E_0\) 还是 \(H_0'/H_0\)。
+
+\subsection{七、正入射的符号检查}\label{ux4e03ux6b63ux5165ux5c04ux7684ux7b26ux53f7ux68c0ux67e5}
+
+\markright{七、正入射的符号检查}
+
+令 \(\theta_1=0\)，讲义的定义给出
+
+\PrintMath{
+r_{\mathrm{TE}}=\frac{n_1-n_2}{n_1+n_2},\qquad
+r_{\mathrm{TM}}^{(H)}=\frac{n_2-n_1}{n_2+n_1}.
+}
+
+所以 \(r_{\mathrm{TE}}=-r_{\mathrm{TM}}^{(H)}\)。这不是两种偏振在正入射时具有不同的反射率，而是电、磁场的振幅方向约定不同；两者的功率反射率都为
+
+\PrintMath{
+R=|r|^2.
+} \(r\) 是振幅比，可能为负或复数；\(R\) 是功率比例，为非负数，\(\vert{}\cdot\vert{}\) 表示复数模。例如空气到 \(n_2=1.5\) 玻璃正入射，\(r_{\rm TE}=-0.2\)，负号表示电场反相，而 \(R=0.04\) 表示 4\% 的入射功率被反射。
+
+\subsection{八、临界角的预告与讲义勘误}\label{ux516bux4e34ux754cux89d2ux7684ux9884ux544aux4e0eux8bb2ux4e49ux52d8ux8bef}
+
+\markright{八、临界角的预告与讲义勘误}
+
+只有 \(n_1>n_2\) 时才存在临界角
+
+\PrintMath{
+\theta_c=\sin^{-1}\!\left(\frac{n_2}{n_1}\right).
+}
+
+\begin{itemize}
+\tightlist
+\item
+  \(\theta_1<\theta_c\)：存在传播折射波，只发生部分反射；
+\item
+  \(\theta_1=\theta_c\)：折射角为 \(90^\circ\)；
+\item
+  \(\theta_1>\theta_c\)：进入全反射条件。
+\end{itemize}
+
+讲义 Markdown 在临界角公式后把 \(\theta_1<\theta_c\) 一行和``全反射''排在一起，语义容易误读；PDF 原页显示该行对应的是临界角以下的部分反射，下一行才是 \(\theta_1>\theta_c\) 的全反射。
+
+\begin{quote}
+\textbf{结论}：相位匹配决定反射、折射方向，电磁边界条件决定菲涅耳振幅系数。使用公式时要先统一角度、偏振和振幅定义，尤其注意讲义的 TM 系数按磁场振幅定义。
+\end{quote}
+
+\clearpage\section{2.2 反射、折射与菲涅耳公式：平面波关系和相位匹配（笔记推导一）}\label{src614ac95e0183}\markboth{2.2 反射折射与菲涅耳公式 推导一}{篇首}
+
+\begin{quote}
+\textbf{说明 · 分篇说明}
+\end{quote}
+
+\begin{quote}
+这不是讲义新增小节，而是``反射定律、折射定律与全反射''内容块的推导笔记。主笔记见 {反射、折射定律与菲涅耳公式\allowbreak{}\textsuperscript{〔第\pageref*{srcd116ae53bf15}页〕}\allowbreak{}}。 对应讲义：第二章讲义中反射定律、折射定律和菲涅耳公式部分。 可联系 {电磁场边值关系\allowbreak{}\textsuperscript{〔第\pageref*{src577f4bcb66db}页〕}\allowbreak{}}、复矢量麦克斯韦方程。
+\end{quote}
+
+\subsubsection{一、问题和坐标}\label{ux4e00ux95eeux9898ux548cux5750ux6807}
+
+\markright{一、问题和坐标}
+
+设界面为 \(x=0\)，法线沿 \(\hat{\vec{x}}\)，入射面为 \(xOz\) 平面，\(z\) 为界面切向。介质 1、2 的折射率分别为 \(n_1,n_2\)，均取无损、非磁性和均匀介质。
+
+讲义中的入射角、反射角和折射角都从\textbf{界面法线}量起。时间因子采用 \(e^{-i\omega t}\)。 本篇 \(\vec E_0,\vec H_0\) 是电场、磁场的恒定复振幅，\(\vec r=(x,y,z)\) 是位置；\(\vec k\) 为波矢，其方向是平面波前进方向、模长 \(k\) 为每米相位增量。\(\omega\) 是角频率，\(t\) 是时间，\(i^2=-1\)。\(\varepsilon,\mu\) 是电容率、磁导率；无磁性时 \(\mu=\mu_0\)，\(\varepsilon=\varepsilon_0n^2\)。\(k_0=\omega/c=2\pi/\lambda_0\)，\(c\) 为真空光速、\(\lambda_0\) 为真空波长。下标 \(i,r,t\) 分别表示入射、反射、透射，不是求导符号。
+
+\subsubsection{二、把麦克斯韦方程化为平面波的代数关系}\label{ux4e8cux628aux9ea6ux514bux65afux97e6ux65b9ux7a0bux5316ux4e3aux5e73ux9762ux6ce2ux7684ux4ee3ux6570ux5173ux7cfb}
+
+\markright{二、把麦克斯韦方程化为平面波的代数关系}
+
+均匀无源介质中的旋度方程为
+
+\PrintMath{
+\nabla\times\vec E=i\omega\mu\vec H,
+\qquad
+\nabla\times\vec H=-i\omega\varepsilon\vec E.
+}
+
+平面波写成
+
+\PrintMath{
+\vec E=\vec E_0e^{i\vec k\cdot\vec r},
+\qquad
+\vec H=\vec H_0e^{i\vec k\cdot\vec r}.
+}
+
+因为 \(\vec E_0,\vec H_0\) 与位置无关，而
+
+\PrintMath{
+\nabla e^{i\vec k\cdot\vec r}
+=i\vec k e^{i\vec k\cdot\vec r},
+}
+
+所以``\(\nabla\rightarrow i\vec k\)''只表示微分算子作用在平面波指数因子上的结果。利用
+
+\PrintMath{
+\nabla\times(f\vec A)
+=(\nabla f)\times\vec A+f(\nabla\times\vec A),
+}
+
+得到
+
+\PrintMath{
+\nabla\times\vec E
+=i(\vec k\times\vec E_0)e^{i\vec k\cdot\vec r}.
+}
+
+与麦克斯韦方程比较并约去公共因子：
+
+\PrintMath{
+\boxed{\vec k\times\vec E_0=\omega\mu\vec H_0}.
+}
+
+对磁场作同样处理：
+
+\PrintMath{
+\boxed{\vec k\times\vec H_0=-\omega\varepsilon\vec E_0}.
+}
+
+这说明 \(\vec E_0\)、\(\vec H_0\) 和 \(\vec k\) 两两垂直，并且 例如把 \(\vec k\) 点乘第一个叉乘式，左边为零，故 \(\vec k\cdot\vec H_0=0\)；同理第二式给 \(\vec k\cdot\vec E_0=0\)。再用 \(\vec k\) 叉乘第一式，左边化为 \(-k^2\vec E_0\)，右边用第二式化为 \(-\omega^2\mu\varepsilon\vec E_0\)，于是 \(k^2=\omega^2\mu\varepsilon\)。这就得到下面的波数关系。
+
+\PrintMath{
+k=\omega\sqrt{\mu\varepsilon}=nk_0.
+}
+
+对非磁性介质，波阻抗为
+
+\PrintMath{
+\eta_j=\sqrt{\frac{\mu_0}{\varepsilon_j}}
+=\frac{\eta_0}{n_j},
+\qquad \frac{E_0}{H_0}=\eta_j.
+}
+
+这些关系把电场振幅和磁场振幅联系起来，后面才能同时满足界面上的切向电场、切向磁场连续条件。 \(\eta_j\) 是第 \(j\) 种材料的\textbf{波阻抗}（Ω），\(j=1,2\)；\(\eta_0=\sqrt{\mu_0/\varepsilon_0}\approx377\,\Omega\) 为真空值，\(E_0,H_0\) 在比值式中表示沿各自偏振方向的振幅大小。\(\eta\) 表示同一平面波中电场与磁场的比例，不是光强反射率。
+
+\subsubsection{三、三个波在界面上的相位}\label{ux4e09ux4e09ux4e2aux6ce2ux5728ux754cux9762ux4e0aux7684ux76f8ux4f4d}
+
+\markright{三、三个波在界面上的相位}
+
+三列波的波矢可写为
+
+\PrintMath{
+\vec k_i=k_1(\cos\theta_1\,\hat{\vec x}
++\sin\theta_1\,\hat{\vec z}),
+}
+
+\PrintMath{
+\vec k_r=k_1(-\cos\theta_r\,\hat{\vec x}
++\sin\theta_r\,\hat{\vec z}),
+}
+
+\PrintMath{
+\vec k_t=k_2(\cos\theta_2\,\hat{\vec x}
++\sin\theta_2\,\hat{\vec z}).
+}
+
+在界面 \(x=0\) 上，三个相位因子分别为
+
+\PrintMath{
+e^{i(k_{iz}z-\omega_i t)},\quad
+e^{i(k_{rz}z-\omega_r t)},\quad
+e^{i(k_{tz}z-\omega_t t)}.
+}
+
+界面边界条件必须对任意 \(z\) 和任意 \(t\) 都成立。因此三列波的时间频率和切向波矢必须分别相同：
+
+\PrintMath{
+\omega_i=\omega_r=\omega_t\equiv\omega,
+}
+
+\PrintMath{
+k_{iz}=k_{rz}=k_{tz}.
+}
+
+代入各波矢的切向分量：
+
+\PrintMath{
+k_1\sin\theta_1
+=k_1\sin\theta_r
+=k_2\sin\theta_2.
+}
+
+再利用 \(k_j=n_jk_0\)，得到
+
+\PrintMath{
+\boxed{\theta_r=\theta_1},
+\qquad
+\boxed{n_1\sin\theta_1=n_2\sin\theta_2}.
+}
+
+前式是反射定律，后式是斯涅耳折射定律。它们来自界面上的相位匹配，而不是另外附加的经验假设。
+
+\subsubsection{四、推导链条}\label{ux56dbux63a8ux5bfcux94feux6761}
+
+\markright{四、推导链条}
+
+\PrintMath{
+\text{\text{麦克斯韦旋度方程}}
+\Longrightarrow
+\text{\text{平面波场量关系}}
+\Longrightarrow
+\text{\text{界面相位匹配}}
+\Longrightarrow
+\text{\text{反射定律和折射定律}}.
+}
+
+\begin{quote}
+\textbf{结论}：静止界面不改变频率；界面平移对称性要求切向波矢守恒，因此反射角等于入射角，并满足 \(n_1\sin\theta_1=n_2\sin\theta_2\)。
+\end{quote}
+
+\clearpage\section{2.2 反射、折射与菲涅耳公式：TE、TM 边界条件（笔记推导二）}\label{srce741e8cc0399}\markboth{2.2 反射折射与菲涅耳公式 推导二}{篇首}
+
+\begin{quote}
+\textbf{说明 · 分篇说明}
+\end{quote}
+
+\begin{quote}
+这不是讲义新增小节，而是``反射定律、折射定律与全反射''内容块的推导笔记。主笔记见 {反射、折射定律与菲涅耳公式\allowbreak{}\textsuperscript{〔第\pageref*{srcd116ae53bf15}页〕}\allowbreak{}}，相位匹配过程见 {笔记推导一\allowbreak{}\textsuperscript{〔第\pageref*{src614ac95e0183}页〕}\allowbreak{}}。 对应讲义：第二章讲义中菲涅耳公式部分。 可联系 理想介质分界面的边界条件。
+\end{quote}
+
+\subsubsection{一、推导前先固定约定}\label{ux4e00ux63a8ux5bfcux524dux5148ux56faux5b9aux7ea6ux5b9a}
+
+\markright{一、推导前先固定约定}
+
+界面取为 \(x=0\)，入射面为 \(xOz\)，时间因子取 \(e^{-i\omega t}\)。反射、折射定律已经给出 独立阅读时先看符号：\(x\) 是法向、\(z\) 是沿面方向，\(\hat{\vec y}\) 是垂直入射面的单位矢量；\(n_1,n_2\) 分别为入射侧和透射侧折射率。\(\theta_1,\theta_r,\theta_2\) 为从法线量起的入射、反射、透射角。\(\vec E,\vec H\) 是电磁场复振幅，\(E_0,H_0\) 不带撇为入射，单撇为反射、双撇为透射；这些撇号不是求导。\(\omega\) 是角频率、\(t\) 是时间，\(i^2=-1\)；\(\vec k\) 是波矢，\(\mu_0\) 是真空磁导率，\(\varepsilon\) 是所在材料的电容率。\(\eta_j=\eta_0/n_j\) 是第 \(j\) 种材料的波阻抗，\(\eta_0=\sqrt{\mu_0/\varepsilon_0}\)，\(\varepsilon_0\) 为真空电容率，\(j=1,2\)。
+
+\PrintMath{
+\theta_r=\theta_1,
+\qquad
+n_1\sin\theta_1=n_2\sin\theta_2.
+}
+
+讲义对两种偏振采用不同场量定义反射系数：
+
+\begin{itemize}
+\tightlist
+\item
+  TE 波用电场振幅 \(r_{\mathrm{TE}}=E_0'/E_0\)；
+\item
+  TM 波用磁场振幅 \(r_{\mathrm{TM}}=H_0'/H_0\)。
+\end{itemize}
+
+比较公式时必须先确认这个定义，否则 TM 反射系数可能相差一个负号。
+
+\subsubsection{二、TE 波：电场垂直于入射面}\label{ux4e8cte-ux6ce2ux7535ux573aux5782ux76f4ux4e8eux5165ux5c04ux9762}
+
+\markright{二、TE 波：电场垂直于入射面}
+
+取三列波的电场均沿 \(y\) 方向：
+
+\PrintMath{
+\vec E_i=\hat{\vec y}E_0,
+\quad
+\vec E_r=\hat{\vec y}E_0',
+\quad
+\vec E_t=\hat{\vec y}E_0''.
+}
+
+平面波中
+
+\PrintMath{
+\vec H=\frac{1}{\omega\mu_0}\vec k\times\vec E.
+}
+
+因此三列波在界面上的切向磁场分量为
+
+\PrintMath{
+H_{iz}=\frac{n_1}{\eta_0}E_0\cos\theta_1,
+}
+
+\PrintMath{
+H_{rz}=-\frac{n_1}{\eta_0}E_0'\cos\theta_1,
+}
+
+\PrintMath{
+H_{tz}=\frac{n_2}{\eta_0}E_0''\cos\theta_2.
+}
+
+反射项的负号来自反射波波矢法向分量的反向。切向 \(E_y\)、\(H_z\) 连续，给出
+
+\PrintMath{
+E_0+E_0'=E_0'',
+}
+
+\PrintMath{
+n_1\cos\theta_1(E_0-E_0')
+=n_2\cos\theta_2E_0''.
+}
+
+令 \(r_{\mathrm{TE}}=E_0'/E_0\)，消去透射振幅，得到 消元具体是：第一式除以 \(E_0\) 得 \(E_0''/E_0=1+r\)；代入第二式得到 \(a(1-r)=b(1+r)\)，其中 \(a=n_1\cos\theta_1\)、\(b=n_2\cos\theta_2\)。展开后 \(a-b=(a+b)r\)，再除以 \(a+b\) 就是下式。TM 的消元相同，只需改用 \(a=\eta_1\cos\theta_1\)、\(b=\eta_2\cos\theta_2\)。
+
+\PrintMath{
+\boxed{
+r_{\mathrm{TE}}=
+\frac{n_1\cos\theta_1-n_2\cos\theta_2}
+{n_1\cos\theta_1+n_2\cos\theta_2}
+}.
+}
+
+斯涅耳定律给出
+
+\PrintMath{
+n_2\cos\theta_2
+=\sqrt{n_2^2-n_1^2\sin^2\theta_1},
+}
+
+所以讲义把 TE 反射系数写成
+
+\PrintMath{
+r_{\mathrm{TE}}=
+\frac{n_1\cos\theta_1-
+\sqrt{n_2^2-n_1^2\sin^2\theta_1}}
+{n_1\cos\theta_1+
+\sqrt{n_2^2-n_1^2\sin^2\theta_1}}.
+}
+
+\subsubsection{三、TM 波：磁场垂直于入射面}\label{ux4e09tm-ux6ce2ux78c1ux573aux5782ux76f4ux4e8eux5165ux5c04ux9762}
+
+\markright{三、TM 波：磁场垂直于入射面}
+
+为与讲义一致，取
+
+\PrintMath{
+\vec H_i=\hat{\vec y}H_0,
+\quad
+\vec H_r=\hat{\vec y}H_0',
+\quad
+\vec H_t=\hat{\vec y}H_0''.
+}
+
+平面波中
+
+\PrintMath{
+\vec E=-\frac{1}{\omega\varepsilon}\vec k\times\vec H.
+}
+
+三列波在界面上的切向电场分量为
+
+\PrintMath{
+E_{iz}=-\eta_1H_0\cos\theta_1,
+}
+
+\PrintMath{
+E_{rz}=+\eta_1H_0'\cos\theta_1,
+}
+
+\PrintMath{
+E_{tz}=-\eta_2H_0''\cos\theta_2.
+}
+
+切向 \(H_y\)、\(E_z\) 连续：
+
+\PrintMath{
+H_0+H_0'=H_0'',
+}
+
+\PrintMath{
+\eta_1\cos\theta_1(H_0-H_0')
+=\eta_2\cos\theta_2H_0''.
+}
+
+令 \(r_{\mathrm{TM}}=H_0'/H_0\)，再用 \(\eta_j=\eta_0/n_j\) 消去透射振幅：
+
+\PrintMath{
+r_{\mathrm{TM}}=
+\frac{n_2\cos\theta_1-n_1\cos\theta_2}
+{n_2\cos\theta_1+n_1\cos\theta_2}.
+}
+
+代入 \(n_2\cos\theta_2\) 的根式，得到讲义形式
+
+\PrintMath{
+\boxed{
+r_{\mathrm{TM}}=
+\frac{n_2^2\cos\theta_1-
+n_1\sqrt{n_2^2-n_1^2\sin^2\theta_1}}
+{n_2^2\cos\theta_1+
+n_1\sqrt{n_2^2-n_1^2\sin^2\theta_1}}
+}.
+}
+
+\subsubsection{四、用正入射检查符号}\label{ux56dbux7528ux6b63ux5165ux5c04ux68c0ux67e5ux7b26ux53f7}
+
+\markright{四、用正入射检查符号}
+
+令 \(\theta_1=0\)：
+
+\PrintMath{
+r_{\mathrm{TE}}=\frac{n_1-n_2}{n_1+n_2},
+\qquad
+r_{\mathrm{TM}}=\frac{n_2-n_1}{n_2+n_1}.
+}
+
+因此在讲义的场量定义下
+
+\PrintMath{
+r_{\mathrm{TE}}=-r_{\mathrm{TM}}.
+}
+
+这不表示正入射时两种偏振有不同反射率。两种定义使用的场量方向不同，而功率反射率均为
+
+\PrintMath{
+R=|r|^2.
+} \(r\) 是振幅比，可以带相位；\(R\) 是反射功率占入射功率的比例。\(\vert{}r\vert{}\) 是复数模；两者不能相混。例如 \(r=-0.2\) 时，电场反相且幅度为入射的五分之一，而反射功率为 \(R=0.04\)。
+
+\begin{quote}
+\textbf{结论}：菲涅耳振幅系数由切向电场、磁场连续共同决定。讲义的 TE 系数以电场振幅定义，TM 系数以磁场振幅定义，正入射时二者因此相差一个负号。
+\end{quote}
+
+\clearpage\section{补充存档：全反射中的倏逝场与能流（不属于第二章讲义小节）}\label{src484e17cc965a}\markboth{2.2.1 2 全反射中的倏逝场与能流}{篇首}
+
+\begin{quote}
+\textbf{注意 · 内容边界}
+\end{quote}
+
+\begin{quote}
+第二章讲义没有``全反射中的倏逝场与能流''这一小节，也没有讲以下倏逝场和能流推导；这些内容来自教材 2.2.1 的补充说明。文件保留原有内容供深入理解，不纳入讲义预习主线。讲义中的全反射内容见 {全反射时 TE、TM 反射相移\allowbreak{}\textsuperscript{〔第\pageref*{src13f4a475397a}页〕}\allowbreak{}}。 可联系 {临界角与菲涅耳公式\allowbreak{}\textsuperscript{〔第\pageref*{srcd116ae53bf15}页〕}\allowbreak{}}、{全反射和倏逝场\allowbreak{}\textsuperscript{〔第\pageref*{src608dd52bc355}页〕}\allowbreak{}}、坡印廷矢量。
+\end{quote}
+
+\subsection{一、全反射条件}\label{ux4e00ux5168ux53cdux5c04ux6761ux4ef6}
+
+\markright{一、全反射条件}
+
+本页所有角 \(\theta_1,\theta_2\) 都从法线量起；\(\theta_c\) 是临界角。\(k_0=\omega/c=2\pi/\lambda_0\) 是真空波数（\(\mathrm{m^{-1}}\)），\(\lambda_0\) 是真空波长，\(c\) 为真空光速，\(\omega\) 为角频率，\(t\) 为时间，\(i^2=-1\)。下标 \(t\) 在 \(\vec k_t\) 表示透射，而 \(x,z\) 表示它的坐标分量；\(\kappa\) 是本页法向衰减常数，不是芯层横向振荡波数。\(\vec E,\vec H\) 是电磁场复振幅，双撇表示透射场，\(\mu_0\) 是真空磁导率，\(\hat y\) 是单位矢量。尖括号 \(\langle\cdot\rangle\) 表示一周期时间平均，\(\operatorname{Re}\) 取实部、星号取复共轭。
+
+光从高折射率介质 \(n_1\) 入射到低折射率介质 \(n_2\)，且
+
+\PrintMath{
+n_1>n_2,\qquad \theta_1>\theta_c,
+}
+
+其中
+
+\PrintMath{
+\sin\theta_c=\frac{n_2}{n_1}.
+}
+
+斯涅耳定律形式上给出
+
+\PrintMath{
+\sin\theta_2=\frac{n_1}{n_2}\sin\theta_1>1.
+}
+
+这说明第二介质中不存在具有实折射角的传播平面波，但不能据此认为第二介质中电磁场为零。
+
+\subsection{二、折射波矢的法向分量变成虚数}\label{ux4e8cux6298ux5c04ux6ce2ux77e2ux7684ux6cd5ux5411ux5206ux91cfux53d8ux6210ux865aux6570}
+
+\markright{二、折射波矢的法向分量变成虚数}
+
+沿用讲义坐标：\(x\) 为指向介质 2 内部的法向，\(z\) 沿界面。界面相位匹配要求切向波矢为
+
+\PrintMath{
+k_{tz}=k_0n_1\sin\theta_1.
+}
+
+第二介质中的波数大小满足 \(k_t=k_0n_2\)，所以
+
+\PrintMath{
+k_{tx}^2=k_0^2n_2^2-k_{tz}^2
+=-k_0^2\left(n_1^2\sin^2\theta_1-n_2^2\right).
+}
+
+定义衰减常数
+
+\PrintMath{
+\kappa=k_0\sqrt{n_1^2\sin^2\theta_1-n_2^2}>0,
+}
+
+则取满足远离界面时场不发散的根
+
+\PrintMath{
+k_{tx}=i\kappa.
+}
+
+另一根会产生 \(e^{+\kappa x}\)，在无限半空间中不符合物理边界条件。
+
+\subsection{三、倏逝场的空间形式}\label{ux4e09ux500fux901dux573aux7684ux7a7aux95f4ux5f62ux5f0f}
+
+\markright{三、倏逝场的空间形式}
+
+第二介质中的场含有因子
+
+\PrintMath{
+e^{i(k_{tx}x+k_{tz}z-\omega t)}
+=e^{-\kappa x}e^{i(k_{tz}z-\omega t)}.
+}
+
+因此它具有两种不同的空间行为：
+
+\begin{itemize}
+\tightlist
+\item
+  沿界面 \(z\) 方向仍有相位传播；
+\item
+  沿法向 \(x\) 方向只有指数衰减，没有相位推进。
+\end{itemize}
+
+这种场称为\textbf{倏逝场}或消逝场。振幅穿透深度可定义为
+
+\PrintMath{
+\delta_E=\frac{1}{\kappa}.
+}
+
+场强平方按 \(e^{-2\kappa x}\) 衰减，所以强度降到 \(1/e\) 的距离为 \(1/(2\kappa)\)。使用``穿透深度''时应说明按振幅还是按强度定义。
+
+\subsection{四、以 TE 波为例看电磁场}\label{ux56dbux4ee5-te-ux6ce2ux4e3aux4f8bux770bux7535ux78c1ux573a}
+
+\markright{四、以 TE 波为例看电磁场}
+
+若 TE 波的电场沿 \(y\) 方向，可写成
+
+\PrintMath{
+\boldsymbol E_t''=\hat{\boldsymbol y}E_0''
+e^{-\kappa x}e^{i(k_{tz}z-\omega t)}.
+}
+
+由
+
+\PrintMath{
+\boldsymbol H_t''=\frac{\boldsymbol k_t\times\boldsymbol E_t''}{\omega\mu_0}
+}
+
+可见磁场同时含法向和切向分量。由于 \(k_{tx}=i\kappa\)，某些电、磁场分量相差 \(90^\circ\)，这正是法向平均能流为零的原因。 展开叉乘即可看到：\(\vec k_t=i\kappa\hat x+k_{tz}\hat z\)，所以 \(H_x=-k_{tz}E_y/(\omega\mu_0)\)、\(H_z=i\kappa E_y/(\omega\mu_0)\)。\(E_y\) 与 \(H_x\) 同相或反相，而与 \(H_z\) 相差四分之一周期。法向平均能流为 \(\tfrac12\operatorname{Re}(E_yH_z^*)=\tfrac12\operatorname{Re}[-i\kappa\vert{}E_y\vert{}^2/(\omega\mu_0)]=0\)；沿面平均能流为 \(-\tfrac12\operatorname{Re}(E_yH_x^*)=k_{tz}\vert{}E_y\vert{}^2/(2\omega\mu_0)>0\)。这样``哪一方向为零''可以直接从分量算出。
+
+\subsection{五、瞬时能流与平均能流}\label{ux4e94ux77acux65f6ux80fdux6d41ux4e0eux5e73ux5747ux80fdux6d41}
+
+\markright{五、瞬时能流与平均能流}
+
+实场的瞬时坡印廷矢量是
+
+\PrintMath{
+\boldsymbol S(t)=\boldsymbol E(t)\times\boldsymbol H(t).
+}
+
+在这一补充推导的 TE 情形中，界面处法向分量 \(S_x(t)\) 含有正弦时间因子，因此在正、负之间交替：
+
+\begin{itemize}
+\tightlist
+\item
+  某半个周期能量暂时流入介质 2；
+\item
+  另半个周期能量又流回介质 1。
+\end{itemize}
+
+复振幅对应的时间平均坡印廷矢量为
+
+\PrintMath{
+\langle\boldsymbol S\rangle
+=\frac12\operatorname{Re}(\boldsymbol E\times\boldsymbol H^*).
+}
+
+其法向分量满足
+
+\PrintMath{
+\langle S_x\rangle=0.
+}
+
+因此没有净平均功率穿过界面进入无限大的介质 2，入射功率最终全部由反射波带回介质 1。
+
+\subsection{六、``平均能流为零''要说完整}\label{ux516dux5e73ux5747ux80fdux6d41ux4e3aux96f6ux8981ux8bf4ux5b8cux6574}
+
+\markright{六、“平均能流为零”要说完整}
+
+教材末句写``折射光的平均能流为零''，严格理解时应限定为\textbf{垂直界面的平均能流为零}。倏逝场沿界面的平均能流 \(\langle S_z\rangle\) 一般可以不为零。
+
+所以全反射时同时成立：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  第二介质中存在非零电磁场；
+\item
+  场沿法向指数衰减；
+\item
+  法向瞬时能流来回交换；
+\item
+  法向时间平均能流为零；
+\item
+  沿界面可以存在平均能流。
+\end{enumerate}
+
+\subsection{七、与波导和耦合的关系}\label{ux4e03ux4e0eux6ce2ux5bfcux548cux8026ux5408ux7684ux5173ux7cfb}
+
+\markright{七、与波导和耦合的关系}
+
+介质波导的导模在芯区外并非突然变为零，而是以倏逝场伸入包层。外界折射率改变会影响这部分场，因此可用于 {倏逝场传感\allowbreak{}\textsuperscript{〔第\pageref*{src512d8dbf50b2}页〕}\allowbreak{}}。
+
+若在穿透深度内放置第三种介质，倏逝场可与其中的传播波或导模耦合，形成受抑全反射。相关器件见 {棱镜耦合\allowbreak{}\textsuperscript{〔第\pageref*{srccd6dba0ff5dd}页〕}\allowbreak{}}。这时单一无限界面的``法向平均能流为零''条件不再适用。
+
+\subsection{八、本节自查}\label{ux516bux672cux8282ux81eaux67e5-2}
+
+\markright{八、本节自查}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  为什么全反射时 \(k_{tx}\) 是虚数而 \(k_{tz}\) 仍是实数？
+\item
+  \(e^{-\kappa x}\) 表示衰减还是传播相位？
+\item
+  瞬时法向能流与时间平均法向能流有什么差别？
+\item
+  为什么``第二介质无折射光线''不等于``第二介质无场''？
+\end{enumerate}
+
+\begin{quote}
+\textbf{结论}：全反射时，低折射率介质中存在沿法向指数衰减、沿界面具有相位变化的倏逝场。它与界面发生周期性能量交换，但法向时间平均功率为零。
+\end{quote}
+
+\clearpage\section{2.2 反射定律、折射定律与全反射（第二部分：TE、TM 全反射相移）}\label{src13f4a475397a}\markboth{2.2.1 3 全反射时TE与TM波的相移}{篇首}
+
+\begin{quote}
+\textbf{提示 · 章节导读与知识脉络}
+\end{quote}
+
+\begin{quote}
+本篇对应讲义``反射定律、折射定律与全反射''的后半部分。括号中的``第二部分''只是笔记分篇说明，不是讲义小节编号。全反射只说明反射系数的模为 1，并不表示反射前后相位不变。 对应讲义：第二章讲义中临界角、全反射条件及 TE、TM 反射相移部分。 可联系 {菲涅耳振幅系数\allowbreak{}\textsuperscript{〔第\pageref*{srcd116ae53bf15}页〕}\allowbreak{}}、{教材补充：全反射中的倏逝场\allowbreak{}\textsuperscript{〔第\pageref*{src484e17cc965a}页〕}\allowbreak{}} 和 {相位与偏振变化\allowbreak{}\textsuperscript{〔第\pageref*{srca27b12f627a6}页〕}\allowbreak{}}。
+\end{quote}
+
+\subsection{一、从菲涅耳公式进入全反射区}\label{ux4e00ux4eceux83f2ux6d85ux8033ux516cux5f0fux8fdbux5165ux5168ux53cdux5c04ux533a}
+
+\markright{一、从菲涅耳公式进入全反射区}
+
+本篇 \(n_1\) 是入射介质的折射率，\(n_2\) 是另一侧介质折射率，\(\theta_1\) 从界面法线量起，\(\theta_c=\arcsin(n_2/n_1)\) 是临界角。TE 的电场垂直入射面，TM 的磁场垂直入射面；入射面由光线和法线确定。\(r\) 是反射与入射的复振幅之比，\(\vert{}r\vert{}\) 是模，\(i^2=-1\)，公共时间因子 \(e^{-i\omega t}\) 中 \(\omega\) 是光的角频率、\(t\) 是时间。
+
+当
+
+\PrintMath{
+n_1>n_2,\qquad\theta_1>\theta_c,
+}
+
+根号中的量变为负数：
+
+\PrintMath{
+\sqrt{n_2^2-n_1^2\sin^2\theta_1}
+=i\sqrt{n_1^2\sin^2\theta_1-n_2^2}.
+}
+
+记
+
+\PrintMath{
+q=\sqrt{n_1^2\sin^2\theta_1-n_2^2}>0.
+} \(q\) 在\textbf{本篇无单位}，是为了简写根号而定义；第三章另有含 \(k_0\)、单位为 \(\mathrm{m^{-1}}\) 的包层衰减常数 \(q\)，不要直接混用。选择正的虚根 \(iq\) 是为了让透射场向低折射率介质深处衰减。
+
+菲涅耳反射系数因此成为复数。分子和分母互为复共轭，所以其模为 1。
+
+\subsection{二、TE 波的反射相移}\label{ux4e8cte-ux6ce2ux7684ux53cdux5c04ux76f8ux79fb}
+
+\markright{二、TE 波的反射相移}
+
+TE 波按电场振幅定义的反射系数为
+
+\PrintMath{
+r_{\mathrm{TE}}
+=\frac{n_1\cos\theta_1-iq}
+{n_1\cos\theta_1+iq}.
+}
+
+利用
+
+\PrintMath{
+\frac{a-ib}{a+ib}
+=\exp\left[-2i\tan^{-1}\!\left(\frac{b}{a}\right)\right],
+}
+
+可写成
+
+上述恒等式可以用复数角度理解：\(a+ib\) 的模为 \(\sqrt{a^2+b^2}\)，角度为 \(\phi=\arctan(b/a)\)；\(a-ib\) 有同样的模、相反的角度。相除时模抵消，角度相减成为 \(-\phi-(+\phi)=-2\phi\)。因此这里的 \textbf{2 来源于分子、分母的角度差}，不是同一束波反射了两次。\(\phi\) 是为方便定义的半相移，完整的一次反射相移才是 \(\delta=-2\phi\)，单位为 rad。
+
+\PrintMath{
+r_{\mathrm{TE}}=e^{-i2\phi_{\mathrm{TE}}},
+}
+
+其中
+
+\PrintMath{
+\phi_{\mathrm{TE}}
+=\tan^{-1}\!\left(
+\frac{q}{n_1\cos\theta_1}
+\right).
+}
+
+所以按讲义的 \(e^{-i\omega t}\) 约定，TE 反射波相对入射波的相位变化为
+
+\PrintMath{
+\delta_{\mathrm{TE}}=-2\phi_{\mathrm{TE}}.
+}
+
+\subsection{三、TM 波的反射相移}\label{ux4e09tm-ux6ce2ux7684ux53cdux5c04ux76f8ux79fb}
+
+\markright{三、TM 波的反射相移}
+
+讲义的 TM 系数按磁场振幅定义：
+
+也能直接从菲涅耳式看：令 \(a=n_2^2\cos\theta_1\)、\(b=n_1q\)，TM 系数为 \((a-ib)/(a+ib)\)，故半相移为 \(\arctan(b/a)\)。把 \(b/a\) 写成 \((n_1^2/n_2^2)q/(n_1\cos\theta_1)\)，即得到下式；上标 \((H)\) 提示振幅比采用磁场。
+
+\PrintMath{
+r_{\mathrm{TM}}^{(H)}=e^{-i2\phi_{\mathrm{TM}}},
+}
+
+\PrintMath{
+\phi_{\mathrm{TM}}
+=\tan^{-1}\!\left[
+\frac{n_1^2}{n_2^2}
+\frac{q}{n_1\cos\theta_1}
+\right].
+}
+
+相位变化为
+
+\PrintMath{
+\delta_{\mathrm{TM}}^{(H)}=-2\phi_{\mathrm{TM}}.
+}
+
+若另一资料按 TM 电场振幅定义反射系数，还要考虑 {电场与磁场反射系数的符号约定\allowbreak{}\textsuperscript{〔第\pageref*{srcd116ae53bf15}页〕}\allowbreak{}}，不能只比较公式名称。
+
+\subsection{四、为什么模为 1 仍然能有相移}\label{ux56dbux4e3aux4ec0ux4e48ux6a21ux4e3a-1-ux4ecdux7136ux80fdux6709ux76f8ux79fb}
+
+\markright{四、为什么模为 1 仍然能有相移}
+
+复反射系数包含两个独立信息：
+
+\PrintMath{
+r=|r|e^{i\delta}.
+}
+
+\begin{itemize}
+\tightlist
+\item
+  \(\vert{}r\vert{}\) 决定反射振幅大小；
+\item
+  \(\delta\) 决定反射场相对入射场的相位。
+\end{itemize}
+
+全反射时
+
+\PrintMath{
+|r_{\mathrm{TE}}|=|r_{\mathrm{TM}}^{(H)}|=1,
+}
+
+表示平均功率完全返回介质 1；但 \(\delta\) 通常既不是 \(0\)，也不是固定的 \(\pi\)。
+
+\subsection{五、相移随入射角怎样变化}\label{ux4e94ux76f8ux79fbux968fux5165ux5c04ux89d2ux600eux6837ux53d8ux5316}
+
+\markright{五、相移随入射角怎样变化}
+
+在临界角上方，\(q\) 从 0 开始增大：
+
+\begin{itemize}
+\tightlist
+\item
+  当 \(\theta_1\to\theta_c^+\) 时，\(q\to0\)，故 \(\phi_{\mathrm{TE}},\phi_{\mathrm{TM}}\to0\)；
+\item
+  当 \(\theta_1\to90^\circ\) 时，分母中的 \(\cos\theta_1\to0\)，两者都趋近 \(\pi/2\)；
+\item
+  因 \(n_1^2/n_2^2>1\)，中间角度一般有 \(\phi_{\mathrm{TM}}>\phi_{\mathrm{TE}}\)。
+\end{itemize}
+
+因此 TE 和 TM 的反射相移随入射角变化，而且通常不相等。
+
+\subsection{六、对任意偏振的影响}\label{ux516dux5bf9ux4efbux610fux504fux632fux7684ux5f71ux54cd}
+
+\markright{六、对任意偏振的影响}
+
+任意偏振都可分解为 TE 与 TM 两个正交分量。全反射后两分量振幅大小不变，但相对相位增加
+
+\PrintMath{
+\Delta\delta
+=\delta_{\mathrm{TM}}-\delta_{\mathrm{TE}}
+=-2(\phi_{\mathrm{TM}}-\phi_{\mathrm{TE}}).
+}
+
+如果入射场同时含 TE、TM 分量，非零的 \(\Delta\delta\) 会改变合成偏振态。例如线偏振光经过适当次数的全反射后可以变成椭圆偏振光。
+
+\subsection{七、与波导传播的关系}\label{ux4e03ux4e0eux6ce2ux5bfcux4f20ux64adux7684ux5173ux7cfb}
+
+\markright{七、与波导传播的关系}
+
+射线在芯层两界面反复全反射，每次反射都会积累偏振相关的相移。要使往返后的场与自身相干叠加，传播相位和界面反射相位必须共同满足模式条件。
+
+因此，射线图中看似只由几何路程决定的导光，实际还包含界面相移；这会影响允许的传播角、传播常数和 TE/TM 模式差异。
+
+\subsection{八、公式使用检查}\label{ux516bux516cux5f0fux4f7fux7528ux68c0ux67e5}
+
+\markright{八、公式使用检查}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  必须先满足 \(n_1>n_2\) 与 \(\theta_1>\theta_c\)。
+\item
+  反正切取使 \(0<\phi<\pi/2\) 的主值，并保持相位连续。
+\item
+  明确时间因子是 \(e^{-i\omega t}\) 还是 \(e^{+i\omega t}\)；约定改变会使相移符号改变。
+\item
+  明确 TM 系数使用电场还是磁场振幅。
+\end{enumerate}
+
+\begin{quote}
+\textbf{结论}：全反射系数的模为 1，但 TE、TM 分量分别获得角度相关的复相位。两种偏振的相移差会改变偏振态，并参与波导模式的相位匹配条件。
+\end{quote}
+
+\clearpage\section{从菲涅耳公式到反射相移：结合习题 3.1 理解半相移角}\label{src84c949dec551}\markboth{2.2 从菲涅耳公式到反射相移 结合习题3.1}{篇首}
+
+\begin{quote}
+\textbf{提示 · 阅读说明}
+\end{quote}
+
+\begin{quote}
+本篇是第二章 2.2 的答疑补充，衔接 习题 3.1：三层均匀平面波导形成导模的条件。重点理解 \(\delta_{12}=\arg r_{12}=-2\varphi_{12}\)，以及 \(\varphi_{12}=\arctan(P/\kappa)\) 的来历。 菲涅耳公式和全反射相移已有详细笔记，下面直接嵌入相应段落，再补充角度含义、符号换算和习题中的用法。
+\end{quote}
+
+\subsubsection{一、先区分反射角、完整相移和半相移角}\label{ux4e00ux5148ux533aux5206ux53cdux5c04ux89d2ux5b8cux6574ux76f8ux79fbux548cux534aux76f8ux79fbux89d2}
+
+\markright{一、先区分反射角、完整相移和半相移角}
+
+光在界面反射时，既会改变传播方向，也可能改变电场振荡的相位。这两件事使用不同的角度描述。
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+符号
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+描述什么
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+对应关系
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\theta_r\) & 反射光线与界面法线之间的几何夹角 & \(\theta_r=\theta_1\)，其中 \(\theta_1\) 是入射角 \\
+\(\delta_{12}\) & 从介质 1 射向介质 2 时，一次反射的完整相位变化 & \(\delta_{12}=\arg r_{12}\)，相位按模 \(2\pi\) 理解 \\
+\(\varphi_{12}\) & 讲义定义的半相移角 & \(\varphi_{12}=-\delta_{12}/2\)，本篇取 \(0<\varphi_{12}<\pi/2\) \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{反射角描述光往哪个方向走；相移描述电场振荡到哪一步。} 相位也用度或弧度表示，因为振荡每经历一个周期，相位就变化 \(2\pi\)。
+
+例如，同一时刻两个场分别为 \(A\cos\omega t\) 和 \(A\cos(\omega t+\pi)\)，它们的振荡相反，相位相差 \(\pi\)。这个 \(\pi\) 描述振荡关系。
+
+为了明确后面的正负号，本篇统一采用场因子 \(e^{i(\vec{k}\cdot\vec{r}-\omega t)}\)。其中 \(\vec{k}\) 是波矢，\(\vec{r}\) 是位置，\(\omega\) 是角频率，\(t\) 是时间，\(i^2=-1\)。
+
+\subsubsection{二、为什么反射相移等于复反射系数的辐角}\label{ux4e8cux4e3aux4ec0ux4e48ux53cdux5c04ux76f8ux79fbux7b49ux4e8eux590dux53cdux5c04ux7cfbux6570ux7684ux8f90ux89d2}
+
+\markright{二、为什么反射相移等于复反射系数的辐角}
+
+在界面的同一点，分别把入射、反射电场的复振幅写成
+
+\PrintMath{
+\widetilde E_i=A_i e^{i\psi_i},\qquad
+\widetilde E_r=A_r e^{i\psi_r}.
+}
+
+\(A_i,A_r\) 是正的振幅大小，\(\psi_i,\psi_r\) 是各自的相位。TE 波按同一 \(y\) 方向的电场分量定义反射系数：
+
+\PrintMath{
+r_{12}=\frac{\widetilde E_r}{\widetilde E_i}
+=\frac{A_r}{A_i}e^{i(\psi_r-\psi_i)}.
+}
+
+因此
+
+\PrintMath{
+|r_{12}|=\frac{A_r}{A_i},\qquad
+\boxed{\arg r_{12}=\psi_r-\psi_i=\delta_{12}}.
+}
+
+\textbf{复数的模记录振幅比，辐角记录相位差。} 全反射时 \(\vert{}r_{12}\vert{}=1\)，仍然允许 \(\delta_{12}\) 随入射角变化。
+
+\subsubsection{三、从 TE 波的菲涅耳公式进入全反射区}\label{ux4e09ux4ece-te-ux6ce2ux7684ux83f2ux6d85ux8033ux516cux5f0fux8fdbux5165ux5168ux53cdux5c04ux533a}
+
+\markright{三、从 TE 波的菲涅耳公式进入全反射区}
+
+设两侧都是无损、非磁性介质，\(n_1>n_2\)；入射面取 \(xz\) 面，TE 电场沿 \(y\) 方向。\(\theta_1,\theta_2\) 分别表示相对法线的入射角、折射角。
+
+菲涅耳公式的来源，直接引用已有笔记：
+
+讲义以电场振幅定义
+
+\PrintMath{
+r_{\mathrm{TE}}=\frac{E_0'}{E_0}.
+}
+
+由切向电场、磁场连续可得 先用两条边界式看清比值：TE 的切向电场给 \(E_0+E_0'=E_{0t}\)；切向磁场给 \(n_1\cos\theta_1(E_0-E_0')=n_2\cos\theta_2E_{0t}\)。\(E_{0t}\) 是透射电场振幅。把第一式代入第二式，收集 \(E_0'\)，得到 \(r=(a-b)/(a+b)\)，其中 \(a=n_1\cos\theta_1\)、\(b=n_2\cos\theta_2\)。反射波前的负号来自它法向传播方向反转。
+
+\PrintMath{
+r_{\mathrm{TE}}=
+\frac{n_1\cos\theta_1-
+\sqrt{n_2^2-n_1^2\sin^2\theta_1}}
+{n_1\cos\theta_1+
+\sqrt{n_2^2-n_1^2\sin^2\theta_1}}.
+}
+
+因为 \(n_2\cos\theta_2=\sqrt{n_2^2-n_1^2\sin^2\theta_1}\)，它等价于常见形式
+
+\PrintMath{
+r_{\mathrm{TE}}=
+\frac{n_1\cos\theta_1-n_2\cos\theta_2}
+{n_1\cos\theta_1+n_2\cos\theta_2}.
+}
+
+其中两条切向边界条件的逐步推导见 {TE 菲涅耳系数的边界条件推导\allowbreak{}\textsuperscript{〔第\pageref*{srce741e8cc0399}页〕}\allowbreak{}}。
+
+全反射要求 \(\theta_1>\theta_c\)，其中 \(\theta_c=\arcsin(n_2/n_1)\)。代入折射定律后，菲涅耳公式里的根号变为虚数，已有笔记说明如下：
+
+本篇 \(n_1\) 是入射介质的折射率，\(n_2\) 是另一侧介质折射率，\(\theta_1\) 从界面法线量起，\(\theta_c=\arcsin(n_2/n_1)\) 是临界角。TE 的电场垂直入射面，TM 的磁场垂直入射面；入射面由光线和法线确定。\(r\) 是反射与入射的复振幅之比，\(\vert{}r\vert{}\) 是模，\(i^2=-1\)，公共时间因子 \(e^{-i\omega t}\) 中 \(\omega\) 是光的角频率、\(t\) 是时间。
+
+当
+
+\PrintMath{
+n_1>n_2,\qquad\theta_1>\theta_c,
+}
+
+根号中的量变为负数：
+
+\PrintMath{
+\sqrt{n_2^2-n_1^2\sin^2\theta_1}
+=i\sqrt{n_1^2\sin^2\theta_1-n_2^2}.
+}
+
+记
+
+\PrintMath{
+q=\sqrt{n_1^2\sin^2\theta_1-n_2^2}>0.
+} \(q\) 在\textbf{本篇无单位}，是为了简写根号而定义；第三章另有含 \(k_0\)、单位为 \(\mathrm{m^{-1}}\) 的包层衰减常数 \(q\)，不要直接混用。选择正的虚根 \(iq\) 是为了让透射场向低折射率介质深处衰减。
+
+菲涅耳反射系数因此成为复数。分子和分母互为复共轭，所以其模为 1。
+
+\begin{quote}
+\textbf{重点 · 这里的符号要分清}
+\end{quote}
+
+\begin{quote}
+上面引用段落中的 \(q=\sqrt{n_1^2\sin^2\theta_1-n_2^2}\) \textbf{没有单位}。为方便本篇后续换算，把这个根号另记为 \(Q\)，即 \(Q\equiv\sqrt{n_1^2\sin^2\theta_1-n_2^2}\)。习题 3.1 的 \(q\) 则专指上包层的衰减常数，单位为 \(\mathrm{m^{-1}}\)。
+\end{quote}
+
+因此，在全反射区有
+
+\PrintMath{
+n_2\cos\theta_2=iQ,\qquad
+r_{12}^{\mathrm{TE}}=\frac{n_1\cos\theta_1-iQ}{n_1\cos\theta_1+iQ}.
+}
+
+虚根的选择对应场向介质 2 深处衰减。此时透射场是倏逝场，\(\theta_2\) 已经不能当作普通折射光线的实数角度使用。
+
+\subsubsection{四、从复反射系数求出完整相移}\label{ux56dbux4eceux590dux53cdux5c04ux7cfbux6570ux6c42ux51faux5b8cux6574ux76f8ux79fb}
+
+\markright{四、从复反射系数求出完整相移}
+
+已有笔记已经解释了复数辐角为什么产生反正切，以及系数 2 的来源，直接引用：
+
+TE 波按电场振幅定义的反射系数为
+
+\PrintMath{
+r_{\mathrm{TE}}
+=\frac{n_1\cos\theta_1-iq}
+{n_1\cos\theta_1+iq}.
+}
+
+利用
+
+\PrintMath{
+\frac{a-ib}{a+ib}
+=\exp\left[-2i\tan^{-1}\!\left(\frac{b}{a}\right)\right],
+}
+
+可写成
+
+上述恒等式可以用复数角度理解：\(a+ib\) 的模为 \(\sqrt{a^2+b^2}\)，角度为 \(\phi=\arctan(b/a)\)；\(a-ib\) 有同样的模、相反的角度。相除时模抵消，角度相减成为 \(-\phi-(+\phi)=-2\phi\)。因此这里的 \textbf{2 来源于分子、分母的角度差}，不是同一束波反射了两次。\(\phi\) 是为方便定义的半相移，完整的一次反射相移才是 \(\delta=-2\phi\)，单位为 rad。
+
+\PrintMath{
+r_{\mathrm{TE}}=e^{-i2\phi_{\mathrm{TE}}},
+}
+
+其中
+
+\PrintMath{
+\phi_{\mathrm{TE}}
+=\tan^{-1}\!\left(
+\frac{q}{n_1\cos\theta_1}
+\right).
+}
+
+所以按讲义的 \(e^{-i\omega t}\) 约定，TE 反射波相对入射波的相位变化为
+
+\PrintMath{
+\delta_{\mathrm{TE}}=-2\phi_{\mathrm{TE}}.
+}
+
+这段引用沿用原笔记的无量纲 \(q\)。对应到本篇，便是
+
+\PrintMath{
+\delta_{12}
+=-2\arctan\frac{Q}{n_1\cos\theta_1}.
+}
+
+讲义把 \(r_{12}\) 写成 \(e^{-2i\varphi_{12}}\)，因此定义
+
+\PrintMath{
+\boxed{\varphi_{12}\equiv-\frac{\delta_{12}}{2}
+=\arctan\frac{Q}{n_1\cos\theta_1}}.
+}
+
+可以先求完整相移 \(\delta_{12}\)，再引入半相移角 \(\varphi_{12}\)。这样就能看清：\(\varphi_{12}\) 与复数辐角的关系来自反射系数的具体形式。
+
+\subsubsection{\texorpdfstring{五、换成习题 3.1 的 \(P\text{、}\kappa\)，反正切公式就出现了}{五、换成习题 3.1 的 P\textbackslash text\{、\}\textbackslash kappa，反正切公式就出现了}}\label{ux4e94ux6362ux6210ux4e60ux9898-3.1-ux7684-pkappaux53cdux6b63ux5207ux516cux5f0fux5c31ux51faux73b0ux4e86}
+
+\markright{五、换成习题 3.1 的 P\textbackslash{}text\{、\}\textbackslash{}kappa，反正切公式就出现了}
+
+习题取 \(z\) 为沿波导方向，\(x\) 为厚度方向；\(n_1,n_2,n_3\) 分别是芯层、下衬底和上包层的折射率，满足 \(n_1>n_2\geq n_3\)。
+
+真空波数为 \(k_0=2\pi/\lambda_0\)，\(\lambda_0\) 为真空波长。芯层波矢沿界面与垂直界面的分量分别是
+
+\PrintMath{
+\beta=n_1k_0\sin\theta_1,\qquad
+\kappa=n_1k_0\cos\theta_1.
+}
+
+\(\beta\) 是纵向传播常数，\(\kappa\) 是横向波数。下衬底中的衰减常数为
+
+\PrintMath{
+\begin{aligned}
+P&=\sqrt{\beta^2-n_2^2k_0^2}\\
+&=k_0\sqrt{n_1^2\sin^2\theta_1-n_2^2}=k_0Q.
+\end{aligned}
+}
+
+因此，反射系数的分子、分母同时乘以 \(k_0\)，得到
+
+\PrintMath{
+r_{12}^{\mathrm{TE}}
+=\frac{k_0n_1\cos\theta_1-ik_0Q}{k_0n_1\cos\theta_1+ik_0Q}
+=\boxed{\frac{\kappa-iP}{\kappa+iP}}.
+}
+
+而反正切中的比值满足
+
+\PrintMath{
+\frac{Q}{n_1\cos\theta_1}
+=\frac{k_0Q}{k_0n_1\cos\theta_1}
+=\frac{P}{\kappa}.
+}
+
+于是第二章的相移公式就变为习题里的形式：
+
+\PrintMath{
+\boxed{\delta_{12}=-2\arctan\frac{P}{\kappa}},\qquad
+\boxed{\varphi_{12}=\arctan\frac{P}{\kappa}}.
+}
+
+\(P\text{、}\kappa\) 的单位都是 \(\mathrm{m^{-1}}\)，所以比值没有单位。\(\arctan\) 与 \(\tan^{-1}\) 在这里都表示反正切函数。
+
+例如取 \(P=\kappa>0\)，就有 \(r_{12}=(1-i)/(1+i)=-i\)，所以 \(\delta_{12}=-\pi/2\)，而 \(\varphi_{12}=\pi/4\)。这里一次反射的完整相移为 \(-90^\circ\)。
+
+\subsubsection{六、放回习题 3.1：两个界面相移怎样进入模式条件}\label{ux516dux653eux56deux4e60ux9898-3.1ux4e24ux4e2aux754cux9762ux76f8ux79fbux600eux6837ux8fdbux5165ux6a21ux5f0fux6761ux4ef6}
+
+\markright{六、放回习题 3.1：两个界面相移怎样进入模式条件}
+
+上界面采用同样的推导，把 \(n_2\) 换成 \(n_3\)，把下衬底的 \(P\) 换成上包层的衰减常数
+
+\PrintMath{
+q=\sqrt{\beta^2-n_3^2k_0^2}.
+}
+
+因此 TE 模在两个界面的半相移分别为
+
+\PrintMath{
+\varphi_{12}=\arctan\frac{P}{\kappa},\qquad
+\varphi_{13}=\arctan\frac{q}{\kappa}.
+}
+
+设芯层全厚度为 \(w\)，分离出纵向因子 \(e^{i\beta z}\) 后，一次横向往返积累传播相位 \(2\kappa w\)；两个界面各反射一次，贡献 \(\delta_{12}+\delta_{13}\)。相位自洽要求
+
+\PrintMath{
+2\kappa w+\delta_{12}+\delta_{13}
+=2\kappa w-2\varphi_{12}-2\varphi_{13}=2m\pi,
+\qquad m=0,1,2,\ldots
+}
+
+所以 TE 模的本征值方程是
+
+\PrintMath{
+\boxed{\kappa w=m\pi+\arctan\frac{P}{\kappa}+\arctan\frac{q}{\kappa}}.
+}
+
+还须同时满足上下界面的全反射条件 \(n_2k_0<\beta<n_1k_0\)。由于 \(\kappa\text{、}P\text{、}q\) 都随 \(\beta\) 变化，本征值方程从这个区间内选出允许的离散传播常数。
+
+横向往返的相位比较方式见 {往返相位条件\allowbreak{}\textsuperscript{〔04册·第13页〕}\allowbreak{}}，波阵面几何计算见 {本征值方程的波阵面几何推导\allowbreak{}\textsuperscript{〔04册·第17页〕}\allowbreak{}}；回到完整解答见 习题 3.1 解题分析。TM 的折射率比修正见 {TM 模的反射半相移\allowbreak{}\textsuperscript{〔04册·第13页〕}\allowbreak{}}。
+
+\clearpage\section{2.2 古斯—汉欣位移（预习笔记）}\label{src7514a9448644}\markboth{2.2.2 古斯汉欣位移与波导有效厚度}{篇首}
+
+\begin{quote}
+\textbf{提示 · 章节导读与知识脉络}
+\end{quote}
+
+\begin{quote}
+本节把全反射相移转换为有限光束在界面方向上的位移，并用等效穿透深度解释平板波导的有效厚度。 可联系 {倏逝场的穿透\allowbreak{}\textsuperscript{〔第\pageref*{src484e17cc965a}页〕}\allowbreak{}}、{全反射相移\allowbreak{}\textsuperscript{〔第\pageref*{src13f4a475397a}页〕}\allowbreak{}} 和 {平板波导与有效折射率\allowbreak{}\textsuperscript{〔第\pageref*{srce7469d400462}页〕}\allowbreak{}}。 对应讲义：第二章讲义``古斯---汉欣位移''；波导有效厚度是讲义在同一内容块中给出的直接应用。
+\end{quote}
+
+\subsection{一、古斯---汉欣位移是什么}\label{ux4e00ux53e4ux65afux6c49ux6b23ux4f4dux79fbux662fux4ec0ux4e48}
+
+\markright{一、古斯—汉欣位移是什么}
+
+几何光学把全反射画成光线在界面上一点立即折回。实际有限宽度光束由一组相邻角度的平面波组成，各角谱分量获得的反射相移不同，重新叠加后，反射光束中心沿界面发生位移。
+
+\includegraphics[width=0.85\linewidth,height=110mm]{images/9f88e27f803aaf25f2a6.jpg}
+
+图中 \(A\)、\(B\) 是等效入射、反射光线与真实界面的交点，\(O\) 是两点的中点；沿界面的 \(AB=2z_s\) 是本讲义的古斯---汉欣位移。把两条光线向上延长，其虚拟交点在第二种介质内，离界面垂直距离为 \(x_s\)；虚拟交点的沿面坐标位于 \(O\) 上方。虚线是作图外推，不是光在第二种介质里真实走出的路径。
+
+\subsection{二、为什么相移会变成空间位移}\label{ux4e8cux4e3aux4ec0ux4e48ux76f8ux79fbux4f1aux53d8ux6210ux7a7aux95f4ux4f4dux79fb}
+
+\markright{二、为什么相移会变成空间位移}
+
+本页 \(n_1\) 是入射侧材料折射率，\(n_2\) 是另一侧折射率，\(\theta_1\) 从界面法线量起且大于临界角。\(z\) 平行界面、\(x\) 垂直界面；\(k_z=k_0n_1\sin\theta_1\) 是沿界面的波矢分量（\(\mathrm{m^{-1}}\)），\(k_0=2\pi/\lambda_0\)，\(\lambda_0\) 是真空波长。\(r\) 是复反射系数，\(\delta\) 是完整反射相移（rad），\(D\) 是沿面总位移（m），\(i^2=-1\)。\(E_r\) 是反射场，\(A(k_z)\) 是每个角谱分量的权重，\(k_{z0}\) 是角谱中心；撇号在 \(\delta'\) 中表示求导。
+
+设光束含有不同的切向波数 \(k_z\)。反射系数为
+
+\PrintMath{
+r(k_z)=e^{i\delta(k_z)}.
+}
+
+若 \(\delta\) 随 \(k_z\) 变化，各角谱分量会得到不同相位。窄角谱近似下，光束中心位移由相位斜率决定：
+
+\PrintMath{
+D=-\frac{\mathrm d\delta}{\mathrm d k_z}.
+}
+
+这个关系可由角谱直接看出。把反射光束写成 \PrintMath{
+E_r(z)=\int A(k_z)e^{i[k_zz+\delta(k_z)]}\,dk_z.
+} 若角谱集中在 \(k_{z0}\) 附近，将相位作一阶展开 \(\delta(k_z)\approx\delta(k_{z0})+\delta'(k_{z0})(k_z-k_{z0})\)。积分中的线性相位便组合成 \(k_z[z+\delta'(k_{z0})]\)，所以包络中心从 \(z=0\) 移到 \(z=-\delta'(k_{z0})\)。这就是上式，并说明只有有限宽度、包含一组 \(k_z\) 的光束才有可测位移。
+
+这说明古斯---汉欣位移是波动效应；单一无限平面波没有可定位的光束中心，不能直接观察横向位移。
+
+\subsection{三、先统一符号}\label{ux4e09ux5148ux7edfux4e00ux7b26ux53f7}
+
+\markright{三、先统一符号}
+
+定义
+
+\PrintMath{
+\alpha=k_0\sqrt{n_1^2\sin^2\theta_1-n_2^2},
+\qquad k_0=\frac{2\pi}{\lambda_0}.
+}
+
+\(\alpha\) 与上一节倏逝场衰减常数 \(\kappa\) 相同。全反射条件下 \(\alpha>0\)。
+
+讲义用 \(2z_s\) 表示界面方向的总位移，用 \(x_s\) 表示把反射路径外推后得到的等效法向穿透深度，两者满足
+
+\PrintMath{
+x_s=\frac{z_s}{\tan\theta_1}.
+}
+
+\subsection{四、TE 波的位移}\label{ux56dbte-ux6ce2ux7684ux4f4dux79fb}
+
+\markright{四、TE 波的位移}
+
+对 TE 波，讲义给出
+
+\PrintMath{
+2z_s^{(\mathrm{TE})}
+=\frac{2\tan\theta_1}{\alpha}.
+}
+
+它可以从上一节的反射相移验算。取 \(\delta_{\mathrm{TE}}=-2\tan^{-1}[q/(n_1\cos\theta_1)]\)、 \(k_z=k_0n_1\sin\theta_1\)，用链式法则 \PrintMath{
+-\frac{d\delta}{dk_z}
+=-\frac{d\delta/d\theta_1}{dk_z/d\theta_1}
+=\frac{2\tan\theta_1}{k_0q}
+=\frac{2\tan\theta_1}{\alpha}.
+} 因此讲义的位移公式正是反射相位对切向波数的导数。 求导中的关键量可以自行核对：记 \(q=\sqrt{n_1^2\sin^2\theta_1-n_2^2}\)（无单位），\(a=n_1\cos\theta_1\)，则 \(q'=n_1^2\sin\theta_1\cos\theta_1/q\)、\(a'=-n_1\sin\theta_1\)，\(a^2+q^2=n_1^2-n_2^2\)。代入 \(d[\arctan(q/a)]/d\theta_1=(aq'-qa')/(a^2+q^2)\)，约去公共因子后得 \(n_1\sin\theta_1/q\)；再除以 \(dk_z/d\theta_1=k_0n_1\cos\theta_1\) 就得到上式。
+
+因此
+
+\PrintMath{
+z_s^{(\mathrm{TE})}=\frac{\tan\theta_1}{\alpha},
+\qquad
+x_s^{(\mathrm{TE})}=\frac{1}{\alpha}.
+}
+
+这里 \(x_s^{(\mathrm{TE})}\) 恰好等于倏逝场的振幅穿透深度，说明两种描述对应同一界面效应。
+
+\subsection{五、TM 波的位移}\label{ux4e94tm-ux6ce2ux7684ux4f4dux79fb}
+
+\markright{五、TM 波的位移}
+
+对 TM 波，讲义给出
+
+\PrintMath{
+2z_s^{(\mathrm{TM})}
+=\frac{2n_2^2}{n_1^2\sin^2\theta_1-n_2^2\cos^2\theta_1}
+\frac{\tan\theta_1}{\alpha}.
+}
+
+于是
+
+\PrintMath{
+x_s^{(\mathrm{TM})}
+=\frac{n_2^2}{n_1^2\sin^2\theta_1-n_2^2\cos^2\theta_1}
+\frac{1}{\alpha}.
+}
+
+TE、TM 位移不同，来源是两种偏振的反射相位函数不同。 TM 也按同样的求导法计算，只是半相移换成 \(\arctan(bq/a)\)，\(b=n_1^2/n_2^2\)。其导数为 \(b(aq'-qa')/(a^2+b^2q^2)\)；与 TE 的导数相除并用 \(a^2+q^2=n_1^2-n_2^2\)，便得到额外因子 \(n_2^2/(n_1^2\sin^2\theta_1-n_2^2\cos^2\theta_1)\)。TE 指电场垂直入射面，TM 指磁场垂直入射面。
+
+\begin{quote}
+\textbf{注意 · Markdown 转换勘误}
+\end{quote}
+
+\begin{quote}
+讲义 Markdown 第 405 行把 \(x_s\) 分段式的首项标成``TM波''，并使第二项标签错位；PDF 第 15 页清楚显示首项 \(1/\alpha\) 对应 TE，含折射率因子的第二项对应 TM。上面已按 PDF 更正。
+\end{quote}
+
+\subsection{六、位移怎样随参数变化}\label{ux516dux4f4dux79fbux600eux6837ux968fux53c2ux6570ux53d8ux5316}
+
+\markright{六、位移怎样随参数变化}
+
+由公式可看出：
+
+\begin{itemize}
+\tightlist
+\item
+  位移量具有长度量纲，典型尺度与波长有关；
+\item
+  越接近临界角，\(\alpha\) 越小，理想公式预测位移增大；
+\item
+  入射角、\(n_1,n_2\) 和偏振都会影响位移；
+\item
+  极靠近临界角时，有限光束宽度和角谱展宽会限制简单近似的精度。
+\end{itemize}
+
+因此不能只说``全反射发生在一个点''，也不能把位移理解为光线真的在介质 2 中沿折线传播。
+
+\subsection{七、三层平板波导的有效厚度}\label{ux4e03ux4e09ux5c42ux5e73ux677fux6ce2ux5bfcux7684ux6709ux6548ux539aux5ea6}
+
+\markright{七、三层平板波导的有效厚度}
+
+设芯层折射率为 \(n_1\)，厚度为 \(h\)；上包层和下衬底折射率为 \(n_3,n_2\)。两侧全反射各有等效穿透深度 \(x_c,x_s\)。
+
+\includegraphics[width=0.85\linewidth,height=110mm]{images/8bce8204f97700304cbc.jpg}
+
+把实际反射轨迹外推，光线相当于在更宽的区域内作 Z 字形传播，因此定义
+
+\PrintMath{
+h_{\mathrm{eff}}=h+x_s+x_c.
+}
+
+\(h_{\mathrm{eff}}\) 是射线模型中的等效厚度，不表示材料芯层真的变厚。它表示模式场伸入两侧介质后，参与相位积累和能量分布的横向范围增加。
+
+\subsection{八、不要混淆的三个长度}\label{ux516bux4e0dux8981ux6df7ux6dc6ux7684ux4e09ux4e2aux957fux5ea6}
+
+\markright{八、不要混淆的三个长度}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+符号 & 方向与含义 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(2z_s\) & 沿界面的光束中心总位移 \\
+\(x_s\) & 将路径外推得到的法向等效穿透深度 \\
+\(1/\alpha\) & 倏逝场振幅的指数衰减长度；TE 时等于 \(x_s\) \\
+\end{longtable}
+}
+
+\endgroup
+
+不同资料可能直接把 \(D=2z_s\) 记为古斯---汉欣位移，或用不同坐标字母。比较公式时应先对照图中的方向和定义。
+
+\begin{quote}
+\textbf{结论}：全反射相位随入射角变化，使有限光束产生沿界面的古斯---汉欣位移。把该位移等效为法向穿透深度后，平板波导的有效厚度为实际芯层厚度加两侧穿透深度。
+\end{quote}
+
+\clearpage\section{2.2 射线光学基础（第一部分：短波长近似与程函方程）}\label{srccc81fee4e1f7}\markboth{2.2.3 1 短波长近似与程函方程}{篇首}
+
+\begin{quote}
+\textbf{提示 · 章节导读与知识脉络}
+\end{quote}
+
+\begin{quote}
+本篇开始从``界面上的反射折射''走向``非均匀介质中的一般传播''。核心是把场写成``缓变振幅 × 快速相位因子''，再得到程函方程。括号中的``第一部分''只是笔记分篇说明，不是讲义小节编号。 可联系 理想介质中的均匀平面波函数、均匀平面波的传播特点、{折射率分布与归一化频率\allowbreak{}\textsuperscript{〔第\pageref*{srce7469d400462}页〕}\allowbreak{}}。 对应讲义：第二章讲义``射线光学基础''的前半部分。
+\end{quote}
+
+\subsection{一、为什么要换一种写法}\label{ux4e00ux4e3aux4ec0ux4e48ux8981ux6362ux4e00ux79cdux5199ux6cd5}
+
+\markright{一、为什么要换一种写法}
+
+本页 \(\vec r=(x,y,z)\) 是观察位置，\(\vec E,\vec H\) 是电场、磁场的复振幅；公共时间因子 \(e^{-i\omega t}\) 暂省略，\(\omega\) 为角频率，\(t\) 为时间，\(i^2=-1\)，实际场取实部。\(n(\vec r)\) 是材料折射率，\(\varepsilon=\varepsilon_0n^2\) 是无磁性材料的电容率，\(\varepsilon_0,\mu_0\) 是真空电容率、磁导率，\(k_0=\omega/c\)，\(c\) 为真空光速。\(\nabla\) 是对空间求导的算子，\(\nabla\varphi\) 是光程函数的梯度，指向该函数增长最快的方向。 在均匀介质中，平面波常写成： \PrintMath{
+\vec{E}(\vec{r})=\vec{E}_0 e^{ikx},\qquad
+\vec{H}(\vec{r})=\vec{H}_0 e^{ikx}
+} 但在非均匀介质中，折射率 \(n(\vec{r})\) 会随位置变化，波已经不能简单写成单一方向的平面波。 所以讲义改用试探解： \PrintMath{
+\vec{E}(\vec{r})=\vec{E}_0(\vec{r})e^{ik_0\varphi(\vec{r})}
+} \PrintMath{
+\vec{H}(\vec{r})=\vec{H}_0(\vec{r})e^{ik_0\varphi(\vec{r})}
+} 这里： - \(\vec{E}_0(\vec{r})\)、\(\vec{H}_0(\vec{r})\) 是缓慢变化的振幅； - \(\varphi(\vec{r})\) 是光程函数，单位 m；真正快速变化的无量纲相位是 \(k_0\varphi\)； - \(k_0=2\pi/\lambda_0\) 是真空波数。
+
+\subsection{二、什么叫光程函数}\label{ux4e8cux4ec0ux4e48ux53ebux5149ux7a0bux51fdux6570}
+
+\markright{二、什么叫光程函数}
+
+讲义把 \(\varphi(\vec{r})\) 称为\textbf{光程函数}，并写成： \PrintMath{
+\varphi(\vec{r})=\int n(\vec{r})\,ds
+} 它表示沿着光路累积起来的光学路程。 这里 \(s\) 是沿光路量的实际弧长，\(ds\) 是很短的一段路径，\(n\,ds\) 是该段光程。均匀材料里走实际距离 \(L_s\)，光程是 \(nL_s\)，相位增量是 \(k_0nL_s\)。例如真空波长 \(1\,\mu\mathrm m\)、折射率 \(1.5\)，在材料里走 \(1\,\mu\mathrm m\)，相位增加 \(3\pi\)。光程函数值的起点可任选，影响整体初相位，不影响光线方向。 如果取 \PrintMath{
+\varphi(\vec{r})=\text{\text{常数}}
+} 就得到一族等相位面，也叫等光程面。
+
+\subsection{三、短波长近似在近似什么}\label{ux4e09ux77edux6ce2ux957fux8fd1ux4f3cux5728ux8fd1ux4f3cux4ec0ux4e48}
+
+\markright{三、短波长近似在近似什么}
+
+把试探解代入旋度方程时，会同时出现两类项： 1. 含 \(k_0\) 的快速相位变化项； 2. 振幅 \(\vec{E}_0(\vec{r})\)、\(\vec{H}_0(\vec{r})\) 自身的空间变化项。 更准确的条件是振幅和介质参数的变化尺度 \(L\) 远大于局部波长，即 \(k_0nL\gg1\)。短波长极限可写成 \PrintMath{
+\lambda\to 0,\qquad k_0\to\infty
+} 时，第二类缓变项相对第一类可以忽略。 这就是这里说的\textbf{短波长近似}。它的本质是相位变化比振幅和介质参数变化快得多，并不要求真实波长等于零。在折射率突变、焦散、截止或尺寸接近波长处，这种近似可能失效。
+
+\subsection{四、由此得到的两个方向关系}\label{ux56dbux7531ux6b64ux5f97ux5230ux7684ux4e24ux4e2aux65b9ux5411ux5173ux7cfb}
+
+\markright{四、由此得到的两个方向关系}
+
+忽略缓变项后，讲义得到：（怎么推的？下文回答。） \PrintMath{
+k_0\nabla\varphi(\vec{r})\times\vec{E}_0(\vec{r})
+=\omega\mu_0\vec{H}_0(\vec{r})
+} \PrintMath{
+k_0\nabla\varphi(\vec{r})\times\vec{H}_0(\vec{r})
+=-\omega\varepsilon\vec{E}_0(\vec{r})
+} 下面把这一步完整展开。先用旋度的乘积公式 \PrintMath{
+\nabla\times(f\vec A)=\nabla f\times\vec A+f\nabla\times\vec A
+} 以及 \PrintMath{
+\nabla e^{ik_0\varphi}=ik_0e^{ik_0\varphi}\nabla\varphi .
+} 因此 \PrintMath{
+\nabla\times\vec E
+=e^{ik_0\varphi}
+\left[\nabla\times\vec E_0+ik_0\nabla\varphi\times\vec E_0\right].
+} 把它代入 \(\nabla\times\vec E=i\omega\mu_0\vec H\)，约去公共因子 \(e^{ik_0\varphi}\)，得到 \PrintMath{
+\nabla\times\vec E_0+ik_0\nabla\varphi\times\vec E_0
+=i\omega\mu_0\vec H_0.
+} 短波长近似忽略的是第一项 \(\nabla\times\vec E_0\)，再约去 \(i\)，便得到讲义中的第一式。对 \(\nabla\times\vec H=-i\omega\varepsilon\vec E\) 做完全相同的展开，忽略 \(\nabla\times\vec H_0\)，就得到第二式。可见，这两个关系来自麦克斯韦旋度方程，关键步骤是把``振幅的缓慢变化''和``相位的快速变化''分开。 这两式说明： 分别把 \(\nabla\varphi\) 点乘两个叉乘方程，因 \(\vec a\cdot(\vec a\times\vec b)=0\)，就得到 \(\nabla\varphi\cdot\vec H_0=0\)、\(\nabla\varphi\cdot\vec E_0=0\)，不是单凭图片断定横波。此处 \(\vec a,\vec b\) 是说明矢量恒等式的任意矢量。介质各向同性且无损时，两式还使电磁能流沿 \(\nabla\varphi\)；复场的平均能流严格写作 \(\tfrac12\operatorname{Re}(\vec E_0\times\vec H_0^*)\)，星号表示复共轭。
+
+\begin{itemize}
+\tightlist
+\item
+  \(\vec{E}_0\) 垂直于 \(\nabla\varphi\)；
+\item
+  \(\vec{H}_0\) 也垂直于 \(\nabla\varphi\)；
+\item
+  \(\vec{E}_0,\vec{H}_0,\nabla\varphi\) 三者互相正交。
+\end{itemize}
+
+\includegraphics[width=0.85\linewidth,height=110mm]{images/a0345b602a5be00bce1b.jpg}
+
+这张图画的就是三者的方向关系。
+
+\subsection{\texorpdfstring{五、为什么 \(\nabla\varphi\) 就是光线方向}{五、为什么 \textbackslash nabla\textbackslash varphi 就是光线方向}}\label{ux4e94ux4e3aux4ec0ux4e48-nablavarphi-ux5c31ux662fux5149ux7ebfux65b9ux5411}
+
+\markright{五、为什么 \textbackslash{}nabla\textbackslash{}varphi 就是光线方向}
+
+因为 \(\varphi=\text{\text{常数}}\) 给出的是等相位面，而\textbf{梯度 \(\nabla\varphi\) 总是垂直于等相位面。}
+
+另一方面， \PrintMath{
+\vec{E}_0\times\vec{H}_0
+}
+
+表示能流方向。由前面的正交关系可知，能流方向正好和 \(\nabla\varphi\) 一致。
+
+所以讲义把 \(\nabla\varphi\) 的方向解释为\textbf{光线传播方向}。
+
+这也说明：本书中的``光线''不是单纯的几何线段，而是和相位传播方向绑定在一起的。
+
+\subsection{六、程函方程怎样得到}\label{ux516dux7a0bux51fdux65b9ux7a0bux600eux6837ux5f97ux5230}
+
+\markright{六、程函方程怎样得到}
+
+由上面的两个叉乘关系继续整理，可得：（怎么推的？下文回答。） \PrintMath{
+|\nabla\varphi(\vec{r})|=n(\vec{r})
+}
+
+具体推导如下。用 \(\nabla\varphi\) 从左侧叉乘第一个方向关系： \PrintMath{
+k_0\nabla\varphi\times(\nabla\varphi\times\vec E_0)
+=\omega\mu_0\nabla\varphi\times\vec H_0.
+} 利用三重叉乘公式 \PrintMath{
+\vec a\times(\vec a\times\vec b)
+=\vec a(\vec a\cdot\vec b)-\vec b|\vec a|^2,
+} 并使用横波条件 \(\nabla\varphi\cdot\vec E_0=0\)，左边化为 \(-k_0\vert{}\nabla\varphi\vert{}^2\vec E_0\)。右边用第二个方向关系替换： \PrintMath{
+\omega\mu_0\nabla\varphi\times\vec H_0
+=-\frac{\omega^2\mu_0\varepsilon}{k_0}\vec E_0.
+} 两边约去 \(-\vec E_0\)，可得 \PrintMath{
+|\nabla\varphi|^2
+=\frac{\omega^2\mu_0\varepsilon}{k_0^2}.
+} 又因为 \(k_0^2=\omega^2\mu_0\varepsilon_0\)，且非磁性介质中 \(n^2=\varepsilon/\varepsilon_0\)，所以 \PrintMath{
+|\nabla\varphi|^2=n^2.
+} 模长取非负值，最终得到 \(\vert{}\nabla\varphi\vert{}=n\)。这里 \(k_0\varphi\) 必须无量纲，所以 \(\varphi\) 具有长度量纲，\(\nabla\varphi\) 无量纲，与折射率的量纲一致。
+
+这就是\textbf{程函方程}，也叫 eikonal 方程。
+
+\begin{quote}
+\textbf{注意 · 配套推导中的转换错误}
+\end{quote}
+
+\begin{quote}
+第二章公式推导 第 114---118 行把 \((\nabla\varphi)^2\) 转成了 \(\nabla^2\varphi\)，并写成 \(\nabla^2\varphi+n^2=0\)。这在量纲和数学含义上都不对。主讲义 PDF 第 18 页明确给出 \(\vert{}\nabla\varphi\vert{}=n\)，故本笔记采用主讲义中的程函方程。
+\end{quote}
+
+它的物理意义是：
+
+\begin{itemize}
+\tightlist
+\item
+  在各向同性介质中；
+\item
+  各点相位变化最快的方向就是光线方向；
+\item
+  这个方向上的相位变化率大小等于该点折射率。
+\end{itemize}
+
+\subsection{七、程函方程告诉了我们什么，又没告诉什么}\label{ux4e03ux7a0bux51fdux65b9ux7a0bux544aux8bc9ux4e86ux6211ux4eecux4ec0ux4e48ux53c8ux6ca1ux544aux8bc9ux4ec0ux4e48}
+
+\markright{七、程函方程告诉了我们什么，又没告诉什么}
+
+它告诉我们：
+
+\begin{itemize}
+\tightlist
+\item
+  等相位面怎样分布；
+\item
+  光线方向由什么决定；
+\item
+  折射率怎样进入相位变化。
+\end{itemize}
+
+但它还没有直接给出射线路径 \(\vec{r}(s)\) 的微分方程。
+
+所以程函方程是基础，但还不是最后要用来画轨迹的方程。下一篇还要把它变成射线方程。
+
+\subsection{八、和均匀平面波的关系}\label{ux516bux548cux5747ux5300ux5e73ux9762ux6ce2ux7684ux5173ux7cfb}
+
+\markright{八、和均匀平面波的关系}
+
+若折射率是常数，并考虑同方向平行射线组成的平面波，则 \PrintMath{
+\varphi(\vec{r})=ns
+}
+
+等相位面就是一族平面，\(\nabla\varphi\) 方向不变，光线自然就是直线。
+
+所以程函方程可以看成均匀平面波结论在非均匀介质中的推广。
+
+\subsection{九、本节先记住什么}\label{ux4e5dux672cux8282ux5148ux8bb0ux4f4fux4ec0ux4e48}
+
+\markright{九、本节先记住什么}
+
+预习时先抓住三步： \PrintMath{
+\vec{E},\vec{H}
+\to
+\vec{E}_0e^{ik_0\varphi},\vec{H}_0e^{ik_0\varphi}
+\to
+\nabla\varphi\text{ \text{是传播方向}}
+\to
+|\nabla\varphi|=n
+}
+
+\begin{quote}
+\textbf{结论}：在短波长近似下，非均匀介质中的电磁场可以写成``缓变振幅 × 快速相位因子''的形式。由此可知 \(\vec{E}_0,\vec{H}_0,\nabla\varphi\) 互相正交，\(\nabla\varphi\) 就是光线方向，而它的大小满足程函方程 \(\vert{}\nabla\varphi\vert{}=n(\vec{r})\)。
+\end{quote}
+
+\clearpage\section{2.2 射线光学基础（第二部分：射线方程与折射率梯度）}\label{srce283cd607830}\markboth{2.2.3 2 射线方程与折射率梯度}{篇首}
+
+\begin{quote}
+\textbf{提示 · 章节导读与知识脉络}
+\end{quote}
+
+\begin{quote}
+本篇从程函方程继续往下走，目标是直接写出射线路径 \(\vec{r}(s)\) 满足的方程。括号中的``第二部分''只是笔记分篇说明，不是讲义小节编号。 可联系 {2.2.3\_1 程函方程\allowbreak{}\textsuperscript{〔第\pageref*{srccc81fee4e1f7}页〕}\allowbreak{}}、{折射率分布与归一化频率\allowbreak{}\textsuperscript{〔第\pageref*{srce7469d400462}页〕}\allowbreak{}}、{古斯---汉欣位移与有效厚度\allowbreak{}\textsuperscript{〔第\pageref*{src7514a9448644}页〕}\allowbreak{}}。 对应讲义：第二章讲义``射线光学基础''的后半部分。
+\end{quote}
+
+\subsection{一、为什么还要从程函方程再走一步}\label{ux4e00ux4e3aux4ec0ux4e48ux8fd8ux8981ux4eceux7a0bux51fdux65b9ux7a0bux518dux8d70ux4e00ux6b65}
+
+\markright{一、为什么还要从程函方程再走一步}
+
+本篇 \(\vec r(s)=(x(s),y(s),z(s))\) 是光线上的位置，\(s\) 是实际路径长度（m），\(n(\vec r)\) 是无单位的材料折射率，\(\varphi\) 是光程函数（m）。\(\nabla=\hat x\partial_x+\hat y\partial_y+\hat z\partial_z\) 对空间求导，\(\nabla\varphi\) 是光程增长方向，\(\nabla n\) 是折射率增长方向（\(\mathrm{m^{-1}}\)）；\(\hat x,\hat y,\hat z\) 为坐标单位矢量。\(d/ds\) 则是跟着一条光线走时求导，二者不是同一种运算。 上一节得到的是： \PrintMath{
+|\nabla\varphi(\vec{r})|=n(\vec{r})
+} 它告诉我们相位怎样变、光线方向怎样定，但还没有直接给出``射线在空间里怎么走''。 所以讲义继续把它改写成关于位置矢量 \(\vec{r}(s)\) 的微分方程，这就是\textbf{射线方程}。
+
+\subsection{二、先引入路径参数和切向单位矢量}\label{ux4e8cux5148ux5f15ux5165ux8defux5f84ux53c2ux6570ux548cux5207ux5411ux5355ux4f4dux77e2ux91cf}
+
+\markright{二、先引入路径参数和切向单位矢量}
+
+设 \(s\) 是沿射线路径的弧长，\(\hat{i}_s\) 是路径切向的单位矢量，则 \PrintMath{
+\hat{i}_s=\frac{d\vec{r}}{ds}
+} 为什么这个导数就是切向单位矢量？把射线路径写成参数曲线 \(\vec r(u)=x(u)\hat{\boldsymbol x}+y(u)\hat{\boldsymbol y}+z(u)\hat{\boldsymbol z}\)。当参数从 \(u\) 变到 \(u+du\) 时，光线上的微小位移为 \(d\vec r=(d\vec r/du)du\)。 这个位移连接曲线上两个无限接近的点，因此它的极限方向就是曲线的切线方向。相应弧长微元按定义为 \PrintMath{
+ds=|d\vec r|=\left|\frac{d\vec r}{du}\right|du.
+} 两式相除得到 \PrintMath{
+\frac{d\vec r}{ds}
+=\frac{d\vec r/du}{|d\vec r/du|}.
+} 右边是切向矢量除以自身模长，所以它沿射线切线方向，并且 \(\vert{}d\vec r/ds\vert{}=1\)。因此位置矢量对弧长的导数正是射线当前前进方向的单位矢量，即 \(\hat i_s=d\vec r/ds\)。如果参数不是弧长，例如直接对 \(u\) 求导，\(d\vec r/du\) 一般只有切向方向正确，模长不一定等于 1。 由上一节可把程函方程写成：（为什么？下文回答。） \PrintMath{
+\nabla\varphi(\vec{r})=\hat{i}_s\,n(\vec{r})
+} 程函方程先给出 \(\vert{}\nabla\varphi\vert{}=n\)。另一方面，光线方向定义为等相位面的法向，也就是 \(\nabla\varphi\) 的方向，因此 \PrintMath{
+\hat i_s=\frac{\nabla\varphi}{|\nabla\varphi|}.
+} 把 \(\vert{}\nabla\varphi\vert{}=n\) 代入，就得到 \(\nabla\varphi=n\hat i_s\)。这里同时用了``模长等于 \(n\)''和``方向沿射线''两个条件。 或者（为什么？下文回答。） \PrintMath{
+\frac{d\varphi(\vec{r})}{ds}=n(\vec{r})
+} 这是多元函数沿曲线求导的链式法则： \PrintMath{
+\frac{d\varphi}{ds}=\nabla\varphi\cdot\frac{d\vec r}{ds}
+=(n\hat i_s)\cdot\hat i_s=n,
+} 其中用到了 \(d\vec r/ds=\hat i_s\) 和 \(\vert{}\hat i_s\vert{}=1\)。它表示沿实际射线每前进单位几何路程，光程增加 \(n\)。
+
+\subsection{三、射线方程的形式}\label{ux4e09ux5c04ux7ebfux65b9ux7a0bux7684ux5f62ux5f0f}
+
+\markright{三、射线方程的形式}
+
+对 （代入上面两式） \PrintMath{
+\nabla\varphi(\vec{r})=\hat{i}_s\,n(\vec{r})
+} 沿路径对 \(s\) 求导，可得： \PrintMath{
+\frac{d}{ds}\left[n(\vec{r})\frac{d\vec{r}}{ds}\right]=\nabla n(\vec{r})
+} 右边为什么恰好是 \(\nabla n\)，需要补一段。沿射线有 \PrintMath{
+\frac{d}{ds}(\nabla\varphi)=(\hat i_s\cdot\nabla)\nabla\varphi
+=\frac{1}{n}(\nabla\varphi\cdot\nabla)\nabla\varphi.
+} 对任意梯度场 \(\vec a=\nabla\varphi\)，因为 \(\nabla\times\vec a=0\)，有 \((\vec a\cdot\nabla)\vec a=\nabla(\vert{}\vec a\vert{}^2/2)\)。再用 \(\vert{}\nabla\varphi\vert{}=n\)： \PrintMath{
+\frac{d}{ds}(\nabla\varphi)=\frac1n\nabla\frac{n^2}{2}=\nabla n.
+} 而 \(\nabla\varphi=n\hat i_s=n\,d\vec r/ds\)，所以左边正是射线方程的左边。 这就是讲义给出的\textbf{射线方程}。 它是一个关于 \(\vec{r}(s)\) 的二阶微分方程。只要已知折射率分布并给出初始位置、初始方向，就能原则上求出射线路径。
+
+\subsection{四、均匀介质为什么一定走直线}\label{ux56dbux5747ux5300ux4ecbux8d28ux4e3aux4ec0ux4e48ux4e00ux5b9aux8d70ux76f4ux7ebf}
+
+\markright{四、均匀介质为什么一定走直线}
+
+若介质均匀，则 \PrintMath{
+n(\vec{r})=\text{\text{常数}}
+} 射线方程变成：
+
+\PrintMath{
+\frac{d}{ds}\left(n\frac{d\vec{r}}{ds}\right)=0
+} 于是
+
+\PrintMath{
+\frac{d\vec{r}}{ds}=\text{\text{常矢量}}
+} 再积分得
+
+\PrintMath{
+\vec{r}=\vec{a}s+\vec{b}
+} \(\vec b\) 是 \(s=0\) 的起点，单位 m；\(\vec a\) 是不变的前进单位方向，\(\vert{}\vec a\vert{}=1\)。例如 \(\vec a=(\hat x+\hat z)/\sqrt2\)，则沿光路走 \(s\) 米，\(x,z\) 各增加 \(s/\sqrt2\) 米；这也说明弧长通常不等于纵向距离。 这正是一条直线。 所以``均匀介质中光沿直线传播''可以看成射线方程的直接推论。
+
+\subsection{五、非均匀介质里为什么会弯曲}\label{ux4e94ux975eux5747ux5300ux4ecbux8d28ux91ccux4e3aux4ec0ux4e48ux4f1aux5f2fux66f2}
+
+\markright{五、非均匀介质里为什么会弯曲}
+
+若 \(n(\vec{r})\) 不是常数，讲义把射线方程展开为： \PrintMath{
+n(\vec{r})\frac{d\hat{i}_s}{ds}
++\hat{i}_s\frac{dn(\vec{r})}{ds}
+=\nabla n(\vec{r})
+} 进一步得到： \PrintMath{
+\frac{d\hat{i}_s}{ds}
+=\frac{1}{n(\vec{r})}
+\left[
+\nabla n(\vec{r})-\hat{i}_s\frac{dn(\vec{r})}{ds}
+\right]
+} 沿射线有 \PrintMath{
+\frac{dn}{ds}=\nabla n\cdot\hat{i}_s.
+} 因此方括号实际是折射率梯度垂直于射线的分量 \(\nabla_\perp n\)： \PrintMath{
+\frac{d\hat{i}_s}{ds}=\frac{\nabla_\perp n}{n}.
+} 这说明使射线弯曲的是横向折射率梯度；梯度若只沿当前射线方向，只改变沿程折射率，不立即改变方向。
+
+\subsection{六、曲率和法向单位矢量怎样进来}\label{ux516dux66f2ux7387ux548cux6cd5ux5411ux5355ux4f4dux77e2ux91cfux600eux6837ux8fdbux6765}
+
+\markright{六、曲率和法向单位矢量怎样进来}
+
+讲义把 \PrintMath{
+\frac{d\hat{i}_s}{ds}
+} 解释成射线曲率向量。它的方向垂直于切向 \(\hat{i}_s\)，指向曲线凹侧。 若引入法向单位矢量 \(\hat{i}_n\) 和曲率半径 \(R\)，则（为什么？下文回答。） \PrintMath{
+\frac{d\hat{i}_s}{ds}=\frac{\hat{i}_n}{R}
+} 先对 \(\hat i_s\cdot\hat i_s=1\) 求导，可得 \(\hat i_s\cdot d\hat i_s/ds=0\)，所以切向单位矢量的变化只能指向法向。射线走过微小弧长 \(ds\) 时，切向转过 \(d\theta\)，故 \(\vert{}d\hat i_s\vert{}=d\theta\)；由曲率半径定义 \(ds=R\,d\theta\)，便有 \(\vert{}d\hat i_s/ds\vert{}=1/R\)。取 \(\hat i_n\) 指向曲线凹侧，就得到上式。
+
+\includegraphics[width=0.85\linewidth,height=110mm]{images/ac9cc5036ec3ba69a847.jpg}
+
+这张图画出了切向、法向和曲率半径之间的关系。 \(\hat i_n\) 表示指向弯曲凹侧的单位法向，\(R\) 是局部曲率半径（m）；\(\theta\) 是两个相邻切线方向的微小转角，\(\nabla_\perp n\) 表示相对\textbf{当前光线方向}垂直的折射率梯度，并不一定就是坐标 \(x\) 方向。若 \(\nabla_\perp n=0\)，曲率为零、\(R\to\infty\)，光线在这一刻不弯，不需要定义一个凹侧法向。
+
+\subsection{七、折射率梯度怎样决定弯 曲 ， 方向}\label{ux4e03ux6298ux5c04ux7387ux68afux5ea6ux600eux6837ux51b3ux5b9aux5f2f-ux66f2-ux65b9ux5411}
+
+\markright{七、折射率梯度怎样决定弯 曲 ， 方向}
+
+把上式代入后，可以写成：（怎么推？下文回答。） \PrintMath{
+\frac{\hat{i}_n}{R}
+=\frac{1}{n(\vec{r})}
+\left[
+\nabla n(\vec{r})-\hat{i}_s\frac{dn(\vec{r})}{ds}
+\right]
+} 先用乘积求导把射线方程展开： \PrintMath{
+n\frac{d\hat i_s}{ds}+\hat i_s\frac{dn}{ds}=\nabla n,
+} 移项并除以 \(n\)，再代入 \(d\hat i_s/ds=\hat i_n/R\)，就是上式。随后两边点乘 \(\hat i_n\)；由于 \(\hat i_s\cdot\hat i_n=0\) 且 \(\hat i_n\cdot\hat i_n=1\)，含 \(dn/ds\) 的切向项消失，于是得到下面的法向标量关系。 再取法向分量，可得： \PrintMath{
+\frac{1}{R}
+=\frac{1}{n(\vec{r})}\nabla n(\vec{r})\cdot\hat{i}_n
+} 这个式子最重要的不是计算，而是方向判断。
+
+\subsection{八、为什么射线总是向高折射率一侧弯曲}\label{ux516bux4e3aux4ec0ux4e48ux5c04ux7ebfux603bux662fux5411ux9ad8ux6298ux5c04ux7387ux4e00ux4fa7ux5f2fux66f2}
+
+\markright{八、为什么射线总是向高折射率一侧弯曲}
+
+因为 \(R>0\)，上式说明 \(\nabla n\) 与法向 \(\hat{i}_n\) 的夹角必须是锐角，也就是它们大体同向。 而 \(\hat{i}_n\) 指向曲线凹侧，所以曲线凹侧会朝向 \(\nabla n\) 的方向。 又因为 \(\nabla n\) 指向折射率增大的方向，所以得到结论： \textbf{射线总是向折射率增大的方向弯曲。} 这正是渐变折射率波导能够约束光线的基本原因。 ``向高折射率一侧弯''描述当前方向的变化，不表示光线立刻掉头。比如光线正向右走，局部 \(n=1.5\)、向上的梯度大小为 \(0.015\,\mathrm{mm^{-1}}\)，则向上曲率 \(1/R=0.01\,\mathrm{mm^{-1}}\)，局部半径为 \(100\,\mathrm{mm}\)；它先缓慢转向，而非折成一个锐角。真正的突变界面应改用折射定律。
+
+\subsection{九、两个直接判断例子}\label{ux4e5dux4e24ux4e2aux76f4ux63a5ux5224ux65adux4f8bux5b50}
+
+\markright{九、两个直接判断例子}
+
+由讲义最后的两幅轨迹图可以直接判断： 1. 若上方折射率更大，则 \(\nabla n\) 向上，射线向上弯。 2. 若下方折射率更大，则 \(\nabla n\) 向下，射线向下弯。 不用具体求解方程，也能先判断大致轨迹方向。
+
+\subsection{十、本节先记住什么}\label{ux5341ux672cux8282ux5148ux8bb0ux4f4fux4ec0ux4e48-1}
+
+\markright{十、本节先记住什么}
+
+预习时把下面两条记住就够用： \PrintMath{
+\frac{d}{ds}\left[n(\vec{r})\frac{d\vec{r}}{ds}\right]=\nabla n(\vec{r})
+} 以及 \PrintMath{
+\text{\text{射线总是向折射率增大的方向弯曲}}
+} \textgreater{} \textbf{结论}：射线方程把非均匀介质中的传播问题直接写成路径方程。均匀介质中因为 \(\nabla n=0\)，射线走直线；非均匀介质中因为存在折射率梯度，射线方向会不断改变，并始终向折射率更高的一侧弯曲。
+
+\end{document}

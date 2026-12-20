@@ -1,0 +1,1883 @@
+\documentclass[11pt,a4paper,twoside,openany]{ctexart}
+\usepackage[inner=24mm,outer=18mm,top=21mm,bottom=21mm,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi,BoldItalicFont=KaiTi]
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}[Scale=0.88]
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{unicode-math}
+\setmathfont{Cambria Math}
+\usepackage{graphicx,adjustbox,booktabs,longtable,array,multirow,calc,caption}
+\setkeys{Gin}{keepaspectratio}
+\usepackage{enumitem,setspace,titlesec,fancyhdr,xcolor,needspace}
+\usepackage[normalem]{ulem}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
+\usepackage{xurl}
+\usepackage{framed}
+\definecolor{shadecolor}{gray}{0.96}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\newcommand{\pandocbounded}[1]{\begin{adjustbox}{max width=\linewidth,max totalheight=.60\textheight,keepaspectratio}#1\end{adjustbox}}
+\newcommand{\PrintMath}[1]{\par\nobreak\vspace{3pt}\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}$\displaystyle #1$\end{adjustbox}}\par\vspace{3pt}}
+\providecommand{\xRightarrow}[2][]{\mathrel{\mathop{\Rightarrow}\limits^{#2}_{#1}}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setstretch{1.16}
+\setlength{\emergencystretch}{3em}
+\setlist{nosep,leftmargin=1.7em,topsep=3pt}
+\newcounter{none}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{1}
+\titleformat{\section}{\Large\bfseries\sffamily}{}{0pt}{}
+\titleformat{\subsection}{\large\bfseries\sffamily}{}{0pt}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\sffamily}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2pt}{10pt}
+\titlespacing*{\subsection}{0pt}{12pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{3pt}
+\titleformat{\paragraph}[block]{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{8pt}{4pt}
+\titleformat{\subparagraph}[block]{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subparagraph}{0pt}{8pt}{4pt}
+\setlength{\LTpre}{5pt}\setlength{\LTpost}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{29pt}
+\makeatletter
+\newcommand{\PrintLocation}{\expandafter\@secondoftwo\botmark}
+\makeatother
+\fancyhead[L]{\parbox[b]{\textwidth}{\fontsize{9}{11}\selectfont\begin{adjustbox}{max width=\textwidth}\strut\nouppercase{\leftmark}\end{adjustbox}\\[-1pt]\fontsize{8}{10}\selectfont\begin{adjustbox}{max width=\textwidth}\strut\nouppercase{\PrintLocation}\end{adjustbox}}}
+\fancyfoot[C]{\small 03册\quad·\quad\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\usepackage[hidelinks,unicode,bookmarksopen=false,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={信号与系统 · 第三章 连续时间信号与系统的频域分析},pdfauthor={MoMoJee},pdfsubject={作业题与Markdown解答汇编，2026年11月4日}}
+\pdfstringdefDisableCommands{\def\PrintMath#1{#1}}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{16mm}
+{\sffamily\large 信号与系统\par}
+\vspace{5mm}\hrule height .8pt\vspace{10mm}
+{\sffamily\bfseries\Huge 03\par}
+\vspace{7mm}
+{\sffamily\bfseries\LARGE 第三章 连续时间信号与系统的频域分析\par}
+\vspace{7mm}
+{\large 作业题与Markdown解答\par}
+\vspace{15mm}
+{\normalsize 收录现有逐题作业18题。保留原始题目截图、文字题目、Markdown解答及普通配图，展开所有参考答案。仅剔除Excalidraw手写嵌入与明确标记的手写图片。\par}
+\vfill
+{\small 现有资料汇编\quad·\quad2026年11月4日\par}
+\vspace{3mm}
+{\small A4横向双页\quad 双面短边翻页\quad 每张1页\par}
+\clearpage
+\markboth{03册 · 第三章 连续时间信号与系统的频域分析}{目录}
+\tableofcontents
+\clearpage
+\clearpage\section{第三次作业 · 第03题 由奇次正弦项判断波形对称性}\label{03_q1}\markboth{03册 · 第三次作业 · 第03题 由奇次正弦项判断波形对称性}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/7b5da97e2c00001a5a.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248}
+
+\markright{题目（文字版）}
+
+若某周期信号的傅氏级数仅含有奇次正弦函数，则该信号是\_\_\_\_函数。
+
+备选填法：奇函数、偶函数、奇谐函数、奇函数且为奇谐函数、偶函数且为奇谐函数。
+
+\subsection{解答}\label{ux89e3ux7b54}
+
+\markright{解答}
+
+\subsubsection{一、``正弦项''告诉我们什么}\label{ux4e00ux6b63ux5f26ux9879ux544aux8bc9ux6211ux4eecux4ec0ux4e48}
+
+\markright{一、“正弦项”告诉我们什么}
+
+设周期为 \(T\)，基波角频率为 \(\Omega_0=2\pi/T\)。题目说级数只有奇次正弦项，可以写成
+
+\PrintMath{
+f(t)=b_1\sin(\Omega_0t)+b_3\sin(3\Omega_0t)+b_5\sin(5\Omega_0t)+\cdots.
+}
+
+\(b_1,b_3,b_5\) 是各正弦项的系数；``奇次''表示编号为 \(1,3,5,\ldots\)。傅里叶级数的符号见 3.1.4\_傅里叶级数的三角形式与系数求法。
+
+正弦满足 \(\sin(-\theta)=-\sin\theta\)，所以将 \(t\) 换成 \(-t\)，每一项都反号：
+
+\PrintMath{
+f(-t)=-f(t).
+}
+
+这说明波形关于原点具有\textbf{奇对称性}，属于奇函数。
+
+\subsubsection{二、``奇次''还告诉我们什么}\label{ux4e8cux5947ux6b21ux8fd8ux544aux8bc9ux6211ux4eecux4ec0ux4e48}
+
+\markright{二、“奇次”还告诉我们什么}
+
+对于任意奇数编号 \(n\)，
+
+\PrintMath{
+\sin[n\Omega_0(t+T/2)]
+=\sin(n\Omega_0t+n\pi)
+=-\sin(n\Omega_0t).
+}
+
+因此
+
+\PrintMath{
+f(t+T/2)=-f(t).
+}
+
+也就是波形移动半个周期后恰好反号。这称为半波反对称；题目选项中的``奇谐函数''表示只含奇次谐波的这种波形。奇偶性与半波反对称的讲义解释见 3.1.7\_波形对称性与周期方波的级数展开。
+
+\subsubsection{三、同时满足两个条件}\label{ux4e09ux540cux65f6ux6ee1ux8db3ux4e24ux4e2aux6761ux4ef6}
+
+\markright{三、同时满足两个条件}
+
+``只有正弦项''给出奇函数，``只有奇次''给出奇谐函数，因此
+
+\PrintMath{
+\boxed{\text{\text{奇函数且为奇谐函数}}}.
+}
+
+按课程通常约定，在跳变点采用左右极限平均值理解级数重构；任意指定孤立点的值不会改变系数，参见 3.1.5\_狄里赫利条件、收敛与吉布斯现象。
+
+\textbf{填空答案}：奇函数且为奇谐函数。
+
+\clearpage\section{第三次作业 · 第04题 偶函数的傅里叶级数项}\label{03_q2}\markboth{03册 · 第三次作业 · 第04题 偶函数的傅里叶级数项}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/f49601a15ff56ef35f.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-1}
+
+\markright{题目（文字版）}
+
+偶函数的傅里叶级数中不会含\_\textbf{\emph{，只可能含}}\_。
+
+\subsection{解答}\label{ux89e3ux7b54-1}
+
+\markright{解答}
+
+\subsubsection{一、偶函数的条件}\label{ux4e00ux5076ux51fdux6570ux7684ux6761ux4ef6}
+
+\markright{一、偶函数的条件}
+
+偶函数满足 \(f(-t)=f(t)\)，也就是以纵轴为对称轴。对周期 \(T\) 的实信号，讲义采用
+
+\PrintMath{
+f(t)=\frac{a_0}{2}+\sum_{n=1}^{\infty}
+[a_n\cos(n\Omega_0t)+b_n\sin(n\Omega_0t)],
+\qquad \Omega_0=\frac{2\pi}{T}.
+}
+
+\(a_0/2\) 为直流分量，\(a_n\) 为余弦系数，\(b_n\) 为正弦系数，\(n\) 是正整数编号，见 3.1.4\_傅里叶级数的三角形式与系数求法。
+
+\subsubsection{二、用奇偶性检查正弦系数}\label{ux4e8cux7528ux5947ux5076ux6027ux68c0ux67e5ux6b63ux5f26ux7cfbux6570}
+
+\markright{二、用奇偶性检查正弦系数}
+
+选择对称的完整周期 \([-T/2,T/2]\)：
+
+\PrintMath{
+b_n=\frac2T\int_{-T/2}^{T/2}f(t)\sin(n\Omega_0t)\,\mathrm dt.
+}
+
+\(f(t)\) 是偶函数，\(\sin(n\Omega_0t)\) 是奇函数，两者乘积为奇函数。奇函数在对称区间内，左右两侧积分相互抵消，于是
+
+\PrintMath{
+b_n=0.
+}
+
+这一步与 3.1.7\_波形对称性与周期方波的级数展开 中利用对称性减少积分的方法相同。
+
+\subsubsection{三、保留下来的项}\label{ux4e09ux4fddux7559ux4e0bux6765ux7684ux9879}
+
+\markright{三、保留下来的项}
+
+\(\cos(n\Omega_0t)\) 为偶函数，常数也为偶函数，因此直流项和余弦项都可以保留：
+
+\PrintMath{
+\boxed{f(t)=\frac{a_0}{2}+\sum_{n=1}^{\infty}a_n\cos(n\Omega_0t)}.
+}
+
+``只可能含''表示允许出现，具体某一项仍可能恰好为零。奇数次、偶数次余弦均可出现；进一步限制谐波编号，还需要其他对称条件。
+
+\textbf{填空答案}：正弦分量；直流分量和余弦分量。
+
+\clearpage\section{第三次作业 · 第05题 周期信号频谱的三个特点}\label{03_q3}\markboth{03册 · 第三次作业 · 第05题 周期信号频谱的三个特点}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/a79af1b6f1455efc80.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-2}
+
+\markright{题目（文字版）}
+
+周期信号的频谱具有\_\textbf{\emph{、谐波性和}}\_。
+
+\subsection{解答}\label{ux89e3ux7b54-2}
+
+\markright{解答}
+
+\subsubsection{一、先从傅里叶级数看谱线位置}\label{ux4e00ux5148ux4eceux5085ux91ccux53f6ux7ea7ux6570ux770bux8c31ux7ebfux4f4dux7f6e}
+
+\markright{一、先从傅里叶级数看谱线位置}
+
+周期信号可以表示为
+
+\PrintMath{
+f(t)=\sum_{n=-\infty}^{\infty}F_ne^{jn\Omega_0t},
+\qquad \Omega_0=\frac{2\pi}{T}.
+}
+
+\(T\) 为周期，\(\Omega_0\) 为基波角频率，\(n\) 为整数，\(F_n\) 表示第 \(n\) 个复傅里叶系数。各系数记录相应频率分量的幅度和相位，见 3.1.8\_指数形式傅里叶级数与三种系数的关系。
+
+\subsubsection{二、逐项理解三个特点}\label{ux4e8cux9010ux9879ux7406ux89e3ux4e09ux4e2aux7279ux70b9}
+
+\markright{二、逐项理解三个特点}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{离散性}：谱线出现在分开的频率位置 \(n\Omega_0\)。例如 \(\Omega_0=2\) 时，可能的位置为 \(0,\pm2,\pm4,\ldots\)。
+\item
+  \textbf{谐波性}：这些频率都是同一基波角频率的整数倍。某些位置的系数可以为零，例如半波反对称方波的偶次谐波就为零。
+\item
+  \textbf{收敛性}：对于讲义讨论的普通可积周期信号，随着谐波编号增大，傅里叶系数趋于零，即 \(\vert{}n\vert{}\to\infty\) 时 \(F_n\to0\)。高次分量整体变小，具体数值可以有起伏。
+\end{enumerate}
+
+这里``离散''描述频谱的频率位置；原信号依然可以是连续时间信号。冲激列等广义信号需要单独讨论，讲义这组三特点的通常表述针对普通周期波形。
+
+\subsubsection{三、填入题目}\label{ux4e09ux586bux5165ux9898ux76ee}
+
+\markright{三、填入题目}
+
+\PrintMath{
+\boxed{\text{\text{离散性；收敛性}}}.
+}
+
+下面嵌入本章已有笔记的对应段落，便于回看：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{离散性}：只有离散频率位置存在级数分量。
+\item
+  \textbf{谐波性}：这些位置属于 \(n\Omega_0\)，部分系数可以为零。
+\item
+  \textbf{收敛性}：普通可积周期信号的系数在 \(\vert{}n\vert{}\to\infty\) 时趋于零，本例按振荡的 \(1/\vert{}n\vert{}\) 包络衰减。
+\end{enumerate}
+
+离散性说的是频率位置，不表示信号在时间上离散。这里仍是连续时间信号。脉宽和周期如何分别改变频谱，见 3.1.11\_频带宽度与脉宽、周期的关系。
+
+\clearpage\section{第三次作业 · 第06题 周期矩形脉冲的谱线间隔}\label{03_q4}\markboth{03册 · 第三次作业 · 第06题 周期矩形脉冲的谱线间隔}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/db95c424aae8c21166.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-3}
+
+\markright{题目（文字版）}
+
+周期矩形脉冲信号的谱线间隔和\_\textbf{\emph{成}}\_关系。
+
+\subsection{解答}\label{ux89e3ux7b54-3}
+
+\markright{解答}
+
+\subsubsection{一、谱线间隔怎样得到}\label{ux4e00ux8c31ux7ebfux95f4ux9694ux600eux6837ux5f97ux5230}
+
+\markright{一、谱线间隔怎样得到}
+
+设脉冲重复的周期为 \(T\)，即每隔 \(T\) 秒波形重复一次。它的傅里叶级数谱线位于
+
+\PrintMath{
+\omega=n\Omega_0,\qquad \Omega_0=\frac{2\pi}{T}.
+}
+
+\(\omega\) 是角频率，\(\Omega_0\) 是基波角频率，\(n\) 是整数编号。相邻两个谐波位置之差为
+
+\PrintMath{
+\Delta\omega=(n+1)\Omega_0-n\Omega_0=\Omega_0=\frac{2\pi}{T}.
+}
+
+\(\Delta\omega\) 表示按角频率计的谱线间隔，单位为 rad/s。若横轴使用普通频率，单位为 Hz，则
+
+\PrintMath{
+\Delta\nu=\frac1T.
+}
+
+这与 3.1.10\_周期矩形脉冲的傅里叶系数与频谱 中的谱线位置一致。
+
+\subsubsection{二、判断变化关系}\label{ux4e8cux5224ux65adux53d8ux5316ux5173ux7cfb}
+
+\markright{二、判断变化关系}
+
+周期 \(T\) 增大为原来的两倍，间隔就缩小为原来的一半；周期缩小为原来的一半，间隔就增大为原来的两倍。因此两者成反比。
+
+\PrintMath{
+\boxed{\text{\text{周期} }T\text{\text{；反比}}}.
+}
+
+本题问谱线间隔，所用参数是重复周期 \(T\)。矩形脉冲宽度 \(\tau\) 决定包络第一零点的位置，相关比较见下方讲义笔记：
+
+\begin{figure}
+\centering
+\includegraphics[width=0.85\linewidth,height=90mm,alt={固定脉宽改变周期}]{images/59468829c50882bf9b.png}
+\caption{固定脉宽改变周期}
+\end{figure}
+
+保持 \(\tau,E\) 不变，\(T\) 增大：
+
+\begin{itemize}
+\tightlist
+\item
+  谱线间隔 \(2\pi/T\) 缩小，谱线更密。
+\item
+  包络首零点 \(2\pi/\tau\) 不变，第一零点带宽不变。
+\item
+  频谱包络在同一频率位置按 \(1/T\) 缩小，直流值 \(F_0=E\tau/T\) 也按 \(1/T\) 缩小；各编号谱线的位置同时变化。固定编号 \(n\) 时，\(\operatorname{Sa}(n\pi\tau/T)\) 也随 \(T\) 改变，因此该编号的系数不严格按 \(1/T\) 缩放。平均功率 \(E^2\tau/T\) 下降。
+\end{itemize}
+
+讲义随后令 \(T\to\infty\) 得到单个脉冲。谱线变密和系数变小必须一起处理，见 3.2.1\_从傅里叶级数到傅里叶变换。
+
+\clearpage\section{第三次作业 · 第07题 周期矩形脉冲的带宽与脉宽}\label{03_q5}\markboth{03册 · 第三次作业 · 第07题 周期矩形脉冲的带宽与脉宽}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/e45808ca8667a0e05e.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-4}
+
+\markright{题目（文字版）}
+
+周期矩形脉冲信号的带宽和\_\textbf{\emph{成}}\_关系。
+
+\subsection{解答}\label{ux89e3ux7b54-4}
+
+\markright{解答}
+
+\subsubsection{一、沿用讲义的第一零点带宽}\label{ux4e00ux6cbfux7528ux8bb2ux4e49ux7684ux7b2cux4e00ux96f6ux70b9ux5e26ux5bbd}
+
+\markright{一、沿用讲义的第一零点带宽}
+
+本题沿用 3.1.11\_频带宽度与脉宽、周期的关系 的定义：从零频率到频谱包络第一个正零点的范围，作为矩形脉冲的有效带宽。
+
+设脉冲高度为 \(E\)、宽度为 \(\tau\)、重复周期为 \(T\)，基波角频率为 \(\Omega_0=2\pi/T\)。讲义给出复傅里叶系数
+
+\PrintMath{
+F_n=\frac{E\tau}{T}\operatorname{Sa}\left(\frac{n\Omega_0\tau}{2}\right).
+}
+
+\(n\) 是整数编号，\(\operatorname{Sa}(z)=\sin z/z\)，并定义 \(\operatorname{Sa}(0)=1\)。Sa 函数的第一个正零点为 \(z=\pi\)，参见 2.1.1\_实指数、正弦、复指数与抽样信号。
+
+\subsubsection{二、求包络的第一个正零点}\label{ux4e8cux6c42ux5305ux7edcux7684ux7b2cux4e00ux4e2aux6b63ux96f6ux70b9}
+
+\markright{二、求包络的第一个正零点}
+
+把离散位置 \(n\Omega_0\) 写成连续角频率 \(\omega\)，包络中的 Sa 因子为 \(\operatorname{Sa}(\omega\tau/2)\)。第一个正零点满足
+
+\PrintMath{
+\frac{\omega\tau}{2}=\pi.
+}
+
+因此角频率带宽和普通频率带宽分别为
+
+\PrintMath{
+B_\omega=\frac{2\pi}{\tau},\qquad B_\nu=\frac1{\tau}.
+}
+
+\(B_\omega\) 的单位是 rad/s，\(B_\nu\) 的单位是 Hz。\textbf{脉冲越窄，包络主瓣越宽}。例如 \(\tau\) 从 \(0.2\) s 缩短为 \(0.1\) s，\(B_\nu\) 从5 Hz 增大为10 Hz。
+
+\textbf{填空答案}：脉冲宽度 \(\tau\)；反比。
+
+这里采用有效带宽的课程约定；理想矩形脉冲的旁瓣仍会继续延伸。所用公式可在下面直接复习：
+
+上一节 中，脉冲高度为 \(E\)、宽度为 \(\tau\)、周期为 \(T\)，系数为
+
+\PrintMath{
+F_n=\frac{E\tau}{T}\operatorname{Sa}(n\Omega_0\tau/2),
+\qquad \Omega_0=\frac{2\pi}{T}.
+}
+
+\(n\) 为整数编号，Sa\((z)=\sin z/z\)、Sa\((0)=1\)。频谱包络第一正零点满足 \(\omega\tau/2=\pi\)，所以
+
+\PrintMath{
+\boxed{B_\omega=\frac{2\pi}{\tau},\qquad B_\nu=\frac1\tau}.
+}
+
+例如 \(\tau=0.2\,\mathrm s\)，则 \(B_\nu=5\,\mathrm{Hz}\)。该数值是第一零点定义的有效带宽，理想矩形脉冲的旁瓣仍延伸到无穷频率。
+
+\clearpage\section{第三次作业 · 第10题 周期信号一定具有哪种频谱}\label{03_q6}\markboth{03册 · 第三次作业 · 第10题 周期信号一定具有哪种频谱}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/ebf549cf8674bc784e.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-5}
+
+\markright{题目（文字版）}
+
+单选题：周期信号的频谱一定是：
+
+\begin{itemize}
+\tightlist
+\item
+  A．离散谱
+\item
+  B．连续谱
+\item
+  C．有限连续谱
+\item
+  D．无限离散谱
+\end{itemize}
+
+\subsection{解答}\label{ux89e3ux7b54-5}
+
+\markright{解答}
+
+\subsubsection{一、从周期信号的展开式判断}\label{ux4e00ux4eceux5468ux671fux4fe1ux53f7ux7684ux5c55ux5f00ux5f0fux5224ux65ad}
+
+\markright{一、从周期信号的展开式判断}
+
+周期为 \(T\) 的信号，其傅里叶级数使用的频率为
+
+\PrintMath{
+\omega=n\Omega_0,\qquad \Omega_0=\frac{2\pi}{T},\qquad n=0,\pm1,\pm2,\ldots.
+}
+
+\(\Omega_0\) 是基波角频率，\(n\) 是整数编号。这些频率位置彼此分开，所以周期信号具有\textbf{离散谱}。谱线位置及复系数 \(F_n\) 的定义见 3.1.8\_指数形式傅里叶级数与三种系数的关系。
+
+\subsubsection{二、为什么不能保证有无限多条非零谱线}\label{ux4e8cux4e3aux4ec0ux4e48ux4e0dux80fdux4fddux8bc1ux6709ux65e0ux9650ux591aux6761ux975eux96f6ux8c31ux7ebf}
+
+\markright{二、为什么不能保证有无限多条非零谱线}
+
+例如
+
+\PrintMath{
+f(t)=\cos(\Omega_0t)
+=\frac12e^{j\Omega_0t}+\frac12e^{-j\Omega_0t}.
+}
+
+它是周期信号，双边谱只有 \(\pm\Omega_0\) 两条非零谱线。相反，讲义的周期方波有无限多条非零奇次谐波谱线，参见 3.1.7\_波形对称性与周期方波的级数展开。
+
+我觉得吧，比如对一个最简单的周期正弦波做变换，出来的频谱就不是无限的。但是对一个方波，需要无限条频谱去拟合这个方波。不知对不对
+
+因此，周期性能够确定谱线位置的离散性；非零谱线的条数则取决于波形。D 中的``无限''不能对所有周期信号保证成立。
+
+\subsubsection{三、选择答案}\label{ux4e09ux9009ux62e9ux7b54ux6848}
+
+\markright{三、选择答案}
+
+\PrintMath{
+\boxed{\mathrm A\text{．\text{离散谱}}}.
+}
+
+单边谱中一个余弦对应一条正频率谱线，双边谱对应一对正负频率谱线；两种画法都属于离散谱，参见 3.1.9\_单边谱、双边谱与频谱作图例题。
+
+\clearpage\section{第三次作业 · 第11题 决定周期矩形脉冲谱线间隔的参数}\label{03_q7}\markboth{03册 · 第三次作业 · 第11题 决定周期矩形脉冲谱线间隔的参数}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/60ae07b19884115e81.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-6}
+
+\markright{题目（文字版）}
+
+单选题：周期矩形脉冲的谱线间隔与以下哪项有关？
+
+\begin{itemize}
+\tightlist
+\item
+  A．脉冲幅度有关
+\item
+  B．脉冲宽度有关
+\item
+  C．脉冲周期有关
+\item
+  D．周期和脉冲宽度有关
+\end{itemize}
+
+\subsection{解答}\label{ux89e3ux7b54-6}
+
+\markright{解答}
+
+\subsubsection{一、写出决定谱线位置的公式}\label{ux4e00ux5199ux51faux51b3ux5b9aux8c31ux7ebfux4f4dux7f6eux7684ux516cux5f0f}
+
+\markright{一、写出决定谱线位置的公式}
+
+设矩形脉冲幅度为 \(E\)、脉宽为 \(\tau\)、重复周期为 \(T\)。它的谱线在
+
+\PrintMath{
+\omega=n\Omega_0,\qquad \Omega_0=\frac{2\pi}{T}
+}
+
+处出现，所以相邻谐波位置的间隔为
+
+\PrintMath{
+\boxed{\Delta\omega=\frac{2\pi}{T}}.
+}
+
+\(\omega\) 是角频率，\(n\) 是整数编号，\(\Delta\omega\) 是谱线间隔；若用 Hz 作横轴，间隔为 \(1/T\)。依据见 3.1.10\_周期矩形脉冲的傅里叶系数与频谱。
+
+\subsubsection{二、对照各参数所起的作用}\label{ux4e8cux5bf9ux7167ux5404ux53c2ux6570ux6240ux8d77ux7684ux4f5cux7528}
+
+\markright{二、对照各参数所起的作用}
+
+复系数为
+
+\PrintMath{
+F_n=\frac{E\tau}{T}\operatorname{Sa}\left(\frac{n\Omega_0\tau}{2}\right),
+}
+
+其中 \(\operatorname{Sa}(z)=\sin z/z\)，\(\operatorname{Sa}(0)=1\)。
+
+\(E\) 改变谱线高度；\(\tau\) 改变包络宽度及各编号系数；决定相邻谐波位置间隔的是 \(T\)。讲义的参数比较见 3.1.11\_频带宽度与脉宽、周期的关系。
+
+若某个系数恰好为零，该谐波位置没有可见谱线。课程所说的``谱线间隔''采用基波频率间隔 \(\Omega_0\)。
+
+\subsubsection{三、选择答案}\label{ux4e09ux9009ux62e9ux7b54ux6848-1}
+
+\markright{三、选择答案}
+
+\PrintMath{
+\boxed{\mathrm C\text{．\text{脉冲周期有关}}}.
+}
+
+可以对照 第三次作业 第06题 周期矩形脉冲的谱线间隔 中的反比例说明。
+
+\clearpage\section{第三次作业 · 第12题 矩形脉冲加宽后的频谱带宽}\label{03_q8}\markboth{03册 · 第三次作业 · 第12题 矩形脉冲加宽后的频谱带宽}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/a324d9dec238e44a1d.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-7}
+
+\markright{题目（文字版）}
+
+单选题：若矩形脉冲信号的宽度加宽，则它的频谱带宽与以下哪项有关：
+
+\begin{itemize}
+\tightlist
+\item
+  A．不变
+\item
+  B．变窄
+\item
+  C．变宽
+\item
+  D．与脉冲宽度无关
+\end{itemize}
+
+\subsection{解答}\label{ux89e3ux7b54-7}
+
+\markright{解答}
+
+\subsubsection{一、写出带宽与脉宽的关系}\label{ux4e00ux5199ux51faux5e26ux5bbdux4e0eux8109ux5bbdux7684ux5173ux7cfb}
+
+\markright{一、写出带宽与脉宽的关系}
+
+设脉冲宽度为 \(\tau\)。按照讲义使用的包络第一零点带宽，
+
+\PrintMath{
+B_\omega=\frac{2\pi}{\tau},\qquad B_\nu=\frac1{\tau}.
+}
+
+\(B_\omega\) 为角频率带宽，单位 rad/s；\(B_\nu\) 为普通频率带宽，单位 Hz。两个表达式都说明带宽与脉宽成反比。推导见 3.1.11\_频带宽度与脉宽、周期的关系，也可复习 第三次作业 第07题 周期矩形脉冲的带宽与脉宽。
+
+\subsubsection{二、代入``宽度加宽''这个变化}\label{ux4e8cux4ee3ux5165ux5bbdux5ea6ux52a0ux5bbdux8fd9ux4e2aux53d8ux5316}
+
+\markright{二、代入“宽度加宽”这个变化}
+
+\(\tau\) 增大时，分母增大，所以带宽减小。例如
+
+\PrintMath{
+\tau=0.1\,\mathrm s\Rightarrow B_\nu=10\,\mathrm{Hz},
+\qquad
+\tau=0.2\,\mathrm s\Rightarrow B_\nu=5\,\mathrm{Hz}.
+}
+
+从波形上看，较宽脉冲的时间尺度较长，对应频谱主瓣较窄。这也符合 3.3.5\_尺度变换、时间反转与频带宽度 的时宽、频宽关系。
+
+\subsubsection{三、选择答案}\label{ux4e09ux9009ux62e9ux7b54ux6848-2}
+
+\markright{三、选择答案}
+
+\PrintMath{
+\boxed{\mathrm B\text{．\text{变窄}}}.
+}
+
+这里的带宽沿用有效带宽定义。矩形脉冲的频谱旁瓣仍延伸到更高频率，第一零点之外仍有分量。
+
+\clearpage\section{第三次作业 · 第13题 矩形频谱的傅里叶反变换}\label{03_q9}\markboth{03册 · 第三次作业 · 第13题 矩形频谱的傅里叶反变换}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/859102686d8f06d09a.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-8}
+
+\markright{题目（文字版）}
+
+已知信号 \(x(t)\) 的傅里叶变换
+
+\PrintMath{
+X(j\omega)=u(\omega+\omega_0)-u(\omega-\omega_0),
+}
+
+则 \(x(t)\) 为（默认 \(\omega_0>0\)）：
+
+\begin{itemize}
+\tightlist
+\item
+  A．\(\dfrac{\omega_0}{\pi}\operatorname{Sa}(\omega_0t)\)
+\item
+  B．\(\dfrac{\omega_0}{\pi}\operatorname{Sa}\left(\dfrac{\omega_0t}{2}\right)\)
+\item
+  C．\(2\omega_0\operatorname{Sa}(\omega_0t)\)
+\item
+  D．\(2\omega_0\operatorname{Sa}\left(\dfrac{\omega_0t}{2}\right)\)
+\end{itemize}
+
+\subsection{解答}\label{ux89e3ux7b54-8}
+
+\markright{解答}
+
+\subsubsection{一、先把频域表达式读成一个矩形}\label{ux4e00ux5148ux628aux9891ux57dfux8868ux8fbeux5f0fux8bfbux6210ux4e00ux4e2aux77e9ux5f62}
+
+\markright{一、先把频域表达式读成一个矩形}
+
+\(u\) 为单位阶跃。自变量换成频率后，仍表示超过指定位置就从0变成1。因此
+
+\PrintMath{
+X(j\omega)=
+\begin{cases}
+1,&-\omega_0<\omega<\omega_0,\\
+0,&|\omega|>\omega_0.
+\end{cases}
+}
+
+这个矩形的高度为1，总宽度为 \(2\omega_0\)。\(\omega\) 为角频率，\(\omega_0\) 为正的截止位置；\(j^2=-1\)。单位阶跃定义见 2.1.2\_单位阶跃与单位斜坡信号。
+
+\subsubsection{二、用讲义的反变换定义计算}\label{ux4e8cux7528ux8bb2ux4e49ux7684ux53cdux53d8ux6362ux5b9aux4e49ux8ba1ux7b97}
+
+\markright{二、用讲义的反变换定义计算}
+
+按照 3.2.2\_傅里叶变换对、频谱含义与适用条件，
+
+\PrintMath{
+x(t)=\frac1{2\pi}\int_{-\infty}^{\infty}X(j\omega)e^{j\omega t}\,\mathrm d\omega
+=\frac1{2\pi}\int_{-\omega_0}^{\omega_0}e^{j\omega t}\,\mathrm d\omega.
+}
+
+在 \(t\ne0\) 时，
+
+\PrintMath{
+\begin{aligned}
+x(t)
+&=\frac1{2\pi}\frac{e^{j\omega_0t}-e^{-j\omega_0t}}{jt}\\
+&=\frac{\sin(\omega_0t)}{\pi t}\\
+&=\frac{\omega_0}{\pi}\frac{\sin(\omega_0t)}{\omega_0t}.
+\end{aligned}
+}
+
+第二行用了欧拉公式 \(e^{j\theta}-e^{-j\theta}=2j\sin\theta\)，见 3.1.8\_指数形式傅里叶级数与三种系数的关系。
+
+抽样函数定义为 \(\operatorname{Sa}(z)=\sin z/z\)，并按极限令 \(\operatorname{Sa}(0)=1\)，因此
+
+\PrintMath{
+\boxed{x(t)=\frac{\omega_0}{\pi}\operatorname{Sa}(\omega_0t)}.
+}
+
+\subsubsection{三、检查系数和零点}\label{ux4e09ux68c0ux67e5ux7cfbux6570ux548cux96f6ux70b9}
+
+\markright{三、检查系数和零点}
+
+在 \(t=0\) 直接计算积分，得到 \(x(0)=2\omega_0/(2\pi)=\omega_0/\pi\)，与答案一致。第一个正时间零点满足 \(\omega_0t=\pi\)。
+
+\textbf{选择答案}：A。
+
+这与讲义中的 Sa 函数、矩形频谱变换对一致，见 3.3.3\_对偶性质与Sa函数的频谱。
+
+\clearpage\section{第三次作业 · 第14题 复合尺度与时移的傅里叶变换}\label{03_q10}\markboth{03册 · 第三次作业 · 第14题 复合尺度与时移的傅里叶变换}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/f4ed62a676fe32eede.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-9}
+
+\markright{题目（文字版）}
+
+已知 \(\mathcal F[x(t)]=X(j\omega)\)，则信号 \(x(2t-5)\) 的傅里叶变换为：
+
+\begin{itemize}
+\tightlist
+\item
+  A．\(\dfrac12F\left(\dfrac{j\omega}{2}\right)e^{-j5\omega}\)
+\item
+  B．\(F\left(\dfrac{j\omega}{2}\right)e^{-j5\omega}\)
+\item
+  C．\(F\left(\dfrac{j\omega}{2}\right)e^{-j(5/2)\omega}\)
+\item
+  D．\(\dfrac12F\left(\dfrac{j\omega}{2}\right)e^{-j(5/2)\omega}\)
+\end{itemize}
+
+截图题干记频谱为 \(X\)，选项记为 \(F\)。以下把选项中的 \(F\) 理解为同一个原信号频谱，统一用 \(X\) 推导。
+
+\subsection{解答}\label{ux89e3ux7b54-9}
+
+\markright{解答}
+
+\subsubsection{一、先把括号中的时间变换写清楚}\label{ux4e00ux5148ux628aux62ecux53f7ux4e2dux7684ux65f6ux95f4ux53d8ux6362ux5199ux6e05ux695a}
+
+\markright{一、先把括号中的时间变换写清楚}
+
+\PrintMath{
+x(2t-5)=x\left[2\left(t-\frac52\right)\right].
+}
+
+取出因子2后，可以看出：先得到压缩信号 \(g(t)=x(2t)\)，然后将这个新信号延迟 \(5/2\)。\(t\) 是时间，\(\omega\) 是角频率，\(j^2=-1\)；时间压缩和平移的含义见 2.2.2\_翻转、平移、尺度变换与一般形式。
+
+\subsubsection{二、先用尺度性质}\label{ux4e8cux5148ux7528ux5c3aux5ea6ux6027ux8d28}
+
+\markright{二、先用尺度性质}
+
+讲义的尺度性质为（背诵）
+
+\PrintMath{
+x(at)\longleftrightarrow\frac1{|a|}X\left(j\frac{\omega}{a}\right),\qquad a\ne0.
+}
+
+本题 \(a=2\)，所以
+
+\PrintMath{
+g(t)=x(2t)\longleftrightarrow G(j\omega)=\frac12X\left(\frac{j\omega}{2}\right).
+}
+
+\(G\) 是压缩后信号的频谱。这里的 \(1/2\) 来自积分换元时 \(\mathrm dt\) 的变化，推导见 3.3.5\_尺度变换、时间反转与频带宽度。
+
+\subsubsection{三、再用时移性质（背诵）}\label{ux4e09ux518dux7528ux65f6ux79fbux6027ux8d28ux80ccux8bf5}
+
+\markright{三、再用时移性质（背诵）}
+
+对整个 \(g(t)\) 延迟 \(t_0\)，频谱乘 \(e^{-j\omega t_0}\)：
+
+\PrintMath{
+g(t-t_0)\longleftrightarrow G(j\omega)e^{-j\omega t_0}.
+}
+
+取 \(t_0=5/2\)，得到
+
+\PrintMath{
+\boxed{\mathcal F[x(2t-5)]
+=\frac12X\left(\frac{j\omega}{2}\right)e^{-j(5/2)\omega}}.
+}
+
+时移性质见 3.3.4\_时移性质与矩形脉冲例题。
+
+\subsubsection{四、用换元再检查一次}\label{ux56dbux7528ux6362ux5143ux518dux68c0ux67e5ux4e00ux6b21}
+
+\markright{四、用换元再检查一次}
+
+令 \(\tau=2t-5\)，则 \(t=(\tau+5)/2\)、\(\mathrm dt=\mathrm d\tau/2\)：
+
+\PrintMath{
+\begin{aligned}
+\int_{-\infty}^{\infty}x(2t-5)e^{-j\omega t}\,\mathrm dt
+&=\frac12e^{-j5\omega/2}
+\int_{-\infty}^{\infty}x(\tau)e^{-j(\omega/2)\tau}\,\mathrm d\tau\\
+&=\frac12e^{-j5\omega/2}X(j\omega/2).
+\end{aligned}
+}
+
+\(\tau\) 只是换元后的积分变量。系数与相位都与前面的结果相符。
+
+\textbf{选择答案}：D。
+
+\clearpage\section{第三次作业 · 第15题 连续周期信号的频谱类型}\label{03_q11}\markboth{03册 · 第三次作业 · 第15题 连续周期信号的频谱类型}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/0e3fa2327db09b05aa.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-10}
+
+\markright{题目（文字版）}
+
+连续周期信号 \(f(t)\) 的频谱 \(F(j\omega)\) 的特点是（　）。
+
+\begin{itemize}
+\tightlist
+\item
+  A．周期、连续频谱
+\item
+  B．周期、离散频谱
+\item
+  C．连续、非周期频谱
+\item
+  D．离散、非周期频谱
+\end{itemize}
+
+\subsection{解答}\label{ux89e3ux7b54-10}
+
+\markright{解答}
+
+\subsubsection{一、先确定``离散''这个特点}\label{ux4e00ux5148ux786eux5b9aux79bbux6563ux8fd9ux4e2aux7279ux70b9}
+
+\markright{一、先确定“离散”这个特点}
+
+设信号周期为 \(T\)，基波角频率为 \(\Omega_0=2\pi/T\)。傅里叶级数为
+
+\PrintMath{
+f(t)=\sum_{n=-\infty}^{\infty}F_ne^{jn\Omega_0t}.
+}
+
+\(F_n\) 是各整数编号 \(n\) 的复傅里叶系数。频率分量只在 \(\omega=n\Omega_0\) 处出现，因此是离散频谱，参见 3.1.8\_指数形式傅里叶级数与三种系数的关系。
+
+\subsubsection{二、等间隔谱线怎样理解``非周期''}\label{ux4e8cux7b49ux95f4ux9694ux8c31ux7ebfux600eux6837ux7406ux89e3ux975eux5468ux671f}
+
+\markright{二、等间隔谱线怎样理解“非周期”}
+
+周期频谱要求整个频谱沿频率轴平移某个非零间隔后完全重复，包括位置、强度以及相位。
+
+本题讨论的普通连续时间周期波形，其傅里叶系数随编号增大趋于零，各位置的系数通常不同。\textbf{谱线等间隔排列，只规定频率位置}；它没有保证各条谱线的系数重复。
+
+例如 \(f(t)=\cos(\Omega_0t)\) 的双边谱只在 \(\pm\Omega_0\) 有非零谱线，把整个谱沿频率轴平移 \(\Omega_0\)，得到的频谱与原谱不同。因此课程把这类频谱称为离散、非周期频谱。
+
+\subsubsection{三、若用傅里叶变换画冲激谱}\label{ux4e09ux82e5ux7528ux5085ux91ccux53f6ux53d8ux6362ux753bux51b2ux6fc0ux8c31}
+
+\markright{三、若用傅里叶变换画冲激谱}
+
+3.2.6\_冲激、冲激偶与广义傅里叶变换 给出
+
+\PrintMath{
+F(j\omega)=2\pi\sum_{n=-\infty}^{\infty}F_n\delta(\omega-n\Omega_0).
+}
+
+\(\delta(\omega-n\Omega_0)\) 表示位于该频率的冲激，\(2\pi F_n\) 是其权重。这个式子保留了同样的离散谱线位置。
+
+\textbf{选择答案}：D．离散、非周期频谱。
+
+本题沿用普通周期信号的课程分类；理想周期冲激列属于另行讨论的广义信号。
+
+\clearpage\section{第三次作业 · 第16题 判断频谱说法中的错误项}\label{03_q12}\markboth{03册 · 第三次作业 · 第16题 判断频谱说法中的错误项}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/1809dbe42f2b5f749b.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-11}
+
+\markright{题目（文字版）}
+
+单选题：关于频谱说法错误的是（　）。
+
+\begin{itemize}
+\tightlist
+\item
+  A．频谱具有离散性、谐波性、收敛性。
+\item
+  B．频谱图包括振幅频谱和相位频谱。
+\item
+  C．频谱图有单边频谱和双边频谱两种。
+\item
+  D．当周期信号的周期 \(T\) 趋于无穷时，谱线间隔保持不变。
+\end{itemize}
+
+\textbf{截图来源}：原``第三次作业截图''笔记未引用本题图片；在同一批附件中找到第16题原图，文件名为 Pasted image 20261018032549.png。按截图原题号补入。
+
+\subsection{解答}\label{ux89e3ux7b54-11}
+
+\markright{解答}
+
+\subsubsection{一、先确认本题讨论的对象}\label{ux4e00ux5148ux786eux8ba4ux672cux9898ux8ba8ux8bbaux7684ux5bf9ux8c61}
+
+\markright{一、先确认本题讨论的对象}
+
+结合前后题，A 的``频谱''指本节讨论的普通\textbf{周期信号的傅里叶级数频谱}。在这个语境下，其特点是离散性、谐波性、收敛性，见 3.1.10\_周期矩形脉冲的傅里叶系数与频谱。
+
+如果将``频谱''扩展到所有信号，A 的表述需要加上``周期信号''这一条件。本题按课程的周期信号语境判断单选项。
+
+\subsubsection{二、逐项检查}\label{ux4e8cux9010ux9879ux68c0ux67e5}
+
+\markright{二、逐项检查}
+
+\textbf{A}：周期信号的谱线位于基波角频率的整数倍处；普通可积周期波形的高次系数趋于零。因此在上述语境下成立。
+
+\textbf{B}：复频谱同时包含模与相角。模给出振幅频谱，相角给出相位频谱，两者共同描述各分量，见 3.2.2\_傅里叶变换对、频谱含义与适用条件。
+
+\textbf{C}：单边谱用正频率余弦的幅度、相位描述实周期信号；双边谱用正、负频率的复指数系数描述。对应方法见 3.1.9\_单边谱、双边谱与频谱作图例题。
+
+\textbf{D}：周期为 \(T\)，基波角频率和谱线间隔为
+
+\PrintMath{
+\Delta\omega=\Omega_0=\frac{2\pi}{T}.
+}
+
+\(\Delta\omega\) 表示相邻谐波位置的角频率间隔。当 \(T\to\infty\)，
+
+\PrintMath{
+\boxed{\Delta\omega\to0}.
+}
+
+所以谱线越来越密。讲义正是利用这个变化，从傅里叶级数过渡到傅里叶变换，见 3.2.1\_从傅里叶级数到傅里叶变换。
+
+\subsubsection{三、选择答案}\label{ux4e09ux9009ux62e9ux7b54ux6848-3}
+
+\markright{三、选择答案}
+
+\PrintMath{
+\boxed{\mathrm D}.
+}
+
+应将 D 改为``周期趋于无穷时，谱线间隔趋于零''。
+
+\clearpage\section{第三次作业 · 第17题 时移对幅度谱与相位谱的影响}\label{03_q13}\markboth{03册 · 第三次作业 · 第17题 时移对幅度谱与相位谱的影响}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/14220a96ca7d86636b.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-12}
+
+\markright{题目（文字版）}
+
+单选题：信号时移只改变信号的\_\textbf{\emph{频谱，不改变信号的}}\_频谱。
+
+\begin{itemize}
+\tightlist
+\item
+  A．幅度、相位
+\item
+  B．相位、幅度
+\end{itemize}
+
+\subsection{解答}\label{ux89e3ux7b54-12}
+
+\markright{解答}
+
+\subsubsection{一、写出讲义的时移性质}\label{ux4e00ux5199ux51faux8bb2ux4e49ux7684ux65f6ux79fbux6027ux8d28}
+
+\markright{一、写出讲义的时移性质}
+
+设 \(x(t)\) 的傅里叶变换为 \(X(j\omega)\)，信号延迟 \(t_0\) 后得到
+
+\PrintMath{
+y(t)=x(t-t_0),
+\qquad
+Y(j\omega)=X(j\omega)e^{-j\omega t_0}.
+}
+
+\(t_0>0\) 表示延迟，\(t_0<0\) 表示提前；\(\omega\) 为角频率，\(j^2=-1\)。\(Y\) 是移动后信号的频谱，性质及换元推导见 3.3.4\_时移性质与矩形脉冲例题。
+
+\subsubsection{二、分别看模和相角}\label{ux4e8cux5206ux522bux770bux6a21ux548cux76f8ux89d2}
+
+\markright{二、分别看模和相角}
+
+复指数 \(e^{-j\omega t_0}\) 的模恒为1，所以
+
+\PrintMath{
+|Y(j\omega)|=|X(j\omega)|\,|e^{-j\omega t_0}|
+=|X(j\omega)|.
+}
+
+\(\vert{}X\vert{}\) 表示频谱的模，即幅度谱，因此幅度谱保持原值。
+
+在频谱非零的位置，若原相位为 \(\phi_X(\omega)\)，移动后的相位为
+
+\PrintMath{
+\phi_Y(\omega)=\phi_X(\omega)-\omega t_0
+\quad\text{（\text{允许相差} }2k\pi\text{\text{，}}k\text{ \text{为整数}）}.
+}
+
+因此时移引入随频率线性变化的相位。幅度、相位的定义见 3.2.2\_傅里叶变换对、频谱含义与适用条件。
+
+\subsubsection{三、用一个余弦检查}\label{ux4e09ux7528ux4e00ux4e2aux4f59ux5f26ux68c0ux67e5}
+
+\markright{三、用一个余弦检查}
+
+\PrintMath{
+\cos[\omega_1(t-t_0)]
+=\cos(\omega_1t-\omega_1t_0).
+}
+
+\(\omega_1\) 为该余弦的固定角频率。时移后幅度仍为1，相位增加了 \(-\omega_1t_0\)，与上面公式一致。
+
+\textbf{选择答案}：B．相位、幅度。
+
+\clearpage\section{第三次作业 · 第20题 周期电压的单边与双边幅相谱}\label{03_q14}\markboth{03册 · 第三次作业 · 第20题 周期电压的单边与双边幅相谱}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/c79bca5cea85c04133.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-13}
+
+\markright{题目（文字版）}
+
+已知周期电压
+
+\PrintMath{
+u(t)=2+2\cos(t+45^\circ)-\sin(2t+45^\circ)+\cos(3t+60^\circ),
+}
+
+试画出其单边、双边幅度谱和相位谱。
+
+\subsection{解答}\label{ux89e3ux7b54-13}
+
+\markright{解答}
+
+\subsubsection{一、确定周期，并统一为正幅度余弦}\label{ux4e00ux786eux5b9aux5468ux671fux5e76ux7edfux4e00ux4e3aux6b63ux5e45ux5ea6ux4f59ux5f26}
+
+\markright{一、确定周期，并统一为正幅度余弦}
+
+本题 \(u(t)\) 表示电压。各交流项的角频率为 \(1,2,3\) rad/s，均为1的整数倍，因此
+
+\PrintMath{
+\Omega_0=1\,\mathrm{rad/s},\qquad T=\frac{2\pi}{\Omega_0}=2\pi\,\mathrm s.
+}
+
+\(\Omega_0\) 是基波角频率，\(T\) 是基本周期。周期判定见 1.1.4\_连续时间复合周期信号的判断。
+
+作幅相谱时，讲义将每项写成 \(A_n\cos(n\Omega_0t+\varphi_n)\)，其中 \(A_n\ge0\)。本题第二次谐波有负号，利用
+
+\PrintMath{
+-\sin\theta=\cos(\theta+90^\circ)
+}
+
+改写为
+
+\PrintMath{
+-\sin(2t+45^\circ)=\cos(2t+135^\circ).
+}
+
+于是
+
+\PrintMath{
+u(t)=2+2\cos(t+45^\circ)+\cos(2t+135^\circ)+\cos(3t+60^\circ).
+}
+
+转换方法与 3.1.6\_谐波形式、幅度与相位的确定、3.1.9\_单边谱、双边谱与频谱作图例题 相同。式中相位用角度表示；换成弧度分别为 \(\pi/4,3\pi/4,\pi/3\)。
+
+\subsubsection{二、单边幅度谱与相位谱}\label{ux4e8cux5355ux8fb9ux5e45ux5ea6ux8c31ux4e0eux76f8ux4f4dux8c31}
+
+\markright{二、单边幅度谱与相位谱}
+
+单边谱按正频率的真实余弦幅度作图，直流值单列：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+角频率 \(\omega\) / (rad/s) & 幅度 / V & 相位 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(0\) & \(2\)（直流） & \(0\) \\
+\(1\) & \(2\) & \(45^\circ=\pi/4\) \\
+\(2\) & \(1\) & \(135^\circ=3\pi/4\) \\
+\(3\) & \(1\) & \(60^\circ=\pi/3\) \\
+\end{longtable}
+}
+
+其他正频率没有非零分量，其相位无定义。直流2为正，若单列它的相位，可标0。
+
+\subsubsection{三、从单边系数得到双边系数}\label{ux4e09ux4eceux5355ux8fb9ux7cfbux6570ux5f97ux5230ux53ccux8fb9ux7cfbux6570}
+
+\markright{三、从单边系数得到双边系数}
+
+用欧拉公式分解单个余弦：
+
+\PrintMath{
+A_n\cos(n\Omega_0t+\varphi_n)
+=\frac{A_n}{2}e^{j\varphi_n}e^{jn\Omega_0t}
++\frac{A_n}{2}e^{-j\varphi_n}e^{-jn\Omega_0t}.
+}
+
+\(j^2=-1\)，\(n\) 是谐波编号。因此正、负频率各分到幅度的一半，相位互为相反数： （背诵） \PrintMath{
+F_n=\frac{A_n}{2}e^{j\varphi_n},\qquad
+F_{-n}=\frac{A_n}{2}e^{-j\varphi_n}.
+}
+
+\(F_n\) 是复傅里叶系数，\(F_0\) 为直流。关系推导见 3.1.8\_指数形式傅里叶级数与三种系数的关系。
+
+\paragraph{这组关系可以直接背诵，但要连同使用条件一起记}\label{ux8fd9ux7ec4ux5173ux7cfbux53efux4ee5ux76f4ux63a5ux80ccux8bf5ux4f46ux8981ux8fdeux540cux4f7fux7528ux6761ux4ef6ux4e00ux8d77ux8bb0}
+
+对实周期信号中的一个非零交流分量，先写成
+
+\PrintMath{
+A_n\cos(n\Omega_0t+\varphi_n),\qquad A_n>0,\quad n\ge1.
+}
+
+\(A_n\) 为非负幅度，\(\varphi_n\) 为以余弦为参考的相位。转换为双边系数时，可直接记：
+
+\textbf{交流幅度两边各一半；正频率保留原相位，负频率取相反相位；直流单列，数值照抄。}
+
+具体对应为
+
+\PrintMath{
+F_n=\frac{A_n}{2}e^{j\varphi_n},\qquad
+F_{-n}=\frac{A_n}{2}e^{-j\varphi_n}.
+}
+
+复系数中的模 \(A_n/2\) 给出谱线高度，指数中的角度给出相位。用到这条关系时，逐项检查：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{先统一成正幅度余弦。} 正弦项、带负号的项先改写，再读取相位。本题 \(-\sin(2t+45^\circ)=\cos(2t+135^\circ)\)，所以二次谐波的原相位是 \(135^\circ\)。
+\item
+  \textbf{交流项才分成正、负两条。} 常数项是直流，只在零频率处画一条。本题 \(F_0=2\)，直接保留2。
+\item
+  \textbf{这是傅里叶级数的双边系数。} 本题幅度图画 \(\vert{}F_n\vert{}\)；若题目改问傅里叶变换的冲激谱，权重还要乘 \(2\pi\)，见 3.2.6\_冲激、冲激偶与广义傅里叶变换。
+\end{enumerate}
+
+例如本题 \(2\cos(t+45^\circ)\)：
+
+\PrintMath{
+\text{\text{正频率} }\omega=1:\quad \text{\text{幅度} }1,\quad \text{\text{相位} }45^\circ;
+}
+
+\PrintMath{
+\text{\text{负频率} }\omega=-1:\quad \text{\text{幅度} }1,\quad \text{\text{相位} }-45^\circ.
+}
+
+若某次谐波幅度为0，那一对系数都为0，相位无定义。相位相差整圈 \(360^\circ\) 表示同一结果。以上规则适用于题目中这样的实周期信号；一般复信号的正、负频率系数需要分别确定。
+
+本题
+
+\PrintMath{
+F_0=2,\quad
+F_{\pm1}=e^{\pm j\pi/4},\quad
+F_{\pm2}=\frac12e^{\pm j3\pi/4},\quad
+F_{\pm3}=\frac12e^{\pm j\pi/3}.
+}
+
+因此双边幅相表为：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+\(\omega\) / (rad/s) & \(\lvert F_n\rvert\) / V & 相位 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(-3\) & \(1/2\) & \(-60^\circ=-\pi/3\) \\
+\(-2\) & \(1/2\) & \(-135^\circ=-3\pi/4\) \\
+\(-1\) & \(1\) & \(-45^\circ=-\pi/4\) \\
+\(0\) & \(2\) & \(0\) \\
+\(1\) & \(1\) & \(45^\circ=\pi/4\) \\
+\(2\) & \(1/2\) & \(135^\circ=3\pi/4\) \\
+\(3\) & \(1/2\) & \(60^\circ=\pi/3\) \\
+\end{longtable}
+}
+
+\subsubsection{四、频谱图}\label{ux56dbux9891ux8c31ux56fe}
+
+\markright{四、频谱图}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/89f178fc664b7074ff.png}
+
+图中的竖线表示离散傅里叶级数分量，标出的高度按上表取值。双边交流幅度减半，直流仍为2；相位按余弦参考给出。
+
+若进一步写成傅里叶变换的冲激谱，冲激权重为 \(2\pi F_n\)，见 3.2.6\_冲激、冲激偶与广义傅里叶变换；本题图中采用讲义的级数线谱高度。
+
+\subsubsection{五、检查}\label{ux4e94ux68c0ux67e5}
+
+\markright{五、检查}
+
+双边幅度关于零频率偶对称，相位关于零频率反对称，符合实信号 \(F_{-n}=F_n^*\) 的共轭对称性。星号表示复共轭。
+
+还可按 3.1.12\_帕塞瓦尔关系、平均功率与有效值 检查平均平方值：
+
+\PrintMath{
+\frac1T\int_Tu^2(t)\,\mathrm dt
+=2^2+\frac{2^2+1^2+1^2}{2}=7\,\mathrm V^2.
+}
+
+双边系数给出 \(\vert{}F_0\vert{}^2+2(\vert{}F_1\vert{}^2+\vert{}F_2\vert{}^2+\vert{}F_3\vert{}^2)=4+2(1+1/4+1/4)=7\)，两种表示一致。
+
+\clearpage\section{第三次作业 · 第21题 时移与复指数相乘后的傅里叶级数系数}\label{03_q15}\markboth{03册 · 第三次作业 · 第21题 时移与复指数相乘后的傅里叶级数系数}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/8c5a66a2f310ef4546.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-14}
+
+\markright{题目（文字版）}
+
+已知周期为 \(T\) 的周期信号 \(x(t)\) 的傅里叶级数展开式系数为 \(X_k\)，即
+
+\PrintMath{
+x(t)=\sum_{k=-\infty}^{\infty}X_ke^{jk\omega_0t},
+\qquad \omega_0=\frac{2\pi}{T}.
+}
+
+求下列周期信号的傅里叶级数系数，用 \(X_k\) 表示：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(x(t-t_0)\)；
+\item
+  \(x(t)e^{j\omega_0t}\)。
+\end{enumerate}
+
+\subsection{解答}\label{ux89e3ux7b54-14}
+
+\markright{解答}
+
+\subsubsection{一、先明确``求系数''要比较什么}\label{ux4e00ux5148ux660eux786eux6c42ux7cfbux6570ux8981ux6bd4ux8f83ux4ec0ux4e48}
+
+\markright{一、先明确“求系数”要比较什么}
+
+题中 \(T\) 为周期，\(\omega_0\) 为基波角频率，\(k\) 是整数编号，\(j^2=-1\)。\(X_k\) 是乘在基函数 \(e^{jk\omega_0t}\) 前的复数。
+
+讲义中同一种系数记为 \(F_n\)，本题沿用截图的 \(X_k\)；两种记法的定义相同，见 3.1.8\_指数形式傅里叶级数与三种系数的关系。
+
+把新信号也整理成``若干系数乘 \(e^{jk\omega_0t}\) 再相加''的形式，就能直接读出系数。以下按题设的 \(T\) 作为展开周期。
+
+\subsubsection{\texorpdfstring{二、第一问：\(x(t-t_0)\)}{二、第一问：x(t-t\_0)}}\label{ux4e8cux7b2cux4e00ux95eext-t_0}
+
+\markright{二、第一问：（公式）}
+
+在原展开式中将时间换成 \(t-t_0\)：
+
+\PrintMath{
+\begin{aligned}
+x(t-t_0)
+&=\sum_{k=-\infty}^{\infty}X_ke^{jk\omega_0(t-t_0)}\\
+&=\sum_{k=-\infty}^{\infty}
+\left(X_ke^{-jk\omega_0t_0}\right)e^{jk\omega_0t}.
+\end{aligned}
+}
+
+因此，第 \(k\) 个新系数为
+
+\PrintMath{
+\boxed{X_ke^{-jk\omega_0t_0}}.
+}
+
+\(e^{-jk\omega_0t_0}\) 的模为1；所以每个编号的系数模保持原值，相位增加 \(-k\omega_0t_0\)。直流对应 \(k=0\)，附加因子为1。
+
+这与讲义中``时移带来随频率线性变化的相位''一致，参见 3.3.4\_时移性质与矩形脉冲例题；这里直接由级数展开推导，保留离散频率 \(k\omega_0\)。
+
+\subsubsection{\texorpdfstring{三、第二问：\(x(t)e^{j\omega_0t}\)}{三、第二问：x(t)e\^{}\{j\textbackslash omega\_0t\}}}\label{ux4e09ux7b2cux4e8cux95eextejomega_0t}
+
+\markright{三、第二问：（公式）}
+
+将这个复指数乘进原级数：
+
+\PrintMath{
+\begin{aligned}
+x(t)e^{j\omega_0t}
+&=\sum_{k=-\infty}^{\infty}X_ke^{jk\omega_0t}e^{j\omega_0t}\\
+&=\sum_{k=-\infty}^{\infty}X_ke^{j(k+1)\omega_0t}.
+\end{aligned}
+}
+
+原来的第 \(k\) 项现在位于第 \(k+1\) 个频率位置。为了用新的编号读系数，令 \(m=k+1\)，则 \(k=m-1\)：
+
+\PrintMath{
+x(t)e^{j\omega_0t}
+=\sum_{m=-\infty}^{\infty}X_{m-1}e^{jm\omega_0t}.
+}
+
+\(m\) 是临时求和编号，可以重新命名为 \(k\)，得到第 \(k\) 个新系数
+
+\PrintMath{
+\boxed{X_{k-1}}.
+}
+
+例如原直流 \(X_0\) 乘 \(e^{j\omega_0t}\) 后位于一次谐波，因此新的一次系数应为 \(X_0\)；代入 \(k=1\) 恰好得到 \(X_{1-1}=X_0\)，可检查下标方向。
+
+复指数相乘使频率相加，与 3.3.6\_频移性质与矩形脉冲调制 中的频移思路一致。
+
+\subsubsection{四、答案汇总}\label{ux56dbux7b54ux6848ux6c47ux603b}
+
+\markright{四、答案汇总}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+新信号 & 按基函数 \(e^{jk\omega_0t}\) 展开的第 \(k\) 个系数 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(x(t-t_0)\) & \(X_ke^{-jk\omega_0t_0}\) \\
+\(x(t)e^{j\omega_0t}\) & \(X_{k-1}\) \\
+\end{longtable}
+}
+
+以上只使用原展开式的代入、指数相乘和求和编号变换。第二个信号可以是复信号，复傅里叶系数的展开同样适用。
+
+\clearpage\section{第三次作业 · 第22题 尺度微分频移与累积积分的傅里叶变换}\label{03_q16}\markboth{03册 · 第三次作业 · 第22题 尺度微分频移与累积积分的傅里叶变换}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/605523115e47437e0d.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-15}
+
+\markright{题目（文字版）}
+
+已知 \(f(t)\leftrightarrow F(j\omega)\)，利用傅里叶变换的性质，求下列信号的傅里叶变换：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(f(3t-5)\)；
+\item
+  \(e^{-j\omega_0t}\dfrac{\mathrm d}{\mathrm dt}f(t)\)；
+\item
+  \(\displaystyle\int_{-\infty}^{t+5}f(\tau)\,\mathrm d\tau\)。
+\end{enumerate}
+
+\subsection{解答}\label{ux89e3ux7b54-15}
+
+\markright{解答}
+
+\subsubsection{一、符号和所用讲义范围}\label{ux4e00ux7b26ux53f7ux548cux6240ux7528ux8bb2ux4e49ux8303ux56f4}
+
+\markright{一、符号和所用讲义范围}
+
+\(t\) 为时间，\(\omega\) 是变换中的角频率变量，\(\omega_0\) 为给定的固定角频率，\(j^2=-1\)；\(\tau\) 是积分变量。\(F(j\omega)\) 表示原信号的频谱。
+
+第一问直接使用讲义已展开的尺度与时移。10月14日讲义第19页列出``时域微分和积分''，后文尚未专门展开这两条性质，见 第三章 TODO与学习路线。以下对第二问从变换定义推导；第三问先列出可背诵的累积积分、时移公式并逐步应用，最后用已讲的阶跃变换和卷积定理说明公式来源。
+
+\subsubsection{\texorpdfstring{二、第一问：\(f(3t-5)\)}{二、第一问：f(3t-5)}}\label{ux4e8cux7b2cux4e00ux95eef3t-5}
+
+\markright{二、第一问：（公式）}
+
+先将时间表达式改写为
+
+\PrintMath{
+f(3t-5)=f\left[3\left(t-\frac53\right)\right].
+}
+
+按 3.3.5\_尺度变换、时间反转与频带宽度，\(f(3t)\) 对应 \((1/3)F(j\omega/3)\)。再按 3.3.4\_时移性质与矩形脉冲例题 延迟 \(5/3\)：
+
+\PrintMath{
+\boxed{\mathcal F\{f(3t-5)\}
+=\frac13F\left(\frac{j\omega}{3}\right)e^{-j5\omega/3}}.
+}
+
+\(\mathcal F\) 表示傅里叶变换操作。可对照 第三次作业 第14题 复合尺度与时移的傅里叶变换 的同类计算。
+
+\subsubsection{三、第二问：先微分，再乘复指数}\label{ux4e09ux7b2cux4e8cux95eeux5148ux5faeux5206ux518dux4e58ux590dux6307ux6570}
+
+\markright{三、第二问：先微分，再乘复指数}
+
+在允许分部积分、无穷远边界项为零的条件下，由 正变换定义：（背诵结论）
+
+\PrintMath{
+\begin{aligned}
+\mathcal F\{f'(t)\}
+&=\int_{-\infty}^{\infty}f'(t)e^{-j\omega t}\,\mathrm dt\\
+&=\left[f(t)e^{-j\omega t}\right]_{-\infty}^{\infty}
++j\omega\int_{-\infty}^{\infty}f(t)e^{-j\omega t}\,\mathrm dt\\
+&=j\omega F(j\omega).
+\end{aligned}
+}
+
+撇号表示时间导数。这条关系在 3.2.6\_冲激、冲激偶与广义傅里叶变换 · 四、为什么不要求这些频谱高频衰减 中也有说明；适当广义函数可按广义导数理解。
+
+再使用 3.3.6\_频移性质与矩形脉冲调制：乘 \(e^{-j\omega_0t}\)，将已有频谱中的每个 \(\omega\) 都换成 \(\omega+\omega_0\)。所以
+
+\PrintMath{
+\boxed{
+\mathcal F\{e^{-j\omega_0t}f'(t)\}
+=j(\omega+\omega_0)F[j(\omega+\omega_0)]
+}.
+}
+
+这里的 \(j\omega\) 和 \(F(j\omega)\) 共同组成微分后的频谱，两处频率都要一起平移。
+
+\subsubsection{四、第三问：先累积积分，再提前5}\label{ux56dbux7b2cux4e09ux95eeux5148ux7d2fux79efux79efux5206ux518dux63d0ux524d5}
+
+\markright{四、第三问：先累积积分，再提前5}
+
+这一问要求求出下面这个新信号的频谱：
+
+\PrintMath{
+\int_{-\infty}^{t+5}f(\tau)\,\mathrm d\tau.
+}
+
+已知原信号 \(f(t)\) 的频谱为 \(F(j\omega)\)。我们把题目拆成``累积积分''和``时间平移''两个操作，依次使用两条性质。
+
+\paragraph{\texorpdfstring{1. 先将积分上限暂时写成 \(t\)，给新信号起名为 \(g\)}{1. 先将积分上限暂时写成 t，给新信号起名为 g}}\label{ux5148ux5c06ux79efux5206ux4e0aux9650ux6682ux65f6ux5199ux6210-tux7ed9ux65b0ux4fe1ux53f7ux8d77ux540dux4e3a-g}
+
+定义
+
+\PrintMath{
+g(t)=\int_{-\infty}^{t}f(\tau)\,\mathrm d\tau.
+}
+
+\(g(t)\) 表示把原信号从过去一直到当前时刻 \(t\) 的有符号面积累加起来。\(\tau\) 是积分过程中使用的时间变量；积分完成后，结果随上限 \(t\) 变化，所以得到一个新的时间信号 \(g(t)\)。
+
+把这个新信号中的 \(t\) 换成 \(t+5\)，就有
+
+\PrintMath{
+g(t+5)=\int_{-\infty}^{t+5}f(\tau)\,\mathrm d\tau.
+}
+
+这恰好等于题目给出的表达式。因此，我们先求 \(g(t)\) 的频谱，再处理 \(g(t+5)\)。
+
+\paragraph{\texorpdfstring{2. \textbf{背诵公式(1)：时域累积积分性质}}{2. 背诵公式(1)：时域累积积分性质}}\label{ux80ccux8bf5ux516cux5f0fux2460ux65f6ux57dfux7d2fux79efux79efux5206ux6027ux8d28}
+
+已知 \(f(t)\leftrightarrow F(j\omega)\)，则在相关积分、变换有定义的条件下，
+
+\PrintMath{
+\boxed{
+g(t)=\int_{-\infty}^{t}f(\tau)\,\mathrm d\tau
+\quad\longleftrightarrow\quad
+G(j\omega)=\frac{F(j\omega)}{j\omega}
++\pi F(0)\delta(\omega)
+}.
+}
+
+\textbf{背诵句}：从负无穷累积积分到 \(t\)，频谱除以 \(j\omega\)，再加零频率冲激项 \(\pi F(0)\delta(\omega)\)。
+
+这里使用便于记忆的简写：\(F(j\omega)/(j\omega)\) 中的 \(1/(j\omega)\) 在原点按主值理解。主值的记号是 p.v.，表示在奇点两侧对称避开后取积分极限，见 3.2.8\_符号函数的频谱与主值。完整记号为 \(F(j\omega)\operatorname{p.v.}[1/(j\omega)]\)。
+
+公式中的符号分别表示：
+
+\begin{itemize}
+\tightlist
+\item
+  \(G(j\omega)\)：累积积分后得到的新信号 \(g(t)\) 的频谱。
+\item
+  \(F(j\omega)\)：题目已知的原信号频谱。
+\item
+  \(F(0)\)：原频谱在 \(\omega=0\) 处的值。
+\item
+  \(\delta(\omega)\)：位于零频率的单位冲激，前面的 \(\pi F(0)\) 是它的权重。
+\item
+  \(j^2=-1\)；\(\omega\) 是角频率变量。
+\end{itemize}
+
+\textbf{背诵时要一起记住积分下限 \(-\infty\)、上限 \(t\)，以及右边的两项。} 这里左侧的积分范围确定了具体的累积积分信号。若积分下限改变，结果也可能改变，需要重新处理。
+
+\paragraph{\texorpdfstring{3. \(F(0)\) 怎样得到？冲激项什么时候消失？}{3. F(0) 怎样得到？冲激项什么时候消失？}}\label{f0-ux600eux6837ux5f97ux5230ux51b2ux6fc0ux9879ux4ec0ux4e48ux65f6ux5019ux6d88ux5931}
+
+对于原信号可积的情形，将 \(\omega=0\) 代入正变换定义：
+
+\PrintMath{
+\begin{aligned}
+F(0)
+&=\int_{-\infty}^{\infty}f(t)e^{-j\cdot0\cdot t}\,\mathrm dt\\
+&=\int_{-\infty}^{\infty}f(t)\,\mathrm dt.
+\end{aligned}
+}
+
+因为指数因子等于1，\(F(0)\) 就是原信号的有符号总面积。正变换定义见 3.2.2\_傅里叶变换对、频谱含义与适用条件。
+
+本题给的是抽象的 \(F(j\omega)\)，没有给出具体函数，所以答案保留 \(F(0)\)。
+
+若另有条件说明 \(F(0)=0\)，附加冲激项才消失：
+
+\PrintMath{
+G(j\omega)=\frac{F(j\omega)}{j\omega}.
+}
+
+本题没有提供 \(F(0)=0\)，因此保留 \(\pi F(0)\delta(\omega)\)。
+
+\paragraph{\texorpdfstring{4. \textbf{背诵公式(2)：提前、延迟的时移性质}}{4. 背诵公式(2)：提前、延迟的时移性质}}\label{ux80ccux8bf5ux516cux5f0fux2461ux63d0ux524dux5ef6ux8fdfux7684ux65f6ux79fbux6027ux8d28}
+
+对于任意一组信号与频谱 \(g(t)\leftrightarrow G(j\omega)\)，
+
+\PrintMath{
+\boxed{
+g(t-t_0)\longleftrightarrow e^{-j\omega t_0}G(j\omega)
+}.
+}
+
+\(t_0\) 是平移量。\(t_0>0\) 时表示延迟；写成 \(g(t+a)\)、\(a>0\) 时，则表示提前 \(a\)：
+
+\PrintMath{
+\boxed{
+g(t+a)\longleftrightarrow e^{j\omega a}G(j\omega),\qquad a>0
+}.
+}
+
+\textbf{背诵句}：时间延迟，频谱乘负号指数；时间提前，频谱乘正号指数。
+
+本题是 \(g(t+5)\)，因此属于提前5，频谱乘 \(e^{j5\omega}\)。详细推导见 3.3.4\_时移性质与矩形脉冲例题。
+
+这里``提前5''作用在已经积完分得到的整个信号 \(g\) 上。比如 \(g(t)\) 在 \(t=0\) 有一个特征，\(g(t+5)\) 的同一个特征会在 \(t=-5\) 出现。
+
+\paragraph{5. 将两步结果接起来，得到本题答案}\label{ux5c06ux4e24ux6b65ux7ed3ux679cux63a5ux8d77ux6765ux5f97ux5230ux672cux9898ux7b54ux6848}
+
+前面第一步已经得到
+
+\PrintMath{
+g(t)\longleftrightarrow
+G(j\omega)=\frac{F(j\omega)}{j\omega}
++\pi F(0)\delta(\omega).
+}
+
+第二步处理题目要求的 \(g(t+5)\)，将整个 \(G(j\omega)\) 乘上 \(e^{j5\omega}\)：
+
+\PrintMath{
+\boxed{
+\mathcal F\left\{\int_{-\infty}^{t+5}f(\tau)\,\mathrm d\tau\right\}
+=e^{j5\omega}
+\left[
+\frac{F(j\omega)}{j\omega}
++\pi F(0)\delta(\omega)
+\right]
+}.
+}
+
+\(\mathcal F\) 表示求傅里叶变换的操作。\textbf{做到这个带方括号的形式，已经得到完整答案。} 分式按前面说明的主值意义理解。
+
+这道题的两步对应关系可以写成：
+
+\PrintMath{
+\begin{array}{c|c}
+\text{\text{时间信号}}&\text{\text{对应频谱}}\\
+\hline
+f(t)&F(j\omega)\\[2mm]
+\displaystyle g(t)=\int_{-\infty}^{t}f(\tau)\,\mathrm d\tau
+&\displaystyle \frac{F(j\omega)}{j\omega}+\pi F(0)\delta(\omega)\\[3mm]
+\displaystyle g(t+5)=\int_{-\infty}^{t+5}f(\tau)\,\mathrm d\tau
+&\displaystyle e^{j5\omega}\left[\frac{F(j\omega)}{j\omega}+\pi F(0)\delta(\omega)\right]
+\end{array}
+}
+
+\paragraph{6. 若要化简，冲激项为什么仍保持原值？}\label{ux82e5ux8981ux5316ux7b80ux51b2ux6fc0ux9879ux4e3aux4ec0ux4e48ux4ecdux4fddux6301ux539fux503c}
+
+将上面的方括号展开：
+
+\PrintMath{
+e^{j5\omega}\frac{F(j\omega)}{j\omega}
++\pi F(0)e^{j5\omega}\delta(\omega).
+}
+
+冲激乘积有取样关系：
+
+\PrintMath{
+q(\omega)\delta(\omega)=q(0)\delta(\omega),
+}
+
+其中 \(q\) 是在零频率附近足够光滑的函数。取样性质见 2.1.3\_单位冲激的定义、取样与展缩性质，这里把自变量从时间换成了频率。
+
+本题取 \(q(\omega)=e^{j5\omega}\)，在零频率处
+
+\PrintMath{
+q(0)=e^{j5\cdot0}=1.
+}
+
+所以
+
+\PrintMath{
+e^{j5\omega}\delta(\omega)=\delta(\omega).
+}
+
+于是答案也可写为
+
+\PrintMath{
+\boxed{
+e^{j5\omega}\frac{F(j\omega)}{j\omega}
++\pi F(0)\delta(\omega)
+}.
+}
+
+两个框出的答案相同。先保留方括号，再按需要化简，便于检查是否对整个频谱执行了时移。
+
+\subsubsection{五、累积积分公式的来源与适用条件}\label{ux4e94ux7d2fux79efux79efux5206ux516cux5f0fux7684ux6765ux6e90ux4e0eux9002ux7528ux6761ux4ef6}
+
+\markright{五、累积积分公式的来源与适用条件}
+
+\textbf{做本题时可以直接引用上面标记的背诵公式。} 下面保留公式的来源，供需要核对时阅读。
+
+第二章已讲过，与单位阶跃卷积等于累积积分：
+
+\PrintMath{
+g(t)=\int_{-\infty}^{t}f(\tau)\,\mathrm d\tau=f(t)*u(t).
+}
+
+\(*\) 是卷积，\(u(t)\) 是单位阶跃，依据见 2.3.4\_卷积的代数律、冲激卷积与系统互联 · 八、与阶跃卷积。
+
+由 3.3.7\_时域卷积定理与系统频域分析，时域卷积对应频域乘积：
+
+\PrintMath{
+G(j\omega)=F(j\omega)U(j\omega).
+}
+
+\(U\) 为单位阶跃的频谱。根据 3.2.9\_阶跃函数与常用变换对，
+
+\PrintMath{
+U(j\omega)=\pi\delta(\omega)+\operatorname{p.v.}\frac1{j\omega}.
+}
+
+代入并使用 \(F(j\omega)\delta(\omega)=F(0)\delta(\omega)\)：
+
+\PrintMath{
+\begin{aligned}
+G(j\omega)
+&=F(j\omega)\left[\pi\delta(\omega)+\operatorname{p.v.}\frac1{j\omega}\right]\\
+&=\pi F(0)\delta(\omega)
++F(j\omega)\operatorname{p.v.}\frac1{j\omega}.
+\end{aligned}
+}
+
+这就得到前面标记的累积积分公式。
+
+例如取 \(f(t)=\delta(t)\)，则 \(F(j\omega)=1\)、\(F(0)=1\)，累积积分为 \(u(t)\)。公式给出 \(\pi\delta(\omega)+\operatorname{p.v.}[1/(j\omega)]\)，与阶跃的已知变换一致；这个例子可用于检查附加冲激项的系数。
+
+题目未附完整正则性条件，以上按课程通常假设，相关积分、变换和频域乘积有定义时使用。对足够光滑且快速衰减的 \(f\)，上述推导可成立；冲激等信号按相应广义意义处理。总面积不存在时，需要另行明确 \(F(0)\) 及相关运算的定义。
+
+\clearpage\section{第三次作业 · 第23题 用对偶性质求有理函数的傅里叶变换}\label{03_q17}\markboth{03册 · 第三次作业 · 第23题 用对偶性质求有理函数的傅里叶变换}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/4101b0b47952a7b9da.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-16}
+
+\markright{题目（文字版）}
+
+求
+
+\PrintMath{
+x(t)=\frac{2a}{a^2+t^2},\qquad a>0
+}
+
+的傅里叶变换。
+
+\subsection{解答}\label{ux89e3ux7b54-16}
+
+\markright{解答}
+
+\subsubsection{一、先寻找讲义中相同形式的已知频谱}\label{ux4e00ux5148ux5bfbux627eux8bb2ux4e49ux4e2dux76f8ux540cux5f62ux5f0fux7684ux5df2ux77e5ux9891ux8c31}
+
+\markright{一、先寻找讲义中相同形式的已知频谱}
+
+讲义的双边衰减指数有变换对（背诵）
+
+\PrintMath{
+e^{-a|t|}\longleftrightarrow\frac{2a}{a^2+\omega^2},\qquad a>0,
+}
+
+见 3.2.5\_偶、奇双边指数信号的傅里叶变换。\(t\) 是时间，\(\omega\) 是角频率；这里沿用题目参数 \(a\)，把它看作给定的正数。
+
+这个已知频谱的函数形式，与题目 \(2a/(a^2+t^2)\) 很接近，恰好适合使用对偶性质。
+
+\subsubsection{二、回忆对偶性质中的两个因子}\label{ux4e8cux56deux5fc6ux5bf9ux5076ux6027ux8d28ux4e2dux7684ux4e24ux4e2aux56e0ux5b50}
+
+\markright{二、回忆对偶性质中的两个因子}
+
+本课程变换对采用
+
+\PrintMath{
+F(j\omega)=\int_{-\infty}^{\infty}f(t)e^{-j\omega t}\,\mathrm dt,
+\qquad
+f(t)=\frac1{2\pi}\int_{-\infty}^{\infty}F(j\omega)e^{j\omega t}\,\mathrm d\omega.
+}
+
+\(j^2=-1\)。当原频谱的函数形式改以 \(t\) 为变量作为新信号时，它的变换等于原时域函数反转后乘 \(2\pi\)。即讲义中的对偶性质：（背诵）
+
+\PrintMath{
+f(t)\longleftrightarrow F(j\omega)
+\quad\Rightarrow\quad
+F(jt)\longleftrightarrow2\pi f(-\omega).
+}
+
+\(F(jt)\) 表示把原频谱表达式中的 \(\omega\) 换成 \(t\)；这里的 \(j\) 仍是记号中的虚数单位。推导见 3.3.3\_对偶性质与Sa函数的频谱。
+
+\subsubsection{三、应用到本题}\label{ux4e09ux5e94ux7528ux5230ux672cux9898}
+
+\markright{三、应用到本题}
+
+从已知变换对取
+
+\PrintMath{
+f(t)=e^{-a|t|},\qquad F(j\omega)=\frac{2a}{a^2+\omega^2}.
+}
+
+把右侧函数形式换成时间自变量，就是题目的 \(x(t)\)。所以
+
+\PrintMath{
+X(j\omega)=2\pi e^{-a|-\omega|}.
+}
+
+因为 \(\vert{}-\omega\vert{}=\vert{}\omega\vert{}\)，结果为
+
+\PrintMath{
+\boxed{
+\frac{2a}{a^2+t^2}
+\longleftrightarrow
+2\pi e^{-a|\omega|},\qquad a>0
+}.
+}
+
+\subsubsection{四、用零频率面积检查系数}\label{ux56dbux7528ux96f6ux9891ux7387ux9762ux79efux68c0ux67e5ux7cfbux6570}
+
+\markright{四、用零频率面积检查系数}
+
+在 \(\omega=0\)，正变换定义给出
+
+\PrintMath{
+X(0)=\int_{-\infty}^{\infty}\frac{2a}{a^2+t^2}\,\mathrm dt.
+}
+
+利用初等积分，\(a>0\) 时
+
+\PrintMath{
+\int\frac{2a}{a^2+t^2}\,\mathrm dt=2\arctan(t/a),
+}
+
+故
+
+\PrintMath{
+X(0)=2\left(\frac\pi2-\left(-\frac\pi2\right)\right)=2\pi.
+}
+
+与 \(2\pi e^{-a\vert{}0\vert{}}=2\pi\) 一致。原信号实偶，频谱也为实偶函数，符合 3.3.2\_共轭对称、奇偶性与实虚分解。
+
+本题直接使用讲义对偶性质，即可完成计算。
+
+\clearpage\section{第三次作业 · 第24题 单边余弦与单边正弦的傅里叶变换}\label{03_q18}\markboth{03册 · 第三次作业 · 第24题 单边余弦与单边正弦的傅里叶变换}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/076090917b6e0cc61d.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-17}
+
+\markright{题目（文字版）}
+
+求单边正弦函数
+
+\PrintMath{
+\cos(\omega_0t)u(t),\qquad \sin(\omega_0t)u(t)
+}
+
+的傅里叶变换。
+
+\subsection{解答}\label{ux89e3ux7b54-17}
+
+\markright{解答}
+
+\subsubsection{一、先看单边信号的含义与所用方法}\label{ux4e00ux5148ux770bux5355ux8fb9ux4fe1ux53f7ux7684ux542bux4e49ux4e0eux6240ux7528ux65b9ux6cd5}
+
+\markright{一、先看单边信号的含义与所用方法}
+
+\(u(t)\) 为单位阶跃，因此两个信号在 \(t<0\) 为零，在 \(t>0\) 分别是余弦和正弦。\(\omega_0\) 是给定角频率，通常取 \(\omega_0>0\)；变换变量 \(\omega\) 可以遍历正、负频率，\(j^2=-1\)。
+
+这些信号在正时间一直振荡，通常的绝对可积条件不满足。本章已引入阶跃的广义频谱，可以从它配合频移性质求解，参见 3.2.9\_阶跃函数与常用变换对、3.3.6\_频移性质与矩形脉冲调制。
+
+\subsubsection{二、回忆阶跃变换，准备两份平移频谱}\label{ux4e8cux56deux5fc6ux9636ux8dc3ux53d8ux6362ux51c6ux5907ux4e24ux4efdux5e73ux79fbux9891ux8c31}
+
+\markright{二、回忆阶跃变换，准备两份平移频谱}
+
+讲义给出
+
+\PrintMath{
+u(t)\longleftrightarrow U(j\omega)
+=\pi\delta(\omega)+\operatorname{p.v.}\frac1{j\omega}.
+}
+
+\(\delta(\omega)\) 是频域单位冲激；p.v. 表示主值，在奇点两侧对称避开后取积分极限。它的含义见 3.2.8\_符号函数的频谱与主值。讲义有时省写 p.v.，本题写出它以说明奇点处的处理。
+
+按频移性质，乘 \(e^{j\omega_0t}\) 后得到
+
+\PrintMath{
+u(t)e^{j\omega_0t}
+\longleftrightarrow
+U[j(\omega-\omega_0)]
+=\pi\delta(\omega-\omega_0)
++\operatorname{p.v.}\frac1{j(\omega-\omega_0)}.
+}
+
+乘 \(e^{-j\omega_0t}\) 后得到
+
+\PrintMath{
+u(t)e^{-j\omega_0t}
+\longleftrightarrow
+U[j(\omega+\omega_0)]
+=\pi\delta(\omega+\omega_0)
++\operatorname{p.v.}\frac1{j(\omega+\omega_0)}.
+}
+
+第一份移到 \(+\omega_0\)，第二份移到 \(-\omega_0\)。主值的对称避让中心也分别移到这两个位置。
+
+\subsubsection{三、求单边余弦的变换}\label{ux4e09ux6c42ux5355ux8fb9ux4f59ux5f26ux7684ux53d8ux6362}
+
+\markright{三、求单边余弦的变换}
+
+欧拉公式给出
+
+\PrintMath{
+\cos(\omega_0t)u(t)
+=\frac12u(t)e^{j\omega_0t}+\frac12u(t)e^{-j\omega_0t}.
+}
+
+欧拉分解见 3.1.8\_指数形式傅里叶级数与三种系数的关系。用 3.3.1\_线性性质与信号分解 将上面的两份频谱相加：
+
+\PrintMath{
+\boxed{
+\begin{aligned}
+\mathcal F\{\cos(\omega_0t)u(t)\}
+={}&\frac\pi2[\delta(\omega-\omega_0)+\delta(\omega+\omega_0)]\\
+&+\frac12\left[
+\operatorname{p.v.}\frac1{j(\omega-\omega_0)}
++\operatorname{p.v.}\frac1{j(\omega+\omega_0)}
+\right].
+\end{aligned}
+}
+}
+
+\(\mathcal F\) 表示傅里叶变换。这个分式相加的形式同时标明了两个奇点。仅在 \(\omega\ne\pm\omega_0\) 的普通函数部分，可合并为
+
+\PrintMath{
+\frac1{2j}\left(\frac1{\omega-\omega_0}+\frac1{\omega+\omega_0}\right)
+=\frac{\omega}{j(\omega^2-\omega_0^2)}.
+}
+
+冲激项仍须保留。
+
+\subsubsection{四、求单边正弦的变换}\label{ux56dbux6c42ux5355ux8fb9ux6b63ux5f26ux7684ux53d8ux6362}
+
+\markright{四、求单边正弦的变换}
+
+由欧拉公式，
+
+\PrintMath{
+\sin(\omega_0t)u(t)
+=\frac1{2j}u(t)e^{j\omega_0t}
+-\frac1{2j}u(t)e^{-j\omega_0t}.
+}
+
+相应的频谱作差：
+
+\PrintMath{
+\boxed{
+\begin{aligned}
+\mathcal F\{\sin(\omega_0t)u(t)\}
+={}&\frac\pi{2j}[\delta(\omega-\omega_0)-\delta(\omega+\omega_0)]\\
+&+\frac1{2j}\left[
+\operatorname{p.v.}\frac1{j(\omega-\omega_0)}
+-\operatorname{p.v.}\frac1{j(\omega+\omega_0)}
+\right].
+\end{aligned}
+}
+}
+
+为了检查符号，利用 \(j^2=-1\)，在 \(\omega\ne\pm\omega_0\) 的普通函数部分：
+
+\PrintMath{
+\begin{aligned}
+\frac1{2j}\left[
+\frac1{j(\omega-\omega_0)}-\frac1{j(\omega+\omega_0)}
+\right]
+&=-\frac12\left[
+\frac1{\omega-\omega_0}-\frac1{\omega+\omega_0}
+\right]\\
+&=\frac{\omega_0}{\omega_0^2-\omega^2}.
+\end{aligned}
+}
+
+在两个奇点处，仍按上面框内分式的主值之差理解。
+
+\subsubsection{五、结果怎样检查}\label{ux4e94ux7ed3ux679cux600eux6837ux68c0ux67e5}
+
+\markright{五、结果怎样检查}
+
+两个时域信号都为实数，因此频谱应满足共轭对称：负频率处的值等于正频率处的共轭，见 3.3.2\_共轭对称、奇偶性与实虚分解。
+
+\begin{itemize}
+\tightlist
+\item
+  单边余弦的冲激部分实偶，普通频谱部分纯虚且为奇函数，符合共轭对称。
+\item
+  单边正弦的冲激部分纯虚且为奇函数，普通频谱部分实偶，也符合共轭对称。
+\end{itemize}
+
+若令 \(\omega_0=0\)，单边余弦退化为 \(u(t)\)，上面的两份冲激各贡献一半，合成 \(\pi\delta(\omega)\)；两份主值也合成 \(1/(j\omega)\)。单边正弦退化为零，两份频谱恰好抵消。这为系数和正负号提供了额外检查。
+
+\end{document}

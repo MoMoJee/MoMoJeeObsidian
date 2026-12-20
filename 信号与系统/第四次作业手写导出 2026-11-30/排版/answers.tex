@@ -1,0 +1,23 @@
+\documentclass[UTF8,a4paper,fontset=fandol]{ctexart}
+\usepackage[margin=12mm,bottom=15mm]{geometry}
+\usepackage{graphicx,xcolor,eso-pic}
+\pagestyle{empty}
+\AddToShipoutPictureFG{%
+  \AtPageLowerLeft{%
+    \raisebox{6mm}[0pt][0pt]{%
+      \makebox[\paperwidth][r]{\small\color{black!60}信号与系统 · 第四次作业\hspace{12mm}}%
+    }%
+  }%
+}
+\newcommand{\AnswerPage}[1]{%
+  \noindent\makebox[\textwidth][c]{%
+    \includegraphics[width=\textwidth,height=\dimexpr\textheight-2mm\relax,keepaspectratio]{第#1题 手写解答.png}%
+  }\par
+}
+\begin{document}
+\AnswerPage{15}
+\newpage
+\AnswerPage{16}
+\newpage
+\AnswerPage{17}
+\end{document}

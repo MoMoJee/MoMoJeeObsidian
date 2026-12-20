@@ -1,0 +1,78 @@
+\documentclass[11pt,a4paper,twoside,openany]{ctexart}
+\usepackage[inner=24mm,outer=18mm,top=21mm,bottom=21mm,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi,BoldItalicFont=KaiTi]
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}[Scale=0.88]
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{unicode-math}
+\setmathfont{Cambria Math}
+\usepackage{graphicx,adjustbox,booktabs,longtable,array,multirow,calc,caption}
+\setkeys{Gin}{keepaspectratio}
+\usepackage{enumitem,setspace,titlesec,fancyhdr,xcolor,needspace}
+\usepackage[normalem]{ulem}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
+\usepackage{xurl}
+\usepackage{framed}
+\definecolor{shadecolor}{gray}{0.96}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\newcommand{\pandocbounded}[1]{\begin{adjustbox}{max width=\linewidth,max totalheight=.60\textheight,keepaspectratio}#1\end{adjustbox}}
+\newcommand{\PrintMath}[1]{\par\nobreak\vspace{3pt}\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}$\displaystyle #1$\end{adjustbox}}\par\vspace{3pt}}
+\providecommand{\xRightarrow}[2][]{\mathrel{\mathop{\Rightarrow}\limits^{#2}_{#1}}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setstretch{1.16}
+\setlength{\emergencystretch}{3em}
+\setlist{nosep,leftmargin=1.7em,topsep=3pt}
+\newcounter{none}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{1}
+\titleformat{\section}{\Large\bfseries\sffamily}{}{0pt}{}
+\titleformat{\subsection}{\large\bfseries\sffamily}{}{0pt}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\sffamily}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2pt}{10pt}
+\titlespacing*{\subsection}{0pt}{12pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{3pt}
+\titleformat{\paragraph}[block]{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{8pt}{4pt}
+\titleformat{\subparagraph}[block]{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subparagraph}{0pt}{8pt}{4pt}
+\setlength{\LTpre}{5pt}\setlength{\LTpost}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{29pt}
+\makeatletter
+\newcommand{\PrintLocation}{\expandafter\@secondoftwo\botmark}
+\makeatother
+\fancyhead[L]{\parbox[b]{\textwidth}{\fontsize{9}{11}\selectfont\begin{adjustbox}{max width=\textwidth}\strut\nouppercase{\leftmark}\end{adjustbox}\\[-1pt]\fontsize{8}{10}\selectfont\begin{adjustbox}{max width=\textwidth}\strut\nouppercase{\PrintLocation}\end{adjustbox}}}
+\fancyfoot[C]{\small @ID@册\quad·\quad\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\usepackage[hidelinks,unicode,bookmarksopen=false,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={信号与系统 · @TITLE@},pdfauthor={MoMoJee},pdfsubject={作业题与Markdown解答汇编，2026年11月4日}}
+\pdfstringdefDisableCommands{\def\PrintMath#1{#1}}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{16mm}
+{\sffamily\large 信号与系统\par}
+\vspace{5mm}\hrule height .8pt\vspace{10mm}
+{\sffamily\bfseries\Huge @ID@\par}
+\vspace{7mm}
+{\sffamily\bfseries\LARGE @TITLE@\par}
+\vspace{7mm}
+{\large @SUBTITLE@\par}
+\vspace{15mm}
+{\normalsize @DESCRIPTION@\par}
+\vfill
+{\small 现有资料汇编\quad·\quad2026年11月4日\par}
+\vspace{3mm}
+{\small A4横向双页\quad 双面短边翻页\quad 每张1页\par}
+\clearpage
+\markboth{@ID@册 · @SHORT@}{目录}
+\tableofcontents
+\clearpage

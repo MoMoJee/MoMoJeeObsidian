@@ -1,0 +1,340 @@
+[
+  {
+    "id": "01",
+    "title": "第一章 信号与系统的基本概念",
+    "kind": "作业题与Markdown解答",
+    "files": [
+      {
+        "path": "信号与系统/第一章 信号与系统的基本概念/第一次作业/第1题 连续时间信号的判断.md",
+        "sha256": "3ea04392147105e7e86b47a513824b8afab0d4a5cd2215d769893781164548b5",
+        "source_math_blocks": 1,
+        "retained_math_blocks": 1
+      },
+      {
+        "path": "信号与系统/第一章 信号与系统的基本概念/第一次作业/第2题 离散时间信号与数字信号.md",
+        "sha256": "1585f80ad0eaed47d6139a85d36578880ea8a78bb49a40b62532310d88846977",
+        "source_math_blocks": 2,
+        "retained_math_blocks": 2
+      },
+      {
+        "path": "信号与系统/第一章 信号与系统的基本概念/第一次作业/第3题 连续时间复合信号的周期性.md",
+        "sha256": "9a8c516d57e8d706f3a2a5fc502b30201d3b91c4842111b7337b548ddcd03d37",
+        "source_math_blocks": 5,
+        "retained_math_blocks": 5
+      },
+      {
+        "path": "信号与系统/第一章 信号与系统的基本概念/第一次作业/第4题 离散时间复合序列的周期.md",
+        "sha256": "0efe0cf7c25f310becd5e22af8fe6d08622454fb5e582175406d9504b8dae9b8",
+        "source_math_blocks": 8,
+        "retained_math_blocks": 8
+      },
+      {
+        "path": "信号与系统/第一章 信号与系统的基本概念/第一次作业/第5题 含初始状态系统的线性判断.md",
+        "sha256": "afd3dd77299aee0df2b8826780ac7fff62890c23d22629cc2834938a934a807c",
+        "source_math_blocks": 5,
+        "retained_math_blocks": 5
+      },
+      {
+        "path": "信号与系统/第一章 信号与系统的基本概念/第一次作业/第6题 初始状态与输入相乘的线性判断.md",
+        "sha256": "ffee9eb4058e57d57148ce4f22837190d9210985fa74d90198fcf322e080a178",
+        "source_math_blocks": 5,
+        "retained_math_blocks": 5
+      },
+      {
+        "path": "信号与系统/第一章 信号与系统的基本概念/第一次作业/第7题 四个系统性质的判断.md",
+        "sha256": "0fe401f74f0a2e77ae475065122152b3610f932a8f122a8fe299cb5e8bd6d8e8",
+        "source_math_blocks": 17,
+        "retained_math_blocks": 17
+      },
+      {
+        "path": "信号与系统/第一章 信号与系统的基本概念/第一次作业/第8题 周期信号的判断与求周期.md",
+        "sha256": "15f43586f2f05737713d16e5ef66eecbfce1686b044a13824450ae7c849acc7d",
+        "source_math_blocks": 13,
+        "retained_math_blocks": 13
+      },
+      {
+        "path": "信号与系统/第一章 信号与系统的基本概念/第一次作业/第9题 能量信号与功率信号的判断.md",
+        "sha256": "e839c5e4bab360a54ad28b88b899721bf712ac8e30b48705d0ef35b0acead09c",
+        "source_math_blocks": 12,
+        "retained_math_blocks": 12
+      },
+      {
+        "path": "信号与系统/第一章 信号与系统的基本概念/第二次作业/第3题 乘单位阶跃系统的性质.md",
+        "sha256": "97867acb2e4ad02c3e64995ded7ffafda773d8bb97667e239c36faaff4451c9b",
+        "source_math_blocks": 7,
+        "retained_math_blocks": 7
+      },
+      {
+        "path": "信号与系统/第一章 信号与系统的基本概念/第二次作业/第11题 时不变系统的判断.md",
+        "sha256": "c76d85657603edc10d01cc1f6d3af273001dfd3781885cf5c1f047bb419fa378",
+        "source_math_blocks": 12,
+        "retained_math_blocks": 12
+      },
+      {
+        "path": "信号与系统/第一章 信号与系统的基本概念/第二次作业/第12题 线性时不变系统的方程判断.md",
+        "sha256": "6c461af61990cf86c331675f420f874dcd0c94d7a1275af837f20001925a82ac",
+        "source_math_blocks": 3,
+        "retained_math_blocks": 3
+      }
+    ],
+    "questions": 12
+  },
+  {
+    "id": "02",
+    "title": "第二章 连续时间信号与系统的时域分析",
+    "kind": "作业题与Markdown解答",
+    "files": [
+      {
+        "path": "信号与系统/第二章 连续时间信号与系统的时域分析/第二次作业/第1题 单位冲激的取样性质.md",
+        "sha256": "cdcd72ee49949eeaea9f260fe22e03afa72366ac7cdead188ac46a133798bbe9",
+        "source_math_blocks": 6,
+        "retained_math_blocks": 6
+      },
+      {
+        "path": "信号与系统/第二章 连续时间信号与系统的时域分析/第二次作业/第2题 冲激取样与阶跃函数.md",
+        "sha256": "591969c654e87655c84b700789d7a00b8d9aacd2a58730e1d3dd2d497b8b94c9",
+        "source_math_blocks": 7,
+        "retained_math_blocks": 7
+      },
+      {
+        "path": "信号与系统/第二章 连续时间信号与系统的时域分析/第二次作业/第4题 单位冲激与余弦信号的卷积.md",
+        "sha256": "c5ceff7db688d78894a82d94ebad2ad5df5a622becabcdb08ae22ba80449717a",
+        "source_math_blocks": 6,
+        "retained_math_blocks": 6
+      },
+      {
+        "path": "信号与系统/第二章 连续时间信号与系统的时域分析/第二次作业/第5题 与平移冲激卷积.md",
+        "sha256": "225211c354203f939d51bb0ae23fadf1a73f8ed4310d6fd6f2730cfee3404b33",
+        "source_math_blocks": 7,
+        "retained_math_blocks": 7
+      },
+      {
+        "path": "信号与系统/第二章 连续时间信号与系统的时域分析/第二次作业/第6题 复合时间变换的平移方向.md",
+        "sha256": "11f95d81ea397f4961183bc9c3e2257e02880f1f7fba58b580c9895d1612e4fd",
+        "source_math_blocks": 6,
+        "retained_math_blocks": 6
+      },
+      {
+        "path": "信号与系统/第二章 连续时间信号与系统的时域分析/第二次作业/第7题 奇异信号的含义.md",
+        "sha256": "057855263bcd1393cbb33355fe3cd0d493d777ed9da2d5b9abc5d6e7f5e50dc1",
+        "source_math_blocks": 2,
+        "retained_math_blocks": 2
+      },
+      {
+        "path": "信号与系统/第二章 连续时间信号与系统的时域分析/第二次作业/第8题 冲激响应与阶跃响应.md",
+        "sha256": "0200dd4a715ad88b46cda2bcb587d79312bf115be1d8694358316fc74629f385",
+        "source_math_blocks": 7,
+        "retained_math_blocks": 7
+      },
+      {
+        "path": "信号与系统/第二章 连续时间信号与系统的时域分析/第二次作业/第9题 冲激乘积的累积积分.md",
+        "sha256": "d4cf6528136d0cf66f28725384ab1ac41ddb22496dfcbf1c751054b0eac0e353",
+        "source_math_blocks": 8,
+        "retained_math_blocks": 8
+      },
+      {
+        "path": "信号与系统/第二章 连续时间信号与系统的时域分析/第二次作业/第10题 两个平移阶跃的卷积.md",
+        "sha256": "adc77bc724cfaab8749fb9368d3e23f08f09ca8a75e2b3d78b57a6504e46cb81",
+        "source_math_blocks": 9,
+        "retained_math_blocks": 9
+      },
+      {
+        "path": "信号与系统/第二章 连续时间信号与系统的时域分析/第二次作业/第13题 从零负时刻开始的冲激积分.md",
+        "sha256": "2842f2ae12198256fe31532f2e655161102eb9bc8af30f9eb4ea66770479bfda",
+        "source_math_blocks": 8,
+        "retained_math_blocks": 8
+      },
+      {
+        "path": "信号与系统/第二章 连续时间信号与系统的时域分析/第二次作业/第14题 积分区间外的冲激.md",
+        "sha256": "b40df0ddfd24124b3200066b5b63e07d6670ffe762f444eaa47754b5a922770b",
+        "source_math_blocks": 6,
+        "retained_math_blocks": 6
+      },
+      {
+        "path": "信号与系统/第二章 连续时间信号与系统的时域分析/第二次作业/第15题 时间变换与波形绘制.md",
+        "sha256": "9950a2b64b4fdd3463c4baafdfa3ca42134220bcb43e1ca074754c58ec7f9bd3",
+        "source_math_blocks": 13,
+        "retained_math_blocks": 13
+      },
+      {
+        "path": "信号与系统/第二章 连续时间信号与系统的时域分析/第二次作业/第16题 由变换后波形反求原信号.md",
+        "sha256": "bad44fb2537c3c3b08aab1e6c856042c349ce5cb34353e057f0f9e5191877602",
+        "source_math_blocks": 15,
+        "retained_math_blocks": 15
+      },
+      {
+        "path": "信号与系统/第二章 连续时间信号与系统的时域分析/第二次作业/第17题 平移阶跃信号的微分与积分.md",
+        "sha256": "a3e7516ae256bed787b5da54be1ca335003bb27da5f4fcb8b5bec26c9a88cef4",
+        "source_math_blocks": 8,
+        "retained_math_blocks": 8
+      },
+      {
+        "path": "信号与系统/第二章 连续时间信号与系统的时域分析/第三次作业/第三次作业 第01题 单位冲激与余弦的卷积.md",
+        "sha256": "bb70bf4a7a44957f48463c4f00aee8c6e2d06dc56140f0ebc254c751b4b26577",
+        "source_math_blocks": 3,
+        "retained_math_blocks": 3
+      },
+      {
+        "path": "信号与系统/第二章 连续时间信号与系统的时域分析/第三次作业/第三次作业 第02题 两次时移后的冲激卷积.md",
+        "sha256": "7325b21c45c6e78e9bca72940d340eee5e732bdcb4a1508b2ccd390e88ad1775",
+        "source_math_blocks": 4,
+        "retained_math_blocks": 4
+      },
+      {
+        "path": "信号与系统/第二章 连续时间信号与系统的时域分析/第三次作业/第三次作业 第08题 系统响应按来源分解.md",
+        "sha256": "5bafa60e3d13d9e848bb9368ba6d499001a94f129f10f6e023825f7b894f3f5e",
+        "source_math_blocks": 2,
+        "retained_math_blocks": 3
+      },
+      {
+        "path": "信号与系统/第二章 连续时间信号与系统的时域分析/第三次作业/第三次作业 第09题 连续系统的数学模型.md",
+        "sha256": "0eaddf4dc07ae07fbe91399f806e88bd63aa54e225062e3f0608d02160b4746f",
+        "source_math_blocks": 3,
+        "retained_math_blocks": 3
+      },
+      {
+        "path": "信号与系统/第二章 连续时间信号与系统的时域分析/第三次作业/第三次作业 第18题 阶跃输入下的零输入零状态与全响应.md",
+        "sha256": "18ee25f02f1be2156278da7b0f5792772711ddd1344de934419f1c405c7e7cbf",
+        "source_math_blocks": 59,
+        "retained_math_blocks": 59
+      },
+      {
+        "path": "信号与系统/第二章 连续时间信号与系统的时域分析/第三次作业/第三次作业 第19题 截断指数输入的全响应与初值跃变.md",
+        "sha256": "0291ddb05228ccd49b0e2bee3f70a02a3145b4227664297998b4d76545ed5767",
+        "source_math_blocks": 34,
+        "retained_math_blocks": 34
+      }
+    ],
+    "questions": 20
+  },
+  {
+    "id": "03",
+    "title": "第三章 连续时间信号与系统的频域分析",
+    "kind": "作业题与Markdown解答",
+    "files": [
+      {
+        "path": "信号与系统/第三章 连续时间信号与系统的频域分析/第三次作业/第三次作业 第03题 由奇次正弦项判断波形对称性.md",
+        "sha256": "77adb7f5bc242e451c3b8a4c977293bba05cfbe0bc04396882f005bb762bb198",
+        "source_math_blocks": 5,
+        "retained_math_blocks": 5
+      },
+      {
+        "path": "信号与系统/第三章 连续时间信号与系统的频域分析/第三次作业/第三次作业 第04题 偶函数的傅里叶级数项.md",
+        "sha256": "c0d0c2b69db46878321e91b3f887ba819d12ae645f80b75993042f351dfc7ae1",
+        "source_math_blocks": 4,
+        "retained_math_blocks": 4
+      },
+      {
+        "path": "信号与系统/第三章 连续时间信号与系统的频域分析/第三次作业/第三次作业 第05题 周期信号频谱的三个特点.md",
+        "sha256": "2bcd98566c5e29a94b91d16664413797dd294dd5f51de53dfbc789d4c1f48aac",
+        "source_math_blocks": 2,
+        "retained_math_blocks": 2
+      },
+      {
+        "path": "信号与系统/第三章 连续时间信号与系统的频域分析/第三次作业/第三次作业 第06题 周期矩形脉冲的谱线间隔.md",
+        "sha256": "a430d57ef4a1b310ee4c91b78fa1302e0d989268beb5c4ecde3fb5f5cb7a5384",
+        "source_math_blocks": 4,
+        "retained_math_blocks": 4
+      },
+      {
+        "path": "信号与系统/第三章 连续时间信号与系统的频域分析/第三次作业/第三次作业 第07题 周期矩形脉冲的带宽与脉宽.md",
+        "sha256": "4f859a94387fccff9eade1de919dc53d30d7741e08f21e122a2658200c49b01d",
+        "source_math_blocks": 3,
+        "retained_math_blocks": 5
+      },
+      {
+        "path": "信号与系统/第三章 连续时间信号与系统的频域分析/第三次作业/第三次作业 第10题 周期信号一定具有哪种频谱.md",
+        "sha256": "c98fb9948fcb6f3f263ee639fe58feccda2f3f56e550ff19b12ee42f187f1fde",
+        "source_math_blocks": 3,
+        "retained_math_blocks": 3
+      },
+      {
+        "path": "信号与系统/第三章 连续时间信号与系统的频域分析/第三次作业/第三次作业 第11题 决定周期矩形脉冲谱线间隔的参数.md",
+        "sha256": "90db6b375bdb47fcc08038e4fedab1245d595b4ddab935c17fee398f6510c581",
+        "source_math_blocks": 4,
+        "retained_math_blocks": 4
+      },
+      {
+        "path": "信号与系统/第三章 连续时间信号与系统的频域分析/第三次作业/第三次作业 第12题 矩形脉冲加宽后的频谱带宽.md",
+        "sha256": "3c255f7532b9da6729954e59a02ab7cd4678863cd653647cd6c5cc7fdea948d5",
+        "source_math_blocks": 3,
+        "retained_math_blocks": 3
+      },
+      {
+        "path": "信号与系统/第三章 连续时间信号与系统的频域分析/第三次作业/第三次作业 第13题 矩形频谱的傅里叶反变换.md",
+        "sha256": "2b83e294bfab150b659f647520364e72c90766d30a89e3efbe2dfaadcd50aa43",
+        "source_math_blocks": 5,
+        "retained_math_blocks": 5
+      },
+      {
+        "path": "信号与系统/第三章 连续时间信号与系统的频域分析/第三次作业/第三次作业 第14题 复合尺度与时移的傅里叶变换.md",
+        "sha256": "641a6d2242e3bec83ad908ab51234468807330333e3eaaef90d8fd4b2791d38d",
+        "source_math_blocks": 6,
+        "retained_math_blocks": 6
+      },
+      {
+        "path": "信号与系统/第三章 连续时间信号与系统的频域分析/第三次作业/第三次作业 第15题 连续周期信号的频谱类型.md",
+        "sha256": "c937c9fe1675553104b5345efde6cc57d7f2a76fc600bec8200fe1641aa50ea1",
+        "source_math_blocks": 2,
+        "retained_math_blocks": 2
+      },
+      {
+        "path": "信号与系统/第三章 连续时间信号与系统的频域分析/第三次作业/第三次作业 第16题 判断频谱说法中的错误项.md",
+        "sha256": "576a5a695cba623cf05a21643a218b2f1d01dcafb81529199f4ef2a62227d0b8",
+        "source_math_blocks": 3,
+        "retained_math_blocks": 3
+      },
+      {
+        "path": "信号与系统/第三章 连续时间信号与系统的频域分析/第三次作业/第三次作业 第17题 时移对幅度谱与相位谱的影响.md",
+        "sha256": "08e180cce0c7747428bdeb8034fd8f407834a5c88dd820ada2411bc1023f943d",
+        "source_math_blocks": 4,
+        "retained_math_blocks": 4
+      },
+      {
+        "path": "信号与系统/第三章 连续时间信号与系统的频域分析/第三次作业/第三次作业 第20题 周期电压的单边与双边幅相谱.md",
+        "sha256": "134bd8787136a5390fd58c9961a4fcde5fc63abfd9294de30d1065e7c25473ce",
+        "source_math_blocks": 13,
+        "retained_math_blocks": 13
+      },
+      {
+        "path": "信号与系统/第三章 连续时间信号与系统的频域分析/第三次作业/第三次作业 第21题 时移与复指数相乘后的傅里叶级数系数.md",
+        "sha256": "f6f06e4cda2ff635da0f38c19ed8c80af275d7d8cf2c5e465c4fb1a20d2fdecc",
+        "source_math_blocks": 6,
+        "retained_math_blocks": 6
+      },
+      {
+        "path": "信号与系统/第三章 连续时间信号与系统的频域分析/第三次作业/第三次作业 第22题 尺度微分频移与累积积分的傅里叶变换.md",
+        "sha256": "cc1e003d43f011deb42e7bb8c321ce497e468733e012fda30d697b57f420b254",
+        "source_math_blocks": 24,
+        "retained_math_blocks": 24
+      },
+      {
+        "path": "信号与系统/第三章 连续时间信号与系统的频域分析/第三次作业/第三次作业 第23题 用对偶性质求有理函数的傅里叶变换.md",
+        "sha256": "23761c678e450c8bd2a87559ce61cf2c3624c0d361a76e1391b9c061b19d3a05",
+        "source_math_blocks": 10,
+        "retained_math_blocks": 10
+      },
+      {
+        "path": "信号与系统/第三章 连续时间信号与系统的频域分析/第三次作业/第三次作业 第24题 单边余弦与单边正弦的傅里叶变换.md",
+        "sha256": "89263e96dfdb7a8d904f876017c233a419e04a6080d4dbdb5b1c446813491b1d",
+        "source_math_blocks": 10,
+        "retained_math_blocks": 10
+      }
+    ],
+    "questions": 18
+  },
+  {
+    "id": "04",
+    "title": "第四章 连续时间信号与系统的复频域分析",
+    "kind": "现有模拟题与参考答案（当前无独立作业）",
+    "files": [
+      {
+        "path": "信号与系统/第四章 连续时间信号与系统的复频域分析/本章重点模拟题.md",
+        "sha256": "420eed129a1b66d463b6bbaf693a283051392fa51816d4baaa134babbf330efd",
+        "source_math_blocks": 2,
+        "retained_math_blocks": 2
+      }
+    ],
+    "questions": 4
+  }
+]

@@ -1,0 +1,3322 @@
+\documentclass[11pt,a4paper,twoside,openany]{ctexart}
+\usepackage[inner=24mm,outer=18mm,top=21mm,bottom=21mm,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}[Scale=0.88]
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{unicode-math}
+\setmathfont{Cambria Math}
+\usepackage{graphicx,adjustbox,booktabs,longtable,array,multirow,calc,caption}
+\setkeys{Gin}{keepaspectratio}
+\usepackage{enumitem,setspace,titlesec,fancyhdr,xcolor,needspace}
+\usepackage[normalem]{ulem}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
+\usepackage{xurl}
+\usepackage{framed}
+\definecolor{shadecolor}{gray}{0.96}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\newcommand{\pandocbounded}[1]{\begin{adjustbox}{max width=\linewidth,max totalheight=.60\textheight,keepaspectratio}#1\end{adjustbox}}
+\newcommand{\PrintMath}[1]{\par\nobreak\vspace{3pt}\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}$\displaystyle #1$\end{adjustbox}}\par\vspace{3pt}}
+\providecommand{\xRightarrow}[2][]{\mathrel{\mathop{\Rightarrow}\limits^{#2}_{#1}}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setstretch{1.16}
+\setlength{\emergencystretch}{3em}
+\setlist{nosep,leftmargin=1.7em,topsep=3pt}
+\newcounter{none}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{1}
+\titleformat{\section}{\Large\bfseries\sffamily}{}{0pt}{}
+\titleformat{\subsection}{\large\bfseries\sffamily}{}{0pt}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\sffamily}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2pt}{10pt}
+\titlespacing*{\subsection}{0pt}{12pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{3pt}
+\titleformat{\paragraph}[block]{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{8pt}{4pt}
+\titleformat{\subparagraph}[block]{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subparagraph}{0pt}{8pt}{4pt}
+\setlength{\LTpre}{5pt}\setlength{\LTpost}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{29pt}
+\makeatletter
+\newcommand{\PrintLocation}{\expandafter\@secondoftwo\botmark}
+\makeatother
+\fancyhead[L]{\parbox[b]{\textwidth}{\fontsize{9}{11}\selectfont\begin{adjustbox}{max width=\textwidth}\strut\nouppercase{\leftmark}\end{adjustbox}\\[-1pt]\fontsize{8}{10}\selectfont\begin{adjustbox}{max width=\textwidth}\strut\nouppercase{\PrintLocation}\end{adjustbox}}}
+\fancyfoot[C]{\small 08册\quad·\quad\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\usepackage[hidelinks,unicode,bookmarksopen=false,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={导波光学 · 第四章开卷大题：清单、方法与详细题解},pdfauthor={MoMoJee},pdfsubject={开卷考试打印资料，2026年11月4日}}
+\pdfstringdefDisableCommands{\def\PrintMath#1{#1}}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{16mm}
+{\sffamily\large 导波光学\par}
+\vspace{5mm}\hrule height .8pt\vspace{10mm}
+{\sffamily\bfseries\Huge 08\par}
+\vspace{7mm}
+{\sffamily\bfseries\LARGE 第四章开卷大题：清单、方法与详细题解\par}
+\vspace{7mm}
+{\large 9份方法、29道题；按P1、P2、P3分组，同组先D后C、各按编号递增\par}
+\vspace{15mm}
+{\normalsize 按现有笔记与复习资料编排，公式、图表和答案完整展开。第三章范围至3.3；范围外方法不纳入。\par}
+\vfill
+{\small 现有资料汇编\quad·\quad2026年11月4日\par}
+\vspace{3mm}
+{\small A4双面打印\quad 左侧装订\quad 每册独立页码\par}
+\clearpage
+\markboth{08册 · 第四章大题}{目录}
+\tableofcontents
+\clearpage
+
+\clearpage\section{第四章题型精简清单}\label{srcd1a7c6489f60}\markboth{00 第四章题型精简清单}{篇首}
+
+用于开卷考试查找相近的计算、推导证明题。第四章归并为\textbf{八类主要题型}，一道综合题可能串起``本征式推导---截止计算---场型与极限判断''。优先级依据作业、讲义与重点标记判断。
+
+\subsection{一、八类主要题型}\label{ux4e00ux516bux7c7bux4e3bux8981ux9898ux578b}
+
+\markright{一、八类主要题型}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1040}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2240}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.4720}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+题型
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+题目通常怎么问
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+解题从哪里入手
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+代表题与来源
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{(1) 金属中的亥姆霍兹方程推导} & 考虑传导电流，推导金属中的波动方程，说明复介电率怎样进入方程 & 写含\(\vec J=\sigma\vec E\)的Maxwell方程，检查体电荷与散度条件，再取双旋度消元 & {4-D01：作业4.1\allowbreak{}\textsuperscript{〔第\pageref*{srcc36c25f66a25}页〕}\allowbreak{}} \\
+\textbf{(2) Drude模型与金属光频响应} & 推导电导率、复介电率；计算实虚部，判断光频近似是否适用 & 电子运动方程 → 时谐速度 → 电流 → 电导率与介电率 → 检查近似条件 & {4-D04：推导，关联作业4.2\allowbreak{}\textsuperscript{〔第\pageref*{srcc6c188b1a02a}页〕}\allowbreak{}}；{4-C01：讲义数值例题\allowbreak{}\textsuperscript{〔第\pageref*{src74df5c88d95f}页〕}\allowbreak{}} \\
+\textbf{(3) 单界面表面波的存在、色散与参数计算} & 推导TM表面波色散式；证明TE无束缚解；求\(N\text{、}\beta\)、沿界面波长、相速度和穿透深度 & 两侧写向外衰减的场，用界面连续条件消元，先判存在条件，再算传播与衰减参数 & {4-D05：TM推导\allowbreak{}\textsuperscript{〔第\pageref*{src0ce0b1f0515f}页〕}\allowbreak{}}；{4-D06：TE反证\allowbreak{}\textsuperscript{〔第\pageref*{src6ce8e0106ca1}页〕}\allowbreak{}}；{4-C06：综合计算\allowbreak{}\textsuperscript{〔第\pageref*{srca7613c20bd29}页〕}\allowbreak{}} \\
+\textbf{(4) 表面波激发、相位匹配与传感计算} & 求棱镜匹配角；判断光纤模式与表面波何时匹配；由损耗谱求输出功率、解释共振峰谷 & 比较同频率下的沿界面传播常数；棱镜用波矢投影；损耗先乘长度，再换成功率比 & {4-C04：棱镜角\allowbreak{}\textsuperscript{〔第\pageref*{src99e517fb1b1e}页〕}\allowbreak{}}；{4-C12：光纤传感\allowbreak{}\textsuperscript{〔第\pageref*{src1c622ad15776}页〕}\allowbreak{}}。应用题第二优先 \\
+\textbf{(5) 三层金属包层波导的本征式推导} & 推导单侧金属或两侧相同金属结构的TE/TM本征式，写出界面系数 & 先画材料排列，选\(E_y\)或\(H_y\)为主场，写分区解，用两界面的连续条件消去振幅 & {4-D07：单侧金属\allowbreak{}\textsuperscript{〔第\pageref*{srcbddcfa20f568}页〕}\allowbreak{}}；{4-D10：双侧金属\allowbreak{}\textsuperscript{〔第\pageref*{src975073c414ae}页〕}\allowbreak{}} \\
+\textbf{(6) 截止厚度、TE/TM截止差与简并} & 求截止厚度；解释单侧金属的TE/TM截止为什么分离；证明双侧金属特定模式的截止厚度相同 & 先按结构选端点，再代入本征式；单侧取\(N=n_2\)，双侧普通模式取\(N=0\)，最后比较相位项与模式编号 & {4-D08：作业4.3\allowbreak{}\textsuperscript{〔第\pageref*{src6721e6a75b20}页〕}\allowbreak{}}；{4-D11：作业4.5\allowbreak{}\textsuperscript{〔第\pageref*{src8d3331ed8c14}页〕}\allowbreak{}}；{4-C08：数值计算\allowbreak{}\textsuperscript{〔第\pageref*{srcfd0775cfd3d0}页〕}\allowbreak{}} \\
+\textbf{(7) 非对称TM0的厚薄极限与场型转换} & 说明TM0为何无正厚度截止；求厚、薄两个极限；判断能否转换为普通导模，求转换厚度 & 先看厚、薄极限分别剩下哪个单界面，再比较薄层极限有效折射率与芯层折射率；若有转换，在\(N\to n_1\)处取极限 & {4-D09：作业4.4\allowbreak{}\textsuperscript{〔第\pageref*{src672ba15e34ee}页〕}\allowbreak{}}；{4-C07：计算变式\allowbreak{}\textsuperscript{〔第\pageref*{src2e207d076e9a}页〕}\allowbreak{}} \\
+\textbf{(8) 对称TM0/TM1的场形、范围与反求厚度} & 推导低阶TM本征式；判断主场奇偶性、普通或表面场型；求厚层极限、TM1特殊厚度；给定\(N\)反求\(w\) & 以芯层中面为原点，选偶、奇主场；表面型分支用双曲函数匹配边界，再查\(N\)的适用范围；反求厚度时检查所得\(w>0\) & {4-D12：作业4.6\allowbreak{}\textsuperscript{〔第\pageref*{srcd2a956a98b81}页〕}\allowbreak{}}；{4-C10：端点与转换\allowbreak{}\textsuperscript{〔第\pageref*{src69f2f5c3cb12}页〕}\allowbreak{}}；{4-C11：反求厚度\allowbreak{}\textsuperscript{〔第\pageref*{srcffd3d50b3713}页〕}\allowbreak{}} \\
+\end{longtable}
+}
+
+\endgroup
+
+作业4.2、4.4、4.6中有些原问采用``简述''形式；题库已把相关内容展开为推导或计算练习，表中对应关系不代表原作业逐字要求这些推导。
+
+\subsection{二、三种条件必须分清}\label{ux4e8cux4e09ux79cdux6761ux4ef6ux5fc5ux987bux5206ux6e05}
+
+\markright{二、三种条件必须分清}
+
+这里\(n_1\)为芯层折射率，\(n_2\)为非对称结构的介质衬底折射率，\(N=\beta/k_0\)为有效折射率。
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+所求或物理状态
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+本章使用的条件
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+对应题型
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+单侧金属结构中，模式向介质衬底失去束缚 & \(N\to n_2\)，衬底衰减常数\(P\to0\) & (6) \\
+两侧相同金属结构，普通模式的纵向传播截止端点 & \(N\to0\)，即\(\beta\to0\) & (6)、(8) \\
+芯层由振荡场转为双曲函数场的分界 & \(N\to n_1\)，即\(\kappa\to0\) & (7)、(8) \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{\(N=n_1\)表示芯层场型转换，模式可以继续存在。}对TM1还要分清场型转换厚度与\(N=0\)端点对应的厚度；曲线若折返，不能仅凭两个端点认定真正的最小厚度。
+
+\subsection{三、补充题型与练习顺序}\label{ux4e09ux8865ux5145ux9898ux578bux4e0eux7ec3ux4e60ux987aux5e8f}
+
+\markright{三、补充题型与练习顺序}
+
+以下题目放在主线之后：
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{材料响应的补充推导}：{4-D02：等离子体频率\allowbreak{}\textsuperscript{〔第\pageref*{src56efb46a1898}页〕}\allowbreak{}}、{4-D03：直流暂态\allowbreak{}\textsuperscript{〔第\pageref*{src0fe5da18efb9}页〕}\allowbreak{}}、{4-D15：负介电率的位移解释\allowbreak{}\textsuperscript{〔第\pageref*{src9c685eb5342e}页〕}\allowbreak{}}。与(2)相关，可作为附问。
+\item
+  \textbf{低优先备查}：{4-D14：TM1折返与全部根\allowbreak{}\textsuperscript{〔第\pageref*{src15b04c68532e}页〕}\allowbreak{}}、{4-D16：低频体电荷弛豫\allowbreak{}\textsuperscript{〔第\pageref*{src4d0fe4df0888}页〕}\allowbreak{}}；{4-C13：银膜例数据核对\allowbreak{}\textsuperscript{〔第\pageref*{srcf010db9b45ab}页〕}\allowbreak{}}有部分复算条件不足。
+\end{itemize}
+
+建议先练 \textbf{(1)(2)(3) → (5)(6) → (7)(8)}，随后补(4)。对应学习顺序是``金属怎样响应 → 单界面能支持什么波 → 三层结构的本征式与截止 → 低阶TM的特殊性质''。
+
+需要全部题目和来源时，见{第四章完整题型与来源清单\allowbreak{}\textsuperscript{〔第\pageref*{src3c043b9fb7ba}页〕}\allowbreak{}}；公式对照见{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}。
+
+\clearpage\section{第四章开卷大题题型与来源清单}\label{src3c043b9fb7ba}\markboth{00 第四章题型与来源清单}{篇首}
+
+老师已明确开卷，仅计算与推导证明，共五道大题。本章整理 \textbf{16道推导证明、13道计算题、9份方法页}。P1先练并放在打印资料前部；P2覆盖换数、附问和应用；P3备查。相近题型的高／中／低为依据作业、讲义原例与既有重点标记的判断，不是老师透露的试题概率。
+
+\begin{quote}
+\textbf{重点 · 本次新核验}
+\end{quote}
+
+\begin{quote}
+现行第四章PDF第23页TM0对数式已正确补入金属介电率绝对值。旧复习笔记``新版仍残留负前因子''的记录已过时。4-C11按现行PDF列正确公式，将漏绝对值仅作为反例。
+\end{quote}
+
+\subsection{先按题干快速找位置}\label{ux5148ux6309ux9898ux5e72ux5febux901fux627eux4f4dux7f6e}
+
+\markright{先按题干快速找位置}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+题干关键词或目标
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+最先查的方法
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+详细例题
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+金属亥姆霍兹、传导电流、双旋度 & 4-M01 & 4-D01 \\
+电子运动、电导率、介电率实虚部、光频近似 & 4-M02 & 4-D04、4-C01 \\
+单界面SPW、存在条件、慢波、TE无解、穿透深度 & 4-M03 & 4-D05、4-D06、4-C06 \\
+三层分区场、连续量、c12/c13、本征式 & 4-M04 & 4-D07、4-D10 \\
+单侧金属截止差、双侧金属截止简并 & 4-M05 & 4-D08、4-D11、4-C08、4-C10 \\
+非对称TM0、N1/N2、转换厚度 & 4-M06 & 4-D09、4-C07 \\
+对称TM0/TM1、tanh/coth、奇偶、反求厚度 & 4-M07 & 4-D12、4-C11 \\
+棱镜匹配角、光纤两模式有效折射率接近 & 4-M08 & 4-C04、4-C06、4-C12 \\
+dB/cm、传感段长度、输出功率比 & 4-M09 & 4-C12 \\
+\end{longtable}
+}
+
+\endgroup
+
+三个条件当场写在草稿边上：\textbf{有介质衬底的截止取N=n2；双金属普通模式端点取N=0；芯层场型转换取N=n1。}
+
+\subsection{零级分类：推导证明}\label{ux96f6ux7ea7ux5206ux7c7bux63a8ux5bfcux8bc1ux660e}
+
+\markright{零级分类：推导证明}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+题目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+优先／相近
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+一级：方向与知识点
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+二级：方法
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+来源定位
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+{4-D01 金属亥姆霍兹方程与体电荷条件\allowbreak{}\textsuperscript{〔第\pageref*{srcc36c25f66a25}页〕}\allowbreak{}} & P1／高 & 金属材料响应：复介电率与场方程 & 散度约束后取双旋度消元（4-M01） & 作业4.1；讲义3---4页 \\
+{4-D04 Drude电导率与复介电率的完整推导\allowbreak{}\textsuperscript{〔第\pageref*{srcc6c188b1a02a}页〕}\allowbreak{}} & P1／高 & 金属材料响应：光频电导率与实虚部 & 时谐特解代入并有理化复分母（4-M02） & 作业4.2改编；讲义8页 \\
+{4-D05 TM单界面表面波色散存在条件与慢波\allowbreak{}\textsuperscript{〔第\pageref*{src0ce0b1f0515f}页〕}\allowbreak{}} & P1／高 & 单界面SPW：色散与存在条件 & 指数场加权导数连续后消元（4-M03） & 新版11页原证明题；作业4.2关联 \\
+{4-D06 证明单界面不存在TE束缚表面波\allowbreak{}\textsuperscript{〔第\pageref*{src6ce8e0106ca1}页〕}\allowbreak{}} & P1／高 & 单界面SPW：偏振选择 & 正衰减常数与边界条件反证（4-M03） & 讲义9页；作业4.2关联 \\
+{4-D07 非对称金属波导TE与TM本征方程\allowbreak{}\textsuperscript{〔第\pageref*{srcbddcfa20f568}页〕}\allowbreak{}} & P1／高 & 非对称金属波导：分区场和界面系数 & 分区解用对数导数消去振幅（4-M04） & 讲义16页及三层预习笔记 \\
+{4-D08 非对称TE与TM截止厚度差\allowbreak{}\textsuperscript{〔第\pageref*{src6721e6a75b20}页〕}\allowbreak{}} & P1／高 & 非对称金属波导：衬底截止与偏振分离 & 取N等于衬底折射率后相减（4-M05） & 作业4.3；讲义17---18页 \\
+{4-D09 非对称TM0的薄厚极限与转换厚度\allowbreak{}\textsuperscript{〔第\pageref*{src672ba15e34ee}页〕}\allowbreak{}} & P1／高 & 非对称金属波导：TM0分支和场型 & 单界面极限与反正切首阶展开（4-M06） & 作业4.4改编；讲义18---20页 \\
+{4-D10 对称双金属波导本征方程\allowbreak{}\textsuperscript{〔第\pageref*{src975073c414ae}页〕}\allowbreak{}} & P1／高 & 对称双金属波导：两侧边界合并 & 对称材料化简两界面相位（4-M04） & 讲义21页及对称预习笔记 \\
+{4-D11 对称TE与TM截止公式及简并\allowbreak{}\textsuperscript{〔第\pageref*{src8d3331ed8c14}页〕}\allowbreak{}} & P1／高 & 对称双金属波导：N为零端点 & 端点代入与反正切互余变换（4-M05） & 作业4.5；讲义22页 \\
+{4-D12 对称TM0与TM1本征式范围及极限\allowbreak{}\textsuperscript{〔第\pageref*{srcd2a956a98b81}页〕}\allowbreak{}} & P1／高 & 对称双金属波导：两支低阶TM模式 & 双曲函数边界消元与自变量范围（4-M07） & 作业4.6改编；讲义23---26页 \\
+{4-D02 等离子体频率的恢复力推导\allowbreak{}\textsuperscript{〔第\pageref*{src56efb46a1898}页〕}\allowbreak{}} & P2／中 & 金属材料响应：自由集体振荡 & 面电荷求恢复场再列简谐方程（本篇内附通法） & 讲义5---6页；4.1笔记 \\
+{4-D03 直流漂移暂态与电导率\allowbreak{}\textsuperscript{〔第\pageref*{src0fe5da18efb9}页〕}\allowbreak{}} & P2／中 & 金属材料响应：阻尼与直流传导 & 一阶线性方程的特解加齐次解（本篇内附通法） & 讲义7页；4.1笔记 \\
+{4-D13 TM模电磁场的中面奇偶性\allowbreak{}\textsuperscript{〔第\pageref*{src811009531e3b}页〕}\allowbreak{}} & P2／中 & 对称双金属波导：场分量对称性 & 恢复分量并利用求导改变奇偶（4-M07） & 4.4预习笔记；旧模拟附问 \\
+{4-D15 无损电子极化与负介电率的位移证明\allowbreak{}\textsuperscript{〔第\pageref*{src9c685eb5342e}页〕}\allowbreak{}} & P2／中 & 金属材料响应：负介电率的物理来源 & 时谐位移代入牛顿方程并求极化（4-M02；本篇附位移法） & 4.1交变场笔记第五节 \\
+{4-D14 TM1折返时的全部根与最小厚度判定\allowbreak{}\textsuperscript{〔第\pageref*{src15b04c68532e}页〕}\allowbreak{}} & P3／低 & 对称双金属波导：TM1分支折返 & 将厚度写成N的函数并求驻点（本篇内附通法） & 4.4曲线笔记及24、26页图 \\
+{4-D16 常量电导率下体电荷弛豫的证明\allowbreak{}\textsuperscript{〔第\pageref*{src4d0fe4df0888}页〕}\allowbreak{}} & P3／低 & 金属材料响应：电荷守恒与暂态 & 连续性方程化为一阶指数衰减（本篇内附通法） & 4.1场方程笔记折叠推导 \\
+\end{longtable}
+}
+
+\endgroup
+
+\subsection{零级分类：计算题}\label{ux96f6ux7ea7ux5206ux7c7bux8ba1ux7b97ux9898}
+
+\markright{零级分类：计算题}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+题目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+优先／相近
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+一级：方向与知识点
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+二级：方法
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+来源定位
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+{4-C01 讲义原例Drude介电率与损耗比\allowbreak{}\textsuperscript{〔第\pageref*{src74df5c88d95f}页〕}\allowbreak{}} & P1／高 & 金属材料响应：介电率数值 & 精确式代入并检查近似（4-M02） & 讲义8页原计算例 \\
+{4-C03 讲义原例空气与负九金属表面波\allowbreak{}\textsuperscript{〔第\pageref*{src6779d47ecb07}页〕}\allowbreak{}} & P1／高 & 单界面SPW：模式参数 & 先判存在再求有效折射率与速度（4-M03） & 新版11页原例；600nm为笔记补问 \\
+{4-C06 SPW传播常数波长穿透深度与棱镜角\allowbreak{}\textsuperscript{〔第\pageref*{srca7613c20bd29}页〕}\allowbreak{}} & P1／高 & 单界面SPW：完整模式参数与激发 & 色散式算N再恢复横向衰减参数（4-M03、4-M08） & 旧模拟18，教学变式 \\
+{4-C07 非对称TM0转换厚度与材料改动\allowbreak{}\textsuperscript{〔第\pageref*{src2e207d076e9a}页〕}\allowbreak{}} & P1／高 & 非对称金属波导：TM0场型与界面极限 & 先比薄层极限再算转换厚度（4-M06） & 旧模拟19，教学变式 \\
+{4-C08 非对称TE1与TM1衬底截止厚度\allowbreak{}\textsuperscript{〔第\pageref*{srcfd0775cfd3d0}页〕}\allowbreak{}} & P1／高 & 非对称金属波导：普通模式截止 & 取P为零代入本征式并比较（4-M05） & 旧模拟20，教学变式 \\
+{4-C10 对称金属波导端点转换与单界面极限\allowbreak{}\textsuperscript{〔第\pageref*{src69f2f5c3cb12}页〕}\allowbreak{}} & P1／高 & 对称双金属波导：两种特殊厚度 & 分别代N为零与芯层折射率（4-M05、4-M07） & 旧模拟21，教学变式 \\
+{4-C11 指定TM0有效折射率反求全厚度\allowbreak{}\textsuperscript{〔第\pageref*{srcffd3d50b3713}页〕}\allowbreak{}} & P1／高 & 对称双金属波导：反设计与场形 & 反双曲函数反解厚度并查范围（4-M07） & 旧模拟22，教学变式 \\
+{4-C02 Drude变式精确值与光频近似\allowbreak{}\textsuperscript{〔第\pageref*{src4db2294d16ec}页〕}\allowbreak{}} & P2／中 & 金属材料响应：介电率数值 & 精确式与最低阶近似比较（4-M02） & 旧模拟17，教学变式 \\
+{4-C04 棱镜匹配原例四十五度\allowbreak{}\textsuperscript{〔第\pageref*{src99e517fb1b1e}页〕}\allowbreak{}} & P2／中 & SPW激发：棱镜匹配角 & 沿界面波数投影后反正弦（4-M08） & 4.2棱镜笔记45度例 \\
+{4-C05 指定有效折射率反求棱镜角\allowbreak{}\textsuperscript{〔第\pageref*{src41795f553229}页〕}\allowbreak{}} & P2／中 & SPW激发：棱镜匹配角 & 无损实部相位匹配反解（4-M08） & 4.2棱镜笔记1.03例 \\
+{4-C09 给定横向参数快速比较截止厚度\allowbreak{}\textsuperscript{〔第\pageref*{src95b2eab37a75}页〕}\allowbreak{}} & P2／中 & 非对称金属波导：截止差的符号 & 已给截止参数直接计算相位项（4-M05） & 4.3截止笔记原数值示例 \\
+{4-C12 光纤SPR匹配读谱与输出功率\allowbreak{}\textsuperscript{〔第\pageref*{src1c622ad15776}页〕}\allowbreak{}} & P2／中 & SPW传感：模式匹配与功率读数 & 相位关系判峰并将单位长度损耗积分（4-M08、4-M09） & 新版15页图；旧模拟23变式 \\
+{4-C13 银膜讲义例的近似匹配与场增强数据核对\allowbreak{}\textsuperscript{〔第\pageref*{srcf010db9b45ab}页〕}\allowbreak{}} & P3／低 & SPW激发：银膜参数与近场结果 & 单界面相位估计及数据充分性检查（4-M08；数据不足部分通法合写） & 讲义14页结果例，部分数据不足 \\
+\end{longtable}
+}
+
+\endgroup
+
+\subsection{最小方法分类与详细样例}\label{ux6700ux5c0fux65b9ux6cd5ux5206ux7c7bux4e0eux8be6ux7ec6ux6837ux4f8b}
+
+\markright{最小方法分类与详细样例}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+方法页
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+该方法至少一道详细解答
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+其余同类换题怎样用
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+{4-M01\_双旋度推金属亥姆霍兹方程通法\allowbreak{}\textsuperscript{〔第\pageref*{src408a56ee02c0}页〕}\allowbreak{}} & 4-D01 & 加传导电流后仍按双旋度消元 \\
+{4-M02\_Drude响应推导与计算通法\allowbreak{}\textsuperscript{〔第\pageref*{srccf5c992fbd75}页〕}\allowbreak{}} & 4-D04、4-C01 & 改频率和阻尼，只换公共无量纲比值；位移法4-D15同篇补足 \\
+{4-M03\_单界面表面波推导与参数计算通法\allowbreak{}\textsuperscript{〔第\pageref*{src40a208fee357}页〕}\allowbreak{}} & 4-D05、4-C06 & 先判材料存在，再算N和尾场；TE另用4-D06反证 \\
+{4-M04\_三层波导边界条件推本征式通法\allowbreak{}\textsuperscript{〔第\pageref*{src1301a16f9930}页〕}\allowbreak{}} & 4-D07、4-D10 & 先列连续量，再用场值和导数比消振幅 \\
+{4-M05\_截止端点与TE\_TM厚度比较通法\allowbreak{}\textsuperscript{〔第\pageref*{srcdd3e693703d3}页〕}\allowbreak{}} & 4-D08、4-D11、4-C08 & 先判断哪种端点，再代相应公式 \\
+{4-M06\_非对称TM0极限与转换通法\allowbreak{}\textsuperscript{〔第\pageref*{srcfe319b7d6b55}页〕}\allowbreak{}} & 4-D09、4-C07 & 先比较N1与n1，再决定是否有正转换厚度 \\
+{4-M07\_对称表面模双曲场与反求厚度通法\allowbreak{}\textsuperscript{〔第\pageref*{srcbd547af437fe}页〕}\allowbreak{}} & 4-D12、4-C11 & 选奇偶主场；根据N范围选tanh/coth \\
+{4-M08\_棱镜与光纤相位匹配通法\allowbreak{}\textsuperscript{〔第\pageref*{srcd8266ea856eb}页〕}\allowbreak{}} & 4-C04、4-C06 & 反正弦前检查可达范围；波长相同才可直接比neff \\
+{4-M09\_单位长度损耗换算输出功率通法\allowbreak{}\textsuperscript{〔第\pageref*{src53deb46fbc91}页〕}\allowbreak{}} & 4-C12 & 单位长度损耗先乘同单位长度，再转功率比 \\
+\end{longtable}
+}
+
+\endgroup
+
+恢复力法4-D02、直流暂态法4-D03、体电荷弛豫4-D16以及曲线驻点法4-D14各自是孤立分类，抽象方法已和完整题解合写，避免为了分类额外重复印一页。
+
+\subsection{六道正式作业全部映射}\label{ux516dux9053ux6b63ux5f0fux4f5cux4e1aux5168ux90e8ux6620ux5c04}
+
+\markright{六道正式作业全部映射}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+原作业
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+原题性质与本次处理
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+大题位置
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+习题 4.1 & 原推导，保留完整题干与已写解答，补条件 & 4-D01 \\
+习题 4.2 & 原简述；材料特性和SPW特点转为有依据的推导题，明确标改编 & 4-D04、4-D05、4-D06；数值4-C01、4-C03、4-C06 \\
+习题 4.3 & 原要求从本征值说明曲线分离，以截止差作完整数学说明 & 4-D08；前置4-D07；换数4-C08、4-C09 \\
+习题 4.4 & 原简述；转为极限、转换厚度及衬底仍衰减的证明 & 4-D09；换数4-C07 \\
+习题 4.5 & 原推导，完整保留TE/TM端点及互余变换 & 4-D11；前置4-D10；换数4-C10 \\
+习题 4.6 & 原简述；转为奇偶场推本征式、范围、极限和两个特殊厚度 & 4-D12、4-D13；4-C10、4-C11；折返4-D14备查 \\
+\end{longtable}
+}
+
+\endgroup
+
+\subsection{取舍与打印顺序}\label{ux53d6ux820dux4e0eux6253ux5370ux987aux5e8f}
+
+\markright{取舍与打印顺序}
+
+先通四条完整证明链：4-D04材料响应 → 4-D05单界面 → 4-D07/4-D08单侧金属 → 4-D10/4-D11/4-D12双侧金属。每条随后做一题对应P1计算。整张卷只有五题，出题人可在同一大题中组合``本征式推导---端点计算---场型判断''，故这些附问也直接保留在详细例题里。
+
+P3的4-C13保留讲义给出的银膜增强结果及可计算部分，明确原页缺完整复算条件；4-D14只保留如何从曲线找全部根和最低值，未给材料比值不补造数值；4-D16属于低频辅助模型。上述题均不占先练顺序。
+
+来源逐篇阅读记录和图像核查见 {00\_来源阅读记录\allowbreak{}\textsuperscript{〔第\pageref*{srcce288f401173}页〕}\allowbreak{}}。公式总对照见 {第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}，各题已就地写入必要条件和偏僻公式，打印后可单独查用。
+
+\clearpage\section{4-M01 双旋度推金属亥姆霍兹方程通法}\label{src408a56ee02c0}\markboth{4-M01 双旋度推金属亥姆霍兹方程通法}{篇首}
+
+\textbf{适用题型}：由麦克斯韦方程推金属内部的空间场方程。详细例题4-D01（作业4.1）。
+
+看到``均匀、各向同性、非磁性、单频、传导电流''就先采用 \(e^{-i\omega t}\)，写 \PrintMath{\nabla\times\vec E=i\omega\mu_0\vec H,\qquad
+\nabla\times\vec H=(\sigma-i\omega\varepsilon_0)\vec E.} 先取第二式的散度，得到 \((\sigma-i\omega\varepsilon_0)\nabla\cdot\vec E=0\)。只有系数非零时才可令散度为零。再对第一式取旋度，代入第二式，以 \PrintMath{\nabla\times\nabla\times\vec E=\nabla(\nabla\cdot\vec E)-\nabla^2\vec E} 消去双旋度，整理为 \PrintMath{\boxed{\nabla^2\vec E+k_0^2\widetilde\varepsilon_r\vec E=0,\qquad
+\widetilde\varepsilon_r=1+i\sigma/(\varepsilon_0\omega)}.} \(k_0=\omega/c\)，相对介电率无单位，\(\sigma\)单位S/m；散度判断仅对均匀区域内部成立，界面电荷另行处理。理想无损等离子体频率处系数可能为零，不能照搬散度消去。
+
+\textbf{容易失分处}：\(i(-i)=+1\)；尚未证明散度为零就删梯度项；使用有效介电率后再次额外加入同一 \(\sigma E\)；把横向倏逝与沿程吸收混为一谈。
+
+公式来源与对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}。
+
+\clearpage\section{4-M02 Drude响应推导与计算通法}\label{srccf5c992fbd75}\markboth{4-M02 Drude响应推导与计算通法}{篇首}
+
+\textbf{适用题型}：电子运动推光频电导率、三种介电率表达、近似和数值比较。详细例题4-D04、4-C01；同法变式4-C02。
+
+\textbf{识题与步骤}：给阻尼率 \(\gamma_d\)、电子密度 \(N_e\)或等离子体频率 \(\omega_p\)，首先分清它们与光频率 \(\omega\)、模式传播常数 \(\beta\)。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  运动方程 \(\dot v+\gamma_dv=-(e/m_e)E_0e^{-i\omega t}\)，设周期特解 \(v_\omega e^{-i\omega t}\)；暂态 \(Ce^{-\gamma_dt}\)不决定长期响应。
+\item
+  求出 \(v_\omega\)后，使用电子负电荷 \(J_\omega=-N_e e v_\omega\)，与 \(J_\omega=\sigma E_0\)比较。
+\item
+  代入有效介电率，再乘分母共轭分离实虚部： \PrintMath{\boxed{\sigma=\frac{N_e e^2}{m_e(\gamma_d-i\omega)},\quad
+  \omega_p^2=\frac{N_e e^2}{m_e\varepsilon_0},\quad
+  \widetilde\varepsilon_r=1+\frac{i\sigma}{\varepsilon_0\omega}=1-\frac{\omega_p^2}{\omega(\omega+i\gamma_d)}}.} \PrintMath{\boxed{\varepsilon'=1-\frac{\omega_p^2}{\omega^2+\gamma_d^2},\qquad
+  \varepsilon''=\frac{\omega_p^2\gamma_d}{\omega(\omega^2+\gamma_d^2)}}.}
+\item
+  数值题先算 \(g=\gamma_d/\omega\)、\(Q=(\omega_p/\omega)^2\)，再用 \(\varepsilon'=1-Q/(1+g^2)\)、\(\varepsilon''=Qg/(1+g^2)\)，减少数量级错误。
+\item
+  负实部严格判据为 \(\omega^2+\gamma_d^2<\omega_p^2\)；无损束缚近似还应检查 \(\vert{}\varepsilon''/\varepsilon'\vert{}\ll1\)。
+\end{enumerate}
+
+当 \(g\ll1\)，取 \(\varepsilon'\approx1-Q\)、\(\varepsilon''\approx Qg\)。保留虚部首阶；\(\omega>\omega_p\)并不等价于 \(\widetilde\varepsilon_r\approx1\)，后者需要远高于 \(\omega_p\)。角频率转真空波长用 \(\lambda_0=2\pi c/\omega\)。
+
+公式来源与对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}。
+
+\clearpage\section{4-M03 单界面表面波推导与参数计算通法}\label{src40a208fee357}\markboth{4-M03 单界面表面波推导与参数计算通法}{篇首}
+
+\textbf{适用题型}：SPW色散、存在条件、TE无解、慢波、波长与穿透深度。详细证明4-D05、4-D06；原例4-C03，综合计算4-C06。
+
+先画界面 \(x=0\)，介质在 \(x>0\)、金属在 \(x<0\)，光沿 \(z\)。采用无损非磁性模型，\(\varepsilon_d>0\)、\(\varepsilon_m<0\)，均为相对量。候选场必须上侧负指数、下侧正指数，两边都远离界面衰减。
+
+\textbf{TM证明链}：写 \(H_y\) → 连续 \(H_y\)、\(H_y'/\varepsilon\) → 消去振幅 → 平方消横向参数 → 代回未平方式检查。主关系为 \PrintMath{\alpha_j^2=\beta^2-k_0^2\varepsilon_j,\qquad
+\frac{\alpha_d}{\varepsilon_d}+\frac{\alpha_m}{\varepsilon_m}=0.} 于是 \PrintMath{\boxed{N=\beta/k_0=\sqrt{\frac{\varepsilon_d\varepsilon_m}{\varepsilon_d+\varepsilon_m}},\quad
+\varepsilon_m<-\varepsilon_d}.} \textbf{TE证明链}：改取 \(E_y\)，连续 \(E_y,E_y'\)要求 \((\alpha_d+\alpha_m)A=0\)，两正数不能相消，只能零场。
+
+\textbf{计算链}：先判存在，统一长度单位求 \(k_0=2\pi/\lambda_0\)，再算 \(N\)，最后求 \PrintMath{\beta=k_0N,\quad\lambda_{\rm SPW}=\lambda_0/N,\quad v_p/c=1/N,} \PrintMath{\delta_d=\frac1{k_0\sqrt{N^2-\varepsilon_d}},\qquad
+\delta_m=\frac1{k_0\sqrt{N^2-\varepsilon_m}}.} 这里 \(\delta\) 为场幅的 \(1/e\)距离，强度的 \(1/e\)距离只有它的一半。由 \(N>\sqrt{\varepsilon_d}\)直接证慢波；``慢''比较相速度。棱镜角再接4-M08的相位匹配。
+
+公式来源与对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}。
+
+\clearpage\section{4-M04 三层波导边界条件推本征式通法}\label{src1301a16f9930}\markboth{4-M04 三层波导边界条件推本征式通法}{篇首}
+
+\textbf{适用题型}：非对称或对称金属平板波导本征式与系数证明。详细例题4-D07、4-D10。
+
+先画三层，统一芯层 \(0<x<w\)、衬底 \(x<0\)、包层 \(x>w\)。\(w\)是全厚度，光沿 \(z\)；取 \(N=\beta/k_0\)。普通芯层场先写 \PrintMath{F_1=A\cos(\kappa x-\phi),\qquad F_2=Be^{Px},\qquad F_3=Ce^{-q(x-w)}.} TE主场 \(F=E_y\)，连续 \(F,F'\)；TM主场 \(F=H_y\)，连续 \(F,F'/\varepsilon\)，因为 \(E_z=iH_y'/(\omega\varepsilon_0\varepsilon)\)。
+
+\textbf{消元方法}：下界面先用场连续消 \(B\)，再用导数连续除以场值，得到 \(\tan\phi=c_{12}P/\kappa\)；上界面同法消 \(C\)，得到 \(\tan(\kappa w-\phi)=c_{13}q/\kappa\)。两角相加并保留分支整数： \PrintMath{\boxed{\kappa w=m\pi+\arctan(c_{12}P/\kappa)+\arctan(c_{13}q/\kappa)}.} \PrintMath{\kappa^2=k_0^2\varepsilon_1-\beta^2,\quad P^2=\beta^2-k_0^2\varepsilon_2,\quad q^2=\beta^2-k_0^2\varepsilon_3.} TE两系数为1；TM为 \(c_{12}=\varepsilon_1/\varepsilon_2\)、\(c_{13}=\varepsilon_1/\varepsilon_3\)，金属对应的系数为负。
+
+对称金属时两侧同为 \(-M\)，故 \(q=P\)，两系数相同，得到 \(\kappa w=m\pi+2\arctan(cP/\kappa)\)，其中TE的 \(c=1\)、TM的 \(c=-\varepsilon_1/M\)。
+
+此法实数三角场要求芯层 \(N^2<\varepsilon_1\)。到 \(N^2>\varepsilon_1\)应改双曲场，仍施加相同物理连续条件，不能因原根号变负就删去表面分支。
+
+公式来源与对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}。
+
+\clearpage\section{4-M05 截止端点与TE\_TM厚度比较通法}\label{srcdd3e693703d3}\markboth{4-M05 截止端点与TE TM厚度比较通法}{篇首}
+
+\textbf{适用题型}：单侧金属的衬底截止、双侧金属的 \(N=0\)端点、截止厚度差与简并。详细证明4-D08、4-D11；数值例题4-C08、4-C09、4-C10。
+
+\textbf{第一步只做结构判断}。有普通介质衬底，取 \(N=\sqrt{\varepsilon_2}\)、\(P=0\)；两侧均为金属时，讲义普通分支端点取 \(N=0\)。\(N=\sqrt{\varepsilon_1}\)是芯层场型转换，不能在这类题中误代。
+
+单侧金属 \(\varepsilon_3=-M\)：令 \PrintMath{K=k_0\sqrt{\varepsilon_1-\varepsilon_2},\qquad R=\sqrt{\frac{\varepsilon_2+M}{\varepsilon_1-\varepsilon_2}}.} 代入本征式后 \PrintMath{\boxed{w_{c,m}^{\rm TE}=\frac{m\pi+\arctan R}{K},\quad
+w_{c,m}^{\rm TM}=\frac{m\pi-\arctan[(\varepsilon_1/M)R]}{K}}.} 同阶相减时 \(m\pi\)消掉，剩两个正角之和，故TE截止厚度较大。\(m=0\)的TM形式负值不代表负物理厚度，要单独追踪TM0表面支。
+
+双侧相同金属：令 \(r=\sqrt{M/\varepsilon_1}\)，直接代 \(N=0\)，再用 \(\arctan r+\arctan(1/r)=\pi/2\)： \PrintMath{\boxed{w_{c,m}^{\rm TE}=\frac{m\pi+2\arctan r}{k_0\sqrt{\varepsilon_1}},\quad
+w_{c,m}^{\rm TM}=\frac{(m-1)\pi+2\arctan r}{k_0\sqrt{\varepsilon_1}}}.} 因此 \(w_{c,m}^{\rm TM}=w_{c,m-1}^{\rm TE}\)（\(m\ge1\)）。截止简并不表示一般厚度的传播常数相同。对有折返的TM1，端点不自动等于整支最低厚度。
+
+反正切需用弧度与 \(m\pi\)相加；结果中 \(1/k_0\)给出长度单位。改变波长时若金属有色散，应重算该波长的 \(M\)，不能固定材料参数却称为精确扫频结果。
+
+公式来源与对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}。
+
+\clearpage\section{4-M06 非对称TM0极限与转换通法}\label{srcfe319b7d6b55}\markboth{4-M06 非对称TM0极限与转换通法}{篇首}
+
+\textbf{适用题型}：非对称TM0零厚度、厚芯层、普通场和表面场转换。详细例题4-D09（作业4.4）、4-C07。
+
+结构为金属 \(-M\)---芯层 \(\varepsilon_1\)---衬底 \(\varepsilon_2\)，固定频率，取 \(M>\varepsilon_1>\varepsilon_2>0\)。先看芯层消失后剩什么界面： \PrintMath{\boxed{N_1=\sqrt{\frac{\varepsilon_2M}{M-\varepsilon_2}}\quad(w\to0),\qquad
+N_2=\sqrt{\frac{\varepsilon_1M}{M-\varepsilon_1}}\quad(w\to\infty)}.} 薄时是金属---衬底，厚时上界面几乎不受衬底影响。两个极限是模式有效折射率，小写 \(n_j=\sqrt{\varepsilon_j}\)才是材料折射率。
+
+先比较 \(N_1\)与 \(n_1\)。若 \(N_1<n_1\)，正厚度先有普通场，再变为表面场；若 \(N_1\ge n_1\)，正厚度普通场区间不出现（等号时转换压到零厚度）。
+
+求正转换厚度时，在零阶TM式令 \(\kappa\to0^+\)、\(N\to n_1\)。两个反正切的常数 \(+\pi/2\)和 \(-\pi/2\)抵消，必须保留首阶： \PrintMath{\arctan X\sim\pi/2-1/X\ (X\to+\infty),\quad
+\arctan X\sim-\pi/2-1/X\ (X\to-\infty).} 约去 \(\kappa\)后得到 \PrintMath{\boxed{w_t=\frac1{k_0\varepsilon_1}\left[\frac M{\sqrt{\varepsilon_1+M}}-\frac{\varepsilon_2}{\sqrt{\varepsilon_1-\varepsilon_2}}\right]}.} 在该点衬底 \(P=k_0\sqrt{\varepsilon_1-\varepsilon_2}>0\)，故仍被束缚。\(w_t\)标场型转换，不是模式支消失；\(N_2\)是厚层渐近值，也不是再截止。真正的衬底截止取 \(P=0\)、\(N=n_2\)，另见4-M05。
+
+公式来源与对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}。
+
+\clearpage\section{4-M07 对称表面模双曲场与反求厚度通法}\label{srcbd547af437fe}\markboth{4-M07 对称表面模双曲场与反求厚度通法}{篇首}
+
+\textbf{适用题型}：对称双金属TM0/TM1方程、范围、奇偶性、极限、指定 \(N\)反求厚度。详细例题4-D12、4-C11，奇偶4-D13，特殊厚度4-C10。
+
+固定频率，芯层相对介电率 \(a>0\)，两侧金属 \(-M\)且 \(M>a\)，全厚度 \(w\)。以中面为原点 \(\xi=x-w/2\)，表面场参数为 \PrintMath{\eta=k_0\sqrt{N^2-a},\quad P=k_0\sqrt{N^2+M},\quad N_{\rm sp}=\sqrt{\frac{aM}{M-a}}.} TM0取 \(H_y=A\cosh(\eta\xi)\)；TM1取 \(H_y=A\sinh(\eta\xi)\)。与上金属衰减场连接，使用 \(H_y,H_y'/\varepsilon\)连续，分别得到 \PrintMath{\boxed{\tanh(\eta w/2)=\frac{aP}{M\eta}\quad({\rm TM}_0),\qquad
+\coth(\eta w/2)=\frac{aP}{M\eta}\quad({\rm TM}_1)}.} 由tanh在0与1之间、coth大于1，先检查范围：TM0要求 \(N>N_{\rm sp}\)；TM1表面段要求 \(\sqrt a<N<N_{\rm sp}\)。
+
+反求厚度：TM0令 \(u=aP/(M\eta)\)；TM1令 \(u=M\eta/(aP)\)。两支都变为 \PrintMath{\boxed{w=\frac{2\operatorname{artanh}u}{\eta}=\frac1\eta\ln\frac{1+u}{1-u},\qquad0<u<1}.} \(M\)必须为正的金属介电率绝对值。反函数不是倒数，\(w\)不是半厚度。正厚度给出对数正号检查。
+
+求厚层极限令比值趋1，两支从 \(N_{\rm sp}\)两侧靠近。TM0薄层 \(N\sim2\operatorname{artanh}(a/M)/(k_0w)\)；严格零间隙不继续当作同一结构。TM1场型转换取 \(N\to\sqrt a\)、保留 \(\kappa\)首阶，得 \(w_t=2M/[k_0a\sqrt{a+M}]\)；\(N=0\)端点另用4-M05。
+
+恢复电场时 \(E_x=\beta H_y/(\omega\varepsilon_0a)\)、\(E_z=iH_y'/(\omega\varepsilon_0a)\)。前者与 \(H_y\)同奇偶，后者相反。
+
+公式来源与对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}。
+
+\clearpage\section{4-M08 棱镜与光纤相位匹配通法}\label{srcd8266ea856eb}\markboth{4-M08 棱镜与光纤相位匹配通法}{篇首}
+
+\textbf{适用题型}：棱镜匹配内角、直接入射不可能、光纤模式相位接近。详细角度例题4-C04，变式4-C05、综合4-C06，光纤4-C12。
+
+先说角度从哪里量：棱镜底面法线。沿面分量是正弦而非余弦。相同频率下 \PrintMath{\boxed{n_pk_0\sin\theta_p\approx\operatorname{Re}\beta_{\rm SPP},\qquad
+\theta_p\approx\arcsin\left(\frac{\operatorname{Re}N}{n_p}\right)}.} 先检查反正弦自变量不大于1。若大于1，该棱镜在任何实内角都不能匹配。空气或外侧介质直接入射只给 \(k_\parallel\le k_0n_d\)，而束缚SPP有 \(\beta>k_0n_d\)，所以需要额外提供沿面波数。
+
+\textbf{匹配不只一个等式}：还需界面结构支持目标模式、TM偏振合适、入射场与界面场有空间重叠。Kretschmann结构为棱镜---薄金属膜---待测介质。膜厚会影响耦合和损耗；不能从``场需穿透''推出越薄越好。
+
+光纤同一波长则比较 \(\operatorname{Re}\beta_{\rm core}\)和 \(\operatorname{Re}\beta_{\rm SPP}\)，等价于两个 \(\operatorname{Re}n_{\rm eff}\)接近。光纤扫描读损耗峰或透射谷波长；棱镜扫描读反射谷角度。相位式给近似位置，真实有限膜/耦合模式的峰谷还受多层边界和损耗影响。
+
+若问反射率，\(R=\vert{}r\vert{}^2\)。若问近场增强，必须知道相应场分量、磁场和相位，不能把两个电场幅度直接相乘当坡印廷矢量。
+
+公式来源与对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}。
+
+\clearpage\section{4-M09 单位长度损耗换算输出功率通法}\label{src53deb46fbc91}\markboth{4-M09 单位长度损耗换算输出功率通法}{篇首}
+
+\textbf{适用题型}：光纤SPR损耗谱给dB/cm、给长度求输出功率，或反求长度。完整例题4-C12。这是第四章应用图中的功率计算，复用第一章dB定义。
+
+先确认 \(\alpha_{\rm dB}\)是功率单位长度损耗。长度单位要与其分母相同；例如dB/cm配cm。均匀段且不计接头额外损耗： \PrintMath{\boxed{A=\alpha_{\rm dB}L,\qquad\frac{\mathcal P_{\rm out}}{\mathcal P_{\rm in}}=10^{-A/10}}.} 若损耗随位置变化，先对路径累积 \(A=\int\alpha_{\rm dB}(z)\,dz\)；不是把不同波长的损耗谱点相加。同一波长处再使用上述功率比。
+
+反求长度时，先用目标功率比 \(T\)求 \(A=-10\log_{10}T\)，再除 \(\alpha_{\rm dB}\)。问场幅比，在相同阻抗归一化下取 \(\sqrt T=10^{-A/20}\)。损耗峰越高，同长度下透射越低；峰位的波长移动才是这一传感结构主要跟踪的量。
+
+若已给复传播常数 \(\beta=\beta_R+i\beta_I\)，场幅按 \(e^{-\beta_I L}\)、功率按 \(e^{-2\beta_I L}\)，须先确认单位与模场功率归一化，再与dB系数换算。
+
+公式来源与对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}。
+
+\clearpage\section{4-D01 金属亥姆霍兹方程与体电荷条件}\label{srcc36c25f66a25}\markboth{4-D01 金属亥姆霍兹方程与体电荷条件}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+项目 & 内容 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-D01 \\
+优先级 & P1 \\
+相近题型可能性 & 高，依据课程材料推断 \\
+零级题类 & 推导证明 \\
+一级方向与知识点 & 金属材料响应：复介电率与场方程 \\
+二级方法 & 散度约束后取双旋度消元 \\
+方法编号 & 4-M01 \\
+来源 & 习题 4.1；参考答案第1题。题干与已写解答复制并校核。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：本章正式作业；与讲义主推导对应，可直接转为证明或计算小问。
+
+\subsection{题目}\label{ux9898ux76ee}
+
+\markright{题目}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  推导金属中的亥姆霍兹方程，并指出它与介质中的亥姆霍兹方程有何区别？
+\end{enumerate}
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790}
+
+\markright{解题分析}
+
+这道题沿用第二章的推导思路：从麦克斯韦方程出发，对电场方程再取一次旋度，消去磁场，得到只含电场的空间方程。金属中有自由电子，光场会驱动电子形成\textbf{传导电流}，因此需要把这一项一起带入计算。
+
+主要依据是 {第四章 4.1：金属中的场方程\allowbreak{}\textsuperscript{〔05册·第3页〕}\allowbreak{}}。第二章相同的旋度运算见 {介质中的亥姆霍兹方程\allowbreak{}\textsuperscript{〔03册·第41页〕}\allowbreak{}}。
+
+\subsubsection{一、先说明材料假设和符号}\label{ux4e00ux5148ux8bf4ux660eux6750ux6599ux5047ux8bbeux548cux7b26ux53f7}
+
+\markright{一、先说明材料假设和符号}
+
+按讲义，金属取为\textbf{均匀、各向同性、非磁性}。均匀表示材料参数在金属内部处处相同；各向同性表示响应与电场方向无关；非磁性表示磁导率取真空值 \(\mu_0\)。本题推导的是金属内部的方程。
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+符号
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+含义
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\vec E,\vec H\) & 电场强度、磁场强度 \\
+\(\vec D\) & 电位移，本节电子模型取 \(\vec D=\varepsilon_0\vec E\) \\
+\(\vec J=\sigma(\omega)\vec E\) & 传导电流密度；\(\sigma(\omega)\) 是光频电导率 \\
+\(\rho\) & 金属内部的体电荷密度 \\
+\(\omega\) & 光场角频率，\(\omega=2\pi f\)，\(f\) 为频率 \\
+\(\varepsilon_0,\mu_0,c\) & 真空电容率、真空磁导率、真空光速，满足 \(\mu_0\varepsilon_0=1/c^2\) \\
+\(\vec r,t,i\) & 空间位置、时间、虚数单位，\(i^2=-1\) \\
+\end{longtable}
+}
+
+\endgroup
+
+这里的``电容率''与``介电率''是同一物理量。光频下，电流和电场可能有相位差，所以 \(\sigma(\omega)\) 可以是复数，见 {光频电导率的含义\allowbreak{}\textsuperscript{〔05册·第13页〕}\allowbreak{}}。
+
+采用讲义的时间因子 \(e^{-i\omega t}\)：
+
+\PrintMath{
+\vec E(\vec r,t)=\vec E(\vec r)e^{-i\omega t},\qquad
+\vec H(\vec r,t)=\vec H(\vec r)e^{-i\omega t}.
+}
+
+实际电磁场取这些表达式的实部。这样，时间求导就变为乘以 \(-i\omega\)，例如 \(\partial\vec E/\partial t=-i\omega\vec E\)。以下公式中的场量均表示空间复振幅。
+
+\subsubsection{二、写出单频麦克斯韦方程}\label{ux4e8cux5199ux51faux5355ux9891ux9ea6ux514bux65afux97e6ux65b9ux7a0b}
+
+\markright{二、写出单频麦克斯韦方程}
+
+根据 {麦克斯韦方程组\allowbreak{}\textsuperscript{〔03册·第38页〕}\allowbreak{}}，金属内有
+
+\PrintMath{
+\nabla\times\vec E=i\omega\mu_0\vec H,
+}
+
+\PrintMath{
+\nabla\times\vec H=\sigma(\omega)\vec E-i\omega\varepsilon_0\vec E,
+}
+
+\PrintMath{
+\nabla\cdot\vec E=\frac{\rho}{\varepsilon_0},\qquad
+\nabla\cdot\vec H=0.
+}
+
+第二式右边，\(\sigma(\omega)\vec E\) 来自电子运动形成的传导电流，\(-i\omega\varepsilon_0\vec E\) 来自位移电流。这就是金属响应进入推导的位置。
+
+\(\nabla\times\) 表示旋度，用来描述场的局部环流；\(\nabla\cdot\) 表示散度，用来描述一个很小区域中的净流出量。
+
+\subsubsection{\texorpdfstring{三、说明为什么这里可以令 \(\nabla\cdot\vec E=0\)}{三、说明为什么这里可以令 \textbackslash nabla\textbackslash cdot\textbackslash vec E=0}}\label{ux4e09ux8bf4ux660eux4e3aux4ec0ux4e48ux8fd9ux91ccux53efux4ee5ux4ee4-nablacdotvec-e0}
+
+\markright{三、说明为什么这里可以令 \textbackslash{}nabla\textbackslash{}cdot\textbackslash{}vec E=0}
+
+对磁场的旋度方程取散度，利用``旋度的散度为零''这一恒等式，并考虑金属均匀，得到
+
+\PrintMath{
+0=\bigl[\sigma(\omega)-i\omega\varepsilon_0\bigr]\nabla\cdot\vec E.
+}
+
+代入 \(\nabla\cdot\vec E=\rho/\varepsilon_0\)：
+
+\PrintMath{
+\left[\frac{\sigma(\omega)}{\varepsilon_0}-i\omega\right]\rho=0.
+}
+
+在讲义研究的有阻尼金属、实频稳态光场条件下，方括号中的系数非零，因此
+
+\PrintMath{
+\rho=0,\qquad \nabla\cdot\vec E=0.
+}
+
+这一步处理的是\textbf{金属内部的稳态体电荷振幅}。界面处的电荷仍由边界条件处理。这个前提的解释见 {讲义中体电荷条件的说明\allowbreak{}\textsuperscript{〔05册·第3页〕}\allowbreak{}}。
+
+\subsubsection{四、再取一次旋度，消去磁场}\label{ux56dbux518dux53d6ux4e00ux6b21ux65cbux5ea6ux6d88ux53bbux78c1ux573a}
+
+\markright{四、再取一次旋度，消去磁场}
+
+对 \(\nabla\times\vec E=i\omega\mu_0\vec H\) 两边取旋度：
+
+\PrintMath{
+\nabla\times(\nabla\times\vec E)
+=i\omega\mu_0\nabla\times\vec H.
+}
+
+左边使用第二章已经用过的矢量微分恒等式
+
+\PrintMath{
+\nabla\times(\nabla\times\vec E)
+=\nabla(\nabla\cdot\vec E)-\nabla^2\vec E.
+}
+
+因为上一步得到 \(\nabla\cdot\vec E=0\)，左边化为 \(-\nabla^2\vec E\)。其中 \(\nabla^2\) 是拉普拉斯算子，即对电场每个分量分别求 \(x,y,z\) 三个方向的二阶导数之和。
+
+右边代入磁场的旋度方程：
+
+\PrintMath{
+\begin{aligned}
+i\omega\mu_0\nabla\times\vec H
+&=i\omega\mu_0\bigl[\sigma(\omega)-i\omega\varepsilon_0\bigr]\vec E\\
+&=\bigl[i\omega\mu_0\sigma(\omega)+\omega^2\mu_0\varepsilon_0\bigr]\vec E.
+\end{aligned}
+}
+
+这里第二项为正，来自 \(i(-i)=1\)。把左右两边合起来并移项：
+
+\PrintMath{
+\boxed{\nabla^2\vec E+
+\bigl[\omega^2\mu_0\varepsilon_0+i\omega\mu_0\sigma(\omega)\bigr]\vec E=0.}
+}
+
+\subsubsection{五、整理成讲义的标准形式}\label{ux4e94ux6574ux7406ux6210ux8bb2ux4e49ux7684ux6807ux51c6ux5f62ux5f0f}
+
+\markright{五、整理成讲义的标准形式}
+
+定义真空波数
+
+\PrintMath{
+k_0=\frac{\omega}{c}=\frac{2\pi}{\lambda_0},
+}
+
+其中 \(\lambda_0\) 为真空波长，\(k_0\) 单位为 \(\mathrm{m^{-1}}\)。利用 \(\mu_0\varepsilon_0=1/c^2\)：
+
+\PrintMath{
+\begin{aligned}
+\omega^2\mu_0\varepsilon_0+i\omega\mu_0\sigma(\omega)
+&=\frac{\omega^2}{c^2}
+\left[1+\frac{i\sigma(\omega)}{\varepsilon_0\omega}\right]\\
+&=k_0^2\tilde\varepsilon_r
+=\tilde k^2.
+\end{aligned}
+}
+
+于是
+
+\PrintMath{
+\boxed{\nabla^2\vec E+\tilde k^2\vec E=0,\qquad
+\tilde k^2=k_0^2\tilde\varepsilon_r,\qquad
+\tilde\varepsilon_r=1+\frac{i\sigma(\omega)}{\varepsilon_0\omega}.}
+}
+
+\(\tilde\varepsilon_r\) 是金属的\textbf{复相对电容率}，无单位；波浪号提示它可以是复数。式中的 \(1\) 来自本节取 \(\vec D=\varepsilon_0\vec E\)，后一项把自由电子的传导响应包含进来。
+
+同样对磁场方程取旋度，金属均匀使系数可提出旋度外，并使用 \(\nabla\cdot\vec H=0\)，可得
+
+\PrintMath{
+\boxed{\nabla^2\vec H+\tilde k^2\vec H=0.}
+}
+
+\subsubsection{六、与介质中的亥姆霍兹方程比较}\label{ux516dux4e0eux4ecbux8d28ux4e2dux7684ux4ea5ux59c6ux970dux5179ux65b9ux7a0bux6bd4ux8f83}
+
+\markright{六、与介质中的亥姆霍兹方程比较}
+
+对讲义中常用的均匀、无损、非磁性介质，传导电流忽略，\(\vec D=\varepsilon_0\varepsilon_r\vec E\)，因此
+
+\PrintMath{
+\nabla^2\vec E+k^2\vec E=0,\qquad k^2=k_0^2\varepsilon_r.
+}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+比较内容
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+金属模型
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+普通无损介质模型
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+材料响应 & 自由电子产生光频传导电流 \(\sigma(\omega)\vec E\) & 忽略传导电流，以实数电容率描述极化 \\
+相对电容率 & \(\tilde\varepsilon_r\) 通常为复数 & \(\varepsilon_r\) 为正实数 \\
+光频实部 & 本章典型金属、所讨论频率下可为负 & 本章普通透明介质中为正 \\
+波数与场 & \(\tilde k\) 一般为复数，场在金属中随深度衰减 & \(k\) 为实数，均匀介质内平面波可无损传播 \\
+\end{longtable}
+}
+
+\endgroup
+
+为理解``复波数与衰减''，设沿 \(z\) 的场含有 \(e^{i\tilde k z}\)。只要 \(\tilde k\) 有正的虚部，这个指数就包含随 \(z\) 减小的实指数因子。复数写法可以同时记录空间相位变化和振幅变化，见 {复波数的具体展开\allowbreak{}\textsuperscript{〔05册·第3页〕}\allowbreak{}}。
+
+金属实部为何为负，可由讲义的光频近似理解：
+
+\PrintMath{
+\operatorname{Re}\tilde\varepsilon_r\approx
+1-\left(\frac{\omega_p}{\omega}\right)^2.
+}
+
+\(\operatorname{Re}\) 表示取实部，\(\omega_p\) 是电子等离子体振荡的固有角频率。在阻尼相对于 \(\omega\) 很小、\(\omega<\omega_p\) 的典型条件下，上式为负。推导见 {光频近似及其条件\allowbreak{}\textsuperscript{〔05册·第13页〕}\allowbreak{}}。
+
+若题目中的``介质''还包含第二章的\textbf{非均匀介质}，电容率随位置变化时还会出现梯度项：
+
+\PrintMath{
+\nabla^2\vec E+k^2\vec E+
+\nabla\left(\vec E\cdot\frac{\nabla\varepsilon}{\varepsilon}\right)=0.
+}
+
+这里 \(\varepsilon\) 是绝对电容率，\(\nabla\varepsilon\) 表示其空间变化。均匀区域内 \(\nabla\varepsilon=0\)，这项消失，因此与本题金属方程比较时，应先使用均匀介质的简化式。来源见 {第二章的非均匀介质公式\allowbreak{}\textsuperscript{〔03册·第41页〕}\allowbreak{}}。
+
+\begin{quote}
+\textbf{本题结果}：金属内部的亥姆霍兹方程仍可写为 \(\nabla^2\vec E+\tilde k^2\vec E=0\)；自由电子的传导响应使 \(\tilde k^2=k_0^2[1+i\sigma(\omega)/(\varepsilon_0\omega)]\)。本章金属通常用复数电容率描述，典型光频下实部可为负，场进入金属后衰减。
+\end{quote}
+
+参考核对：老师参考答案第 1 题。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}。本页已列解题所需公式，打印时可直接使用。
+
+\clearpage\section{4-D04 Drude电导率与复介电率的完整推导}\label{srcc6c188b1a02a}\markboth{4-D04 Drude电导率与复介电率的完整推导}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-D04 \\
+优先级 & P1 \\
+相近题型可能性 & 高，依据材料推断 \\
+零级题类 & 推导证明 \\
+一级方向与知识点 & 金属材料响应：光频电导率与实虚部 \\
+二级方法 & 时谐特解代入并有理化复分母 \\
+方法编号 & 4-M02 \\
+来源 & 习题 4.2原问``简述金属相对电容率的特性和等离子体表面波的特点''；新版讲义第8页；旧模拟12。原简述改为证明型，SPW部分续见4-D05、4-D06。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：作业4.2已标背诵，讲义完整教授，能自然考查模型、复数代数和近似三个层次。
+
+\subsection{题干}\label{ux9898ux5e72}
+
+\markright{题干}
+
+自由电子满足 \(\dot v+\gamma_dv=-(e/m_e)E_0e^{-i\omega t}\)。推导光频电导率 \(\sigma(\omega)\) 与复相对介电率的三种等价写法；拆出实、虚部，给出负实部的精确条件及 \(\gamma_d/\omega\ll1\) 的近似。说明何时才可把材料响应近似为 \(1\)，并解释虚部符号。
+
+\subsection{详细解答}\label{ux8be6ux7ec6ux89e3ux7b54}
+
+\markright{详细解答}
+
+\subsubsection{1. 求电子周期速度与电流}\label{ux6c42ux7535ux5b50ux5468ux671fux901fux5ea6ux4e0eux7535ux6d41}
+
+\markright{1. 求电子周期速度与电流}
+
+\(-e\) 为电子电荷、\(m_e\) 为质量、\(N_e\) 为数密度；\(\gamma_d>0\) 为阻尼率。对给定角频率 \(\omega>0\)，长期周期解设为 \(v=v_\omega e^{-i\omega t}\)。代入运动方程并约去公共因子： \PrintMath{
+(\gamma_d-i\omega)v_\omega=-\frac e{m_e}E_0,
+\qquad v_\omega=-\frac{eE_0}{m_e(\gamma_d-i\omega)}.
+} 由 \(J_\omega=-N_e e v_\omega=\sigma E_0\)，得 \PrintMath{\boxed{\sigma(\omega)=\frac{N_e e^2}{m_e(\gamma_d-i\omega)}}.} 暂态为 \(Ce^{-\gamma_dt}\)，随时间消失；持续驱动产生的周期解仍然保留。\(\omega=0\) 时回到直流 \(\sigma_0=N_e e^2/(m_e\gamma_d)\)。
+
+\subsubsection{2. 把电流装进有效介电率}\label{ux628aux7535ux6d41ux88c5ux8fdbux6709ux6548ux4ecbux7535ux7387}
+
+\markright{2. 把电流装进有效介电率}
+
+本章背景电位移为 \(\varepsilon_0E\)，电子贡献显式写在 \(J\) 中。磁场旋度式为 \PrintMath{
+\nabla\times\vec H=(\sigma-i\omega\varepsilon_0)\vec E
+=-i\omega\varepsilon_0\left(1+\frac{i\sigma}{\varepsilon_0\omega}\right)\vec E.
+} 因此 \(\widetilde\varepsilon_r=1+i\sigma/(\varepsilon_0\omega)\)。定义 \(\omega_p^2=N_e e^2/(m_e\varepsilon_0)\)，利用 \(\gamma_d-i\omega=-i(\omega+i\gamma_d)\)： \PrintMath{
+\boxed{\widetilde\varepsilon_r=1+\frac{i\sigma}{\varepsilon_0\omega}
+=1-\frac{\omega_p^2}{\omega(\omega+i\gamma_d)}}.
+} 采用有效介电率后，磁场旋度式已包含同一自由电子电流；再额外加 \(\sigma E\) 会重复计数。
+
+\subsubsection{3. 不作近似地分离实虚部}\label{ux4e0dux4f5cux8fd1ux4f3cux5730ux5206ux79bbux5b9eux865aux90e8}
+
+\markright{3. 不作近似地分离实虚部}
+
+分式乘分母共轭： \PrintMath{
+\frac1{\omega+i\gamma_d}
+=\frac{\omega-i\gamma_d}{\omega^2+\gamma_d^2}.
+} 所以 \PrintMath{
+\boxed{\widetilde\varepsilon_r
+=1-\frac{\omega_p^2}{\omega^2+\gamma_d^2}
++i\frac{\omega_p^2\gamma_d}{\omega(\omega^2+\gamma_d^2)}}.
+} 这是第三种等价写法。实部小于零等价于 \PrintMath{\boxed{\omega^2+\gamma_d^2<\omega_p^2}.} 采用 \(e^{-i\omega t}\) 时 \(\operatorname{Im}\widetilde\varepsilon_r>0\) 对应被动吸收，源于电子碰撞耗散。
+
+\subsubsection{4. 光频近似与适用性}\label{ux5149ux9891ux8fd1ux4f3cux4e0eux9002ux7528ux6027}
+
+\markright{4. 光频近似与适用性}
+
+当 \(\gamma_d/\omega\ll1\)，分母中的 \(\gamma_d^2\) 为二阶小量，得到 \PrintMath{
+\boxed{\varepsilon'\approx1-(\omega_p/\omega)^2,\qquad
+\varepsilon''\approx(\gamma_d/\omega)(\omega_p/\omega)^2}.
+} 虚部分子的首阶 \(\gamma_d\) 必须保留，才能描述最低阶吸收。仅有 \(\omega>\omega_p\) 不足以令介电率接近 \(1\)，还需 \(\omega\gg\omega_p\)，使 \(\omega_p^2/\omega^2\ll1\)。是否可先忽略损耗，还应算 \(\vert{}\varepsilon''/\varepsilon'\vert{}\)；实部接近零时这个比值可以很大。
+
+该模型材料参数随频率变化，故有色散。原作业4.2的表面波场分布、TM存在及慢波性质，分别由4-D05、4-D06的边界推导补齐。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}；本页直接保留所需公式。
+
+\clearpage\section{4-D05 TM单界面表面波色散存在条件与慢波}\label{src0ce0b1f0515f}\markboth{4-D05 TM单界面表面波色散存在条件与慢波}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-D05 \\
+优先级 & P1 \\
+相近题型可能性 & 高，依据材料推断 \\
+零级题类 & 推导证明 \\
+一级方向与知识点 & 单界面SPW：色散与存在条件 \\
+二级方法 & 指数场加权导数连续后消元 \\
+方法编号 & 4-M03 \\
+来源 & 新版讲义第10---11页原证明例题；{4.2.1\_金属介质界面的表面波与传播条件\allowbreak{}\textsuperscript{〔05册·第17页〕}\allowbreak{}}；习题 4.2；旧模拟13。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：新版有直接证明例题，正式作业4.2反复使用，属于最适合出一整道大题的主线。
+
+\subsection{题干}\label{ux9898ux5e72-1}
+
+\markright{题干}
+
+无损、各向同性、非磁性材料在 \(x=0\) 相接：介质 \(x>0\) 的相对介电率为 \(\varepsilon_d>0\)，金属 \(x<0\) 为 \(\varepsilon_m<0\)。场沿 \(+z\) 传播，公共因子 \(e^{i\beta z-i\omega t}\)。由 TM 边界条件推导 \(\beta\)，确定两侧均衰减的存在条件，证明它比同频率介质平面波具有更小的相速度。
+
+\subsection{详细解答}\label{ux8be6ux7ec6ux89e3ux7b54-1}
+
+\markright{详细解答}
+
+\subsubsection{1. 写两侧衰减解}\label{ux5199ux4e24ux4fa7ux8870ux51cfux89e3}
+
+\markright{1. 写两侧衰减解}
+
+令 \(k_0=\omega/c=2\pi/\lambda_0\)。TM 主场为 \(H_y\)，均匀区方程为 \(H_y''+(k_0^2\varepsilon_j-\beta^2)H_y=0\)。要求远处为零，取 \PrintMath{
+H_y=\begin{cases}A_de^{-\alpha_dx},&x>0,\\ A_me^{\alpha_mx},&x<0,\end{cases}
+\quad \alpha_j=\sqrt{\beta^2-k_0^2\varepsilon_j}>0.
+} 衰减常数和传播常数单位都是 \(\mathrm{m^{-1}}\)；下侧 \(x\) 为负，故正指数仍随离开界面衰减。
+
+\subsubsection{2. 使用两个切向连续条件}\label{ux4f7fux7528ux4e24ux4e2aux5207ux5411ux8fdeux7eedux6761ux4ef6}
+
+\markright{2. 使用两个切向连续条件}
+
+\(H_y\) 连续给 \(A_d=A_m=A\)。由安培方程 \PrintMath{E_z=\frac{i}{\omega\varepsilon_0\varepsilon_j}H_y',} 切向电场连续相当于 \(H_y'/\varepsilon_j\) 连续，故 \PrintMath{
+-\frac{\alpha_dA}{\varepsilon_d}=\frac{\alpha_mA}{\varepsilon_m}
+\quad\Longrightarrow\quad
+\frac{\alpha_d}{\varepsilon_d}+\frac{\alpha_m}{\varepsilon_m}=0.
+} 只有非零 \(A\) 才是所求模式。
+
+\subsubsection{3. 消去横向参数求传播常数}\label{ux6d88ux53bbux6a2aux5411ux53c2ux6570ux6c42ux4f20ux64adux5e38ux6570}
+
+\markright{3. 消去横向参数求传播常数}
+
+移项平方，代入两个 \(\alpha_j^2\)： \PrintMath{
+\frac{\beta^2-k_0^2\varepsilon_d}{\varepsilon_d^2}
+=\frac{\beta^2-k_0^2\varepsilon_m}{\varepsilon_m^2}.
+} 交叉相乘后收集 \(\beta^2\)： \PrintMath{
+\beta^2(\varepsilon_m^2-\varepsilon_d^2)
+=k_0^2\varepsilon_d\varepsilon_m(\varepsilon_m-\varepsilon_d).
+} 因 \(\varepsilon_m-\varepsilon_d\ne0\)，约去它： \PrintMath{
+\boxed{\beta=k_0\sqrt{\frac{\varepsilon_d\varepsilon_m}{\varepsilon_d+\varepsilon_m}}}.
+} 向 \(+z\) 传播取正根。
+
+\subsubsection{4. 检查存在条件和未平方的边界条件}\label{ux68c0ux67e5ux5b58ux5728ux6761ux4ef6ux548cux672aux5e73ux65b9ux7684ux8fb9ux754cux6761ux4ef6}
+
+\markright{4. 检查存在条件和未平方的边界条件}
+
+分子为负，要使 \(\beta^2>0\)，必须分母为负： \PrintMath{\boxed{\varepsilon_m<-\varepsilon_d}.} 此条件下 \PrintMath{
+\alpha_d^2=-\frac{k_0^2\varepsilon_d^2}{\varepsilon_d+\varepsilon_m}>0,
+\quad
+\alpha_m^2=-\frac{k_0^2\varepsilon_m^2}{\varepsilon_d+\varepsilon_m}>0.
+} 选正根，代回未平方边界式也成立，因此没有由平方引入伪根。\(\varepsilon_m=-\varepsilon_d\) 时不能给出有限 \(\beta\)；仅负实部还不够，须绝对值严格大于 \(\varepsilon_d\)。
+
+\subsubsection{5. 证明慢波与波长关系}\label{ux8bc1ux660eux6162ux6ce2ux4e0eux6ce2ux957fux5173ux7cfb}
+
+\markright{5. 证明慢波与波长关系}
+
+介质中同频率平面波的波数 \(k_d=k_0\sqrt{\varepsilon_d}\)。由 \(\alpha_d^2=\beta^2-k_d^2>0\)，得 \(\beta>k_d\)。于是 \PrintMath{
+\boxed{v_{p,\rm SPW}=\omega/\beta<c/\sqrt{\varepsilon_d}},
+\qquad
+\lambda_{\rm SPW}=2\pi/\beta<\lambda_0/\sqrt{\varepsilon_d}.
+} 比较的是沿界面的相速度。恢复金属损耗后 \(\beta\) 为复数，相位速度按 \(\omega/\operatorname{Re}\beta\)，沿程衰减由虚部决定；不能把横向尾场直接叫沿程吸收。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}；本页直接保留所需公式。
+
+\clearpage\section{4-D06 证明单界面不存在TE束缚表面波}\label{src6ce8e0106ca1}\markboth{4-D06 证明单界面不存在TE束缚表面波}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-D06 \\
+优先级 & P1 \\
+相近题型可能性 & 高，依据材料推断 \\
+零级题类 & 推导证明 \\
+一级方向与知识点 & 单界面SPW：偏振选择 \\
+二级方法 & 正衰减常数与边界条件反证 \\
+方法编号 & 4-M03 \\
+来源 & 新版讲义第9页；{4.2.1\_金属介质界面的表面波与传播条件\allowbreak{}\textsuperscript{〔05册·第17页〕}\allowbreak{}}；作业4.2、旧模拟13。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：主SPW证明的常见附问，边界条件本身即可给出完整反证。
+
+\subsection{题干}\label{ux9898ux5e72-2}
+
+\markright{题干}
+
+在无损、各向同性、非磁性金属---介质单界面模型中，证明不存在两侧均远离界面衰减的非零 TE 表面波。
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54}
+
+\markright{完整解答}
+
+界面 \(x=0\)，介质 \(x>0\)、金属 \(x<0\)，沿 \(z\) 的因子为 \(e^{i\beta z-i\omega t}\)。TE 取主场 \(E_y\)。假设非零束缚解存在，则正衰减常数 \(\alpha_d,\alpha_m>0\) 下应有 \PrintMath{E_y=\begin{cases}A_de^{-\alpha_dx},&x>0,\\A_me^{\alpha_mx},&x<0.\end{cases}} 切向电场连续，给出 \(A_d=A_m=A\)。法拉第方程恢复切向磁场： \PrintMath{H_z=\frac1{i\omega\mu_0}\frac{dE_y}{dx}.} 两侧 \(\mu=\mu_0\) 相同，因此 \(H_z\) 连续要求 \(E_y'\) 连续。代入界面导数： \PrintMath{-\alpha_dA=\alpha_mA\quad\Longrightarrow\quad(\alpha_d+\alpha_m)A=0.} 括号严格为正，故只能 \(A=0\)，与非零解假设矛盾。于是所求 TE 束缚表面波不存在。
+
+若换成 TM，连续导数为 \(H_y'/\varepsilon\)，金属负介电率可使两项抵消；TE 的相同磁导率导数条件没有这一负号。结论限于上述单界面和非磁性模型，不能推广成``金属夹层中不存在TE导模''。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}；本页直接保留所需公式。
+
+\clearpage\section{4-D07 非对称金属波导TE与TM本征方程}\label{srcbddcfa20f568}\markboth{4-D07 非对称金属波导TE与TM本征方程}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-D07 \\
+优先级 & P1 \\
+相近题型可能性 & 高，依据材料推断 \\
+零级题类 & 推导证明 \\
+一级方向与知识点 & 非对称金属波导：分区场和界面系数 \\
+二级方法 & 分区解用对数导数消去振幅 \\
+方法编号 & 4-M04 \\
+来源 & 新版讲义第16页；{4.3.1\_三层结构与模式本征方程\allowbreak{}\textsuperscript{〔05册·第31页〕}\allowbreak{}}；作业4.3的前置推导、旧模拟14。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：本征式与界面系数均已标背诵，是4.3截止比较和TM0极限的共同起点。
+
+\subsection{题干}\label{ux9898ux5e72-3}
+
+\markright{题干}
+
+三层结构为介质衬底 \(x<0\)、介质芯层 \(0<x<w\) 和金属包层 \(x>w\)。相对介电率满足 \(\varepsilon_1>\varepsilon_2>0\)、\(\varepsilon_3=-M<0\)，采用无损非磁性模型。由分区场和界面条件推导普通芯层导模的 TE、TM 本征方程，并解释界面系数的符号。
+
+\subsection{详细解答}\label{ux8be6ux7ec6ux89e3ux7b54-2}
+
+\markright{详细解答}
+
+取传播因子 \(e^{i\beta z-i\omega t}\)，真空波数 \(k_0=\omega/c\)，定义 \PrintMath{\kappa^2=k_0^2\varepsilon_1-\beta^2,\quad P^2=\beta^2-k_0^2\varepsilon_2,\quad q^2=\beta^2+k_0^2M.} 普通束缚场要求 \(\kappa,P,q>0\)，即 \(\sqrt{\varepsilon_2}<N=\beta/k_0<\sqrt{\varepsilon_1}\)。取主场 \(F=E_y\)（TE）或 \(F=H_y\)（TM），各层方程分别允许正弦和指数解。舍去远处发散项： \PrintMath{
+F=\begin{cases}Be^{Px},&x<0,\\A\cos(\kappa x-\phi),&0<x<w,\\Ce^{-q(x-w)},&x>w.\end{cases}
+} \(A,B,C\) 是振幅；\(\phi\) 是芯层场在下界面的横向相位。所有横向波数单位为 \(\mathrm{m^{-1}}\)，\(w\) 为全厚度。
+
+TE连续 \(F,F'\)；TM连续 \(F,F'/\varepsilon\)，后者来自 \PrintMath{E_z=\frac{iH_y'}{\omega\varepsilon_0\varepsilon_r}.} 用界面系数 \(c_{12},c_{13}\) 统一表示：TE均为1；TM分别 \(\varepsilon_1/\varepsilon_2\)、\(\varepsilon_1/\varepsilon_3\)。
+
+在 \(x=0\)，场连续得 \(B=A\cos\phi\)。导数条件对TE是 \(A\kappa\sin\phi=PB\)，对TM是 \PrintMath{\frac{A\kappa\sin\phi}{\varepsilon_1}=\frac{PB}{\varepsilon_2}.} 两种情况统一为 \PrintMath{\tan\phi=c_{12}\frac P\kappa.} 在 \(x=w\)，场连续得 \(C=A\cos(\kappa w-\phi)\)。相应导数条件消去 \(C\) 后为 \PrintMath{\tan(\kappa w-\phi)=c_{13}\frac q\kappa.} 反解正切时保留整数分支，将两角相加，得到 \PrintMath{
+\boxed{\kappa w=m\pi+\arctan(c_{12}P/\kappa)+\arctan(c_{13}q/\kappa)}.
+} 其中 \PrintMath{\boxed{c_{12}=c_{13}=1\ ({\rm TE});\quad c_{12}=\varepsilon_1/\varepsilon_2>0,\ c_{13}=-\varepsilon_1/M<0\ ({\rm TM}).}} 负系数只出现在TM金属界面，源于电容率加权导数。它使TE和TM上界面相位项分处零的两侧。\(m\pi\)用于记录分支，不能仅用正切式而漏掉模阶。
+
+若 \(N>\sqrt{\varepsilon_1}\)，芯层 \(\kappa\) 为虚数，应改写指数或双曲场；这里实数反正切推导的场型假设已改变，须回到边界条件继续求解。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}；本页直接保留所需公式。
+
+\clearpage\section{4-D08 非对称TE与TM截止厚度差}\label{src6721e6a75b20}\markboth{4-D08 非对称TE与TM截止厚度差}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+项目 & 内容 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-D08 \\
+优先级 & P1 \\
+相近题型可能性 & 高，依据课程材料推断 \\
+零级题类 & 推导证明 \\
+一级方向与知识点 & 非对称金属波导：衬底截止与偏振分离 \\
+二级方法 & 取N等于衬底折射率后相减 \\
+方法编号 & 4-M05 \\
+来源 & 习题 4.3；参考答案第3题。题干与已写解答复制并校核。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：本章正式作业；题中本征式和截止式已标``背诵''，适于组成一道完整推导大题。
+
+\subsection{题目}\label{ux9898ux76ee-1}
+
+\markright{题目}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  从非对称金属包层介质波导的本征值出发，说明为什么与全介质波导相比，金属包层介质波导中，同阶次的 TE 模和 TM 模的色散曲线相隔较远？
+\end{enumerate}
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-1}
+
+\markright{解题分析}
+
+截图中的``从本征值出发''，具体可按讲义的\textbf{本征值方程}展开。本征值是满足两道界面条件的传播常数，方程中两个反正切项分别记录两道界面的相位要求。金属的负电容率会使 TM 的金属界面项取负值，TE 对应项仍为正值，因此两种偏振的相位条件差异增大。
+
+为把这个原因写成可以直接比较的公式，按老师参考答案和 {4.3 的截止推导\allowbreak{}\textsuperscript{〔05册·第35页〕}\allowbreak{}}，先求同阶普通模式的截止厚度差，再对照讲义色散图。
+
+\subsubsection{一、明确三层结构和本征方程}\label{ux4e00ux660eux786eux4e09ux5c42ux7ed3ux6784ux548cux672cux5f81ux65b9ux7a0b}
+
+\markright{一、明确三层结构和本征方程}
+
+取 \(x\) 为厚度方向，\(z\) 为传播方向。芯层在 \(0<x<w\)，其相对电容率为 \(\varepsilon_{1r}\)；下衬底在 \(x<0\)，为普通介质 \(\varepsilon_{2r}\)；上包层在 \(x>w\)，为金属。先忽略金属损耗，取 \(\tilde\varepsilon_{3r}\approx\varepsilon_{3R}<0\)。普通导模所用介质满足 \(\varepsilon_{1r}>\varepsilon_{2r}>0\)。
+
+讲义本征方程为（背诵）
+
+\PrintMath{
+\boxed{\kappa w=m\pi+
+\arctan\left(c_{12}\frac P\kappa\right)+
+\arctan\left(c_{13}\frac q\kappa\right).}
+}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+符号
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+含义
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(w\) & 芯层全厚度 \\
+\(m\) & 整数模阶，用来记录不同相位分支 \\
+\(\beta\) & 沿 \(z\) 的传播常数，单位 \(\mathrm{m^{-1}}\) \\
+\(k_0=2\pi/\lambda_0=\omega/c\) & 真空波数；\(\lambda_0\) 为真空波长，\(\omega\) 为角频率，\(c\) 为真空光速 \\
+\(N=\beta/k_0\) & 模式有效折射率，描述整个模式的沿面相位变化 \\
+\(\kappa=\sqrt{k_0^2\varepsilon_{1r}-\beta^2}\) & 芯层横向振荡波数 \\
+\(P=\sqrt{\beta^2-k_0^2\varepsilon_{2r}}\) & 向衬底衰减的常数 \\
+\(q=\sqrt{\beta^2-k_0^2\varepsilon_{3R}}\) & 向金属衰减的常数 \\
+\end{longtable}
+}
+
+\endgroup
+
+\(\kappa,P,q\) 单位均为 \(\mathrm{m^{-1}}\)，因此 \(\kappa w\)、\(P/\kappa\)、\(q/\kappa\) 都无单位。\(c_{12},c_{13}\) 是无单位界面系数。\(\arctan\) 表示反正切，以下取主值，模阶分支由 \(m\pi\) 表示。
+
+这些量的空间含义与两个反正切的推导见 {三层结构和本征方程\allowbreak{}\textsuperscript{〔05册·第31页〕}\allowbreak{}}；\(N\) 的解释见 {有效折射率\allowbreak{}\textsuperscript{〔04册·第9页〕}\allowbreak{}}。
+
+\subsubsection{二、TE 与 TM 的差别怎样进入方程}\label{ux4e8cte-ux4e0e-tm-ux7684ux5deeux522bux600eux6837ux8fdbux5165ux65b9ux7a0b}
+
+\markright{二、TE 与 TM 的差别怎样进入方程}
+
+TE 以 \(E_y\) 为主分量，界面上 \(E_y\) 及其横向导数连续，所以（背诵）
+
+\PrintMath{
+c_{12}=c_{13}=1\qquad(\mathrm{TE}).
+}
+
+TM 以 \(H_y\) 为主分量，界面上 \(H_y\) 连续，切向电场 \(E_z\) 连续。因为
+
+\PrintMath{
+E_z=\frac{i}{\omega\varepsilon_0\varepsilon_r}\frac{dH_y}{dx},
+}
+
+连续的导数量是 \((1/\varepsilon_r)dH_y/dx\)，因此（背诵）
+
+\PrintMath{
+c_{12}=\frac{\varepsilon_{1r}}{\varepsilon_{2r}}>0,\qquad
+c_{13}=\frac{\varepsilon_{1r}}{\varepsilon_{3R}}<0
+\qquad(\mathrm{TM}).
+}
+
+这里 \(E_y,H_y\) 是电场、磁场的 \(y\) 分量，\(E_z\) 为沿传播方向的电场；\(\varepsilon_0\) 是真空电容率，\(i^2=-1\)。TE、TM 分别表示纵向电场、纵向磁场为零。场分量说明见 {平面波导 TE、TM\allowbreak{}\textsuperscript{〔04册·第21页〕}\allowbreak{}}，加权导数条件见 {TM 界面条件\allowbreak{}\textsuperscript{〔05册·第31页〕}\allowbreak{}}。
+
+因此同一金属界面的两项分别为
+
+\PrintMath{
+\arctan\frac q\kappa>0\quad(\mathrm{TE}),\qquad
+\arctan\left(\frac{\varepsilon_{1r}}{\varepsilon_{3R}}\frac q\kappa\right)<0
+\quad(\mathrm{TM}).
+}
+
+\textbf{金属使两种偏振在上界面的相位项分处零的两侧}，这是曲线分离的主要来源。
+
+\subsubsection{三、取截止条件，求同阶模式的截止厚度}\label{ux4e09ux53d6ux622aux6b62ux6761ux4ef6ux6c42ux540cux9636ux6a21ux5f0fux7684ux622aux6b62ux539aux5ea6}
+
+\markright{三、取截止条件，求同阶模式的截止厚度}
+
+对普通芯层导模，芯层要振荡、衬底要衰减，故 （背诵） \PrintMath{
+\sqrt{\varepsilon_{2r}}<N<\sqrt{\varepsilon_{1r}}.
+}
+
+当 \(N\to\sqrt{\varepsilon_{2r}}\) 时，\(P\to0\)，衬底中的衰减长度 \(1/P\) 增大到无穷，束缚条件达到边界。这就是普通导模的截止，见 {截止的物理意义\allowbreak{}\textsuperscript{〔05册·第35页〕}\allowbreak{}}。
+
+在截止点，把 \(\beta^2=k_0^2\varepsilon_{2r}\) 代回三个横向量：
+
+\PrintMath{
+\kappa_c=k_0\sqrt{\varepsilon_{1r}-\varepsilon_{2r}},\qquad
+P_c=0,\qquad
+q_c=k_0\sqrt{\varepsilon_{2r}-\varepsilon_{3R}}.
+}
+
+下标 \(c\) 表示截止值。\(P_c=0\) 使本征方程的衬底界面项直接等于零，因而
+
+\PrintMath{
+\kappa_c w_c=m\pi+\arctan\left(c_{13}\frac{q_c}{\kappa_c}\right).
+}
+
+TE 代入 \(c_{13}=1\)：（背诵）
+
+\PrintMath{
+\boxed{w_c^{\mathrm{TE}}=
+\frac{m\pi+\arctan\sqrt{\dfrac{\varepsilon_{2r}-\varepsilon_{3R}}
+{\varepsilon_{1r}-\varepsilon_{2r}}}}
+{k_0\sqrt{\varepsilon_{1r}-\varepsilon_{2r}}}.}
+}
+
+TM 代入 \(c_{13}=\varepsilon_{1r}/\varepsilon_{3R}\)：（背诵）
+
+\PrintMath{
+\boxed{w_c^{\mathrm{TM}}=
+\frac{m\pi+\arctan\left[\dfrac{\varepsilon_{1r}}{\varepsilon_{3R}}
+\sqrt{\dfrac{\varepsilon_{2r}-\varepsilon_{3R}}
+{\varepsilon_{1r}-\varepsilon_{2r}}}\right]}
+{k_0\sqrt{\varepsilon_{1r}-\varepsilon_{2r}}}.}
+}
+
+\subsubsection{四、把两式相减，看清分离来自哪里}\label{ux56dbux628aux4e24ux5f0fux76f8ux51cfux770bux6e05ux5206ux79bbux6765ux81eaux54eaux91cc}
+
+\markright{四、把两式相减，看清分离来自哪里}
+
+同阶意味着两式采用相同的 \(m\)，因此 \(m\pi\) 相减抵消。又有 \(\varepsilon_{3R}=-\vert{}\varepsilon_{3R}\vert{}\)，反正切满足 \(\arctan(-u)=-\arctan u\)，得到
+
+\PrintMath{
+\boxed{
+\begin{aligned}
+w_c^{\mathrm{TE}}-w_c^{\mathrm{TM}}
+=\frac{1}{k_0\sqrt{\varepsilon_{1r}-\varepsilon_{2r}}}
+\Bigg\{&\arctan\sqrt{\frac{\varepsilon_{2r}+|\varepsilon_{3R}|}
+{\varepsilon_{1r}-\varepsilon_{2r}}}\\
+&+\arctan\left[\frac{\varepsilon_{1r}}{|\varepsilon_{3R}|}
+\sqrt{\frac{\varepsilon_{2r}+|\varepsilon_{3R}|}
+{\varepsilon_{1r}-\varepsilon_{2r}}}\right]\Bigg\}>0.
+\end{aligned}}
+}
+
+两个正的反正切项\textbf{相加}，所以 TE 的截止厚度比同阶普通 TM 的大。固定 \(k_0\) 时，讲义图中横坐标为 \(k_0w\)，截止厚度的差也就对应两支曲线起点的横向距离。
+
+对通常所讨论的较大金属负电容率，\(q_c/\kappa_c\) 可较大，TE 的金属界面项可接近 \(\pi/2\)；TM 对应项取负值，两者差异明显。这一解释直接来自相位项的符号和大小。
+
+\subsubsection{五、与全介质波导比较，并对照色散图}\label{ux4e94ux4e0eux5168ux4ecbux8d28ux6ce2ux5bfcux6bd4ux8f83ux5e76ux5bf9ux7167ux8272ux6563ux56fe}
+
+\markright{五、与全介质波导比较，并对照色散图}
+
+全介质波导的上包层有 \(\varepsilon_{3r}>0\)。其 TM 系数 \(\varepsilon_{1r}/\varepsilon_{3r}\) 为正，所以 TE、TM 对应界面项都为正；两者差别来自正电容率比的大小。在弱导条件下，各层折射率接近，电容率比也接近 \(1\)，两条本征方程因而接近，同阶曲线间隔较小。第三章的比较见 {全介质 TE、TM 比较\allowbreak{}\textsuperscript{〔04册·第27页〕}\allowbreak{}}。
+
+金属包层中，上界面 TM 系数改为负值，使两种偏振的界面相位条件差异明显增加。讲义所比较的典型参数下，同阶 TE、TM 色散曲线因此分开较远。
+
+\includegraphics[width=0.85\linewidth,height=110mm]{images/80578b012c243d0b76ab.jpg}
+
+图的横轴为 \(k_0w\)，纵轴为有效折射率 \(N\)。橙色虚线为 TE，蓝色实线为 TM。可比较图中的 \(\mathrm{TE}_1\) 与 \(\mathrm{TM}_1\)：TM 起点更靠左，相同 \(k_0w\) 下 TM 的 \(N\) 更大，所以 \(\beta=k_0N\) 也更大。图中最上方 \(\mathrm{TM}_0\) 含表面波特征，需要按 {TM0 的特殊分支\allowbreak{}\textsuperscript{〔05册·第39页〕}\allowbreak{}}处理。
+
+以上截止式用于有正截止厚度的普通模式分支。\(m=0\) 的 TM 代入会得到负的形式厚度，它反映 \(\mathrm{TM}_0\) 没有这类正厚度截止点。截止位置的计算说明曲线在端点附近的分离；整条曲线的形状由完整本征方程决定，讲义图也显示芯层较厚时普通模式逐渐靠近芯层折射率。
+
+\begin{quote}
+\textbf{本题结论}：TE 和 TM 的本征方程差异来自电磁边界条件。金属 \(\varepsilon_{3R}<0\) 使上界面 TE 相位项为正、TM 相位项为负，同阶截止厚度的差成为两个正反正切项之和。结合完整本征方程和讲义模式图，可解释本章典型金属包层结构中同阶 TE、TM 色散曲线间隔较大的特点。
+\end{quote}
+
+参考核对：老师参考答案第 3 题。两项之和的推导与参考答案一致；对整条曲线的判断结合讲义给出的模式图。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}。本页已列解题所需公式，打印时可直接使用。
+
+\clearpage\section{4-D09 非对称TM0的薄厚极限与转换厚度}\label{src672ba15e34ee}\markboth{4-D09 非对称TM0的薄厚极限与转换厚度}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+项目 & 内容 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-D09 \\
+优先级 & P1 \\
+相近题型可能性 & 高，依据课程材料推断 \\
+零级题类 & 推导证明 \\
+一级方向与知识点 & 非对称金属波导：TM0分支和场型 \\
+二级方法 & 单界面极限与反正切首阶展开 \\
+方法编号 & 4-M06 \\
+来源 & 习题 4.4；参考答案第4题。题干与已写解答复制并校核。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：本章正式作业；与讲义主推导对应，可直接转为证明或计算小问。
+
+\subsection{题目}\label{ux9898ux76ee-2}
+
+\markright{题目}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{3}
+\tightlist
+\item
+  简述非对称金属包层介质波导中 TM0 模的特点。
+\end{enumerate}
+
+\subsubsection{开卷大题改编要求}\label{ux5f00ux5377ux5927ux9898ux6539ux7f16ux8981ux6c42}
+
+\markright{开卷大题改编要求}
+
+原题为简述题。按计算推导卷型，须用公式证明薄、厚两个极限，推导正转换厚度，并用 \(P>0\) 证明转换时未失去衬底束缚。以下保留原题完整讨论内容并给出推导。
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-2}
+
+\markright{解题分析}
+
+这道题的关键是\textbf{芯层越来越薄时，TM0 仍能接续到金属与衬底界面的表面波}。因此，讨论 TM0 时既要看模式是否存在，也要看它在芯层内呈现横向振荡还是指数变化的场型。
+
+主要依据为 {4.3：TM0 的特殊分支\allowbreak{}\textsuperscript{〔05册·第39页〕}\allowbreak{}}；表面波的基本公式来自 {4.2：单界面表面波\allowbreak{}\textsuperscript{〔05册·第17页〕}\allowbreak{}}。
+
+\subsubsection{一、先回顾结构、符号和零阶本征式}\label{ux4e00ux5148ux56deux987eux7ed3ux6784ux7b26ux53f7ux548cux96f6ux9636ux672cux5f81ux5f0f}
+
+\markright{一、先回顾结构、符号和零阶本征式}
+
+三层从下往上依次为介质衬底、介质芯层、金属包层。取芯层 \(0<x<w\)，\(x\) 为厚度方向，\(z\) 为传播方向，\(y\) 垂直于 \(xz\) 平面。忽略金属损耗，三层相对电容率为
+
+\PrintMath{
+\varepsilon_{2r}>0\quad\text{（\text{衬底}）},\qquad
+\varepsilon_{1r}>\varepsilon_{2r}\quad\text{（\text{芯层}）},\qquad
+\varepsilon_{3R}<0\quad\text{（\text{金属}）}.
+}
+
+本章所讨论的两种极限表面波取 \(\vert{}\varepsilon_{3R}\vert{}>\varepsilon_{1r}\)，同时也满足衬底与金属界面的表面波条件。
+
+TM 表示纵向磁场 \(H_z=0\)，平面结构中可用 \(H_y\) 为主分量；下标 \(0\) 表示本征式的零阶分支 \(m=0\)。定义
+
+\PrintMath{
+N=\frac\beta{k_0},\qquad
+k_0=\frac{\omega}{c}=\frac{2\pi}{\lambda_0},
+}
+
+\PrintMath{
+\kappa=k_0\sqrt{\varepsilon_{1r}-N^2},\quad
+P=k_0\sqrt{N^2-\varepsilon_{2r}},\quad
+q=k_0\sqrt{N^2-\varepsilon_{3R}}.
+}
+
+\(N\) 是模式有效折射率，\(\beta\) 是沿 \(z\) 的传播常数；\(k_0\) 是真空波数，\(\omega\) 为光场角频率，\(c\) 为真空光速，\(\lambda_0\) 为真空波长。\(\kappa,P,q\) 分别描述芯层振荡、衬底衰减、金属衰减，单位为 \(\mathrm{m^{-1}}\)。这些量的来源见 {三层模式方程\allowbreak{}\textsuperscript{〔05册·第31页〕}\allowbreak{}}。
+
+普通芯层振荡区内，令 \(m=0\) 得
+
+\PrintMath{
+\kappa w=
+\arctan\left(\frac{\varepsilon_{1r}}{\varepsilon_{2r}}\frac P\kappa\right)
++\arctan\left(\frac{\varepsilon_{1r}}{\varepsilon_{3R}}\frac q\kappa\right).
+}
+
+第一项为正，第二项因金属负电容率而为负，两者可以抵消到很小，因此零阶分支可以延伸到很薄的芯层。
+
+\subsubsection{二、第一个特点：没有通常的正截止厚度}\label{ux4e8cux7b2cux4e00ux4e2aux7279ux70b9ux6ca1ux6709ux901aux5e38ux7684ux6b63ux622aux6b62ux539aux5ea6}
+
+\markright{二、第一个特点：没有通常的正截止厚度}
+
+普通高阶模式在芯层变薄到一定程度时，达到 \(N=n_2=\sqrt{\varepsilon_{2r}}\)，衬底衰减常数 \(P\) 变为零，束缚导模达到截止，见 {普通模式的截止\allowbreak{}\textsuperscript{〔05册·第35页〕}\allowbreak{}}。
+
+TM0 的特殊之处在于：当 \(w\to0\)，芯层消失，金属直接接触衬底。这个单界面本身就可以支持 TM 表面波，其传播常数为
+
+\PrintMath{
+\boxed{\beta_1=k_0N_1,\qquad
+N_1=\sqrt{\frac{\varepsilon_{2r}|\varepsilon_{3R}|}
+{|\varepsilon_{3R}|-\varepsilon_{2r}}}.}
+}
+
+这里 \(N_1\) 是\textbf{零厚度极限的模式有效折射率}，\(\beta_1\) 为对应传播常数；小写 \(n_2\) 则是衬底材料折射率。两个下标的含义应按各自定义读。
+
+因为
+
+\PrintMath{
+\frac{|\varepsilon_{3R}|}{|\varepsilon_{3R}|-\varepsilon_{2r}}>1,
+}
+
+所以 \(N_1>n_2\)。即使在 \(w=0\) 的极限，衬底侧仍有指数衰减的束缚场。因此讲义说 TM0 \textbf{不会截止}，具体指它没有普通模式那种正厚度截止点，模式可以延伸到零厚度的界面表面波。
+
+\subsubsection{\texorpdfstring{三、第二个特点：\(N_1<n_1\) 时，先是芯层导模，随后转成表面型模式}{三、第二个特点：N\_1\textless n\_1 时，先是芯层导模，随后转成表面型模式}}\label{ux4e09ux7b2cux4e8cux4e2aux7279ux70b9n_1n_1-ux65f6ux5148ux662fux82afux5c42ux5bfcux6a21ux968fux540eux8f6cux6210ux8868ux9762ux578bux6a21ux5f0f}
+
+\markright{三、第二个特点：N\_1<n\_1 时，先是芯层导模，随后转成表面型模式}
+
+\(n_1=\sqrt{\varepsilon_{1r}}\) 是芯层材料折射率。若零厚度极限值满足 \(N_1<n_1\)，加入较薄的芯层后，TM0 满足
+
+\PrintMath{
+N_1<N<n_1.
+}
+
+这时 \(\kappa^2=k_0^2(\varepsilon_{1r}-N^2)>0\)，芯层场用正弦、余弦表示，属于讲义的普通芯层导模。
+
+随 \(w\) 增大，\(N\) 增大。当 \(N=n_1\) 时，\(\kappa=0\)，芯层横向振荡波数趋于零；再增加厚度，\(N>n_1\)，芯层方程转为指数型，场集中在芯层与金属交界附近，成为表面型模式。
+
+讲义把 \(N=n_1\) 对应厚度记为 \(w_c\)，称为``导模的截止厚度''。这里 \(w_c\) 标出的是\textbf{普通芯层场型结束、表面型场型接续的位置}，TM0 本征分支继续存在。
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+厚度范围 & 有效折射率 & TM0 场型 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(w\to0\) & \(N\to N_1>n_2\) & 衬底与金属的单界面表面波 \\
+\(0<w<w_c\) & \(N_1<N<n_1\) & 芯层横向振荡的导模 \\
+\(w=w_c\) & \(N=n_1\) & 芯层横向振荡波数为零的转换位置 \\
+\(w>w_c\) & \(n_1<N<N_2\) & 芯层与金属界面附近的表面型模式 \\
+\end{longtable}
+}
+
+\endgroup
+
+\paragraph{分界厚度怎样得到}\label{ux5206ux754cux539aux5ea6ux600eux6837ux5f97ux5230}
+
+当 \(N\to n_1\) 时，\(\kappa\to0\)，但
+
+\PrintMath{
+P_c=k_0\sqrt{\varepsilon_{1r}-\varepsilon_{2r}},\qquad
+q_c=k_0\sqrt{\varepsilon_{1r}-\varepsilon_{3R}}
+}
+
+保持有限。零阶本征式的第一反正切趋于 \(+\pi/2\)，第二项趋于 \(-\pi/2\)。只保留这两个常数会全部抵消；要算出厚度，还需要保留与 \(\kappa\) 成正比的一项。
+
+沿用 {讲义分界厚度的推导\allowbreak{}\textsuperscript{〔05册·第39页〕}\allowbreak{}} 中的反正切展开：
+
+\PrintMath{
+\begin{aligned}
+\kappa w\approx{}&
+\left(\frac\pi2-\frac{\varepsilon_{2r}\kappa}{\varepsilon_{1r}P_c}\right)
++\left(-\frac\pi2-\frac{\varepsilon_{3R}\kappa}{\varepsilon_{1r}q_c}\right).
+\end{aligned}
+}
+
+约去 \(\kappa\) 并代入 \(P_c,q_c\)，得到
+
+\PrintMath{
+\boxed{w_c=\frac{1}{k_0\varepsilon_{1r}}
+\left[\frac{|\varepsilon_{3R}|}{\sqrt{\varepsilon_{1r}+|\varepsilon_{3R}|}}
+-\frac{\varepsilon_{2r}}{\sqrt{\varepsilon_{1r}-\varepsilon_{2r}}}\right].}
+}
+
+该正厚度分界对应这里的 \(N_1<n_1\) 情况。根号内和电容率均无单位，\(1/k_0\) 给出长度单位。
+
+\subsubsection{\texorpdfstring{四、第三个特点：\(N_1>n_1\) 时，始终为表面型模式}{四、第三个特点：N\_1\textgreater n\_1 时，始终为表面型模式}}\label{ux56dbux7b2cux4e09ux4e2aux7279ux70b9n_1n_1-ux65f6ux59cbux7ec8ux4e3aux8868ux9762ux578bux6a21ux5f0f}
+
+\markright{四、第三个特点：N\_1>n\_1 时，始终为表面型模式}
+
+若材料参数使 \(N_1>n_1\)，那么零厚度极限已经处于 \(N>n_1\) 一侧。沿讲义所讨论的 TM0 分支增加厚度时，始终保持表面型场分布，其有效折射率范围为
+
+\PrintMath{
+\boxed{N_1<N<N_2.}
+}
+
+临界情形 \(N_1=n_1\) 对应 \(w_c=0\)，普通芯层导模的正厚度区间收缩为零。
+
+\subsubsection{五、第四个特点：厚芯层极限趋近芯层与金属的单界面表面波}\label{ux4e94ux7b2cux56dbux4e2aux7279ux70b9ux539aux82afux5c42ux6781ux9650ux8d8bux8fd1ux82afux5c42ux4e0eux91d1ux5c5eux7684ux5355ux754cux9762ux8868ux9762ux6ce2}
+
+\markright{五、第四个特点：厚芯层极限趋近芯层与金属的单界面表面波}
+
+当 \(w\to\infty\)，衬底离金属界面很远，对界面附近场的影响减弱，TM0 趋近芯层与金属的单界面表面波。因此
+
+\PrintMath{
+\boxed{N\to N_2=
+\sqrt{\frac{\varepsilon_{1r}|\varepsilon_{3R}|}
+{|\varepsilon_{3R}|-\varepsilon_{1r}}}.}
+}
+
+大写 \(N_2\) 表示\textbf{厚芯层极限的模式有效折射率}，小写 \(n_2\) 表示衬底材料折射率。薄时接近衬底与金属界面，厚时接近芯层与金属界面，这两个极限分别解释了 \(N_1,N_2\) 的物理来源。
+
+\subsubsection{六、适合写入作业的简述}\label{ux516dux9002ux5408ux5199ux5165ux4f5cux4e1aux7684ux7b80ux8ff0}
+
+\markright{六、适合写入作业的简述}
+
+\begin{quote}
+非对称金属包层介质波导中的 TM0 没有通常的正截止厚度。\(w=0\) 时，它退化为衬底与金属界面的 TM 表面波，\(N=N_1>n_2\)。若 \(N_1<n_1\)，则 \(0<w<w_c\) 时为普通芯层导模，\(w=w_c\) 时 \(N=n_1\)，随后接续为表面型模式；若 \(N_1>n_1\)，则随厚度变化始终为表面型模式。\(w\to\infty\) 时，两种情况均趋近芯层与金属界面的表面波，\(N\to N_2\)。以上采用讲义忽略损耗、满足相应表面波存在条件的模型；计入金属虚部后，TM0 仍有传播衰减。
+\end{quote}
+
+参考核对：老师参考答案第 4 题。参考答案中的 \(N=n_1\)``截止''按讲义的普通芯层场型分界解释。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}。本页已列解题所需公式，打印时可直接使用。
+
+\clearpage\section{4-D10 对称双金属波导本征方程}\label{src975073c414ae}\markboth{4-D10 对称双金属波导本征方程}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-D10 \\
+优先级 & P1 \\
+相近题型可能性 & 高，依据材料推断 \\
+零级题类 & 推导证明 \\
+一级方向与知识点 & 对称双金属波导：两侧边界合并 \\
+二级方法 & 对称材料化简两界面相位 \\
+方法编号 & 4-M04 \\
+来源 & 新版讲义第21页；{4.4.1\_对称结构与模式本征方程\allowbreak{}\textsuperscript{〔05册·第44页〕}\allowbreak{}}；作业4.5前置、旧模拟16。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：作业4.5明确要求从该式推截止，界面系数已标背诵。
+
+\subsection{题干}\label{ux9898ux5e72-4}
+
+\markright{题干}
+
+芯层 \(0<x<w\) 的相对介电率为 \(\varepsilon_1>0\)，两侧均为相同金属 \(\varepsilon_2=-M<0\)。由三层分区场和两道界面条件推导普通模式的统一本征方程，并给出TE、TM的界面系数。
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54-1}
+
+\markright{完整解答}
+
+\(w\) 为全厚度，场沿 \(z\) 传播，时间因子 \(e^{-i\omega t}\)。记 \(k_0=\omega/c\)、\(N=\beta/k_0\)，普通区定义 \PrintMath{\kappa=k_0\sqrt{\varepsilon_1-N^2},\qquad P=k_0\sqrt{N^2+M}.} 主场 TE取 \(F=E_y\)、TM取 \(F=H_y\)，写作 \PrintMath{F=\begin{cases}Be^{Px},&x<0,\\A\cos(\kappa x-\phi),&0<x<w,\\Ce^{-P(x-w)},&x>w.\end{cases}} TE的 \(F,F'\) 连续；TM的 \(F,F'/\varepsilon\) 连续。令 \(c=1\)（TE）或 \(c=\varepsilon_1/\varepsilon_2=-\varepsilon_1/M\)（TM）。在下界面由场连续消去 \(B\)，得 \(\tan\phi=cP/\kappa\)；在上界面消去 \(C\)，得 \(\tan(\kappa w-\phi)=cP/\kappa\)。两次反解的整数倍 \(\pi\) 合并为分支号 \(m\)，从而 \PrintMath{\boxed{\kappa w=m\pi+2\arctan(cP/\kappa)}.} 把横向参数代入，即 \PrintMath{k_0w\sqrt{\varepsilon_1-N^2}=m\pi+2\arctan\left[c\sqrt{\frac{N^2+M}{\varepsilon_1-N^2}}\right].} 两道相同金属界面各贡献一项，所以出现系数2；\(w\)自身仍为全厚度，不能再次乘2。金属中 \(P>0\) 对任意实数 \(N\) 成立；普通芯层场只要求 \(0<N<\sqrt{\varepsilon_1}\)。求允许的模式时还必须解此本征式，区间本身不保证每个 \(N\) 都存在。
+
+\(N>\sqrt{\varepsilon_1}\) 时转为表面型双曲场，相关推导见4-D12。截止取 \(N=0\) 的计算由本式直接进行，见4-D11。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}；本页直接保留所需公式。
+
+\clearpage\section{4-D11 对称TE与TM截止公式及简并}\label{src8d3331ed8c14}\markboth{4-D11 对称TE与TM截止公式及简并}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+项目 & 内容 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-D11 \\
+优先级 & P1 \\
+相近题型可能性 & 高，依据课程材料推断 \\
+零级题类 & 推导证明 \\
+一级方向与知识点 & 对称双金属波导：N为零端点 \\
+二级方法 & 端点代入与反正切互余变换 \\
+方法编号 & 4-M05 \\
+来源 & 习题 4.5；参考答案第5题。题干与已写解答复制并校核。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：本章正式作业；题中本征式和截止式已标``背诵''，适于组成一道完整推导大题。
+
+\subsection{题目}\label{ux9898ux76ee-3}
+
+\markright{题目}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{4}
+\tightlist
+\item
+  从对称金属包层介质波导的本征值方程出发，推导的截止厚度公式 (4-4-4) 和式 (4-4-5)。
+\end{enumerate}
+
+截图中的``推导的''按原文保留。题意为：由对称波导本征方程，分别推导教材式 (4-4-4) 的 TE 截止厚度与式 (4-4-5) 的 TM 截止厚度。
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-3}
+
+\markright{解题分析}
+
+本题按 {对称结构的本征方程\allowbreak{}\textsuperscript{〔05册·第44页〕}\allowbreak{}}和 {4.4 的截止推导\allowbreak{}\textsuperscript{〔05册·第48页〕}\allowbreak{}}计算。两侧金属相同，因此两个界面相位项合并为两倍反正切。代入本节普通模式的截止条件 \(N=0\) 后，TE 可以直接整理；TM 还需要处理负电容率带来的负号。
+
+\subsubsection{一、写出本征方程并解释符号}\label{ux4e00ux5199ux51faux672cux5f81ux65b9ux7a0bux5e76ux89e3ux91caux7b26ux53f7}
+
+\markright{一、写出本征方程并解释符号}
+
+芯层为相对电容率 \(\varepsilon_{1r}>0\) 的介质，全厚度为 \(w\)；两侧是相同金属，忽略损耗后取 \(\varepsilon_{2R}<0\)。层号与前一节非对称结构不同，本题下标 \(2R\) 专用于金属。
+
+统一本征方程为（背诵）
+
+\PrintMath{
+\boxed{\kappa w=m\pi+2\arctan\left(c\frac P\kappa\right).}
+}
+
+其中
+
+\PrintMath{
+\kappa=k_0\sqrt{\varepsilon_{1r}-N^2},\qquad
+P=k_0\sqrt{N^2-\varepsilon_{2R}},\qquad
+c=
+\begin{cases}
+1,&\mathrm{TE},\\
+\varepsilon_{1r}/\varepsilon_{2R},&\mathrm{TM}.
+\end{cases}
+}
+
+\begin{itemize}
+\tightlist
+\item
+  \(N=\beta/k_0\) 为模式有效折射率，\(\beta\) 为沿波导传播方向的传播常数。
+\item
+  \(k_0=2\pi/\lambda_0\) 为真空波数，\(\lambda_0\) 为真空波长。
+\item
+  \(\kappa\) 控制芯层内的横向振荡，\(P\) 控制向金属内部的衰减，均以 \(\mathrm{m^{-1}}\) 计。
+\item
+  \(m\) 为模阶分支的整数标记，\(\arctan\) 为反正切主值。
+\item
+  本征式中的 \(c\) 是无单位界面系数。
+\end{itemize}
+
+TE、TM 系数不同的原因是边界导数量不同：TE 的电场主分量及其导数连续，TM 的磁场主分量与电容率加权后的导数连续。具体见 {界面系数的来源\allowbreak{}\textsuperscript{〔05册·第44页〕}\allowbreak{}}。
+
+\subsubsection{\texorpdfstring{二、解释为什么本题的截止条件取 \(N=0\)}{二、解释为什么本题的截止条件取 N=0}}\label{ux4e8cux89e3ux91caux4e3aux4ec0ux4e48ux672cux9898ux7684ux622aux6b62ux6761ux4ef6ux53d6-n0}
+
+\markright{二、解释为什么本题的截止条件取 N=0}
+
+普通芯层导模要求 \(\kappa\) 为实数，故 \(N<\sqrt{\varepsilon_{1r}}\)。金属中的
+
+\PrintMath{
+P=k_0\sqrt{N^2+|\varepsilon_{2R}|}
+}
+
+对实数 \(N\) 始终为正，因此两侧金属都可以容纳衰减场。本结构的普通模式范围为
+
+\PrintMath{
+0<N<\sqrt{\varepsilon_{1r}}.
+}
+
+讲义取其下端点
+
+\PrintMath{
+\boxed{N\to0,\qquad\beta=k_0N\to0}
+}
+
+作为普通模式的截止边界。前一节非对称波导有介质衬底，截止点由 \(P\to0\) 给出 \(N\to n_2\)；本题两侧均为负电容率金属，采用本节自己的 \(N=0\) 边界。解释见 {对称波导的普通模式范围\allowbreak{}\textsuperscript{〔05册·第48页〕}\allowbreak{}}。
+
+在截止点
+
+\PrintMath{
+\kappa_c=k_0\sqrt{\varepsilon_{1r}},\qquad
+P_c=k_0\sqrt{|\varepsilon_{2R}|}.
+}
+
+下标 \(c\) 表示取截止值，\(w_c\) 是相应芯层厚度。
+
+\subsubsection{三、推导 TE 截止厚度，即式 (4-4-4)}\label{ux4e09ux63a8ux5bfc-te-ux622aux6b62ux539aux5ea6ux5373ux5f0f-4-4-4}
+
+\markright{三、推导 TE 截止厚度，即式 (4-4-4)}
+
+TE 的 \(c=1\)。将截止值代入本征方程：
+
+\PrintMath{
+k_0\sqrt{\varepsilon_{1r}}\,w_c^{\mathrm{TE}}
+=m\pi+2\arctan\frac{k_0\sqrt{|\varepsilon_{2R}|}}
+{k_0\sqrt{\varepsilon_{1r}}}.
+}
+
+反正切内约去 \(k_0\)，再把整个方程除以 \(k_0\sqrt{\varepsilon_{1r}}\)：
+
+\PrintMath{
+\boxed{
+w_c^{\mathrm{TE}}=
+\frac{m\pi}{k_0\sqrt{\varepsilon_{1r}}}
++\frac{2}{k_0\sqrt{\varepsilon_{1r}}}
+\arctan\sqrt{\frac{|\varepsilon_{2R}|}{\varepsilon_{1r}}}
+}\qquad\text{(4-4-4)}
+}
+
+这就是教材的 TE 截止厚度公式，\(m=0,1,2,\ldots\)。
+
+\subsubsection{四、推导 TM 截止厚度，即式 (4-4-5)}\label{ux56dbux63a8ux5bfc-tm-ux622aux6b62ux539aux5ea6ux5373ux5f0f-4-4-5}
+
+\markright{四、推导 TM 截止厚度，即式 (4-4-5)}
+
+TM 的 \(c=\varepsilon_{1r}/\varepsilon_{2R}\)。同样代入 \(N=0\)：
+
+\PrintMath{
+k_0\sqrt{\varepsilon_{1r}}\,w_c^{\mathrm{TM}}
+=m\pi+2\arctan\left[
+\frac{\varepsilon_{1r}}{\varepsilon_{2R}}
+\sqrt{\frac{|\varepsilon_{2R}|}{\varepsilon_{1r}}}\right].
+}
+
+先处理方括号内的负号。因为 \(\varepsilon_{2R}=-\vert{}\varepsilon_{2R}\vert{}\)，有
+
+\PrintMath{
+\frac{\varepsilon_{1r}}{\varepsilon_{2R}}
+\sqrt{\frac{|\varepsilon_{2R}|}{\varepsilon_{1r}}}
+=-\frac{\varepsilon_{1r}}{|\varepsilon_{2R}|}
+\sqrt{\frac{|\varepsilon_{2R}|}{\varepsilon_{1r}}}
+=-\sqrt{\frac{\varepsilon_{1r}}{|\varepsilon_{2R}|}}.
+}
+
+再用 \(\arctan(-u)=-\arctan u\)，得到
+
+\PrintMath{
+k_0\sqrt{\varepsilon_{1r}}\,w_c^{\mathrm{TM}}
+=m\pi-2\arctan\sqrt{\frac{\varepsilon_{1r}}{|\varepsilon_{2R}|}}.
+}
+
+教材使用的反正切恒等式为
+
+\PrintMath{
+\arctan u+\arctan\frac1u=\frac\pi2\qquad(u>0).
+}
+
+\(u\) 是这里的正自变量简称。可把它理解为两个互余锐角：若某锐角的正切为 \(u\)，其余角的正切为 \(1/u\)，所以两个反正切之和为 \(\pi/2\)。本题取 \(u=\sqrt{\vert{}\varepsilon_{2R}\vert{}/\varepsilon_{1r}}\)，于是
+
+\PrintMath{
+\arctan\sqrt{\frac{\varepsilon_{1r}}{|\varepsilon_{2R}|}}
+=\frac\pi2-\arctan\sqrt{\frac{|\varepsilon_{2R}|}{\varepsilon_{1r}}}.
+}
+
+代回并逐项展开：
+
+\PrintMath{
+\begin{aligned}
+k_0\sqrt{\varepsilon_{1r}}\,w_c^{\mathrm{TM}}
+&=m\pi-2\left[\frac\pi2-
+\arctan\sqrt{\frac{|\varepsilon_{2R}|}{\varepsilon_{1r}}}\right]\\
+&=(m-1)\pi+2\arctan\sqrt{\frac{|\varepsilon_{2R}|}{\varepsilon_{1r}}}.
+\end{aligned}
+}
+
+所以
+
+\PrintMath{
+\boxed{
+w_c^{\mathrm{TM}}=
+\frac{(m-1)\pi}{k_0\sqrt{\varepsilon_{1r}}}
++\frac{2}{k_0\sqrt{\varepsilon_{1r}}}
+\arctan\sqrt{\frac{|\varepsilon_{2R}|}{\varepsilon_{1r}}}
+}\qquad\text{(4-4-5)}
+}
+
+这就是教材的 TM 截止厚度式，用于 \(m=1,2,\ldots\) 的 \(N=0\) 端点。
+
+\subsubsection{五、检查结果的含义}\label{ux4e94ux68c0ux67e5ux7ed3ux679cux7684ux542bux4e49}
+
+\markright{五、检查结果的含义}
+
+\textbf{单位检查}：电容率比和反正切无单位，\(1/k_0\) 为长度，两式都给出厚度。
+
+\textbf{截止厚度简并}：把 TE 式的模阶换成 \(m-1\)，所得公式恰与 TM 的 \(m\) 阶一致：
+
+\PrintMath{
+\boxed{w_c^{\mathrm{TM}_m}=w_c^{\mathrm{TE}_{m-1}},\qquad m\ge1.}
+}
+
+例如 \(\mathrm{TM}_1\) 与 \(\mathrm{TE}_0\) 在相同厚度到达 \(N=0\)。这里``简并''描述截止厚度相同，两种模式在一般厚度处仍有各自的传播常数。
+
+\textbf{TM0 的特殊性}：把 \(m=0\) 形式代入 TM 式，得到负值；这是因为 \(0<2\arctan\sqrt{\vert{}\varepsilon_{2R}\vert{}/\varepsilon_{1r}}<\pi\)。物理厚度取正，因此 TM0 没有这个正厚度的 \(N=0\) 截止点，它属于表面模，见 {TM0 的表面模方程\allowbreak{}\textsuperscript{〔05册·第48页〕}\allowbreak{}}。
+
+\textbf{TM1 的另一个分界}：本题式 (4-4-5) 给出 \(N=0\) 的截止端点。讲义还讨论 TM1 在 \(N=\sqrt{\varepsilon_{1r}}\) 的芯层场型转换厚度，两者含义各有定义，见 {TM1 的两类场型\allowbreak{}\textsuperscript{〔05册·第52页〕}\allowbreak{}}。
+
+公式编号核对：教材 4.4。参考核对：老师参考答案第 5 题。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}。本页已列解题所需公式，打印时可直接使用。
+
+\clearpage\section{4-D12 对称TM0与TM1本征式范围及极限}\label{srcd2a956a98b81}\markboth{4-D12 对称TM0与TM1本征式范围及极限}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+项目 & 内容 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-D12 \\
+优先级 & P1 \\
+相近题型可能性 & 高，依据课程材料推断 \\
+零级题类 & 推导证明 \\
+一级方向与知识点 & 对称双金属波导：两支低阶TM模式 \\
+二级方法 & 双曲函数边界消元与自变量范围 \\
+方法编号 & 4-M07 \\
+来源 & 习题 4.6；参考答案第6题。题干与已写解答复制并校核。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：本章正式作业；与讲义主推导对应，可直接转为证明或计算小问。
+
+\subsection{题目}\label{ux9898ux76ee-4}
+
+\markright{题目}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\setcounter{enumi}{5}
+\tightlist
+\item
+  简述对称金属包层介质波导中 TM0 模和 TM1 模的特点。
+\end{enumerate}
+
+\subsubsection{开卷大题改编要求}\label{ux5f00ux5377ux5927ux9898ux6539ux7f16ux8981ux6c42-1}
+
+\markright{开卷大题改编要求}
+
+原题为简述题。按本次考试形式，将每项特点改为推导要求：由中面奇偶场推双曲本征式，推两支有效折射率范围、厚薄极限及 TM1 两个特殊厚度。原题全部知识点保留。
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-4}
+
+\markright{解题分析}
+
+这两支低阶 TM 模都与金属界面附近的表面场有关。TM0 在全部正厚度范围内保持表面型；TM1 可以具有芯层振荡的导模场型，也可以具有表面型场型。要读懂这句话，应先看有效折射率 \(N\) 与芯层材料折射率的关系，再看两支模式各自的本征方程。
+
+主要索引：{TM0 方程与极限\allowbreak{}\textsuperscript{〔05册·第48页〕}\allowbreak{}}、{TM1 的场型与曲线\allowbreak{}\textsuperscript{〔05册·第52页〕}\allowbreak{}}、{对称波导结构\allowbreak{}\textsuperscript{〔05册·第44页〕}\allowbreak{}}。
+
+\subsubsection{一、结构、符号和判断场型的依据}\label{ux4e00ux7ed3ux6784ux7b26ux53f7ux548cux5224ux65adux573aux578bux7684ux4f9dux636e}
+
+\markright{一、结构、符号和判断场型的依据}
+
+两侧是相同金属，中间夹一层全厚度 \(w\) 的介质。取芯层 \(0<x<w\)，\(x\) 为厚度方向，\(z\) 为传播方向，\(y\) 垂直于 \(xz\) 平面。芯层相对电容率为 \(\varepsilon_{1r}>0\)，两侧金属取忽略损耗后的实部 \(\varepsilon_{2R}<0\)。采用讲义所讨论的表面波材料条件 \(\vert{}\varepsilon_{2R}\vert{}>\varepsilon_{1r}\)。
+
+\PrintMath{
+k_0=\frac{2\pi}{\lambda_0},\qquad
+N=\frac\beta{k_0},\qquad
+\kappa=k_0\sqrt{\varepsilon_{1r}-N^2},\qquad
+P=k_0\sqrt{N^2+|\varepsilon_{2R}|}.
+}
+
+\(\lambda_0\) 为真空波长，\(k_0\) 为真空波数，\(\beta\) 为沿波导传播方向的传播常数，\(N\) 为模式有效折射率。\(\kappa\) 描述芯层的横向振荡，\(P\) 描述向金属深处的衰减，均以 \(\mathrm{m^{-1}}\) 计。
+
+TM 模的纵向磁场 \(H_z=0\)，主分量为 \(H_y\)；\(m=0,1\) 分别标记 TM0、TM1 的本征分支。普通芯层场满足
+
+\PrintMath{
+\frac{d^2H_y}{dx^2}
++k_0^2(\varepsilon_{1r}-N^2)H_y=0.
+}
+
+当 \(N<\sqrt{\varepsilon_{1r}}\)，括号为正，解由正弦、余弦组成，芯层场横向振荡；当 \(N>\sqrt{\varepsilon_{1r}}\)，括号为负，解由指数函数组成，对称结构中也可写成双曲函数。这就是两类场型的分界。方程与边界条件见 {4.4 本征方程\allowbreak{}\textsuperscript{〔05册·第44页〕}\allowbreak{}}。
+
+\subsubsection{二、TM0：始终是表面型模式，没有正厚度截止}\label{ux4e8ctmux2080ux59cbux7ec8ux662fux8868ux9762ux578bux6a21ux5f0fux6ca1ux6709ux6b63ux539aux5ea6ux622aux6b62}
+
+\markright{二、TM0：始终是表面型模式，没有正厚度截止}
+
+\paragraph{1. 为什么普通芯层导模区内没有 TM0 解}\label{ux4e3aux4ec0ux4e48ux666eux901aux82afux5c42ux5bfcux6a21ux533aux5185ux6ca1ux6709-tmux2080-ux89e3}
+
+TM 本征式为
+
+\PrintMath{
+\kappa w=m\pi+2\arctan\left(
+\frac{\varepsilon_{1r}}{\varepsilon_{2R}}\frac P\kappa\right).
+}
+
+代入 \(m=0\)，并用 \(\varepsilon_{2R}=-\vert{}\varepsilon_{2R}\vert{}\)：
+
+\PrintMath{
+\kappa w=-2\arctan\left(
+\frac{\varepsilon_{1r}}{|\varepsilon_{2R}|}\frac P\kappa\right).
+}
+
+如果要求普通导模的 \(0<N<\sqrt{\varepsilon_{1r}}\)，则 \(\kappa,P,w\) 都为正。左边为正，右边为负，无法相等。因此 TM0 没有这类芯层振荡解，它处于 \(N>\sqrt{\varepsilon_{1r}}\) 的表面模区。
+
+\paragraph{2. 表面型本征式给出的范围更严格}\label{ux8868ux9762ux578bux672cux5f81ux5f0fux7ed9ux51faux7684ux8303ux56f4ux66f4ux4e25ux683c}
+
+使用教材的记号
+
+\PrintMath{
+\kappa'=k_0\sqrt{N^2-\varepsilon_{1r}}>0.
+}
+
+\(\kappa'\) 是表面模区的芯层横向指数参数，相关预习笔记用 \(\gamma\) 表示同一量。教材和讲义把 TM0 方程写为
+
+\PrintMath{
+\boxed{\kappa'w=2\tanh^{-1}\left[
+\frac{\varepsilon_{1r}}{|\varepsilon_{2R}|}
+\sqrt{\frac{N^2+|\varepsilon_{2R}|}{N^2-\varepsilon_{1r}}}
+\right].}
+}
+
+\(\tanh^{-1}\) 为反双曲正切，其定义为
+
+\PrintMath{
+\tanh^{-1}u=\frac12\ln\frac{1+u}{1-u}\qquad(0<u<1).
+}
+
+\(u\) 表示正的无单位自变量，\(\ln\) 为自然对数。这个函数由芯层指数场满足两侧边界条件后出现，说明见 {TM0 双曲函数方程\allowbreak{}\textsuperscript{〔05册·第48页〕}\allowbreak{}}。
+
+要使上式为实数，方括号内必须小于 \(1\)，即
+
+\PrintMath{
+\frac{\varepsilon_{1r}^2}{|\varepsilon_{2R}|^2}
+\frac{N^2+|\varepsilon_{2R}|}{N^2-\varepsilon_{1r}}<1.
+}
+
+根号内和两侧均为正，可以平方、交叉相乘。整理得到
+
+\PrintMath{
+\bigl(|\varepsilon_{2R}|^2-\varepsilon_{1r}^2\bigr)N^2
+>\varepsilon_{1r}|\varepsilon_{2R}|
+\bigl(|\varepsilon_{2R}|+\varepsilon_{1r}\bigr).
+}
+
+利用平方差并约去 \(\vert{}\varepsilon_{2R}\vert{}+\varepsilon_{1r}\)：
+
+\PrintMath{
+\boxed{\sqrt{\frac{\varepsilon_{1r}|\varepsilon_{2R}|}
+{|\varepsilon_{2R}|-\varepsilon_{1r}}}<N<\infty.}
+}
+
+左端正是单个金属与芯层介质界面的表面波有效折射率。它大于 \(\sqrt{\varepsilon_{1r}}\)，所以 TM0 的范围比单纯写 \(N>\sqrt{\varepsilon_{1r}}\) 更精确。
+
+\paragraph{3. 薄、厚芯层的两个极限}\label{ux8584ux539aux82afux5c42ux7684ux4e24ux4e2aux6781ux9650}
+
+讲义给出的理想无损模型中：
+
+\PrintMath{
+\boxed{w\to0^+\quad\Longrightarrow\quad N\to\infty,}
+}
+
+\PrintMath{
+\boxed{w\to\infty\quad\Longrightarrow\quad
+N\to\sqrt{\frac{\varepsilon_{1r}|\varepsilon_{2R}|}
+{|\varepsilon_{2R}|-\varepsilon_{1r}}}.}
+}
+
+薄芯层强烈限制两道金属界面间的场，\(N\) 在模型中增大；厚芯层使两道界面的相互影响减弱，模式趋近单界面表面波。对任意正的 \(w\)，TM0 分支仍有解，所以它没有正厚度截止。\(w\to0^+\) 是极限过程；\(N\to\infty\) 属于讲义理想模型的结果。
+
+\subsubsection{三、TM1：兼有普通导模和表面模两类场型}\label{ux4e09tmux2081ux517cux6709ux666eux901aux5bfcux6a21ux548cux8868ux9762ux6a21ux4e24ux7c7bux573aux578b}
+
+\markright{三、TM1：兼有普通导模和表面模两类场型}
+
+\paragraph{1. 普通芯层导模区的本征式}\label{ux666eux901aux82afux5c42ux5bfcux6a21ux533aux7684ux672cux5f81ux5f0f}
+
+取 \(m=1\)：
+
+\PrintMath{
+\boxed{\kappa w=\pi-2\arctan\left(
+\frac{\varepsilon_{1r}}{|\varepsilon_{2R}|}\frac P\kappa\right).}
+}
+
+此时右边比 TM0 多了 \(\pi\)，允许有正值，因而可以出现
+
+\PrintMath{
+\boxed{0<N<\sqrt{\varepsilon_{1r}}}
+}
+
+的普通芯层导模。其两端对应两个值得区分的位置。
+
+\textbf{第一个位置：\(N=0\)。} 由 上一题的 TM 截止公式取 \(m=1\)，得到
+
+\PrintMath{
+\boxed{w_{c0}^{\mathrm{TM}_1}=
+\frac{2}{k_0\sqrt{\varepsilon_{1r}}}
+\arctan\sqrt{\frac{|\varepsilon_{2R}|}{\varepsilon_{1r}}}.}
+}
+
+它也是 TE0 的 \(N=0\) 截止厚度，表示两支模式在这个端点有相同厚度。
+
+\textbf{第二个位置：\(N=\sqrt{\varepsilon_{1r}}\)。} 此时 \(\kappa\to0\)，芯层场型即将从三角函数转换成指数型。由于反正切自变量很大，保留首个修正项：
+
+\PrintMath{
+\begin{aligned}
+\kappa w
+&\approx\pi-2\left(\frac\pi2-
+\frac{|\varepsilon_{2R}|\kappa}{\varepsilon_{1r}P}\right)\\
+&=\frac{2|\varepsilon_{2R}|\kappa}{\varepsilon_{1r}P}.
+\end{aligned}
+}
+
+约去 \(\kappa\)，代入该点 \(P=k_0\sqrt{\varepsilon_{1r}+\vert{}\varepsilon_{2R}\vert{}}\)：
+
+\PrintMath{
+\boxed{w_c^{\mathrm{TM}_1}=
+\frac{2|\varepsilon_{2R}|}
+{k_0\varepsilon_{1r}\sqrt{\varepsilon_{1r}+|\varepsilon_{2R}|}}.}
+}
+
+讲义也把它称为``截止厚度''；这里应理解为\textbf{普通芯层场与表面型场的转换厚度}。TM1 曲线越过该点后继续存在。详细极限过程见 {TM1 的场型分界\allowbreak{}\textsuperscript{〔05册·第52页〕}\allowbreak{}}。
+
+\paragraph{2. 表面模区的范围与厚芯层极限}\label{ux8868ux9762ux6a21ux533aux7684ux8303ux56f4ux4e0eux539aux82afux5c42ux6781ux9650}
+
+教材在 \(N>\sqrt{\varepsilon_{1r}}\) 时给出 TM1 方程，写成同样的反双曲正切形式为
+
+\PrintMath{
+\kappa'w=2\tanh^{-1}\left[
+\frac{|\varepsilon_{2R}|}{\varepsilon_{1r}}
+\sqrt{\frac{N^2-\varepsilon_{1r}}{N^2+|\varepsilon_{2R}|}}
+\right].
+}
+
+其自变量要小于 \(1\)，整理得到表面型 TM1 的范围
+
+\PrintMath{
+\boxed{\sqrt{\varepsilon_{1r}}<N<
+\sqrt{\frac{\varepsilon_{1r}|\varepsilon_{2R}|}
+{|\varepsilon_{2R}|-\varepsilon_{1r}}}.}
+}
+
+当 \(w\to\infty\)，方括号趋近 \(1\)，所以 TM1 也趋近同一个单界面表面波值。两支模式的接近方向不同：TM0 从该值上方趋近，表面型 TM1 从该值下方趋近。
+
+\subsubsection{四、对照图像理解两支曲线}\label{ux56dbux5bf9ux7167ux56feux50cfux7406ux89e3ux4e24ux652fux66f2ux7ebf}
+
+\markright{四、对照图像理解两支曲线}
+
+\includegraphics[width=0.85\linewidth,height=110mm]{images/d9179d8ed17e32101246.jpg}
+
+本图\textbf{横轴为 \(N\)，纵轴为 \(k_0w\)}，实线为 TM，虚线为 TE。
+
+\begin{itemize}
+\tightlist
+\item
+  右侧标 \(0\) 的 TM0 曲线全部位于单界面表面波值右侧。沿纵轴向上表示芯层增厚，其横坐标 \(N\) 向单界面值靠近。
+\item
+  标 \(1\) 的 TM1 曲线穿过 \(N=\sqrt{\varepsilon_{1r}}\) 的分界线，左边为普通导模场型，右边为表面型场型；增厚后向单界面值左侧靠近。
+\item
+  TM1 的 \(N=0\) 端点与 TE0 位于同一纵坐标，对应上一题推导的截止厚度简并。
+\end{itemize}
+
+讲义用 \(w_{c0}^{\mathrm{TM}_1}\) 与 \(w_c^{\mathrm{TM}_1}\) 两个端点概括普通导模段，并在其图示参数下讨论厚芯层中的表面模。给定具体材料和厚度时，允许的 \(N\) 应从完整本征方程求出：在本图画一条给定 \(k_0w\) 的水平线，交点横坐标即为解。图中 TM1 普通段可见轻微折返，所以两个端点厚度本身不足以证明整支曲线单调，相关说明见 {预习笔记的完整曲线读法\allowbreak{}\textsuperscript{〔05册·第52页〕}\allowbreak{}}。
+
+\subsubsection{五、两支模式的对照与作业简述}\label{ux4e94ux4e24ux652fux6a21ux5f0fux7684ux5bf9ux7167ux4e0eux4f5cux4e1aux7b80ux8ff0}
+
+\markright{五、两支模式的对照与作业简述}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+特点
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+TM0
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+TM1
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+芯层场型 & 始终为表面型 & 可有普通芯层导模与表面模两种场型 \\
+普通导模区 & 无 & \(0<N<\sqrt{\varepsilon_{1r}}\) \\
+表面模范围 & 在单界面表面波值上方 & 在芯层折射率与单界面表面波值之间 \\
+特殊厚度 & 没有正厚度截止 & 有 \(N=0\) 端点和 \(N=\sqrt{\varepsilon_{1r}}\) 场型分界 \\
+厚芯层极限 & 从上方趋近单界面值 & 从下方趋近单界面值 \\
+\end{longtable}
+}
+
+\endgroup
+
+\begin{quote}
+对称金属包层波导的 TM0 始终是表面模，没有正厚度截止；芯层趋于零厚度时，理想模型中 \(N\to\infty\)，芯层很厚时趋近单界面的表面波有效折射率。TM1 在 \(0<N<\sqrt{\varepsilon_{1r}}\) 时为普通芯层导模，在 \(\sqrt{\varepsilon_{1r}}<N<\sqrt{\varepsilon_{1r}\vert{}\varepsilon_{2R}\vert{}/(\vert{}\varepsilon_{2R}\vert{}-\varepsilon_{1r})}\) 时为表面模；其 \(N=0\) 端点与 TE0 的截止厚度相同，另有 \(N=\sqrt{\varepsilon_{1r}}\) 的芯层场型转换厚度。厚芯层极限下，TM0 与 TM1 都趋近相同的单界面表面波值。
+\end{quote}
+
+公式核对：教材 4.4。参考核对：老师参考答案第 6 题。这里补充了参考答案图中两支模式的有效折射率范围和极限解释。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}。本页已列解题所需公式，打印时可直接使用。
+
+\subsection{本页补齐：双曲边界消元与TM0薄层首项}\label{ux672cux9875ux8865ux9f50ux53ccux66f2ux8fb9ux754cux6d88ux5143ux4e0etm0ux8584ux5c42ux9996ux9879}
+
+\markright{本页补齐：双曲边界消元与TM0薄层首项}
+
+记 \(M=\vert{}\varepsilon_{2R}\vert{}\)、\(\eta=k_0\sqrt{N^2-\varepsilon_{1r}}\)、\(P=k_0\sqrt{N^2+M}\)、\(u=\eta w/2\)。上金属场取 \(Be^{-P(x-w)}\)。
+
+TM0芯层取 \(A\cosh[\eta(x-w/2)]\)。在上界面连续条件是 \PrintMath{B=A\cosh u,\qquad \frac{A\eta\sinh u}{\varepsilon_{1r}}=\frac{-PB}{-M}.} 代入消去振幅，即 \(\tanh u=\varepsilon_{1r}P/(M\eta)\)。TM1芯层改取 \(A\sinh[\eta(x-w/2)]\)，则 \PrintMath{B=A\sinh u,\qquad \frac{A\eta\cosh u}{\varepsilon_{1r}}=\frac{PB}M,} 消元给 \(\coth u=\varepsilon_{1r}P/(M\eta)\)。因中面对称性，下界面也同时满足。
+
+TM0薄层时 \(N\to\infty\)，有 \(P/\eta\to1\)，于是 \PrintMath{\eta w\to2\operatorname{artanh}(\varepsilon_{1r}/M),\qquad
+\boxed{N\sim\frac{2\operatorname{artanh}(\varepsilon_{1r}/M)}{k_0w}}.} 系数为正，因此它在所有正间隙都有这支解并在间隙趋零时发散。严格 \(w=0\) 时两块相同金属连为一体，不继续沿用有限传播常数的间隙模式。
+
+\clearpage\section{4-C01 讲义原例Drude介电率与损耗比}\label{src74df5c88d95f}\markboth{4-C01 讲义原例Drude介电率与损耗比}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-C01 \\
+优先级 & P1 \\
+相近题型可能性 & 高，依据材料推断 \\
+零级题类 & 计算题 \\
+一级方向与知识点 & 金属材料响应：介电率数值 \\
+二级方法 & 精确式代入并检查近似 \\
+方法编号 & 4-M02 \\
+来源 & 新版讲义第8页原例；{七、把讲义的例子完整算一遍\allowbreak{}\textsuperscript{〔05册·第13页〕}\allowbreak{}}。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：讲义带数值的原例，材料实虚部又是作业4.2背诵重点。
+
+\subsection{题干}\label{ux9898ux5e72-5}
+
+\markright{题干}
+
+给定 \(\omega_p=10^{16}\,\mathrm{s^{-1}}\)、电子阻尼率 \(\gamma_d=10^{14}\,\mathrm{s^{-1}}\)，照射角频率 \(\omega=1.2\times10^{15}\,\mathrm{s^{-1}}\)。求复相对介电率的实部、虚部和 \(\vert{}\varepsilon''/\varepsilon'\vert{}\)，比较光频近似，并求对应真空波长。
+
+\subsection{详细解答}\label{ux8be6ux7ec6ux89e3ux7b54-3}
+
+\markright{详细解答}
+
+采用 \(e^{-i\omega t}\)，Drude精确公式为 \PrintMath{\varepsilon'=1-\frac{\omega_p^2}{\omega^2+\gamma_d^2},\quad
+\varepsilon''=\frac{\omega_p^2\gamma_d}{\omega(\omega^2+\gamma_d^2)}.} 这里相对介电率无单位，\(\omega_p\)为材料等离子体角频率，\(\gamma_d\)是电子速度阻尼率。
+
+先算公共分母： \PrintMath{\omega^2+\gamma_d^2=1.44\times10^{30}+0.01\times10^{30}=1.45\times10^{30}\,\mathrm{s^{-2}}.} 代入得 \PrintMath{\varepsilon'=1-\frac{10^{32}}{1.45\times10^{30}}=-67.9655,} \PrintMath{\varepsilon''=\frac{10^{32}\times10^{14}}{1.2\times10^{15}\times1.45\times10^{30}}=5.74713.} 所以 \PrintMath{\boxed{\widetilde\varepsilon_r=-67.9655+5.74713i},\qquad
+\boxed{|\varepsilon''/\varepsilon'|=0.08456\approx1/12}.} 负实部且虚部约为实部绝对值的8.46\%，可以先用实部研究无损束缚结构；要求真实传播损耗时仍需保留虚部。
+
+\(\gamma_d/\omega=1/12\approx0.08333\)。光频近似为 \PrintMath{\varepsilon'\approx1-(\omega_p/\omega)^2=-68.4444,} \PrintMath{\varepsilon''\approx(\gamma_d/\omega)(\omega_p/\omega)^2=5.78704.} 它们接近精确值。近似只略去分母的二阶阻尼，保留虚部的一阶阻尼。
+
+由 \(\lambda_0=2\pi c/\omega\)，取 \(c=3.00\times10^8\,\mathrm{m/s}\)： \PrintMath{\boxed{\lambda_0=1.5708\,\mu\mathrm m}.} 讲义将波长写为约 \(1.55\,\mu\mathrm m\)，是相近的示例数值；严格以题给角频率换算得到本答案。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}；本页直接列出所需公式。
+
+\clearpage\section{4-C03 讲义原例空气与负九金属表面波}\label{src6779d47ecb07}\markboth{4-C03 讲义原例空气与负九金属表面波}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-C03 \\
+优先级 & P1 \\
+相近题型可能性 & 高，依据材料推断 \\
+零级题类 & 计算题 \\
+一级方向与知识点 & 单界面SPW：模式参数 \\
+二级方法 & 先判存在再求有效折射率与速度 \\
+方法编号 & 4-M03 \\
+来源 & 新版讲义第11页原例；{七、老师补充 PPT 的数值例子，每一步在算什么\allowbreak{}\textsuperscript{〔05册·第17页〕}\allowbreak{}}；600nm是现有笔记另加的教学条件。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：新版独立原例，与其前面的证明题直接成组。
+
+\subsection{题干}\label{ux9898ux5e72-6}
+
+\markright{题干}
+
+无损单界面，空气取 \(\varepsilon_d=1\)，金属取 \(\varepsilon_m=-9\)。判断束缚TM表面波是否存在，求 \(\beta/k_0\) 及相速度与空气光速之比。另按已有笔记的教学补问，若真空波长为 \(600\,\mathrm{nm}\)，求表面波沿界面波长。
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54-2}
+
+\markright{完整解答}
+
+存在条件是 \(\varepsilon_m<-\varepsilon_d\)；本例 \(-9<-1\)，满足。相同频率下 \PrintMath{N=\frac\beta{k_0}=\sqrt{\frac{\varepsilon_d\varepsilon_m}{\varepsilon_d+\varepsilon_m}}
+=\sqrt{\frac{-9}{-8}}=\sqrt{9/8}=1.060660.} 故 \(\boxed{\beta=1.060660k_0}\)，而空气平面波波数为 \(k_d=k_0\)。由 \(v_p=\omega/\beta=c/N\)， \PrintMath{\boxed{v_p/c=\sqrt{8/9}=0.942809}.} 慢波比较的是相速度。补问中 \PrintMath{\lambda_{\rm SPW}=\frac{2\pi}{\beta}=\frac{\lambda_0}{N}
+=\frac{600}{1.060660}=\boxed{565.685\,\mathrm{nm}}.} \(N\)为模式有效折射率，不是空气或金属材料折射率。若没有给 \(\lambda_0\)，只能给出 \(\beta/k_0\) 与波长比例，不能凭空算绝对传播常数。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}；本页直接列出所需公式。
+
+\clearpage\section{4-C06 SPW传播常数波长穿透深度与棱镜角}\label{srca7613c20bd29}\markboth{4-C06 SPW传播常数波长穿透深度与棱镜角}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-C06 \\
+优先级 & P1 \\
+相近题型可能性 & 高，依据材料推断 \\
+零级题类 & 计算题 \\
+一级方向与知识点 & 单界面SPW：完整模式参数与激发 \\
+二级方法 & 色散式算N再恢复横向衰减参数 \\
+方法编号 & 4-M03、4-M08 \\
+来源 & {第四章\_模拟题\allowbreak{}\textsuperscript{〔02册·第13页〕}\allowbreak{}}第18题，教学自拟综合数值题；方法来自新版讲义第10---13页。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：SPW原证明最自然的综合计算变式，覆盖题目常见的波数、波长、尾场与耦合四个小问。
+
+\subsection{题干}\label{ux9898ux5e72-7}
+
+\markright{题干}
+
+无损介质 \(\varepsilon_d=2.25\)、金属 \(\varepsilon_m=-18.0\)、真空波长 \(\lambda_0=0.800\,\mu\mathrm m\)。求 \(N,\beta,\lambda_{\rm SPW},v_p/c\) 以及两侧场幅穿透深度；棱镜 \(n_p=2.00\) 时求匹配内角，并证明从该介质直接照射为何不能匹配。
+
+\subsection{详细解答}\label{ux8be6ux7ec6ux89e3ux7b54-4}
+
+\markright{详细解答}
+
+\subsubsection{1. 判断存在并统一长度单位}\label{ux5224ux65adux5b58ux5728ux5e76ux7edfux4e00ux957fux5ea6ux5355ux4f4d}
+
+\markright{1. 判断存在并统一长度单位}
+
+\(-18<-2.25\)，满足 \(\varepsilon_m<-\varepsilon_d\)。以下长度都用 \(\mu\mathrm m\)，所以 \PrintMath{k_0=2\pi/\lambda_0=7.853982\,\mu\mathrm m^{-1}.} 不能一部分横向波数用 \(\mathrm{m^{-1}}\)、另一部分仍以微米代入。
+
+\subsubsection{2. 求沿界面的模式参数}\label{ux6c42ux6cbfux754cux9762ux7684ux6a21ux5f0fux53c2ux6570}
+
+\markright{2. 求沿界面的模式参数}
+
+\PrintMath{N=\sqrt{\frac{\varepsilon_d\varepsilon_m}{\varepsilon_d+\varepsilon_m}}
+=\sqrt{\frac{-40.5}{-15.75}}=1.603567.} 于是 \PrintMath{\boxed{\beta=k_0N=12.59439\,\mu\mathrm m^{-1}},} \PrintMath{\boxed{\lambda_{\rm SPW}=\lambda_0/N=0.498888\,\mu\mathrm m},\qquad
+\boxed{v_p/c=1/N=0.623610}.} \(N\)无单位。\(\beta\)管沿面相位；下一步的两个衰减常数管离开界面的方向。
+
+\subsubsection{3. 求两侧场幅穿透深度}\label{ux6c42ux4e24ux4fa7ux573aux5e45ux7a7fux900fux6df1ux5ea6}
+
+\markright{3. 求两侧场幅穿透深度}
+
+两侧主磁场分别为 \(Ae^{-\alpha_dx}\) 和 \(Ae^{\alpha_mx}\)，其中 \PrintMath{\alpha_d=k_0\sqrt{N^2-\varepsilon_d},\qquad
+\alpha_m=k_0\sqrt{N^2-\varepsilon_m}.} 场幅降至界面值 \(1/e\) 的距离为 \(\delta_j=1/\alpha_j\)，故 \PrintMath{\boxed{\delta_d=0.224578\,\mu\mathrm m},\qquad
+\boxed{\delta_m=0.0280723\,\mu\mathrm m}.} 若题目问强度降至 \(1/e\)，结果须再除2；强度与场幅平方成正比。
+
+\subsubsection{4. 棱镜角与直接入射的限制}\label{ux68f1ux955cux89d2ux4e0eux76f4ux63a5ux5165ux5c04ux7684ux9650ux5236}
+
+\markright{4. 棱镜角与直接入射的限制}
+
+\PrintMath{\sin\theta_p=N/n_p=1.603567/2,\qquad
+\boxed{\theta_p=53.3008^\circ}.} 角度从棱镜底面法线量起。介质直接入射时 \(k_\parallel\le k_0\sqrt{2.25}=1.50k_0\)，小于 \(\beta=1.603567k_0\)，所以不能匹配。TM偏振和空间场重叠仍需同时满足；本页计算不代替薄膜实际共振的精确多层求解。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}；本页直接列出所需公式。
+
+\clearpage\section{4-C07 非对称TM0转换厚度与材料改动}\label{src2e207d076e9a}\markboth{4-C07 非对称TM0转换厚度与材料改动}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-C07 \\
+优先级 & P1 \\
+相近题型可能性 & 高，依据材料推断 \\
+零级题类 & 计算题 \\
+一级方向与知识点 & 非对称金属波导：TM0场型与界面极限 \\
+二级方法 & 先比薄层极限再算转换厚度 \\
+方法编号 & 4-M06 \\
+来源 & {第四章\_模拟题\allowbreak{}\textsuperscript{〔02册·第13页〕}\allowbreak{}}第19题；教学自拟数值，来自作业4.4和新版第18---20页。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：作业4.4的全部关键判断可量化考查，用户特别强调过转换与截止辨析。
+
+\subsection{题干}\label{ux9898ux5e72-8}
+
+\markright{题干}
+
+芯层 \(\varepsilon_1=4.00\)、衬底 \(\varepsilon_2=2.25\)、金属 \(\varepsilon_3=-16.0\)，真空波长 \(\lambda_0=1.00\,\mu\mathrm m\)。求TM0薄、厚极限 \(N_1,N_2\) 和正场型转换厚度 \(w_t\)。判断 \(w=0.0400\,\mu\mathrm m\)、\(0.120\,\mu\mathrm m\) 的芯层场型；在转换点衬底是否仍衰减？若改成 \(\varepsilon_2=3.60\)，是否还有正厚度的普通芯层场区间？
+
+\subsection{详细解答}\label{ux8be6ux7ec6ux89e3ux7b54-5}
+
+\markright{详细解答}
+
+结构为上金属---中芯层---下介质衬底。固定频率，取 \(M=\vert{}\varepsilon_3\vert{}=16>\varepsilon_1\)。薄时芯层消失，剩金属---衬底；厚时衬底远离上界面。因此分别代单界面公式： \PrintMath{N_1=\sqrt{\frac{\varepsilon_2M}{M-\varepsilon_2}}=\sqrt{\frac{36}{13.75}}=\boxed{1.618080},} \PrintMath{N_2=\sqrt{\frac{\varepsilon_1M}{M-\varepsilon_1}}=\sqrt{\frac{64}{12}}=\boxed{2.309401}.} 芯层材料折射率 \(n_1=\sqrt4=2\)。先比较 \(N_1<2\)，才知道存在普通场向表面场的正厚度转换。
+
+反正切在 \(\kappa\to0\) 保留首阶项得到的转换公式为 \PrintMath{w_t=\frac1{k_0\varepsilon_1}\left[\frac M{\sqrt{\varepsilon_1+M}}-\frac{\varepsilon_2}{\sqrt{\varepsilon_1-\varepsilon_2}}\right].} 此偏僻公式直接留在本页。代 \(k_0=2\pi\,\mu\mathrm m^{-1}\)： \PrintMath{w_t=\frac{16/\sqrt{20}-2.25/\sqrt{1.75}}{8\pi}
+=\boxed{0.0746782\,\mu\mathrm m}.} 因此 \(0.0400<w_t\)，芯层为正弦余弦普通场；\(0.120>w_t\)，芯层为指数或双曲表面型场。
+
+转换时 \(N=n_1=2\)，衬底衰减常数为 \PrintMath{P=k_0\sqrt{N^2-\varepsilon_2}=2\pi\sqrt{1.75}>0.} 所以场仍向衬底深处衰减。这个转换不等于 \(N=n_2=1.5\) 的失束缚截止。
+
+改衬底后 \PrintMath{N_1=\sqrt{\frac{3.60\times16}{16-3.60}}=\boxed{2.15526}>2.} 薄层极限已在表面区，正厚度TM0始终表面型。转换式若给非正值，表示正厚度普通场区间没有出现，不能解释成负的物理厚度。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}；本页直接列出所需公式。
+
+\clearpage\section{4-C08 非对称TE1与TM1衬底截止厚度}\label{srcfd0775cfd3d0}\markboth{4-C08 非对称TE1与TM1衬底截止厚度}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-C08 \\
+优先级 & P1 \\
+相近题型可能性 & 高，依据材料推断 \\
+零级题类 & 计算题 \\
+一级方向与知识点 & 非对称金属波导：普通模式截止 \\
+二级方法 & 取P为零代入本征式并比较 \\
+方法编号 & 4-M05 \\
+来源 & {第四章\_模拟题\allowbreak{}\textsuperscript{〔02册·第13页〕}\allowbreak{}}第20题；教学自拟数值，方法完全对应作业4.3。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：作业4.3公式原型的直接换数题，兼查负金属系数和截止条件。
+
+\subsection{题干}\label{ux9898ux5e72-9}
+
+\markright{题干}
+
+芯层 \(\varepsilon_1=4.00\)、衬底 \(\varepsilon_2=2.25\)、金属 \(\varepsilon_3=-16.0\)，\(\lambda_0=1.00\,\mu\mathrm m\)。求 \(m=1\) 的TE、TM衬底截止厚度及差值，写清代入的截止条件。
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54-3}
+
+\markright{完整解答}
+
+这里求普通模式向介质衬底失去束缚，故取 \PrintMath{N_c=\sqrt{\varepsilon_2}=1.50,\quad P_c=0.} \(k_0=2\pi\,\mu\mathrm m^{-1}\)，\(M=16\)，其余参数为 \PrintMath{\kappa_c=k_0\sqrt{\varepsilon_1-\varepsilon_2}=2\pi\sqrt{1.75},\quad
+q_c=k_0\sqrt{\varepsilon_2+M}=2\pi\sqrt{18.25}.} 记 \(R_c=q_c/\kappa_c=\sqrt{18.25/1.75}\)。截止处下界面项为0，TE上界面系数为1、TM为 \(-\varepsilon_1/M=-1/4\)： \PrintMath{w_{c,1}^{\rm TE}=\frac{\pi+\arctan R_c}{\kappa_c}=\boxed{0.530818\,\mu\mathrm m},} \PrintMath{w_{c,1}^{\rm TM}=\frac{\pi-\arctan(R_c/4)}{\kappa_c}=\boxed{0.296251\,\mu\mathrm m}.} 两式相减： \PrintMath{\boxed{\Delta w_c=\frac{\arctan R_c+\arctan(R_c/4)}{\kappa_c}=0.234568\,\mu\mathrm m>0}.} 所有反正切计算先用弧度，因为它们要与 \(m\pi\) 相加。这里的截止条件是 \(N=1.50\)；同一材料TM0的场型转换用 \(N=2.00\)，是另一道题。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}；本页直接列出所需公式。
+
+\clearpage\section{4-C10 对称金属波导端点转换与单界面极限}\label{src69f2f5c3cb12}\markboth{4-C10 对称金属波导端点转换与单界面极限}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-C10 \\
+优先级 & P1 \\
+相近题型可能性 & 高，依据材料推断 \\
+零级题类 & 计算题 \\
+一级方向与知识点 & 对称双金属波导：两种特殊厚度 \\
+二级方法 & 分别代N为零与芯层折射率 \\
+方法编号 & 4-M05、4-M07 \\
+来源 & {第四章\_模拟题\allowbreak{}\textsuperscript{〔02册·第13页〕}\allowbreak{}}第21题；教学自拟综合题，覆盖作业4.5、4.6。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：两道正式作业的计算合题，最适合检验是否会选择正确端点。
+
+\subsection{题干}\label{ux9898ux5e72-10}
+
+\markright{题干}
+
+芯层相对介电率 \(\varepsilon_1=4.00\)，两侧相同金属为 \(\varepsilon_2=-16.0\)，\(\lambda_0=1.00\,\mu\mathrm m\)。求TE0、TE1的 \(N=0\) 截止厚度，以及TM1、TM2对应端点；求TM1在 \(N=\sqrt{\varepsilon_1}\) 的场型转换厚度和厚层表面波极限 \(N_{\rm sp}\)。
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54-4}
+
+\markright{完整解答}
+
+\(w\) 为全厚度，\(M=16\)、\(k_0=2\pi\,\mu\mathrm m^{-1}\)、\(\sqrt{\varepsilon_1}=2\)。端点公式为 \PrintMath{w_{c,m}^{\rm TE}=\frac{m\pi+2\arctan\sqrt{M/\varepsilon_1}}{k_0\sqrt{\varepsilon_1}},\quad
+w_{c,m}^{\rm TM}=w_{c,m-1}^{\rm TE}\ (m\ge1).} 代 \(\sqrt{M/\varepsilon_1}=2\) 得 \PrintMath{\boxed{w_{c,0}^{\rm TE}=\frac{2\arctan2}{4\pi}=0.176208\,\mu\mathrm m},} \PrintMath{\boxed{w_{c,1}^{\rm TE}=\frac{\pi+2\arctan2}{4\pi}=0.426208\,\mu\mathrm m}.} 所以TM1、TM2的 \(N=0\) 端点厚度依次是 \(0.176208\,\mu\mathrm m\)、\(0.426208\,\mu\mathrm m\)。简并的是该端点厚度，不是整条色散曲线。
+
+TM1场型转换用 \(N=2\)、\(\kappa\to0\)，须保留反正切首阶项，结果为 \PrintMath{\boxed{w_t=\frac{2M}{k_0\varepsilon_1\sqrt{\varepsilon_1+M}}
+=\frac{32}{8\pi\sqrt{20}}=0.284705\,\mu\mathrm m}.} 厚层两界面分离，各自接近单界面： \PrintMath{\boxed{N_{\rm sp}=\sqrt{\frac{\varepsilon_1M}{M-\varepsilon_1}}
+=\sqrt{64/12}=2.309401}.} TM0从 \(N_{\rm sp}\) 上方趋近，TM1表面段从下方趋近。\(N=0\)端点与 \(N=2\)转换点不同；若要找TM1整条分支的最低厚度，还需检查完整曲线有无折返。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}；本页直接列出所需公式。
+
+\clearpage\section{4-C11 指定TM0有效折射率反求全厚度}\label{srcffd3d50b3713}\markboth{4-C11 指定TM0有效折射率反求全厚度}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-C11 \\
+优先级 & P1 \\
+相近题型可能性 & 高，依据材料推断 \\
+零级题类 & 计算题 \\
+一级方向与知识点 & 对称双金属波导：反设计与场形 \\
+二级方法 & 反双曲函数反解厚度并查范围 \\
+方法编号 & 4-M07 \\
+来源 & {第四章\_模拟题\allowbreak{}\textsuperscript{〔02册·第13页〕}\allowbreak{}}第22题；教学自拟数值；本次核看现行PDF第23页已正确使用绝对值；旧笔记曾记录的负前因子仅作为反例。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：对称TM0最直接的反设计题，同时检验全厚半厚、适用范围和讲义符号。
+
+\subsection{题干}\label{ux9898ux5e72-11}
+
+\markright{题干}
+
+对称芯层 \(\varepsilon_1=4.00\)、两侧金属 \(\varepsilon_2=-16.0\)、\(\lambda_0=1.00\,\mu\mathrm m\)。要求TM0的 \(N=2.50\)，求芯层全厚度，写出 \(H_y\) 的中面场形并检验范围。解释若把本征式中的 \(M=\vert{}\varepsilon_2\vert{}\) 错换为负的 \(\varepsilon_2\)，会出现什么矛盾。
+
+\subsection{详细解答}\label{ux8be6ux7ec6ux89e3ux7b54-6}
+
+\markright{详细解答}
+
+TM0表面主场关于中面为偶函数： \PrintMath{H_y=A\cosh[\eta(x-w/2)],\qquad \eta=k_0\sqrt{N^2-\varepsilon_1}.} 上界面 \(H_y\) 和 \(H_y'/\varepsilon\) 连续给 \PrintMath{\tanh(\eta w/2)=u,\qquad u=\frac{\varepsilon_1P}{M\eta},\quad P=k_0\sqrt{N^2+M}.} 正实厚度要求 \(0<u<1\)，因此反解为 \PrintMath{\boxed{w=\frac{2\operatorname{artanh}u}{\eta}
+=\frac1\eta\ln\frac{1+u}{1-u}}.} 这里 \(\operatorname{artanh}\)是反函数，不是双曲正切的倒数。
+
+取 \(M=16\)、\(k_0=2\pi\,\mu\mathrm m^{-1}\)： \PrintMath{\eta=2\pi\sqrt{6.25-4}=9.424778\,\mu\mathrm m^{-1},} \PrintMath{P=2\pi\sqrt{6.25+16}=29.63773\,\mu\mathrm m^{-1},\qquad u=0.786165.} 所以 \PrintMath{\boxed{w=0.225217\,\mu\mathrm m}.} 单界面极限为 \(N_{\rm sp}=\sqrt{64/12}=2.309401\)，指定的 \(2.50>N_{\rm sp}\)，满足TM0范围。材料芯层折射率仍为2；\(2.50\)是整个模式的参数。
+
+若把正数 \(M\) 错换为负数 \(\varepsilon_2\)而保持其他结构，\(u\)变成负数，则 \(\ln[(1+u)/(1-u)]<0\)，与 \(\eta w>0\) 矛盾。这个正厚度检查可识别抄写时遗漏绝对值的错误。本次实际查看现行PDF第23页，对数式已写金属介电率绝对值，是正确形式；旧复习笔记中``新版仍残错''的记录不再适用。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}；本页直接列出所需公式。
+
+\clearpage\section{4-D02 等离子体频率的恢复力推导}\label{src56efb46a1898}\markboth{4-D02 等离子体频率的恢复力推导}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-D02 \\
+优先级 & P2 \\
+相近题型可能性 & 中，依据材料推断 \\
+零级题类 & 推导证明 \\
+一级方向与知识点 & 金属材料响应：自由集体振荡 \\
+二级方法 & 面电荷求恢复场再列简谐方程 \\
+方法编号 & 本篇内附通法 \\
+来源 & 新版讲义第5---6页；{4.1.2\_等离子体振荡与直流电导率\allowbreak{}\textsuperscript{〔05册·第7页〕}\allowbreak{}}。讲义推导整理为证明题。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：讲义有完整推导，可作Drude大题首问；正式作业未单独出该证明。
+
+\subsection{题干}\label{ux9898ux5e72-12}
+
+\markright{题干}
+
+金属的自由电子数密度为 \(N_e\)，电子质量为 \(m_e\)、电荷为 \(-e\)，正离子背景固定。电子群整体沿 \(x\) 偏移微小距离 \(x(t)\)，忽略碰撞。用平行电荷层模型推导恢复力及等离子体固有角频率。
+
+\subsection{详细解答与抽象方法}\label{ux8be6ux7ec6ux89e3ux7b54ux4e0eux62bdux8c61ux65b9ux6cd5}
+
+\markright{详细解答与抽象方法}
+
+\textbf{解题入口}是把体密度乘位移变成面电荷密度。取截面积 \(A\)，偏移后两端各有厚度 \(\vert{}x\vert{}\) 的未抵消电荷层，故电荷量大小为 \(N_e A\vert{}x\vert{}e\)，面电荷密度为 \(N_e e\vert{}x\vert{}\)，单位 \(\mathrm{C/m^2}\)。两片异号面电荷形成恢复电场；按位移的有向坐标，电场为 \PrintMath{
+E_{\rm rest}=\frac{N_e e}{\varepsilon_0}x.
+} 电子所受力为 \(-eE_{\rm rest}\)，即 \PrintMath{
+F=-\frac{N_e e^2}{\varepsilon_0}x.
+} 力始终与位移反向。由牛顿定律 \PrintMath{
+m_e\ddot x=-\frac{N_e e^2}{\varepsilon_0}x
+\quad\Longrightarrow\quad
+\ddot x+\frac{N_e e^2}{m_e\varepsilon_0}x=0.
+} 与 \(\ddot x+\omega_p^2x=0\) 对照： \PrintMath{
+\boxed{\omega_p=\sqrt{\frac{N_e e^2}{m_e\varepsilon_0}}},\qquad
+x=x_0\cos(\omega_pt+\phi_0).
+} \(\varepsilon_0\) 是真空介电率；\(x_0,\phi_0\) 由初值决定。\(\omega_p\) 单位 \(\mathrm{rad/s}\)，属于材料固有频率，不能直接用作任意照射光频率。
+
+\textbf{套用步骤}：数密度×电荷×位移求面电荷 → 两层电荷求场 → 乘电子负电荷求恢复力 → 与简谐方程比较。若题目求密度，反解 \(N_e=m_e\varepsilon_0\omega_p^2/e^2\)。本题为单独的恢复力方法，通法已与解答合写。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}；本页直接保留所需公式。
+
+\clearpage\section{4-D03 直流漂移暂态与电导率}\label{src0fe5da18efb9}\markboth{4-D03 直流漂移暂态与电导率}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-D03 \\
+优先级 & P2 \\
+相近题型可能性 & 中，依据材料推断 \\
+零级题类 & 推导证明 \\
+一级方向与知识点 & 金属材料响应：阻尼与直流传导 \\
+二级方法 & 一阶线性方程的特解加齐次解 \\
+方法编号 & 本篇内附通法 \\
+来源 & 新版讲义第7页；{4.1.2\_等离子体振荡与直流电导率\allowbreak{}\textsuperscript{〔05册·第7页〕}\allowbreak{}}。讲义推导整理。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：电子模型基础步骤，可嵌入光频响应推导；独立占一大题的依据较弱。
+
+\subsection{题干}\label{ux9898ux5e72-13}
+
+\markright{题干}
+
+电子处于恒定局域电场 \(E\)，满足 \(m_e\dot v+m_e\gamma_dv=-eE\)，初速度 \(v(0)=v_0\)。求任意时刻速度、稳态漂移速度、速度弛豫时间和直流电导率。\(N_e\) 为电子数密度。
+
+\subsection{详细解答与通法}\label{ux8be6ux7ec6ux89e3ux7b54ux4e0eux901aux6cd5}
+
+\markright{详细解答与通法}
+
+\(\gamma_d>0\) 是阻尼率，单位 \(\mathrm{s^{-1}}\)，本题不使用同一个字母表示模式传播常数。先求常量特解：令 \(\dot v_s=0\)，有 \PrintMath{v_s=-\frac{eE}{m_e\gamma_d}.} 令 \(u=v-v_s\)，原方程变为 \(\dot u+\gamma_du=0\)，分离变量积分得 \(u=Ce^{-\gamma_dt}\)。用初值 \(C=v_0-v_s\)，因此 \PrintMath{
+\boxed{v(t)=v_0e^{-\gamma_dt}-\frac{eE}{m_e\gamma_d}(1-e^{-\gamma_dt})}.
+} 当 \(t\gg1/\gamma_d\)，暂态消失，留下 \(v_s\)。撤掉电场 \(E=0\) 时，\(v/v_0=e^{-\gamma_dt}\)，故降至 \(1/e\) 的速度弛豫时间为 \PrintMath{\boxed{\tau=1/\gamma_d}.} 电流按正电荷运动方向定义，因此 \(J=-N_e e v_s\)，不是 \(+N_e ev_s\)。于是 \PrintMath{
+J=\frac{N_e e^2}{m_e\gamma_d}E=\sigma_0E,
+\qquad \boxed{\sigma_0=\frac{N_e e^2}{m_e\gamma_d}=\frac{N_e e^2\tau}{m_e}}.
+} \(J\) 单位 \(\mathrm{A/m^2}\)，\(\sigma_0\) 单位 \(\mathrm{S/m}\)。电子漂移与真实电场反向，电流与电场同向。
+
+\textbf{同类方程模板}：对于 \(\dot y+ay=b\)、\(y(0)=y_0\)，先求 \(y_s=b/a\)，再写 \(y=y_s+(y_0-y_s)e^{-at}\)。本题将该通法合在题解中。光频场随时间变向时，须继续求周期特解，不能直接把直流电导率搬过去。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}；本页直接保留所需公式。
+
+\clearpage\section{4-D13 TM模电磁场的中面奇偶性}\label{src811009531e3b}\markboth{4-D13 TM模电磁场的中面奇偶性}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-D13 \\
+优先级 & P2 \\
+相近题型可能性 & 中，依据材料推断 \\
+零级题类 & 推导证明 \\
+一级方向与知识点 & 对称双金属波导：场分量对称性 \\
+二级方法 & 恢复分量并利用求导改变奇偶 \\
+方法编号 & 4-M07 \\
+来源 & {4.4.1\_对称结构与模式本征方程\allowbreak{}\textsuperscript{〔05册·第44页〕}\allowbreak{}}、{4.4.3\_TM0与TM1表面波特征\allowbreak{}\textsuperscript{〔05册·第52页〕}\allowbreak{}}；旧模拟16、22相关附问。笔记证明改编。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：适合作为对称本征或指定场反求厚度题的小问；独立大题的可能性较低。
+
+\subsection{题干}\label{ux9898ux5e72-14}
+
+\markright{题干}
+
+以介质芯层中面为原点 \(\xi=x-w/2\)。若TM0、TM1主场分别为 \(H_y=A\cosh(\eta\xi)\) 和 \(H_y=A\sinh(\eta\xi)\)，证明它们的 \(E_x,E_z\) 奇偶性。指出``结构对称''是否要求所有场分量为偶函数。
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54-5}
+
+\markright{完整解答}
+
+芯层相对介电率 \(\varepsilon_1>0\)，非磁性，传播因子为 \(e^{i\beta z-i\omega t}\)。\(\eta=k_0\sqrt{N^2-\varepsilon_1}>0\)。安培方程 \(\nabla\times\vec H=-i\omega\varepsilon_0\varepsilon_1\vec E\) 给出 \PrintMath{\boxed{E_x=\frac{\beta}{\omega\varepsilon_0\varepsilon_1}H_y,\qquad E_z=\frac{i}{\omega\varepsilon_0\varepsilon_1}\frac{dH_y}{d\xi}}.} 比例系数与 \(\xi\) 无关，故 \(E_x\) 与 \(H_y\) 同奇偶。偶函数导数为奇，奇函数导数为偶，所以 \PrintMath{
+\begin{array}{c|ccc}
+& H_y&E_x&E_z\\\hline
+\mathrm{TM}_0&\text{\text{偶}}&\text{\text{偶}}&\text{\text{奇}}\\
+\mathrm{TM}_1&\text{\text{奇}}&\text{\text{奇}}&\text{\text{偶}}
+\end{array}
+} 直接求导也得到 \(d\cosh(\eta\xi)/d\xi=\eta\sinh(\eta\xi)\)、\(d\sinh(\eta\xi)/d\xi=\eta\cosh(\eta\xi)\)。普通区将cosh/sinh换成cos/sin，求导改变奇偶的结论仍成立。
+
+对称材料分布允许按奇偶求解，不要求所有分量都为偶。答题中应说``\(H_y\)偶的TM0''或``\(H_y\)奇的TM1''，避免笼统说整个电磁场都对称。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}；本页直接保留所需公式。
+
+\clearpage\section{4-D15 无损电子极化与负介电率的位移证明}\label{src9c685eb5342e}\markboth{4-D15 无损电子极化与负介电率的位移证明}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-D15 \\
+优先级 & P2 \\
+相近题型可能性 & 中，依据材料推断 \\
+零级题类 & 推导证明 \\
+一级方向与知识点 & 金属材料响应：负介电率的物理来源 \\
+二级方法 & 时谐位移代入牛顿方程并求极化 \\
+方法编号 & 4-M02；本篇附位移法 \\
+来源 & {五、负介电率到底说明什么\allowbreak{}\textsuperscript{〔05册·第13页〕}\allowbreak{}}。预习笔记补充推导，整理为证明题。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：原笔记独立保留的短推导，可作为Drude大题解释负号的附问，覆盖较全。
+
+\subsection{题干}\label{ux9898ux5e72-15}
+
+\markright{题干}
+
+无碰撞自由电子在局域场 \(E(t)=E_0e^{-i\omega t}\) 下运动。由电子位移求极化强度，证明自由电子模型给出 \(\varepsilon_r=1-\omega_p^2/\omega^2\)，并说明极化与电场的相位关系。
+
+\subsection{详细解答与位移法}\label{ux8be6ux7ec6ux89e3ux7b54ux4e0eux4f4dux79fbux6cd5}
+
+\markright{详细解答与位移法}
+
+电子质量 \(m_e\)、电荷 \(-e\)，数密度 \(N_e\)；这里不含束缚电子背景，取背景相对介电率为1。设周期位移 \(x(t)=x_\omega e^{-i\omega t}\)，牛顿方程为 \(m_e\ddot x=-eE\)。二阶时间导数等于乘 \(-\omega^2\)，故 \PrintMath{-m_e\omega^2x_\omega=-eE_0,\qquad x_\omega=\frac{eE_0}{m_e\omega^2}.} 位移复振幅与电场同相；电子带负电，单位体积偶极矩即极化强度却为 \PrintMath{P_\omega=-N_e e x_\omega=-\frac{N_e e^2}{m_e\omega^2}E_0
+=-\varepsilon_0\frac{\omega_p^2}{\omega^2}E_0,} 其中 \(\omega_p^2=N_e e^2/(m_e\varepsilon_0)\)。\(P_\omega\)单位 \(\mathrm{C/m^2}\)，负号表示电子极化与光电场反相。于是 \PrintMath{D_{\rm eff}=\varepsilon_0E_0+P_\omega
+=\varepsilon_0\left(1-\frac{\omega_p^2}{\omega^2}\right)E_0.} 与 \(D_{\rm eff}=\varepsilon_0\varepsilon_rE_0\)比较： \PrintMath{\boxed{\varepsilon_r=1-\omega_p^2/\omega^2}.} 当 \(\omega<\omega_p\)，电子反相贡献超过背景1，故介电率为负。由惯性方程求出的周期位移与静态受力平衡的位移不同，不能因受力沿 \(-E\)就直接断言周期位移与 \(E\)反相。
+
+\textbf{换题模板}：周期试解把二阶导换成 \(-\omega^2\) → 先算单电子位移 → 乘电荷和数密度得极化 → 由 \(D=\varepsilon_0E+P\)读出介电率。取阻尼非零时改用4-D04电流法，可得到一致的复介电率。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}。
+
+\clearpage\section{4-C02 Drude变式精确值与光频近似}\label{src4db2294d16ec}\markboth{4-C02 Drude变式精确值与光频近似}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-C02 \\
+优先级 & P2 \\
+相近题型可能性 & 中，依据材料推断 \\
+零级题类 & 计算题 \\
+一级方向与知识点 & 金属材料响应：介电率数值 \\
+二级方法 & 精确式与最低阶近似比较 \\
+方法编号 & 4-M02 \\
+来源 & {第四章\_模拟题\allowbreak{}\textsuperscript{〔02册·第13页〕}\allowbreak{}}第17题；教学自拟数值变式。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：用于检验原例能否换数套用，不是新增课堂原题。
+
+\subsection{题干}\label{ux9898ux5e72-16}
+
+\markright{题干}
+
+\(\omega_p=8.00\times10^{15}\,\mathrm{s^{-1}}\)、\(\gamma_d=8.00\times10^{13}\,\mathrm{s^{-1}}\)、\(\omega=2.00\times10^{15}\,\mathrm{s^{-1}}\)。求介电率实虚部及虚部与实部绝对值之比。另用光频近似求值，说明为何虚部首阶项不能丢。
+
+\subsection{解答}\label{ux89e3ux7b54}
+
+\markright{解答}
+
+\(\gamma_d/\omega=0.0400\)，\((\omega_p/\omega)^2=16.0\)。为方便计算，将分母同除 \(\omega^2\)： \PrintMath{\varepsilon'=1-\frac{16}{1+0.04^2}=-14.97444,} \PrintMath{\varepsilon''=\frac{16\times0.04}{1+0.04^2}=0.638978.} 因此 \PrintMath{\boxed{\widetilde\varepsilon_r=-14.97444+0.638978i},\quad
+\boxed{|\varepsilon''/\varepsilon'|=0.04267=4.267\%}.} 虚部较小，给先按负实介电率讨论束缚条件提供数值依据；计算传播损耗时不可忽略。
+
+光频近似直接得到 \(\varepsilon'\approx1-16=-15.0\)、\(\varepsilon''\approx0.04\times16=0.640\)。精确式中分母的 \(0.04^2\) 为二阶项，可省略；虚部的 \(0.04\) 是吸收最早出现的首阶项，省略后模型就失去吸收信息。完整公式和详细代入模板见同类4-C01；此页已经给出独立复算所需关系。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}；本页直接列出所需公式。
+
+\clearpage\section{4-C04 棱镜匹配原例四十五度}\label{src99e517fb1b1e}\markboth{4-C04 棱镜匹配原例四十五度}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-C04 \\
+优先级 & P2 \\
+相近题型可能性 & 中，依据材料推断 \\
+零级题类 & 计算题 \\
+一级方向与知识点 & SPW激发：棱镜匹配角 \\
+二级方法 & 沿界面波数投影后反正弦 \\
+方法编号 & 4-M08 \\
+来源 & {三、棱镜怎样解决沿面波数不够的问题\allowbreak{}\textsuperscript{〔05册·第22页〕}\allowbreak{}}中的既有教学例子。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：课堂激发条件可转成简单计算小问，数值来自既有解释例子。
+
+\subsection{题干}\label{ux9898ux5e72-17}
+
+\markright{题干}
+
+表面波满足 \(\beta/k_0=\sqrt{9/8}\)，棱镜折射率 \(n_p=1.50\)。以棱镜底面法线为角度零点，求相位匹配内角，并证明从空气直接照射不能匹配。
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54-6}
+
+\markright{完整解答}
+
+棱镜内的沿面波数为 \(n_pk_0\sin\theta_p\)。无损近似下匹配要求 \PrintMath{n_pk_0\sin\theta_p=\beta\quad\Longrightarrow\quad
+\sin\theta_p=\frac{\sqrt{9/8}}{1.50}=\frac1{\sqrt2}.} 先检查右侧小于1，故存在实角，取 \(0<\theta_p<90^\circ\) 得 \PrintMath{\boxed{\theta_p=45.0^\circ}.} 空气直接入射的最大沿面分量为 \(k_0\sin\theta\le k_0\)，严格小于 \(\sqrt{9/8}k_0\)，所以无论怎样调角都不能匹配。棱镜还须使用TM偏振，并通过足够的场重叠实际作用到目标界面；角度计算只验证相位要求。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}；本页直接列出所需公式。
+
+\clearpage\section{4-C05 指定有效折射率反求棱镜角}\label{src41795f553229}\markboth{4-C05 指定有效折射率反求棱镜角}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-C05 \\
+优先级 & P2 \\
+相近题型可能性 & 中，依据材料推断 \\
+零级题类 & 计算题 \\
+一级方向与知识点 & SPW激发：棱镜匹配角 \\
+二级方法 & 无损实部相位匹配反解 \\
+方法编号 & 4-M08 \\
+来源 & {4.2.2\_棱镜耦合激发表面波\allowbreak{}\textsuperscript{〔05册·第22页〕}\allowbreak{}}现有数值示例，取n\_p=1.515、Reβ/k0=1.03。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：与4-C04同方法的换数检验，适度简略；没有额外老师押题依据。
+
+\subsection{题干}\label{ux9898ux5e72-18}
+
+\markright{题干}
+
+棱镜折射率 \(n_p=1.515\)，目标表面模在给定波长下的有效折射率实部为 \(\operatorname{Re}N=1.03\)。求匹配内角。若 \(\operatorname{Re}N>n_p\)，同一棱镜调角能否实现该匹配？
+
+\subsection{解答}\label{ux89e3ux7b54-1}
+
+\markright{解答}
+
+内角从底面法线量起。\(k_0\)在等式两端抵消： \PrintMath{n_p\sin\theta_p=\operatorname{Re}N\quad\Longrightarrow\quad
+\boxed{\theta_p=\arcsin(1.03/1.515)=42.8333^\circ}.} 若 \(\operatorname{Re}N>n_p\)，则反正弦自变量大于1，无实角解。需要改变能提供沿面波数的条件，不能继续仅调入射角。此示例的 \(1.03\) 是指定模式参数；不能把其匹配角直接认成任意银膜反射图的精确谷底角。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}；本页直接列出所需公式。
+
+\clearpage\section{4-C09 给定横向参数快速比较截止厚度}\label{src95b2eab37a75}\markboth{4-C09 给定横向参数快速比较截止厚度}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-C09 \\
+优先级 & P2 \\
+相近题型可能性 & 中，依据材料推断 \\
+零级题类 & 计算题 \\
+一级方向与知识点 & 非对称金属波导：截止差的符号 \\
+二级方法 & 已给截止参数直接计算相位项 \\
+方法编号 & 4-M05 \\
+来源 & {四、金属为什么改变了 TE、TM 的相对位置\allowbreak{}\textsuperscript{〔05册·第35页〕}\allowbreak{}}的既有教学示例。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：笔记已经存在的数值例子，与4-C08同法，可快速练负号。
+
+\subsection{题干}\label{ux9898ux5e72-19}
+
+\markright{题干}
+
+截止时给定 \(\kappa_c=1\,\mu\mathrm m^{-1}\)、\(R_c=q_c/\kappa_c=4\)、\(\varepsilon_1/\varepsilon_3=-0.1\)，取 \(m=1\)。分别求TE与TM截止厚度。
+
+\subsection{解答}\label{ux89e3ux7b54-2}
+
+\markright{解答}
+
+衬底截止 \(P_c=0\) 后，统一公式为 \(w_c=[m\pi+\arctan(c_{13}R_c)]/\kappa_c\)。TE取 \(c_{13}=1\)，TM取 \(c_{13}=-0.1\)： \PrintMath{\boxed{w_c^{\rm TE}=(\pi+\arctan4)/1=4.467410\,\mu\mathrm m},} \PrintMath{\boxed{w_c^{\rm TM}=(\pi+\arctan(-0.4))/1=2.761086\,\mu\mathrm m}.} 所以 \(\Delta w_c=1.706324\,\mu\mathrm m>0\)。反正切的负号不能被绝对值直接抹去；只有在两式相减时才会变成两个正角之和。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}；本页直接列出所需公式。
+
+\clearpage\section{4-C12 光纤SPR匹配读谱与输出功率}\label{src1c622ad15776}\markboth{4-C12 光纤SPR匹配读谱与输出功率}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-C12 \\
+优先级 & P2 \\
+相近题型可能性 & 中，依据材料推断 \\
+零级题类 & 计算题 \\
+一级方向与知识点 & SPW传感：模式匹配与功率读数 \\
+二级方法 & 相位关系判峰并将单位长度损耗积分 \\
+方法编号 & 4-M08、4-M09 \\
+来源 & 新版讲义第15页图片、{4.2.3\_光纤耦合表面波与传感结构\allowbreak{}\textsuperscript{〔05册·第27页〕}\allowbreak{}}；完整题干取自旧模拟23，20.0dB每cm等数值明确是教学示例。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：新版有图但无完整带数值题；功率换算可作应用小问，优先级低于正式作业推导。
+
+\subsection{题干}\label{ux9898ux5e72-20}
+
+\markright{题干}
+
+SMF---PCF---SMF 的中段传感面有Au、MXene和待测层。固定结构扫波长，横轴为 \(\lambda\)，一纵轴为芯模损耗（dB/cm），另一纵轴为芯模和SPP模的 \(\operatorname{Re}n_{\rm eff}\)。
+
+（1）说明各段作用，列出除实部相位接近外还需检查的激发条件。（2）两条实部曲线接近时，芯模可能出现什么损耗和透射变化？损耗峰是不是棱镜反射谷，峰位是否必与未耦合曲线交点完全一致？（3）教学示例：共振处 \(\alpha_{\rm dB}=20.0\,\mathrm{dB/cm}\)，均匀有效长度 \(L=0.100\,\mathrm{cm}\)，忽略接口和其他损耗，求输出功率比。（4）待测折射率变化后应追踪哪个读数，能否预设全部样品均红移？
+
+\begin{quote}
+原模拟题含应用说明小问；本次开卷仅计算和证明，优先使用其中的匹配关系与第（3）问。其余小问保留，方便解释计算所用结构，不把它们当独立简答题押题。
+\end{quote}
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54-7}
+
+\markright{完整解答}
+
+两侧SMF负责输入输出，中段PCF提供使芯模场接近传感面的导波结构；Au及附近介质支持表面模，待测层改变局部材料响应。定义同波长 \(k_0=2\pi/\lambda_0\)，则 \PrintMath{\beta_{\rm core}=k_0n_{\rm eff,core},\quad\beta_{\rm SPP}=k_0n_{\rm eff,SPP}.} 因为 \(k_0\)相同，实部相位匹配等价于 \PrintMath{\boxed{\operatorname{Re}\beta_{\rm core}\approx\operatorname{Re}\beta_{\rm SPP}
+\iff\operatorname{Re}n_{\rm eff,core}\approx\operatorname{Re}n_{\rm eff,SPP}}.} 还要检查结构支持目标模式、偏振适合、模场空间重叠。相位接近但场彼此离得很远时，耦合仍可很弱。
+
+芯模耦合到有损表面模后，沿程损耗可增大，损耗谱出现峰，透射谱出现谷。棱镜图测反射率随角度，光纤图测单位长度损耗随波长，两个横纵坐标不同。实际峰位受耦合和损耗共同影响，不能断言等于两条未耦合实部曲线的精确交点。
+
+第（3）问先求总功率损耗： \PrintMath{A=\alpha_{\rm dB}L=20.0\times0.100=2.00\,\mathrm{dB}.} 由功率损耗定义 \(A=10\log_{10}(\mathcal P_{\rm in}/\mathcal P_{\rm out})\)，反解 \PrintMath{\boxed{\frac{\mathcal P_{\rm out}}{\mathcal P_{\rm in}}=10^{-A/10}
+=10^{-0.2}=0.630957}.} 所以输出为输入的63.10\%。这里是功率比；若问场幅比，应取平方根。dB/cm要与cm长度相乘。
+
+待测折射率改变使模式参数变化，应追踪选定损耗峰或透射谷的共振波长 \(\lambda_{\rm res}\)。偏移为 \(\Delta\lambda_{\rm res}=\lambda_{\rm res}(n_{a,2})-\lambda_{\rm res}(n_{a,1})\)，由结构计算或标定判定方向和浓度；一张谱线不足以证明所有样品都红移。复杂带孔、多层结构不能直接用单界面SPW色散式作精确解。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}；本页直接列出所需公式。
+
+\clearpage\section{4-D14 TM1折返时的全部根与最小厚度判定}\label{src15b04c68532e}\markboth{4-D14 TM1折返时的全部根与最小厚度判定}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-D14 \\
+优先级 & P3 \\
+相近题型可能性 & 低，依据材料推断 \\
+零级题类 & 推导证明 \\
+一级方向与知识点 & 对称双金属波导：TM1分支折返 \\
+二级方法 & 将厚度写成N的函数并求驻点 \\
+方法编号 & 本篇内附通法 \\
+来源 & {六、看见曲线折返，不能只用两个端点判断存在区间\allowbreak{}\textsuperscript{〔05册·第52页〕}\allowbreak{}}；新版第24---26页示意图；旧模拟16（3）。笔记拓展的证明型整理。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：属于已有笔记的防错拓展；保留备查，用于辨别端点与真正最低值，缺少独立数值原题。
+
+\subsection{题干}\label{ux9898ux5e72-21}
+
+\markright{题干}
+
+讲义图横轴为 \(N\)，纵轴为 \(k_0w\)，TM1普通分支出现折返。证明仅由 \(N=0\) 端点厚度不能判定整支模式存在的最小厚度。写出求给定厚度下全部有效根和最低厚度的具体方法。
+
+\subsection{完整解答与通法}\label{ux5b8cux6574ux89e3ux7b54ux4e0eux901aux6cd5}
+
+\markright{完整解答与通法}
+
+固定频率，介质芯层 \(\varepsilon_1=a>0\)，相同金属 \(-M\) 且 \(M>a\)，\(w\)是全厚度。普通区 \(0<N<\sqrt a\)，TM1方程为 \PrintMath{k_0w\sqrt{a-N^2}=\pi-2\arctan\left[\frac aM\sqrt{\frac{N^2+M}{a-N^2}}\right].} 定义 \(s=\sqrt{a-N^2}\)、\(t=\sqrt{N^2+M}\)、\(X=at/(Ms)\)，可写 \PrintMath{k_0w(N)=\frac{A(N)}{s},\qquad A=\pi-2\arctan X.} 沿普通分支每取一个有效 \(N\)，此函数给出所需厚度。\(N=0\) 只是区间端点，端点值为 \PrintMath{w_{c0}=\frac{2\arctan\sqrt{M/a}}{k_0\sqrt a}.} 对内部区间求导。由对数微分 \PrintMath{\frac{X'}X=\frac{N}{N^2+M}+\frac{N}{a-N^2}=\frac{N(a+M)}{t^2s^2},} 故 \(A'=-2X'/(1+X^2)\)，进而 \PrintMath{\boxed{k_0\frac{dw}{dN}=\frac{A'}s+\frac{AN}{s^3}}.} 内部驻点满足 \PrintMath{\boxed{A's^2+AN=0},\qquad0<N<\sqrt a.} 若某个内部点 \(N_*\) 使 \(w(N_*)<w(0)\)，就已经严格证明 \(w_{c0}\) 不等于分支最小厚度。示意图正给出了这种下弯情形。若要算最低值，需要求全部驻点并比较其厚度、两个端点和可行的表面段，不能只算一个导数零点便宣称全局最低。
+
+给定厚度 \(w_g\)，应解 \(w(N)=w_g\) 的全部根，逐个检查区间和原本征式；在图中就是水平线与曲线的所有交点。若有两个不同交点，则在该厚度下同一标记分支上有两个不同有效折射率解。表面段还需在 \(\sqrt a<N<N_{\rm sp}\) 检查 \PrintMath{k_0w(N)=\frac{2}{\sqrt{N^2-a}}\operatorname{artanh}\left[\frac M a\sqrt{\frac{N^2-a}{N^2+M}}\right],\quad N_{\rm sp}=\sqrt{\frac{aM}{M-a}}.} 这是一类单独的``函数求极值、扫描全部根''的题，本篇已合并通法。讲义图未给材料比值，因而不能从示意图补造 \(N_*\)、最低厚度或某水平线的精确数值。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}；本页直接保留所需公式。
+
+\clearpage\section{4-D16 常量电导率下体电荷弛豫的证明}\label{src4d0fe4df0888}\markboth{4-D16 常量电导率下体电荷弛豫的证明}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-D16 \\
+优先级 & P3 \\
+相近题型可能性 & 低，依据材料推断 \\
+零级题类 & 推导证明 \\
+一级方向与知识点 & 金属材料响应：电荷守恒与暂态 \\
+二级方法 & 连续性方程化为一阶指数衰减 \\
+方法编号 & 本篇内附通法 \\
+来源 & {三、把金属的电子电流计入电磁方程\allowbreak{}\textsuperscript{〔05册·第3页〕}\allowbreak{}}折叠推导前半；新版第3页电荷关系的低频解释。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：预习笔记用于说明体电荷条件的低频辅助推导，非正式独立作业题，列备查。
+
+\subsection{题干}\label{ux9898ux5e72-22}
+
+\markright{题干}
+
+在均匀、常量电导率模型中取 \(\vec J=\sigma\vec E\)、\(\vec D=\varepsilon_0\vec E\)，证明内部多余体电荷按指数衰减，求电荷弛豫时间，并说明为何不能据此用直流电导率代替全部光频响应。
+
+\subsection{完整解答与通法}\label{ux5b8cux6574ux89e3ux7b54ux4e0eux901aux6cd5-1}
+
+\markright{完整解答与通法}
+
+安培方程取散度，利用旋度的散度为零，得到电荷守恒： \PrintMath{\nabla\cdot\vec J+\frac{\partial\rho}{\partial t}=0.} \(\sigma\)在空间中为常量，且高斯定律 \(\nabla\cdot\vec E=\rho/\varepsilon_0\)，代入有 \PrintMath{\frac{\partial\rho}{\partial t}+\frac\sigma{\varepsilon_0}\rho=0.} 在每个固定位置把它作为关于时间的一阶方程，积分 \(d\rho/\rho=-(\sigma/\varepsilon_0)dt\)，用初始体电荷密度 \(\rho(\vec r,0)\)得 \PrintMath{\boxed{\rho(\vec r,t)=\rho(\vec r,0)e^{-t/\tau_q},\qquad\tau_q=\varepsilon_0/\sigma}.} \(\tau_q\)单位秒，描述体电荷重排；它与电子平均速度的弛豫时间 \(\tau_v=1/\gamma_d\)不同，不能互换。
+
+\textbf{适用条件}是常量电导率与瞬时关系 \(J=\sigma E\)。光频下 \(\sigma(\omega)\)有频率和相位响应，时域响应不能继续简单当同一常量相乘。光频横向稳态应使用 \((\sigma(\omega)/\varepsilon_0-i\omega)\rho=0\)，再检查系数是否非零；相关完整推导见4-D01。
+
+本题是一类单独的``守恒关系→一阶指数''的证明，方法已与本页合写，不另建方法页。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}。
+
+\clearpage\section{4-C13 银膜讲义例的近似匹配与场增强数据核对}\label{srcf010db9b45ab}\markboth{4-C13 银膜讲义例的近似匹配与场增强数据核对}{篇首}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+项目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+内容
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+编号 & 4-C13 \\
+优先级 & P3 \\
+相近题型可能性 & 低，依据材料推断 \\
+零级题类 & 计算题 \\
+一级方向与知识点 & SPW激发：银膜参数与近场结果 \\
+二级方法 & 单界面相位估计及数据充分性检查 \\
+方法编号 & 4-M08；数据不足部分通法合写 \\
+来源 & 新版讲义第14页银膜例；{六、讲义银膜例子展示的近场增强\allowbreak{}\textsuperscript{〔05册·第22页〕}\allowbreak{}}。原页给结果；下面的可算部分为整理时明确改编。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{优先级依据}：长得像计算例，但原页主要报告结果且缺完整输入；列备查，防止花时间背增强倍数。
+
+\subsection{原页给了什么，改编后求什么}\label{ux539fux9875ux7ed9ux4e86ux4ec0ux4e48ux6539ux7f16ux540eux6c42ux4ec0ux4e48}
+
+\markright{原页给了什么，改编后求什么}
+
+棱镜 \(n_p=1.515\)，银膜厚度 \(45\,\mathrm{nm}\)，银相对介电率 \(-17.3+0.68i\)，外侧为空气。讲义在其归一化和激发条件下给出法向电场幅增强18.8倍、沿面电场幅增强4.2倍、坡印廷矢量增强335.4倍。
+
+（1）只按金属---空气单界面近似，估算有效折射率及棱镜匹配内角。（2）场幅增强平方分别是多少？能否据此或把两幅度直接相乘重现335.4倍？证明原因。（3）现有资料是否足以精确复算45nm薄膜的全部局域场和共振角？
+
+\subsection{完整解答及不能复算部分的原因}\label{ux5b8cux6574ux89e3ux7b54ux53caux4e0dux80fdux590dux7b97ux90e8ux5206ux7684ux539fux56e0}
+
+\markright{完整解答及不能复算部分的原因}
+
+单界面近似 \PrintMath{N\approx\sqrt{\frac{1\times(-17.3+0.68i)}{1-17.3+0.68i}}
+=1.030167+0.001240i.} 选择向前且沿程衰减的根。按实部匹配 \PrintMath{\boxed{\theta_p\approx\arcsin(1.030167/1.515)=42.8420^\circ}.} 这是单界面近似角，45nm膜的另一界面及耦合会改变精确反射谷，不能把本结果当完整薄膜计算。
+
+平方给 \(18.8^2=353.44\)、\(4.2^2=17.64\)；相乘给 \(18.8\times4.2=78.96\)。三个都不等于335.4。因为时间平均能流为 \PrintMath{\boxed{\langle\vec S\rangle=\tfrac12\operatorname{Re}(\vec E\times\vec H^{\,*})},} 要知道磁场、分量对应关系及相位，才有能流。单个电场分量平方只有在给定同一阻抗等条件下才可直接换成功率比例；不能把两个互相垂直的电场幅度当作 \(E\) 与 \(H\)相乘。
+
+现有页未给完整照射波长、内角、入射场定义及复场各分量数据，因此无法从题给数唯一重建有限膜全部曲线及335.4增强。上述三个增强倍数在本题中是讲义已给的结果，应保留来源。精确复算需补全条件、对棱镜---银膜---空气三层同时施加边界条件。这里对``数据不够''的结论已经说明具体缺项，不填造不存在的讲义答案。
+
+公式对照：{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}；本页直接列出所需公式。
+
+\clearpage\section{附录 · 第四章来源阅读与覆盖记录}\label{srcce288f401173}\markboth{00 来源阅读记录}{篇首}
+
+本轮依据2026-11-03用户新确认的卷型整理。定位对象为本章讲义正文、公式过程、预习笔记、作业截图与手写、既有复习材料中可以作为计算或证明的内容。没有另行找到命名为``第四章公式推导''的独立文件；本章公式推导散在讲义4.1---4.4及预习笔记中。
+
+\subsection{讲义逐页定位}\label{ux8bb2ux4e49ux9010ux9875ux5b9aux4f4d}
+
+\markright{讲义逐页定位}
+
+现行主版本为 导波光学第四章吕敏.pdf，正文到第26页。已读同名Markdown，并用本机pdftotext核页；第23页另实际渲染查看。旧版 导波光学第四章吕敏 已全文对读正文，重复流程合并，新增的证明例和光纤图按新版纳入。
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+现行页码
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+找到的公式过程或像计算题的内容
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+纳入位置
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+3---4 & 体电荷约束，含电流的双旋度亥姆霍兹方程 & 4-D01；低频辅助4-D16 \\
+5---6 & 电荷层恢复场、准弹性力、等离子体频率 & 4-D02 \\
+7 & 阻尼速度、直流暂态、弛豫时间、直流电导率 & 4-D03 \\
+8 & 时谐速度→σ→复介电率；光频近似；1e16/1e14/1.2e15原数值 & 4-D04、4-C01 \\
+9 & TE指数候选与无解 & 4-D06 \\
+10 & TM指数场、边界消元得传播常数 & 4-D05 \\
+11 & 明确的SPW证明原例及εd=1、εm=-9数值 & 4-D05、4-C03 \\
+12---13 & 四激发条件、沿面匹配、Kretschmann棱镜 & 4-M08；4-C04、4-C05为已有笔记例 \\
+14 & 银膜45nm、复介电率和场增强三个给定结果 & 4-C13；缺波长和完整激发归一化，不伪造全膜复算 \\
+15 & SMF---PCF---SMF、截面、模场、Loss和Re(neff)图 & 4-C12；图像原无完整数值题，dB/cm数值来自旧模拟23 \\
+16 & 非对称三层本征式、TE/TM系数 & 4-D07 \\
+17---18 & 衬底截止式、截止差、TM0零厚度SPW & 4-D08、4-D09 \\
+19---20 & TM0转换厚度、N1与n1两种关系、厚层N2 & 4-D09、4-C07 \\
+21---22 & 对称本征式、N=0端点、TE/TM截止简并 & 4-D10、4-D11、4-C10 \\
+23 & TM0无普通解、反双曲/对数形式、薄厚极限 & 4-D12、4-C11 \\
+24---26 & TM1曲线、普通/表面场、两个厚度、读图 & 4-D12、4-D14、4-C10 \\
+\end{longtable}
+}
+
+\endgroup
+
+\textbf{本次直接图像核验的重要变化}：现行第23页对数式已使用金属相对介电率绝对值，正确。旧背诵清单及模拟22答案曾记``新版第23页仍残错''，在本轮题库中不沿用该时效性判断；只保留漏绝对值会造成负厚度的检查方法。
+
+\subsection{预习笔记逐篇覆盖}\label{ux9884ux4e60ux7b14ux8bb0ux9010ux7bc7ux8986ux76d6}
+
+\markright{预习笔记逐篇覆盖}
+
+\begin{itemize}
+\tightlist
+\item
+  {4.1.3\_交变电场下的电导率与介电响应\allowbreak{}\textsuperscript{〔05册·第13页〕}\allowbreak{}}。
+\item
+  {4.1.2\_等离子体振荡与直流电导率\allowbreak{}\textsuperscript{〔05册·第7页〕}\allowbreak{}}。
+\item
+  {4.1.1\_金属中的亥姆霍兹方程与复相对电容率\allowbreak{}\textsuperscript{〔05册·第3页〕}\allowbreak{}}。
+\item
+  {4.2.3\_光纤耦合表面波与传感结构\allowbreak{}\textsuperscript{〔05册·第27页〕}\allowbreak{}}。
+\item
+  {4.2.2\_棱镜耦合激发表面波\allowbreak{}\textsuperscript{〔05册·第22页〕}\allowbreak{}}。
+\item
+  {4.2.1\_金属介质界面的表面波与传播条件\allowbreak{}\textsuperscript{〔05册·第17页〕}\allowbreak{}}。
+\item
+  {4.3.3\_TM0模从表面波到芯层导模\allowbreak{}\textsuperscript{〔05册·第39页〕}\allowbreak{}}。
+\item
+  {4.3.1\_三层结构与模式本征方程\allowbreak{}\textsuperscript{〔05册·第31页〕}\allowbreak{}}。
+\item
+  {4.3.2\_普通导模的传播常数与截止\allowbreak{}\textsuperscript{〔05册·第35页〕}\allowbreak{}}。
+\item
+  {4.4.2\_TE与TM模的传播特征\allowbreak{}\textsuperscript{〔05册·第48页〕}\allowbreak{}}。
+\item
+  {4.4.3\_TM0与TM1表面波特征\allowbreak{}\textsuperscript{〔05册·第52页〕}\allowbreak{}}。
+\item
+  {4.4.1\_对称结构与模式本征方程\allowbreak{}\textsuperscript{〔05册·第44页〕}\allowbreak{}}。
+\item
+  第四章 TODO。
+\end{itemize}
+
+上述12篇正文及1篇TODO均已读。独立于讲义主公式的补充推导，尤其无损电子位移→负极化→负介电率（4-D15）、常量电导率体电荷弛豫（4-D16）、场分量奇偶（4-D13）、TM1折返驻点（4-D14），均已单列或就地合写通法。
+
+\subsection{作业、答案与手写}\label{ux4f5cux4e1aux7b54ux6848ux4e0eux624bux5199}
+
+\markright{作业、答案与手写}
+
+六道 习题 4.1---习题 4.6 的原题和全部现有解答均已读，第四章作业截图的六幅题干通过对应手写导出中的原题条核读。 导波光学第四章习题答案 全文对读；转换文本中漏根号、ω误转w等均按当前推导校核。
+
+实际查看六张手写PNG（4.1---4.6），由既有临时导出复用，导出时间均晚于相应Excalidraw源文件；只读源，不改手写画布。额外查看 others/Pasted image 20261101022429.png 的电容率手写片段。片段将``ω刚超过ωp''直接写成趋近1，已在4-D04、4-C01明确条件为远高于ωp；本题库不照搬该简写。
+
+4.2、4.4、4.6原题确为``简述''。本轮明确标出其改成证明要求的性质，未冒称老师原推导题。4.1、4.3、4.5保留原题干和已经写好的完整解答。
+
+\subsection{实际查看的关键讲义图像}\label{ux5b9eux9645ux67e5ux770bux7684ux5173ux952eux8bb2ux4e49ux56feux50cf}
+
+\markright{实际查看的关键讲义图像}
+
+\begin{itemize}
+\tightlist
+\item
+  电子偏移电荷层图（085b0de3\ldots）：确认恢复电场和位移方向。
+\item
+  单界面结构图（229d0798\ldots）、非对称三层图（75471457\ldots）。
+\item
+  棱镜结构（42245278\ldots）、反射谷（0b15d011\ldots）、银膜Ex/Ez/S近场图（f71b053f\ldots）。
+\item
+  非对称模式总图（6fd77827\ldots）、N1低于n1图（5028bf25\ldots）、N1高于n1图（64f04485\ldots）。
+\item
+  对称曲线图（040e8bb2\ldots）及高亮版（22cec033\ldots）：确认纵轴为厚度及TM1小幅折返。
+\item
+  新版第15页四张图（20d03ad5\ldots、0ea422ec\ldots、c8fe2e56\ldots、271decba\ldots）：轴向结构、横截面、偏振模场、损耗/neff谱。
+\item
+  现行PDF第23页整页：确认所有金属介电率绝对值及对数前因子已修正。
+\end{itemize}
+
+只含示意曲线、缺材料比值的图不转造精确数值；已有解释数字45°、42.8°、4.467/2.761μm分别保留在4-C04、4-C05、4-C09。
+
+\subsection{旧复习材料的逐题映射}\label{ux65e7ux590dux4e60ux6750ux6599ux7684ux9010ux9898ux6620ux5c04}
+
+\markright{旧复习材料的逐题映射}
+
+{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}}、{第四章\_模拟题\allowbreak{}\textsuperscript{〔02册·第13页〕}\allowbreak{}}、{阶段复习路线\allowbreak{}\textsuperscript{〔01册·第42页〕}\allowbreak{}}和更新核对表均作为取舍依据。旧模拟选择题不另开计算题文件，其支持的证明已被下面的大题覆盖。
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+旧模拟大题 & 本轮覆盖 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+11 & 4-D01 \\
+12 & 4-D02、4-D04 \\
+13 & 4-D05、4-D06、4-M08；传感背景4-C12 \\
+14 & 4-D07、4-D08 \\
+15 & 4-D09 \\
+16 & 4-D10、4-D11、4-D12、4-D13、4-D14 \\
+17 & 4-C02 \\
+18 & 4-C06 \\
+19 & 4-C07 \\
+20 & 4-C08 \\
+21 & 4-C10 \\
+22 & 4-C11 \\
+23 & 4-C12 \\
+\end{longtable}
+}
+
+\endgroup
+
+数值解已独立复算：Drude原例及换数、45°与42.833°、银膜单界面近似42.842°、模式参数与尾场、两种非对称厚度、对称端点/转换和反求厚度、2dB功率比。复算仅作整理校核，不制造新的课堂题。
+
+\end{document}

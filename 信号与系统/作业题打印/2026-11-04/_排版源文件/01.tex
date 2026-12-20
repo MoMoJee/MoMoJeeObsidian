@@ -1,0 +1,1160 @@
+\documentclass[11pt,a4paper,twoside,openany]{ctexart}
+\usepackage[inner=24mm,outer=18mm,top=21mm,bottom=21mm,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi,BoldItalicFont=KaiTi]
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}[Scale=0.88]
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{unicode-math}
+\setmathfont{Cambria Math}
+\usepackage{graphicx,adjustbox,booktabs,longtable,array,multirow,calc,caption}
+\setkeys{Gin}{keepaspectratio}
+\usepackage{enumitem,setspace,titlesec,fancyhdr,xcolor,needspace}
+\usepackage[normalem]{ulem}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
+\usepackage{xurl}
+\usepackage{framed}
+\definecolor{shadecolor}{gray}{0.96}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\newcommand{\pandocbounded}[1]{\begin{adjustbox}{max width=\linewidth,max totalheight=.60\textheight,keepaspectratio}#1\end{adjustbox}}
+\newcommand{\PrintMath}[1]{\par\nobreak\vspace{3pt}\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}$\displaystyle #1$\end{adjustbox}}\par\vspace{3pt}}
+\providecommand{\xRightarrow}[2][]{\mathrel{\mathop{\Rightarrow}\limits^{#2}_{#1}}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setstretch{1.16}
+\setlength{\emergencystretch}{3em}
+\setlist{nosep,leftmargin=1.7em,topsep=3pt}
+\newcounter{none}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{1}
+\titleformat{\section}{\Large\bfseries\sffamily}{}{0pt}{}
+\titleformat{\subsection}{\large\bfseries\sffamily}{}{0pt}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\sffamily}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2pt}{10pt}
+\titlespacing*{\subsection}{0pt}{12pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{3pt}
+\titleformat{\paragraph}[block]{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{8pt}{4pt}
+\titleformat{\subparagraph}[block]{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subparagraph}{0pt}{8pt}{4pt}
+\setlength{\LTpre}{5pt}\setlength{\LTpost}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{29pt}
+\makeatletter
+\newcommand{\PrintLocation}{\expandafter\@secondoftwo\botmark}
+\makeatother
+\fancyhead[L]{\parbox[b]{\textwidth}{\fontsize{9}{11}\selectfont\begin{adjustbox}{max width=\textwidth}\strut\nouppercase{\leftmark}\end{adjustbox}\\[-1pt]\fontsize{8}{10}\selectfont\begin{adjustbox}{max width=\textwidth}\strut\nouppercase{\PrintLocation}\end{adjustbox}}}
+\fancyfoot[C]{\small 01册\quad·\quad\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\usepackage[hidelinks,unicode,bookmarksopen=false,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={信号与系统 · 第一章 信号与系统的基本概念},pdfauthor={MoMoJee},pdfsubject={作业题与Markdown解答汇编，2026年11月4日}}
+\pdfstringdefDisableCommands{\def\PrintMath#1{#1}}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{16mm}
+{\sffamily\large 信号与系统\par}
+\vspace{5mm}\hrule height .8pt\vspace{10mm}
+{\sffamily\bfseries\Huge 01\par}
+\vspace{7mm}
+{\sffamily\bfseries\LARGE 第一章 信号与系统的基本概念\par}
+\vspace{7mm}
+{\large 作业题与Markdown解答\par}
+\vspace{15mm}
+{\normalsize 收录现有逐题作业12题。保留原始题目截图、文字题目、Markdown解答及普通配图，展开所有参考答案。仅剔除Excalidraw手写嵌入与明确标记的手写图片。\par}
+\vfill
+{\small 现有资料汇编\quad·\quad2026年11月4日\par}
+\vspace{3mm}
+{\small A4横向双页\quad 双面短边翻页\quad 每张1页\par}
+\clearpage
+\markboth{01册 · 第一章 信号与系统的基本概念}{目录}
+\tableofcontents
+\clearpage
+\clearpage\section{第一次作业 · 第1题 连续时间信号的判断}\label{01_q1}\markboth{01册 · 第一次作业 · 第1题 连续时间信号的判断}{题目与解答}
+
+\subsection{题目截图}\label{ux9898ux76eeux622aux56fe}
+
+\markright{题目截图}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/74349eaf827df314a3.png}
+
+\subsection{题目文字}\label{ux9898ux76eeux6587ux5b57}
+
+\markright{题目文字}
+
+1.（填空题）\(e^{-\alpha t}\sin(\omega t)\) 是 \_\_\_\_\_\_（填连续或离散）信号，若是离散信号，该信号 \_\_\_\_\_\_（填是或不是）数字信号。
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790}
+
+\markright{解题分析}
+
+根据 连续时间信号、离散时间信号与数字信号的定义，先看信号的时间变量可以怎样取值。
+
+\subsubsection{一、判断时间变量的取值范围}\label{ux4e00ux5224ux65adux65f6ux95f4ux53d8ux91cfux7684ux53d6ux503cux8303ux56f4}
+
+\markright{一、判断时间变量的取值范围}
+
+题中的信号为：
+
+\PrintMath{
+x(t)=e^{-\alpha t}\sin(\omega t).
+}
+
+其中 \(\alpha\)、\(\omega\) 为常数，\(t\) 为连续时间变量。对任意实数时刻 \(t\)，都可以代入上式得到对应的信号值，因此它是\textbf{连续时间信号}。
+
+\subsubsection{二、填写数字信号一空}\label{ux4e8cux586bux5199ux6570ux5b57ux4fe1ux53f7ux4e00ux7a7a}
+
+\markright{二、填写数字信号一空}
+
+数字信号要求时间变量离散、幅值取值也离散。本题已经判定为连续时间信号，题干中``若是离散信号''的条件未满足，所以第二空按题意无须填写。若答题平台要求该空必须选``是''或``不是''，可填``不是''。
+
+\textbf{答案}：第一空填 \textbf{连续}；第二空 \textbf{不适用}，若必须二选一则填 \textbf{不是}。
+
+\clearpage\section{第一次作业 · 第2题 离散时间信号与数字信号}\label{01_q2}\markboth{01册 · 第一次作业 · 第2题 离散时间信号与数字信号}{题目与解答}
+
+\subsection{题目截图}\label{ux9898ux76eeux622aux56fe-1}
+
+\markright{题目截图}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/2c7dabcfdfcc94b21b.png}
+
+\subsection{题目文字}\label{ux9898ux76eeux6587ux5b57-1}
+
+\markright{题目文字}
+
+2.（填空题）\(e^{-nT}\) 是 \_\_\_\_\_\_（填连续信号或离散信号），若是离散信号，该信号 \_\_\_\_\_\_（填是或不是）数字信号。
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-1}
+
+\markright{解题分析}
+
+本题使用 离散时间信号与数字信号的定义。按本章记号，\(n\) 是整数序号，\(T>0\) 是固定的采样间隔。
+
+\subsubsection{一、判断时间变量是否离散}\label{ux4e00ux5224ux65adux65f6ux95f4ux53d8ux91cfux662fux5426ux79bbux6563}
+
+\markright{一、判断时间变量是否离散}
+
+将信号写为：
+
+\PrintMath{
+x[n]=e^{-nT},\qquad n\in\mathbb Z.
+}
+
+它对应连续指数信号 \(x(t)=e^{-t}\) 在 \(t=nT\) 处的样值。例如：
+
+\PrintMath{
+x[0]=1,\qquad x[1]=e^{-T},\qquad x[2]=e^{-2T}.
+}
+
+序列只在整数序号 \(n\) 上定义，相应采样时刻之间没有另外给定的样值，因此它是\textbf{离散时间信号}。
+
+\subsubsection{二、判断是否为数字信号}\label{ux4e8cux5224ux65adux662fux5426ux4e3aux6570ux5b57ux4fe1ux53f7}
+
+\markright{二、判断是否为数字信号}
+
+按照本章对数字信号的约定，除时间离散外，幅值还需要经过量化，用规定的离散电平表示。
+
+题中的 \(e^{-nT}\) 直接保留指数函数在采样时刻的精确值，没有给出量化操作或量化电平，因此将它归为离散时间信号，尚不能归为数字信号。
+
+\textbf{答案}：第一空填 \textbf{离散信号}；第二空填 \textbf{不是}。
+
+\clearpage\section{第一次作业 · 第3题 连续时间复合信号的周期性}\label{01_q3}\markboth{01册 · 第一次作业 · 第3题 连续时间复合信号的周期性}{题目与解答}
+
+\subsection{题目截图}\label{ux9898ux76eeux622aux56fe-2}
+
+\markright{题目截图}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/d631473c36137eeace.png}
+
+\subsection{题目文字}\label{ux9898ux76eeux6587ux5b57-2}
+
+\markright{题目文字}
+
+3.（单选题）信号 \(x(t)=\sin(2t)+\cos(3\pi t)\) 的周期为（ ）。
+
+\begin{itemize}
+\tightlist
+\item
+  A. \(6\pi\)
+\item
+  B. \(6\)
+\item
+  C. \(12\pi\)
+\item
+  D. 非周期信号
+\end{itemize}
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-2}
+
+\markright{解题分析}
+
+根据 连续时间复合周期信号的判断，两个不同频率的正弦分量相加，要得到周期信号，需要两个分量的周期之比为有理数。
+
+\subsubsection{一、求各分量的基本周期}\label{ux4e00ux6c42ux5404ux5206ux91cfux7684ux57faux672cux5468ux671f}
+
+\markright{一、求各分量的基本周期}
+
+连续时间正弦、余弦信号的周期公式为：
+
+\PrintMath{
+T_i=\frac{2\pi}{|\omega_i|}.
+}
+
+对于第一项 \(\sin(2t)\)，角频率为 \(\omega_1=2\)，所以：
+
+\PrintMath{
+T_1=\frac{2\pi}{2}=\pi.
+}
+
+对于第二项 \(\cos(3\pi t)\)，角频率为 \(\omega_2=3\pi\)，所以：
+
+\PrintMath{
+T_2=\frac{2\pi}{3\pi}=\frac23.
+}
+
+\subsubsection{二、判断两个分量能否同时重复}\label{ux4e8cux5224ux65adux4e24ux4e2aux5206ux91cfux80fdux5426ux540cux65f6ux91cdux590d}
+
+\markright{二、判断两个分量能否同时重复}
+
+两个周期之比为：
+
+\PrintMath{
+\frac{T_1}{T_2}=\frac{\pi}{2/3}=\frac{3\pi}{2}.
+}
+
+由于 \(\pi\) 是无理数，\(3\pi/2\) 也是无理数，因此两个分量没有共同的正周期。
+
+具体地说，若存在共同周期 \(T\)，就应有正整数 \(m_1,m_2\) 满足：
+
+\PrintMath{
+T=m_1\pi=m_2\frac23.
+}
+
+这将得到 \(\pi=2m_2/(3m_1)\)，与 \(\pi\) 为无理数矛盾。所以该复合信号是\textbf{非周期信号}。
+
+\textbf{答案}：选 \textbf{D}。
+
+\clearpage\section{第一次作业 · 第4题 离散时间复合序列的周期}\label{01_q4}\markboth{01册 · 第一次作业 · 第4题 离散时间复合序列的周期}{题目与解答}
+
+\subsection{题目截图}\label{ux9898ux76eeux622aux56fe-3}
+
+\markright{题目截图}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/1cef2d901f2b8edcec.png}
+
+\subsection{题目文字}\label{ux9898ux76eeux6587ux5b57-3}
+
+\markright{题目文字}
+
+4.（单选题）信号
+
+\PrintMath{
+x[k]=\sin\left(\frac{\pi k}{6}\right)+\cos\left(\frac{2\pi k}{5}\right)
+}
+
+的周期为（ ）。
+
+\begin{itemize}
+\tightlist
+\item
+  A. \(6\)
+\item
+  B. \(12\)
+\item
+  C. \(60\)
+\item
+  D. \(5\)
+\end{itemize}
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-3}
+
+\markright{解题分析}
+
+根据 离散时间正弦序列的周期性，数字角频率为 \(\beta\) 的正弦或余弦序列，其周期满足：
+
+\PrintMath{
+\beta N=2m\pi,\qquad N\in\mathbb Z_{>0},\quad m\in\mathbb Z.
+}
+
+周期 \(N\) 表示序号移动的样点数，必须为正整数。
+
+\subsubsection{一、求第一项的基本周期}\label{ux4e00ux6c42ux7b2cux4e00ux9879ux7684ux57faux672cux5468ux671f}
+
+\markright{一、求第一项的基本周期}
+
+对于 \(\sin(\pi k/6)\)，有 \(\beta_1=\pi/6\)，因此：
+
+\PrintMath{
+\frac{\pi}{6}N_1=2m_1\pi
+\quad\Longrightarrow\quad
+N_1=12m_1.
+}
+
+取使 \(N_1\) 为正数的最小整数 \(m_1=1\)，得到：
+
+\PrintMath{
+N_1=12.
+}
+
+\subsubsection{二、求第二项的基本周期}\label{ux4e8cux6c42ux7b2cux4e8cux9879ux7684ux57faux672cux5468ux671f}
+
+\markright{二、求第二项的基本周期}
+
+对于 \(\cos(2\pi k/5)\)，有 \(\beta_2=2\pi/5\)，因此：
+
+\PrintMath{
+\frac{2\pi}{5}N_2=2m_2\pi
+\quad\Longrightarrow\quad
+N_2=5m_2.
+}
+
+取 \(m_2=1\)，得到：
+
+\PrintMath{
+N_2=5.
+}
+
+\subsubsection{三、求复合序列的基本周期}\label{ux4e09ux6c42ux590dux5408ux5e8fux5217ux7684ux57faux672cux5468ux671f}
+
+\markright{三、求复合序列的基本周期}
+
+依据 离散周期信号的定义，移动一个共同周期后，两个分量都应恢复原来的值。本题的两个分量频率不同，且没有相互抵消的分量，因此取 \(12\) 和 \(5\) 的最小公倍数：
+
+\PrintMath{
+N_0=\operatorname{lcm}(12,5)=60.
+}
+
+移动 \(60\) 个样点时，第一项经历 \(60/12=5\) 个周期，第二项经历 \(60/5=12\) 个周期，两项同时重复。
+
+\PrintMath{
+\boxed{N_0=60}
+}
+
+\textbf{答案}：选 \textbf{C}。
+
+\clearpage\section{第一次作业 · 第5题 含初始状态系统的线性判断}\label{01_q5}\markboth{01册 · 第一次作业 · 第5题 含初始状态系统的线性判断}{题目与解答}
+
+\subsection{题目截图}\label{ux9898ux76eeux622aux56fe-4}
+
+\markright{题目截图}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/b7c905a88b0e130c45.png}
+
+\subsection{题目文字}\label{ux9898ux76eeux6587ux5b57-4}
+
+\markright{题目文字}
+
+5.（判断题）试题类型：判断题。题目系统为
+
+\PrintMath{
+y(t)=4y(0)+2\frac{\mathrm dx(t)}{\mathrm dt}
+}
+
+判断该系统是否为线性系统。
+
+选项：A. 对；B. 错。
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-4}
+
+\markright{解题分析}
+
+根据 线性与非线性，带初始状态的系统需要检查响应分解、零输入线性和零状态线性。题目中的 \(y(0)\) 是初始状态，它与输入信号 \(x(t)\) 分开出现。
+
+\subsubsection{一、分解零输入响应与零状态响应}\label{ux4e00ux5206ux89e3ux96f6ux8f93ux5165ux54cdux5e94ux4e0eux96f6ux72b6ux6001ux54cdux5e94}
+
+\markright{一、分解零输入响应与零状态响应}
+
+令输入为零，得到零输入响应：
+
+\PrintMath{
+x(t)=0.
+}
+
+此时 \(\mathrm dx(t)/\mathrm dt=0\)，系统输出为：
+
+\PrintMath{
+y_{zi}(t)=4y(0).
+}
+
+它关于初始状态 \(y(0)\) 是一次关系，满足零输入线性。
+
+令初始状态为零，得到零状态响应：
+
+\PrintMath{
+y_{zs}(t)=2\frac{\mathrm dx(t)}{\mathrm dt}.
+}
+
+微分运算满足线性叠加，所以 \(y_{zs}(t)\) 关于输入 \(x(t)\) 是线性的。
+
+\subsubsection{二、检查响应分解}\label{ux4e8cux68c0ux67e5ux54cdux5e94ux5206ux89e3}
+
+\markright{二、检查响应分解}
+
+原式可以写成：
+
+\PrintMath{
+y(t)=y_{zi}(t)+y_{zs}(t)
+=4y(0)+2\frac{\mathrm dx(t)}{\mathrm dt}.
+}
+
+全响应由线性的零输入响应和线性的零状态响应相加得到，满足本章带初始状态线性系统的三个条件。
+
+\textbf{答案}：选 \textbf{A（对）}。该系统对初始状态和输入分别呈线性关系，且全响应可以分解为零输入响应与零状态响应。
+
+\clearpage\section{第一次作业 · 第6题 初始状态与输入相乘的线性判断}\label{01_q6}\markboth{01册 · 第一次作业 · 第6题 初始状态与输入相乘的线性判断}{题目与解答}
+
+\subsection{题目截图}\label{ux9898ux76eeux622aux56fe-5}
+
+\markright{题目截图}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/9778fe002d6acbf785.png}
+
+\subsection{题目文字}\label{ux9898ux76eeux6587ux5b57-5}
+
+\markright{题目文字}
+
+6.（判断题）试题类型：判断题。题目系统为
+
+\PrintMath{
+y[k]=4y[0]\cdot x[k]+3x[k]
+}
+
+判断该系统是否为线性系统。
+
+选项：A. 对；B. 错。
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-5}
+
+\markright{解题分析}
+
+根据 线性与非线性，含初始状态的系统需要检查全响应能否分解为零输入响应和零状态响应：
+
+\PrintMath{
+y[k]=y_{zi}[k]+y_{zs}[k].
+}
+
+这里的 \(y[0]\) 表示初始状态，\(x[k]\) 是外加输入。
+
+\subsubsection{一、观察状态与输入的关系}\label{ux4e00ux89c2ux5bdfux72b6ux6001ux4e0eux8f93ux5165ux7684ux5173ux7cfb}
+
+\markright{一、观察状态与输入的关系}
+
+将原式整理为：
+
+\PrintMath{
+y[k]=(4y[0]+3)x[k].
+}
+
+其中含有初始状态 \(y[0]\) 与输入 \(x[k]\) 的乘积。状态改变时，输入到输出的比例也随之改变，响应中出现了状态和输入的耦合项。
+
+\subsubsection{二、检查响应分解性}\label{ux4e8cux68c0ux67e5ux54cdux5e94ux5206ux89e3ux6027}
+
+\markright{二、检查响应分解性}
+
+若令输入为零，得到：
+
+\PrintMath{
+x[k]=0\quad\Longrightarrow\quad y[k]=0.
+}
+
+所以单独看零输入时输出为零；当初始状态为零时，得到：
+
+\PrintMath{
+y[k]=3x[k].
+}
+
+然而对一般的 \(y[0]\)，原式中的 \(4y[0]x[k]\) 同时依赖初始状态和输入，无法拆成一个只由 \(y[0]\) 产生的部分与一个只由 \(x[k]\) 产生的部分。因此不满足带初始状态线性系统的响应分解条件。
+
+固定某个 \(y[0]\) 后，关于 \(x[k]\) 的表达式看起来是比例运算；系统分类仍需把题目给出的初始状态作为系统状态一并考虑。
+
+\textbf{答案}：选 \textbf{B（错）}。该系统含有初始状态与输入的乘积项，按本章带初始状态的线性判定方法属于非线性系统。
+
+\clearpage\section{第一次作业 · 第7题 四个系统性质的判断}\label{01_q7}\markboth{01册 · 第一次作业 · 第7题 四个系统性质的判断}{题目与解答}
+
+\subsection{题目截图}\label{ux9898ux76eeux622aux56fe-6}
+
+\markright{题目截图}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/8f96408ca8068d6a27.png}
+
+\subsection{题目文字}\label{ux9898ux76eeux6587ux5b57-6}
+
+\markright{题目文字}
+
+7.（计算题）系统的数学模型如下，试判断其\textbf{线性、时不变性和因果性}。其中 \(y(0)\) 为系统的初始状态。
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(y(t)=e^{2f(t)}\)
+\item
+  \(y(t)=f(t)\cos 2t\)
+\item
+  \(r(t)=\dfrac{\mathrm d}{\mathrm dt}e(t)\)
+\item
+  \(r(t)=\sin[e(t)]u(t)\)
+\end{enumerate}
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-6}
+
+\markright{解题分析}
+
+判断线性时使用 线性与非线性 中的叠加关系；判断时不变性时使用 时不变性与时变性 的两条路径；判断因果性时使用 因果性与非因果性 的定义，即当前输出只使用当前和过去输入。
+
+\subsubsection{\texorpdfstring{（1）\(y(t)=e^{2f(t)}\)}{（1）y(t)=e\^{}\{2f(t)\}}}\label{yte2ft}
+
+\markright{（1）（公式）}
+
+\textbf{线性：} 令输入乘以常数 \(a\)，输出为：
+
+\PrintMath{
+T\{af(t)\}=e^{2af(t)}.
+}
+
+一般情况下 \(e^{2af(t)}\ne ae^{2f(t)}\)，齐次性不成立，所以系统是非线性的。
+
+\textbf{时不变性：} 输入延迟 \(t_0\) 后：
+
+\PrintMath{
+T\{f(t-t_0)\}=e^{2f(t-t_0)}.
+}
+
+原输出延迟后为：
+
+\PrintMath{
+y(t-t_0)=e^{2f(t-t_0)}.
+}
+
+两式相同，所以系统是时不变的。
+
+\textbf{因果性：} \(y(t)\) 只使用当前时刻的 \(f(t)\)，所以系统是因果的。
+
+\PrintMath{
+\boxed{\text{\text{非线性、时不变、因果}}}
+}
+
+\subsubsection{\texorpdfstring{（2）\(y(t)=f(t)\cos 2t\)}{（2）y(t)=f(t)\textbackslash cos 2t}}\label{ytftcos-2t}
+
+\markright{（2）（公式）}
+
+\textbf{线性：} 对输入作线性组合，有：
+
+\PrintMath{
+T\{a_1f_1(t)+a_2f_2(t)\}
+=[a_1f_1(t)+a_2f_2(t)]\cos2t
+=a_1y_1(t)+a_2y_2(t).
+}
+
+所以系统是线性的。
+
+\textbf{时不变性：} 输入延迟 \(t_0\) 后：
+
+\PrintMath{
+y_1(t)=f(t-t_0)\cos2t.
+}
+
+原输出延迟后为：
+
+\PrintMath{
+y_2(t)=y(t-t_0)=f(t-t_0)\cos[2(t-t_0)].
+}
+
+两式一般不相等，因此系统是时变的。
+
+\textbf{因果性：} 输出只使用当前输入 \(f(t)\)，所以系统是因果的。
+
+\PrintMath{
+\boxed{\text{\text{线性、时变、因果}}}
+}
+
+\subsubsection{\texorpdfstring{（3）\(r(t)=\dfrac{\mathrm d}{\mathrm dt}e(t)\)}{（3）r(t)=\textbackslash dfrac\{\textbackslash mathrm d\}\{\textbackslash mathrm dt\}e(t)}}\label{rtdfracmathrm-dmathrm-dtet}
+
+\markright{（3）（公式）}
+
+\textbf{线性：} 微分运算满足：
+
+\PrintMath{
+\frac{\mathrm d}{\mathrm dt}[a_1e_1(t)+a_2e_2(t)]
+=a_1\frac{\mathrm de_1(t)}{\mathrm dt}
++a_2\frac{\mathrm de_2(t)}{\mathrm dt}.
+}
+
+所以系统是线性的。
+
+\textbf{时不变性：} 输入延迟后：
+
+\PrintMath{
+r_1(t)=\frac{\mathrm d}{\mathrm dt}e(t-t_0).
+}
+
+原输出延迟后：
+
+\PrintMath{
+r_2(t)=r(t-t_0)=\left.\frac{\mathrm de(\tau)}{\mathrm d\tau}\right|_{\tau=t-t_0}.
+}
+
+根据链式法则，\(r_1(t)=r_2(t)\)，所以系统是时不变的。
+
+\textbf{因果性：} 在输入信号可微的前提下，时刻 \(t\) 的导数可由该时刻及其左侧任意接近的输入值确定，系统不需要未来输入，所以按本章定义属于因果系统。
+
+\PrintMath{
+\boxed{\text{\text{线性、时不变、因果}}}
+}
+
+\subsubsection{\texorpdfstring{（4）\(r(t)=\sin[e(t)]u(t)\)}{（4）r(t)=\textbackslash sin{[}e(t){]}u(t)}}\label{rtsinetut}
+
+\markright{（4）（公式）}
+
+\textbf{线性：} 正弦运算不满足齐次性。例如：
+
+\PrintMath{
+T\{ae(t)\}=\sin[ae(t)]u(t)
+}
+
+一般不等于：
+
+\PrintMath{
+a\sin[e(t)]u(t).
+}
+
+所以系统是非线性的。
+
+\textbf{时不变性：} 输入延迟 \(t_0\) 后：
+
+\PrintMath{
+r_1(t)=\sin[e(t-t_0)]u(t).
+}
+
+原输出延迟后为：
+
+\PrintMath{
+r_2(t)=r(t-t_0)=\sin[e(t-t_0)]u(t-t_0).
+}
+
+由于一般有 \(u(t)\ne u(t-t_0)\)，两式不相同，所以系统是时变的。
+
+\textbf{因果性：} 在每个时刻，输出至多使用当前输入 \(e(t)\) 和已知的 \(u(t)\)，没有使用未来输入，所以系统是因果的。
+
+\PrintMath{
+\boxed{\text{\text{非线性、时变、因果}}}
+}
+
+\subsubsection{五、结果汇总}\label{ux4e94ux7ed3ux679cux6c47ux603b}
+
+\markright{五、结果汇总}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+系统 & 线性 & 时不变性 & 因果性 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(y(t)=e^{2f(t)}\) & 非线性 & 时不变 & 因果 \\
+\(y(t)=f(t)\cos2t\) & 线性 & 时变 & 因果 \\
+\(r(t)=\mathrm de(t)/\mathrm dt\) & 线性 & 时不变 & 因果 \\
+\(r(t)=\sin[e(t)]u(t)\) & 非线性 & 时变 & 因果 \\
+\end{longtable}
+}
+
+\clearpage\section{第一次作业 · 第8题 周期信号的判断与求周期}\label{01_q8}\markboth{01册 · 第一次作业 · 第8题 周期信号的判断与求周期}{题目与解答}
+
+\subsection{题目截图}\label{ux9898ux76eeux622aux56fe-7}
+
+\markright{题目截图}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/40fc4f1f427103223b.png}
+
+\subsection{题目文字}\label{ux9898ux76eeux6587ux5b57-7}
+
+\markright{题目文字}
+
+8.（计算题）判断下列信号是否为周期信号。若为周期信号，试求出其周期。
+
+（1）
+
+\PrintMath{
+x(t)=\cos 8t-\sin 12t
+}
+
+（2）
+
+\PrintMath{
+x(n)=\cos\left(\frac{\pi}{4}n\right)+2\sin 2\pi n
+}
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-7}
+
+\markright{解题分析}
+
+\subsubsection{\texorpdfstring{（1）\(x(t)=\cos 8t-\sin 12t\)}{（1）x(t)=\textbackslash cos 8t-\textbackslash sin 12t}}\label{xtcos-8t-sin-12t}
+
+\markright{（1）（公式）}
+
+根据 连续时间复合周期信号的判断，先求各分量的周期，再检查它们能否在同一个时间间隔后同时重复。
+
+第一项的角频率为 \(8\)，所以：
+
+\PrintMath{
+T_1=\frac{2\pi}{8}=\frac{\pi}{4}.
+}
+
+第二项的角频率为 \(12\)，所以：
+
+\PrintMath{
+T_2=\frac{2\pi}{12}=\frac{\pi}{6}.
+}
+
+两个周期之比为：
+
+\PrintMath{
+\frac{T_1}{T_2}=\frac{\pi/4}{\pi/6}=\frac32,
+}
+
+这是有理数，所以复合信号为周期信号。取最小的正整数 \(m_1,m_2\) 使：
+
+\PrintMath{
+m_1\frac{\pi}{4}=m_2\frac{\pi}{6}.
+}
+
+取 \(m_1=2\)、\(m_2=3\)，得到共同周期：
+
+\PrintMath{
+T_0=2\cdot\frac{\pi}{4}=3\cdot\frac{\pi}{6}=\frac{\pi}{2}.
+}
+
+因此：
+
+\PrintMath{
+\boxed{x(t)\text{ \text{是周期信号，基本周期} }T_0=\frac{\pi}{2}.}
+}
+
+\subsubsection{\texorpdfstring{（2）\(x(n)=\cos(\pi n/4)+2\sin 2\pi n\)}{（2）x(n)=\textbackslash cos(\textbackslash pi n/4)+2\textbackslash sin 2\textbackslash pi n}}\label{xncospi-n42sin-2pi-n}
+
+\markright{（2）（公式）}
+
+这是离散时间序列。根据 离散时间正弦序列的周期性，序列周期必须是正整数。
+
+对任意整数 \(n\)，都有：
+
+\PrintMath{
+\sin 2\pi n=0.
+}
+
+所以原序列在整数序号上化为：
+
+\PrintMath{
+x(n)=\cos\left(\frac{\pi}{4}n\right).
+}
+
+令其周期为 \(N\)，需要满足：
+
+\PrintMath{
+\frac{\pi}{4}N=2k\pi,
+}
+
+其中 \(k\) 为整数。于是：
+
+\PrintMath{
+N=8k.
+}
+
+最小正整数周期为 \(N_0=8\)。因此：
+
+\PrintMath{
+\boxed{x(n)\text{ \text{是周期序列，基本周期} }N_0=8.}
+}
+
+\textbf{结论}：两题中的信号均为周期信号。第（1）题的基本周期为 \(\pi/2\)，第（2）题的基本周期为 \(8\)。
+
+\clearpage\section{第一次作业 · 第9题 能量信号与功率信号的判断}\label{01_q9}\markboth{01册 · 第一次作业 · 第9题 能量信号与功率信号的判断}{题目与解答}
+
+\subsection{题目截图}\label{ux9898ux76eeux622aux56fe-8}
+
+\markright{题目截图}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/86f30e2e2132f3117f.png}
+
+\subsection{题目文字}\label{ux9898ux76eeux6587ux5b57-8}
+
+\markright{题目文字}
+
+9.（计算题）判断下列信号是能量信号或功率信号。
+
+（1）
+
+\PrintMath{
+f(t)=e^{-at}\varepsilon(t),\qquad a>0
+}
+
+（2）
+
+\PrintMath{
+f(t)=A\cos(\omega_0t+\theta)
+}
+
+其中 \(\varepsilon(t)\) 表示单位阶跃信号。
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-8}
+
+\markright{解题分析}
+
+根据 能量信号与功率信号，连续时间信号的能量和平均功率分别为：
+
+\PrintMath{
+E=\int_{-\infty}^{\infty}|f(t)|^2\,\mathrm dt,
+}
+
+\PrintMath{
+P=\lim_{T\to\infty}\frac1T\int_{-T/2}^{T/2}|f(t)|^2\,\mathrm dt.
+}
+
+\subsubsection{\texorpdfstring{（1）\(f(t)=e^{-at}\varepsilon(t)\)，\(a>0\)}{（1）f(t)=e\^{}\{-at\}\textbackslash varepsilon(t)，a\textgreater0}}\label{fte-atvarepsilonta0}
+
+\markright{（1）（公式），（公式）}
+
+单位阶跃使信号在 \(t<0\) 时为零，因此：
+
+\PrintMath{
+f(t)=
+\begin{cases}
+0,&t<0,\\
+e^{-at},&t\ge0.
+\end{cases}
+}
+
+信号能量为：
+
+\PrintMath{
+\begin{aligned}
+E
+&=\int_{-\infty}^{\infty}|f(t)|^2\,\mathrm dt\\
+&=\int_0^{\infty}e^{-2at}\,\mathrm dt\\
+&=\left[-\frac{1}{2a}e^{-2at}\right]_0^{\infty}\\
+&=\frac{1}{2a}.
+\end{aligned}
+}
+
+因为 \(a>0\)，所以：
+
+\PrintMath{
+0<E=\frac{1}{2a}<\infty.
+}
+
+这说明它是能量信号。其平均功率为 \(P=0\)。
+
+\PrintMath{
+\boxed{\text{（1）\text{为能量信号，}}E=\frac{1}{2a},\ P=0}
+}
+
+\subsubsection{\texorpdfstring{（2）\(f(t)=A\cos(\omega_0t+\theta)\)}{（2）f(t)=A\textbackslash cos(\textbackslash omega\_0t+\textbackslash theta)}}\label{ftacosomega_0ttheta}
+
+\markright{（2）（公式）}
+
+当 \(A\ne0\) 且 \(\omega_0\ne0\) 时，该信号为非零周期信号。根据周期信号的平均功率公式，在一个周期 \(T_0=2\pi/\vert{}\omega_0\vert{}\) 内计算即可：
+
+\PrintMath{
+P=\frac1{T_0}\int_{t_0}^{t_0+T_0}A^2\cos^2(\omega_0t+\theta)\,\mathrm dt.
+}
+
+在一个完整周期内，\(\cos^2\) 的平均值为 \(1/2\)，所以：
+
+\PrintMath{
+P=\frac{A^2}{2}.
+}
+
+由于信号在无限时间内持续振荡，能量为：
+
+\PrintMath{
+E=\int_{-\infty}^{\infty}A^2\cos^2(\omega_0t+\theta)\,\mathrm dt=\infty.
+}
+
+因此它是功率信号。
+
+\PrintMath{
+\boxed{\text{（2）\text{为功率信号，}}P=\frac{A^2}{2},\ E=\infty}
+}
+
+若 \(A=0\)，信号退化为零信号，此时 \(E=P=0\)，通常单独处理。
+
+\clearpage\section{第二次作业 · 第3题 乘单位阶跃系统的性质}\label{01_q10}\markboth{01册 · 第二次作业 · 第3题 乘单位阶跃系统的性质}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/9a50993427a4c843d0.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248}
+
+\markright{题目（文字版）}
+
+填空：系统
+
+\PrintMath{
+r(t)=e(t)u(t)
+}
+
+为\_\_\_\_\_\_（填线性或非线性）系统，\_\_\_\_\_\_（填时变或时不变）系统，\_\_\_\_\_\_（填因果或非因果）系统。
+
+其中 \(e(t)\) 表示输入，\(r(t)\) 表示输出。
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-9}
+
+\markright{解题分析}
+
+\subsubsection{一、判断线性}\label{ux4e00ux5224ux65adux7ebfux6027}
+
+\markright{一、判断线性}
+
+按照线性系统的叠加性，取两个输入 \(e_1(t)\)、\(e_2(t)\) 以及任意常数 \(a_1\)、\(a_2\)。系统对组合输入的输出为
+
+\PrintMath{
+\begin{aligned}
+T\{a_1e_1(t)+a_2e_2(t)\}
+&=[a_1e_1(t)+a_2e_2(t)]u(t)\\
+&=a_1e_1(t)u(t)+a_2e_2(t)u(t)\\
+&=a_1T\{e_1(t)\}+a_2T\{e_2(t)\}.
+\end{aligned}
+}
+
+系统满足叠加性，所以它是\textbf{线性系统}。
+
+\subsubsection{二、判断时不变性}\label{ux4e8cux5224ux65adux65f6ux4e0dux53d8ux6027}
+
+\markright{二、判断时不变性}
+
+按照时不变性的两条路径检验法，设输入延迟 \(t_0\)。
+
+先将输入延迟，再通过系统，得到
+
+\PrintMath{
+r_1(t)=T\{e(t-t_0)\}=e(t-t_0)u(t).
+}
+
+先求原输出，再将输出延迟 \(t_0\)，得到
+
+\PrintMath{
+r_2(t)=r(t-t_0)=e(t-t_0)u(t-t_0).
+}
+
+由于 \(u(t)\) 与 \(u(t-t_0)\) 的接通时刻不同，一般有
+
+\PrintMath{
+r_1(t)\ne r_2(t).
+}
+
+所以该系统是\textbf{时变系统}。
+
+\subsubsection{三、判断因果性}\label{ux4e09ux5224ux65adux56e0ux679cux6027}
+
+\markright{三、判断因果性}
+
+按照因果系统的定义，观察任意时刻 \(t_1\) 的输出：
+
+\PrintMath{
+r(t_1)=e(t_1)u(t_1).
+}
+
+\(u(t_1)\) 是由观察时刻确定的已知系数，输出只使用当前输入 \(e(t_1)\)，没有使用 \(t>t_1\) 的输入，因此该系统是\textbf{因果系统}。
+
+所以三处填空依次为
+
+\PrintMath{
+\boxed{\text{\text{线性，时变，因果}}}.
+}
+
+\clearpage\section{第二次作业 · 第11题 时不变系统的判断}\label{01_q11}\markboth{01册 · 第二次作业 · 第11题 时不变系统的判断}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/45a2ac00c316b0e036.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-1}
+
+\markright{题目（文字版）}
+
+单选题：系统（　）为时不变系统。
+
+\begin{itemize}
+\tightlist
+\item
+  A. \(y(t)=\sin[x(t)]\)
+\item
+  B. \(y(t)=\cos(t)x(t)\)
+\item
+  C. \(y(t)=2t\,x(t)\)
+\item
+  D. \(y(t)=3t^2+x(t)\)
+\end{itemize}
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-10}
+
+\markright{解题分析}
+
+按照时不变性的两条路径检验法，若
+
+\PrintMath{
+y(t)=T\{x(t)\},
+}
+
+则需要比较
+
+\PrintMath{
+T\{x(t-t_0)\}
+}
+
+与
+
+\PrintMath{
+y(t-t_0).
+}
+
+两式对任意输入和任意位移 \(t_0\) 都相同，系统才是时不变系统。
+
+\subsubsection{\texorpdfstring{A. \(y(t)=\sin[x(t)]\)}{A. y(t)=\textbackslash sin{[}x(t){]}}}\label{a.-ytsinxt}
+
+\markright{A. （公式）}
+
+输入延迟后通过系统：
+
+\PrintMath{
+T\{x(t-t_0)\}=\sin[x(t-t_0)].
+}
+
+原输出延迟：
+
+\PrintMath{
+y(t-t_0)=\sin[x(t-t_0)].
+}
+
+两式相同，所以 A 是时不变系统。
+
+\subsubsection{\texorpdfstring{B. \(y(t)=\cos(t)x(t)\)}{B. y(t)=\textbackslash cos(t)x(t)}}\label{b.-ytcostxt}
+
+\markright{B. （公式）}
+
+两条路径分别得到
+
+\PrintMath{
+T\{x(t-t_0)\}=\cos(t)x(t-t_0),
+}
+
+\PrintMath{
+y(t-t_0)=\cos(t-t_0)x(t-t_0).
+}
+
+一般情况下两式不相等，所以 B 是时变系统。
+
+\subsubsection{\texorpdfstring{C. \(y(t)=2t\,x(t)\)}{C. y(t)=2t\textbackslash,x(t)}}\label{c.-yt2txt}
+
+\markright{C. （公式）}
+
+两条路径分别得到
+
+\PrintMath{
+T\{x(t-t_0)\}=2t\,x(t-t_0),
+}
+
+\PrintMath{
+y(t-t_0)=2(t-t_0)x(t-t_0).
+}
+
+一般情况下两式不相等，所以 C 是时变系统。
+
+\subsubsection{\texorpdfstring{D. \(y(t)=3t^2+x(t)\)}{D. y(t)=3t\^{}2+x(t)}}\label{d.-yt3t2xt}
+
+\markright{D. （公式）}
+
+两条路径分别得到
+
+\PrintMath{
+T\{x(t-t_0)\}=3t^2+x(t-t_0),
+}
+
+\PrintMath{
+y(t-t_0)=3(t-t_0)^2+x(t-t_0).
+}
+
+一般情况下两式不相等，所以 D 是时变系统。
+
+因此选择
+
+\PrintMath{
+\boxed{\text{A}}.
+}
+
+\clearpage\section{第二次作业 · 第12题 线性时不变系统的方程判断}\label{01_q12}\markboth{01册 · 第二次作业 · 第12题 线性时不变系统的方程判断}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/ab07c46770de6fb62f.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-2}
+
+\markright{题目（文字版）}
+
+单选题：\(x(t)\)、\(y(t)\) 分别是系统的输入、输出信号，只有其中（　）描述的是线性时不变系统。
+
+\begin{itemize}
+\tightlist
+\item
+  A. \(y(t)=x(t)x(t)\)
+\item
+  B. \(y(t)=t x(t)\)
+\item
+  C. \(\dfrac{\mathrm d^2}{\mathrm dt^2}y(t)+y(t)=\dfrac{\mathrm d}{\mathrm dt}x(t)+x(t)\)
+\item
+  D. \(y'(t)+t y(t)=x(t)\)
+\end{itemize}
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-11}
+
+\markright{解题分析}
+
+判断线性时不变系统时，需要同时满足线性和时不变性。微分方程的四种组合和完整判断顺序见 微分方程系统的线性与时不变性分类。
+
+\subsubsection{\texorpdfstring{A. \(y(t)=x(t)x(t)=x^2(t)\)}{A. y(t)=x(t)x(t)=x\^{}2(t)}}\label{a.-ytxtxtx2t}
+
+\markright{A. （公式）}
+
+若输入放大为 \(ax(t)\)，输出变为
+
+\PrintMath{
+[ax(t)]^2=a^2x^2(t).
+}
+
+它一般不等于原输出的 \(a\) 倍，因此不满足齐次性。A 描述非线性系统。
+
+\subsubsection{\texorpdfstring{B. \(y(t)=t x(t)\)}{B. y(t)=t x(t)}}\label{b.-ytt-xt}
+
+\markright{B. （公式）}
+
+该关系对输入满足叠加性，所以系统线性。系数 \(t\) 随绝对时间变化，对延迟输入得到 \(t x(t-t_0)\)，原输出延迟后得到 \((t-t_0)x(t-t_0)\)。两式一般不相等，因此系统时变。
+
+\subsubsection{\texorpdfstring{C. \(y''(t)+y(t)=x'(t)+x(t)\)}{C. y\textquotesingle\textquotesingle(t)+y(t)=x\textquotesingle(t)+x(t)}}\label{c.-ytytxtxt}
+
+\markright{C. （公式）}
+
+输入、输出及其各阶导数都只作一次线性组合，并且所有系数都是常数。它符合线性常系数微分方程的一般形式：
+
+\PrintMath{
+\sum_{k=0}^{N}a_k y^{(k)}(t)
+=\sum_{k=0}^{M}b_k x^{(k)}(t).
+}
+
+在规定零初始状态或按线性方式处理初始状态时，该方程描述线性时不变系统。
+
+\subsubsection{\texorpdfstring{D. \(y'(t)+t y(t)=x(t)\)}{D. y\textquotesingle(t)+t y(t)=x(t)}}\label{d.-ytt-ytxt}
+
+\markright{D. （公式）}
+
+\(y(t)\) 前的系数为 \(t\)，它随时间变化。输入和输出整体延迟后，方程中的系数不会同步变成 \(t-t_0\)，所以系统时变。
+
+因此选择
+
+\PrintMath{
+\boxed{\text{C}}.
+}
+
+\end{document}

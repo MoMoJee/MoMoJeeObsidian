@@ -1,0 +1,4372 @@
+\documentclass[11pt,a4paper,twoside,openany]{ctexart}
+\usepackage[inner=24mm,outer=18mm,top=21mm,bottom=21mm,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}[Scale=0.88]
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{unicode-math}
+\setmathfont{Cambria Math}
+\usepackage{graphicx,adjustbox,booktabs,longtable,array,multirow,calc,caption}
+\setkeys{Gin}{keepaspectratio}
+\usepackage{enumitem,setspace,titlesec,fancyhdr,xcolor,needspace}
+\usepackage[normalem]{ulem}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
+\usepackage{xurl}
+\usepackage{framed}
+\definecolor{shadecolor}{gray}{0.96}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\newcommand{\pandocbounded}[1]{\begin{adjustbox}{max width=\linewidth,max totalheight=.60\textheight,keepaspectratio}#1\end{adjustbox}}
+\newcommand{\PrintMath}[1]{\par\nobreak\vspace{3pt}\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}$\displaystyle #1$\end{adjustbox}}\par\vspace{3pt}}
+\providecommand{\xRightarrow}[2][]{\mathrel{\mathop{\Rightarrow}\limits^{#2}_{#1}}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setstretch{1.16}
+\setlength{\emergencystretch}{3em}
+\setlist{nosep,leftmargin=1.7em,topsep=3pt}
+\newcounter{none}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{1}
+\titleformat{\section}{\Large\bfseries\sffamily}{}{0pt}{}
+\titleformat{\subsection}{\large\bfseries\sffamily}{}{0pt}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\sffamily}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2pt}{10pt}
+\titlespacing*{\subsection}{0pt}{12pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{3pt}
+\titleformat{\paragraph}[block]{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{8pt}{4pt}
+\titleformat{\subparagraph}[block]{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subparagraph}{0pt}{8pt}{4pt}
+\setlength{\LTpre}{5pt}\setlength{\LTpost}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{29pt}
+\makeatletter
+\newcommand{\PrintLocation}{\expandafter\@secondoftwo\botmark}
+\makeatother
+\fancyhead[L]{\parbox[b]{\textwidth}{\fontsize{9}{11}\selectfont\begin{adjustbox}{max width=\textwidth}\strut\nouppercase{\leftmark}\end{adjustbox}\\[-1pt]\fontsize{8}{10}\selectfont\begin{adjustbox}{max width=\textwidth}\strut\nouppercase{\PrintLocation}\end{adjustbox}}}
+\fancyfoot[C]{\small 06册\quad·\quad\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\usepackage[hidelinks,unicode,bookmarksopen=false,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={导波光学 · 第二章开卷大题：清单、方法与详细题解},pdfauthor={MoMoJee},pdfsubject={开卷考试打印资料，2026年11月4日}}
+\pdfstringdefDisableCommands{\def\PrintMath#1{#1}}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{16mm}
+{\sffamily\large 导波光学\par}
+\vspace{5mm}\hrule height .8pt\vspace{10mm}
+{\sffamily\bfseries\Huge 06\par}
+\vspace{7mm}
+{\sffamily\bfseries\LARGE 第二章开卷大题：清单、方法与详细题解\par}
+\vspace{7mm}
+{\large 9份方法、27道题；按P1、P2、P3分组，同组先D后C、各按编号递增\par}
+\vspace{15mm}
+{\normalsize 按现有笔记与复习资料编排，公式、图表和答案完整展开。第三章范围至3.3；范围外方法不纳入。\par}
+\vfill
+{\small 现有资料汇编\quad·\quad2026年11月4日\par}
+\vspace{3mm}
+{\small A4双面打印\quad 左侧装订\quad 每册独立页码\par}
+\clearpage
+\markboth{06册 · 第二章大题}{目录}
+\tableofcontents
+\clearpage
+
+\clearpage\section{第二章：计算与推导证明题型清单}\label{src5a92472b4b45}\markboth{00 第二章题型与来源清单}{篇首}
+
+本章整理为 \textbf{19道推导证明题、8道计算题、9份方法页}。8道原作业全部保留原问或明确说明改编；重复的讲义、预习、手写内容在同一题的来源中合并定位。采用老师最新明确的\textbf{开卷、五道大题、只考计算与推导证明}设定。
+
+P1为先准备的主干，P2为次要题型及可组合小问，P3为低优先备查。``高／中／低''表示根据原作业、讲义展开程度、重点标记和后续章节复用所作的\textbf{相近题型判断}，不是老师给出的出题概率，也不承诺原题复现。第一章原有dB计算不在本章表中；第二章程函与自聚焦作业仍在范围内，不能因第三章后续WKB不考而删去。
+
+\subsection{一、怎样快速查找}\label{ux4e00ux600eux6837ux5febux901fux67e5ux627e}
+
+\markright{一、怎样快速查找}
+
+看到``非均匀介质、消去场''先找2-D03、2-D07；看到``正规、模式场、iβ项''找2-D04、2-D08；看到``纵向分量、恢复场、TEM''找2-D09、2-D10。看到``反射系数、相移''找2-D14、2-D15；看到``GH、有效厚度''找2-D16、2-C04；看到``平方律、近轴、聚焦''找2-D06、2-C06。
+
+每篇页头写零级题类、一级方向知识点、二级方法与方法编号。题干与答案直接展开，所需偏僻公式在本页重列。方法2-M10为孤例，已并入2-D18，避免另印一份空泛方法页。
+
+\subsection{二、推导证明题，按优先级排序}\label{ux4e8cux63a8ux5bfcux8bc1ux660eux9898ux6309ux4f18ux5148ux7ea7ux6392ux5e8f}
+
+\markright{二、推导证明题，按优先级排序}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+编号与题目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+优先级／相近题型
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+一级：方向与知识点
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+二级：方法
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+来源与判断依据
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+{2-D02 由积分形式证明界面边值关系\allowbreak{}\textsuperscript{〔第\pageref*{src081298ee11fe}页〕}\allowbreak{}} & P1／高 & 电磁场基础／法向与切向边界条件 & 2-M01：薄柱盒与窄回路取极限 & 作业2原题；讲义2.1、预习2.1.1，手写图已查看。原题要求D、B法向条件，切向条件为讲义同类推导补充。作业2明确要求证明，边界条件另有背诵标记，并贯穿三、四章。 \\
+{2-D03 非均匀介质中磁场亥姆霍兹方程\allowbreak{}\textsuperscript{〔第\pageref*{srcc9e6d0e1648d}页〕}\allowbreak{}} & P1／高 & 场方程／非均匀介质磁场 & 2-M02：旋度消元与乘积求导 & 作业3原题；第二章公式推导式(2-1-19)，第2章作业答案第1题；手写已核。作业3、专门公式推导和答案均单列，适合直接出推导大题。 \\
+{2-D04 正规波导磁场模式场方程\allowbreak{}\textsuperscript{〔第\pageref*{src994780644a4d}页〕}\allowbreak{}} & P1／高 & 场方程／正规波导模式 & 2-M03：分离纵向因子并展开三重积 & 作业4原题；第二章公式推导式(2-1-23)，答案第2题；手写中曾把横向旋度项误删，本文采用已校正文字解。作业4单列且含容易漏掉的纵向项，能有效考查是否理解模式代入。 \\
+{2-D05 短波长近似推导程函方程\allowbreak{}\textsuperscript{〔第\pageref*{srca89e72d84256}页〕}\allowbreak{}} & P1／高 & 射线光学／程函与局部横波 & 2-M08：缓变振幅展开与叉乘消元 & 作业7原题；公式推导式(2-2-10)、(2-2-11)，答案第5题；手写已核。作业7明确要求推导，步骤完整、假设清楚，是本章独立大题候选。 \\
+{2-D06 平方律自聚焦光纤近轴轨迹\allowbreak{}\textsuperscript{〔第\pageref*{src453d9492d925}页〕}\allowbreak{}} & P1／高 & 射线光学／平方律轨迹与会聚 & 2-M09：近轴化简为简谐方程并代初值 & 作业8原题；答案第6题；题干与手写全过程已核。作业8是本章独立求解题，可自然组合近轴推导、初值轨迹与聚焦。 \\
+{2-D09 推导模式场的横向分量与纵向分量的关系式\allowbreak{}\textsuperscript{〔第\pageref*{src1a8ecc35c288}页〕}\allowbreak{}} & P1／高 & 模式场／横纵分量联系 & 2-M04：分解旋度并联立消元 & 第二章公式推导式(2-1-26)---(2-1-29)；讲义2.1；{2.1.4\_模式场横向分量与纵向分量的关系\allowbreak{}\textsuperscript{〔03册·第48页〕}\allowbreak{}}。正式推导流程题目化。公式推导文档专门展开，直接支撑第三、四章场分量推导。 \\
+{2-D14 由边界条件推导TE与TM菲涅耳系数\allowbreak{}\textsuperscript{〔第\pageref*{src557e34dc8e0d}页〕}\allowbreak{}} & P1／高 & 界面光学／TE与TM反射振幅 & 2-M06：切向场连续建立二元线性方程 & 讲义2.2菲涅耳公式；{2.2\_反射折射与菲涅耳公式\_推导二\allowbreak{}\textsuperscript{〔03册·第62页〕}\allowbreak{}}。正式推导整理，重点用于后续反射相移和第三章本征方程。两份推导笔记明确展开，界面法直接贯穿后续本征值题，题型复用高。 \\
+{2-D15 由复反射系数推导全反射相移\allowbreak{}\textsuperscript{〔第\pageref*{src8d1d3e21ea5a}页〕}\allowbreak{}} & P1／高 & 界面光学／临界角与TE、TM半相移 & 2-M07：取衰减虚根并作复数辐角相减 & 第二章公式推导``P11 若θ1＞θc''；{2.2.1\_3\_全反射时TE与TM波的相移\allowbreak{}\textsuperscript{〔03册·第68页〕}\allowbreak{}}；{2.2\_从菲涅耳公式到反射相移\_结合习题3.1\allowbreak{}\textsuperscript{〔03册·第71页〕}\allowbreak{}}。含原补充P=κ例。公式推导专门要求，且衔接第三章作业3.1和多次答疑重点。 \\
+{2-D01 Maxwell方程的积分与微分形式互推\allowbreak{}\textsuperscript{〔第\pageref*{srcabb0fd9953cc}页〕}\allowbreak{}} & P2／中 & 电磁场基础／积分定理与电荷守恒 & 2-M01：散度定理和Stokes定理 & 作业1原题（题干截图已核对）；新增互推与守恒证明为依原题扩展。原题纯表述部分作为推导的起点。原作业1以写方程为主；开卷后机械背写价值下降，互推及守恒适合作为大题起步。 \\
+{2-D07 非均匀介质中电场亥姆霍兹方程\allowbreak{}\textsuperscript{〔第\pageref*{src16d3503fa647}页〕}\allowbreak{}} & P2／中 & 场方程／电场散度与材料梯度 & 2-M02：旋度消元与散度乘积求导 & 讲义2.1``亥姆霍兹方程''；{2.1.2\_非均匀介质中的矢量亥姆霍兹方程\allowbreak{}\textsuperscript{〔03册·第41页〕}\allowbreak{}}。将正式推导流程整理为题目，H方程作业的同方法变式。讲义正式给出，与作业3同类；没有另设原作业，排在H方程之后。 \\
+{2-D08 正规波导电场模式场方程\allowbreak{}\textsuperscript{〔第\pageref*{src8fe9f71980df}页〕}\allowbreak{}} & P2／中 & 场方程／电场模式与纵向梯度 & 2-M03：分离纵向因子并展开标量梯度 & 讲义2.1``正规光波导中模式场的亥姆霍兹方程''；{2.1.3\_正规光波导的模式场方程与模式概念\allowbreak{}\textsuperscript{〔03册·第45页〕}\allowbreak{}}。由已给电场公式整理为推导题。讲义正式给出，与作业4同方法；E梯度与H旋度的变式可作为次问。 \\
+{2-D10 证明普通介质芯包波导无严格TEM束缚模\allowbreak{}\textsuperscript{〔第\pageref*{src842b171008ba}页〕}\allowbreak{}} & P2／中 & 模式分类／TEM存在条件 & 2-M04：未除法关系与各区共同传播常数反证 & 新版第二章讲义PDF第8页明确思考题；{2.1.4\_模式场横向分量与纵向分量的关系\allowbreak{}\textsuperscript{〔03册·第48页〕}\allowbreak{}}。保留其证明要求并补明确结构条件。新版明确列思考题，但偏存在性解释，成为独立大题证据弱于作业推导。 \\
+{2-D11 证明正反向模式的分量变号关系\allowbreak{}\textsuperscript{〔第\pageref*{src1947c9301f8e}页〕}\allowbreak{}} & P2／中 & 模式场／反向模与功率方向 & 2-M05：纵向因子反号与逐式核验 & 讲义2.1``模式的正交性与模式展开''；{2.1.5\_模式的正交性与模式展开\allowbreak{}\textsuperscript{〔03册·第54页〕}\allowbreak{}}。讲义给表，现整理为证明题。讲义给变号表，有短证明空间，通常更适合作为模式题小问。 \\
+{2-D12 证明模式正交并求展开系数\allowbreak{}\textsuperscript{〔第\pageref*{srce51d4e8a6015}页〕}\allowbreak{}} & P2／中 & 模式展开／互易正交积分 & 2-M05：散度恒等式与正反向伙伴消去 & 讲义2.1正式给出两条正交积分；{2.1.5\_模式的正交性与模式展开\allowbreak{}\textsuperscript{〔03册·第54页〕}\allowbreak{}}含推导和投影。无独立作业，完整证明为依讲义补全。讲义给正式正交式，笔记有证明与投影；原作业未单列，备为中优先推导。 \\
+{2-D13 平面波关系与反射折射定律的证明\allowbreak{}\textsuperscript{〔第\pageref*{srcc0ce46b8662e}页〕}\allowbreak{}} & P2／中 & 界面光学／波矢与方向定律 & 2-M06：平面波代入和界面相位匹配 & 讲义2.2``反射定律、折射定律与全反射''；{2.2\_反射折射与菲涅耳公式\_推导一\allowbreak{}\textsuperscript{〔03册·第60页〕}\allowbreak{}}。正式推导整理。讲义基础主线，证明较短，常作为菲涅耳题的第一问。 \\
+{2-D16 由反射相位证明GH位移与有效厚度\allowbreak{}\textsuperscript{〔第\pageref*{src238f974b6b72}页〕}\allowbreak{}} & P2／中 & 界面光学／有限光束GH位移 & 2-M07：角谱一阶展开与链式求导 & 作业6原题及手写；讲义GH公式与{2.2.2\_古斯汉欣位移与波导有效厚度\allowbreak{}\textsuperscript{〔03册·第75页〕}\allowbreak{}}。原题是概念题，以下保留原问并扩展成可考推导。作业6原为问答；本版把已讲相移公式展开为可考推导，独立大题可能性中。 \\
+{2-D17 由程函推导射线方程和曲率公式\allowbreak{}\textsuperscript{〔第\pageref*{src05db7b93a272}页〕}\allowbreak{}} & P2／中 & 射线光学／折射率梯度与弯曲 & 2-M08：沿轨迹求导与梯度正交分解 & 讲义2.2射线光学基础；{2.2.3\_2\_射线方程与折射率梯度\allowbreak{}\textsuperscript{〔03册·第83页〕}\allowbreak{}}及末尾两幅``向上斜射''思考图。无独立作业，正式流程题目化。讲义和预习笔记均有推导，原作业8要用，但未另列证明作业。 \\
+{2-D19 传播常数的相位速度与复数衰减关系\allowbreak{}\textsuperscript{〔第\pageref*{src910e69f0577e}页〕}\allowbreak{}} & P2／中 & 模式参数／传播常数与有效折射率 & 2-M03：等相位求导及复指数分解 & 作业5原题，手写已核。原问为概念说明；补相速度和衰减推导，作为大题参数小问。作业5原为概念题；相位与衰减关系更可能出现在计算题参数小问。 \\
+{2-D18 倏逝场衰减及法向平均能流为零\allowbreak{}\textsuperscript{〔第\pageref*{src8060fdb5b952}页〕}\allowbreak{}} & P3／低 & 教材补充／全反射倏逝场能流 & 2-M10：选衰减根与计算复坡印廷矢量 & {2.2.1\_2\_全反射中的倏逝场与能流\allowbreak{}\textsuperscript{〔03册·第65页〕}\allowbreak{}}明示``补充存档、不属于讲义小节''；保留推导供备查。源笔记明确标为教材补充、不属讲义主线，低优先保留覆盖。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\subsection{三、计算题，按优先级排序}\label{ux4e09ux8ba1ux7b97ux9898ux6309ux4f18ux5148ux7ea7ux6392ux5e8f}
+
+\markright{三、计算题，按优先级排序}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+编号与题目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+优先级／相近题型
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+一级：方向与知识点
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+二级：方法
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+来源与判断依据
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+{2-C04 全反射相移GH位移与有效厚度综合\allowbreak{}\textsuperscript{〔第\pageref*{src643bcf1e562c}页〕}\allowbreak{}} & P1／高 & 界面光学／TE与TM相移和穿透 & 2-M07：先判全反射再求相移及位移 & {第二章\_模拟题\allowbreak{}\textsuperscript{〔02册·第5页〕}\allowbreak{}}第15题，旧模拟数值题；由讲义正式相移、GH与有效厚度公式组合。反射系数P=κ例另见2-D15。讲义中相移、GH与有效厚度可合并成完整多问计算，且连接第三章尾场问题。 \\
+{2-C06 自聚焦轨迹周期和两种会聚位置\allowbreak{}\textsuperscript{〔第\pageref*{src3c3181d03005}页〕}\allowbreak{}} & P1／高 & 射线光学／自聚焦初值计算 & 2-M09：简谐轨迹代初值与消去光线标签 & {第二章\_模拟题\allowbreak{}\textsuperscript{〔02册·第5页〕}\allowbreak{}}第17题；作业8符号解的旧模拟数值应用。作业8有明确符号解，换初始条件和数值即可出题，且两种会聚易区分学生掌握程度。 \\
+{2-C01 介质界面两侧电场分量计算\allowbreak{}\textsuperscript{〔第\pageref*{src1b10320f7c30}页〕}\allowbreak{}} & P2／中 & 电磁场基础／界面法向与切向场 & 2-M01：边界条件代入与材料参数换算 & {第二章\_模拟题\allowbreak{}\textsuperscript{〔02册·第5页〕}\allowbreak{}}第14(1)题，旧模拟变式；公式来自作业2及标``背诵''的2.1.1。公式很基础，适合边界证明后的数值小问，独立大题证据一般。 \\
+{2-C02 复传播常数求相位速度与功率衰减\allowbreak{}\textsuperscript{〔第\pageref*{srce4c35216c768}页〕}\allowbreak{}} & P2／中 & 模式参数／有效折射率与复传播常数 & 2-M03：复指数拆分和相位周期换算 & {第二章\_模拟题\allowbreak{}\textsuperscript{〔02册·第5页〕}\allowbreak{}}第16题原有计算；作业5及2.1.3的数值应用。原作业5的自然计算变式，适合模式场题中β物理含义的小问。 \\
+{2-C03 正入射菲涅耳振幅与功率反射率\allowbreak{}\textsuperscript{〔第\pageref*{src912d2412f99d}页〕}\allowbreak{}} & P2／中 & 界面光学／TE和TM系数约定 & 2-M06：正入射极限与取模平方 & 新版讲义2.2``思考θ1=0''；{第二章\_模拟题\allowbreak{}\textsuperscript{〔02册·第5页〕}\allowbreak{}}14(3)给n1=2、n2=3；预习笔记已有r=-0.2的例子。新版明确增加正入射思考，计算短，宜作菲涅耳综合题的检查小问。 \\
+{2-C05 由局部折射率梯度求射线曲率\allowbreak{}\textsuperscript{〔第\pageref*{src30cfb0c85347}页〕}\allowbreak{}} & P2／中 & 射线光学／局部曲率与弯曲方向 & 2-M08：梯度投影到垂直射线方向 & {第二章\_模拟题\allowbreak{}\textsuperscript{〔02册·第5页〕}\allowbreak{}}14(2)及{2.2.3\_2\_射线方程与折射率梯度\allowbreak{}\textsuperscript{〔03册·第83页〕}\allowbreak{}}100mm数值例；讲义末尾上下折射率思考图。讲义给曲率及上下折射率思考，有短计算应用，通常为射线综合题小问。 \\
+{2-C07 模式投影系数及功率倍数\allowbreak{}\textsuperscript{〔第\pageref*{src568ef4c1dd40}页〕}\allowbreak{}} & P3／低 & 模式展开／输入投影与归一化 & 2-M05：正交投影与复振幅取模平方 & {2.1.5\_模式的正交性与模式展开\allowbreak{}\textsuperscript{〔03册·第54页〕}\allowbreak{}}原有输入2Eν示例；讲义只给正交式，本题为笔记示例整理，独立大题证据较弱。仅预习笔记短示例；讲义展开部分较简，无对应独立作业。 \\
+{2-C08 由几何路程求光程与相位增量\allowbreak{}\textsuperscript{〔第\pageref*{src0595d6c9b6e6}页〕}\allowbreak{}} & P3／低 & 射线光学／光程和真实相位 & 2-M08：沿实际路径积分并乘真空波数 & {2.2.3\_1\_短波长近似与程函方程\allowbreak{}\textsuperscript{〔03册·第79页〕}\allowbreak{}}原有λ0=1μm、n=1.5、实际走1μm示例；作为大题短计算备查。仅笔记帮助理解的短算例，适合快速查量纲，独立大题可能性低。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\subsection{四、8道原作业的逐题覆盖}\label{ux56db8ux9053ux539fux4f5cux4e1aux7684ux9010ux9898ux8986ux76d6}
+
+\markright{四、8道原作业的逐题覆盖}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+原作业
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+原题任务
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+本题库位置与处理
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & Maxwell微分、积分形式和物理意义 & 2-D01保留原问，增加用积分定理互推与连续性方程证明；纯背写不作为主攻大题 \\
+2 & 证明界面D、B边值关系 & 2-D02完整证明法向条件，再补讲义切向条件；2-C01为数值变式 \\
+3 & 推导磁场亥姆霍兹方程 & 2-D03原题详解；2-D07给电场同方法变式 \\
+4 & 推导磁场模式场方程 & 2-D04原题详解；2-D08给电场同方法变式 \\
+5 & 模式和传播常数的意义 & 2-D19保留原问并补相速度、复指数证明；2-C02为数值应用 \\
+6 & GH位移的定义、原因、非全反射情况 & 2-D16保留三问并补角谱与TE/TM完整求导；2-C04为数值应用 \\
+7 & 推导程函方程 & 2-D05原题详解，避开配套推导文档的错误行列式；2-D17接射线方程 \\
+8 & 平方律自聚焦轨迹 & 2-D06保持无数值原题的一般初值解；2-C06明确标旧模拟数值变式 \\
+\end{longtable}
+}
+
+\endgroup
+
+\subsection{五、最小方法分类的入口}\label{ux4e94ux6700ux5c0fux65b9ux6cd5ux5206ux7c7bux7684ux5165ux53e3}
+
+\markright{五、最小方法分类的入口}
+
+\begin{itemize}
+\tightlist
+\item
+  {2-M01\_积分定理与界面条件的解题方法\allowbreak{}\textsuperscript{〔第\pageref*{src57b6fd1678a0}页〕}\allowbreak{}}。
+\item
+  {2-M02\_非均匀介质亥姆霍兹方程的消元方法\allowbreak{}\textsuperscript{〔第\pageref*{srcc4728f3de580}页〕}\allowbreak{}}。
+\item
+  {2-M03\_模式因子分离与复传播常数的处理方法\allowbreak{}\textsuperscript{〔第\pageref*{srca708b2510740}页〕}\allowbreak{}}。
+\item
+  {2-M04\_横纵场消元与TEM存在性证明方法\allowbreak{}\textsuperscript{〔第\pageref*{src871efe532b19}页〕}\allowbreak{}}。
+\item
+  {2-M05\_正反向模正交证明和投影的解题方法\allowbreak{}\textsuperscript{〔第\pageref*{srcede70ec6b2b7}页〕}\allowbreak{}}。
+\item
+  {2-M06\_界面相位匹配与菲涅耳计算方法\allowbreak{}\textsuperscript{〔第\pageref*{src54b26a700ab1}页〕}\allowbreak{}}。
+\item
+  {2-M07\_全反射相移GH位移和有效厚度的解题方法\allowbreak{}\textsuperscript{〔第\pageref*{src490352327c77}页〕}\allowbreak{}}。
+\item
+  {2-M08\_程函射线方程与局部曲率的解题方法\allowbreak{}\textsuperscript{〔第\pageref*{src80879b94b872}页〕}\allowbreak{}}。
+\item
+  {2-M09\_平方律近轴轨迹与会聚的解题方法\allowbreak{}\textsuperscript{〔第\pageref*{srcc981f09df511}页〕}\allowbreak{}}。
+\item
+  2-M10 倏逝场能流：{2-D18的方法与详解同篇\allowbreak{}\textsuperscript{〔第\pageref*{src8060fdb5b952}页〕}\allowbreak{}}，P3。
+\end{itemize}
+
+\subsection{六、出题人视角的取舍}\label{ux516dux51faux9898ux4ebaux89c6ux89d2ux7684ux53d6ux820d}
+
+\markright{六、出题人视角的取舍}
+
+优先完整掌握2-D03、2-D04、2-D05、2-D06，以及界面场与相移组合题。它们都能把``写基本式、说明假设、正确消元、检查结果''连成多问大题。2-D09是三、四章恢复场分量的通用基础。2-D02与2-D14体现边界条件的使用，可与后两章综合。
+
+原作业1、5、6含纯表述问法，已明确区分原问与新增推导，未把原问伪装成老师另出的计算题。教材倏逝能流、简单光程和单一模式投影保留P3；它们帮助覆盖资料，但不挤占主干训练。
+
+涉及第三章本征条件的完整题请接第三章清单；本章保留其反射系数来源与P=κ换算。这里按来源合并同型流程，没有把每一次重复出现计成独立题目。
+
+\clearpage\section{2-M01 积分定理与界面条件的解题方法}\label{src57b6fd1678a0}\markboth{2-M01 积分定理与界面条件的解题方法}{篇首}
+
+\textbf{用途}：考场先匹配题干，再用本页公式及步骤。完整代表题与计算例见下列编号；偏门的孤立推导2-D18已将方法与题解合在一篇。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}。
+
+\subsection{识别题目}\label{ux8bc6ux522bux9898ux76ee}
+
+\markright{识别题目}
+
+出现``由积分式证明边界''\,``法向分量''\,``面电荷''时，先判法向还是切向；只是写Maxwell方程的原问可作为起始小问。
+
+\subsection{抽象步骤与公式}\label{ux62bdux8c61ux6b65ux9aa4ux4e0eux516cux5f0f}
+
+\markright{抽象步骤与公式}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  从介质1指向介质2选 \(\hat n\)，把源分清为体电荷 \(\rho_f\)、面电荷 \(\rho_s\)、体电流 \(\vec J\)、面电流 \(\vec K_s\)。
+\item
+  法向关系取跨界面薄柱盒。侧面通量随盒高趋零，上下底分别带 \(+\hat n,-\hat n\)： \PrintMath{
+  \hat n\cdot(\vec D_2-\vec D_1)\Delta S=\rho_s\Delta S,
+  \qquad\hat n\cdot(\vec B_2-\vec B_1)\Delta S=0.
+  }
+\item
+  切向关系取窄矩形。短边积分和普通场通量趋零，可能保留穿过面电流： \PrintMath{
+  \hat n\times(\vec E_2-\vec E_1)=0,\qquad
+  \hat n\times(\vec H_2-\vec H_1)=\vec K_s.
+  }
+\item
+  计算时先用 \(\vec D=\varepsilon\vec E\)、\(\vec B=\mu\vec H\) 把连续量换成所求量。无面电荷时 \(\varepsilon_1E_{1n}=\varepsilon_2E_{2n}\)；有面电荷时 \(E_{2n}=(\varepsilon_1E_{1n}+\rho_s)/\varepsilon_2\)。若使用相对电容率，含 \(\rho_s\) 的项要保留 \(\varepsilon_0\)。
+\end{enumerate}
+
+积分与微分互推用Stokes定理及散度定理： \PrintMath{
+\oint_C\vec A\cdot d\vec l=\iint_S\nabla\times\vec A\cdot d\vec S,
+\quad\oiint_{\partial V}\vec A\cdot d\vec S=\iiint_V\nabla\cdot\vec A\,dV.
+} 区域任意才能由积分相等推出局部被积函数相等。
+
+\textbf{典型得分点}：上下底外法线相反；消去侧面项要写极限理由；连续的是 \(D_n\)，不能擅自改成 \(E_n\)。
+
+\subsection{本方法对应的题目}\label{ux672cux65b9ux6cd5ux5bf9ux5e94ux7684ux9898ux76ee}
+
+\markright{本方法对应的题目}
+
+\begin{itemize}
+\tightlist
+\item
+  {2-D01 Maxwell方程的积分与微分形式互推\allowbreak{}\textsuperscript{〔第\pageref*{srcabb0fd9953cc}页〕}\allowbreak{}}（P2）
+\item
+  {2-D02 由积分形式证明界面边值关系\allowbreak{}\textsuperscript{〔第\pageref*{src081298ee11fe}页〕}\allowbreak{}}（P1）
+\item
+  {2-C01 介质界面两侧电场分量计算\allowbreak{}\textsuperscript{〔第\pageref*{src1b10320f7c30}页〕}\allowbreak{}}（P2）
+\end{itemize}
+
+\clearpage\section{2-M02 非均匀介质亥姆霍兹方程的消元方法}\label{srcc4728f3de580}\markboth{2-M02 非均匀介质亥姆霍兹方程的消元方法}{篇首}
+
+\textbf{用途}：考场先匹配题干，再用本页公式及步骤。完整代表题与计算例见下列编号；偏门的孤立推导2-D18已将方法与题解合在一篇。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}。
+
+\subsection{识别题目}\label{ux8bc6ux522bux9898ux76ee-1}
+
+\markright{识别题目}
+
+题目让你从Maxwell方程得到只含E或只含H的二阶方程。采用 \(e^{-i\omega t}\)，无自由体源、无磁性、标量 \(\varepsilon(\vec r)\)。
+
+\subsection{抽象步骤与公式}\label{ux62bdux8c61ux6b65ux9aa4ux4e0eux516cux5f0f-1}
+
+\markright{抽象步骤与公式}
+
+先写 \PrintMath{
+\nabla\times\vec E=i\omega\mu_0\vec H,\quad
+\nabla\times\vec H=-i\omega\varepsilon\vec E,
+\quad\nabla\cdot\vec H=0,
+\quad\nabla\cdot\vec E=-\vec E\cdot\frac{\nabla\varepsilon}{\varepsilon}.
+} 问H方程，就对H旋度式再取旋度。使用 \PrintMath{
+\nabla\times(f\vec A)=\nabla f\times\vec A+f\nabla\times\vec A,
+\quad\nabla\times(\nabla\times\vec A)=\nabla(\nabla\cdot\vec A)-\nabla^2\vec A.
+} 将 \(-i\omega\varepsilon\vec E\) 换成 \(\nabla\times\vec H\)，将 \(\nabla\times\vec E\) 换成 \(i\omega\mu_0\vec H\)；不要把空间变化的 \(\varepsilon\) 提出求导。最终 \PrintMath{
+\nabla^2\vec H+k_0^2n^2\vec H+\frac{\nabla\varepsilon}{\varepsilon}\times(\nabla\times\vec H)=0.
+} 问E方程，就对E旋度式再取旋度，用电场的非零散度代双旋度。最终 \PrintMath{
+\nabla^2\vec E+k_0^2n^2\vec E+\nabla\left(\vec E\cdot\frac{\nabla\varepsilon}{\varepsilon}\right)=0.
+} 均匀区域 \(\nabla\varepsilon=0\) 才可删附加项。材料突变界面用分区方程与界面条件连接。
+
+\textbf{检查}：每项都是``场除以长度平方''；\(i(-i)=1\)；E和H附加项不能互换。
+
+\subsection{本方法对应的题目}\label{ux672cux65b9ux6cd5ux5bf9ux5e94ux7684ux9898ux76ee-1}
+
+\markright{本方法对应的题目}
+
+\begin{itemize}
+\tightlist
+\item
+  {2-D03 非均匀介质中磁场亥姆霍兹方程\allowbreak{}\textsuperscript{〔第\pageref*{srcc9e6d0e1648d}页〕}\allowbreak{}}（P1）
+\item
+  {2-D07 非均匀介质中电场亥姆霍兹方程\allowbreak{}\textsuperscript{〔第\pageref*{src16d3503fa647}页〕}\allowbreak{}}（P2）
+\end{itemize}
+
+\clearpage\section{2-M03 模式因子分离与复传播常数的处理方法}\label{srca708b2510740}\markboth{2-M03 模式因子分离与复传播常数的处理方法}{篇首}
+
+\textbf{用途}：考场先匹配题干，再用本页公式及步骤。完整代表题与计算例见下列编号；偏门的孤立推导2-D18已将方法与题解合在一篇。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}。
+
+\subsection{识别题目}\label{ux8bc6ux522bux9898ux76ee-2}
+
+\markright{识别题目}
+
+``正规波导模式场方程''要把三维微分转为横截面方程；``β实部虚部、相位速度、功率衰减''要展开同一个传播因子。
+
+\subsection{模式场推导的步骤}\label{ux6a21ux5f0fux573aux63a8ux5bfcux7684ux6b65ux9aa4}
+
+\markright{模式场推导的步骤}
+
+\(\varepsilon=\varepsilon(x,y)\)，写 \(\vec F_{3D}=\vec F_m(x,y)e^{i\beta z}\)，定义 \(\vec a=\nabla_t\varepsilon/\varepsilon\)。有 \PrintMath{
+\partial_z\to i\beta,\quad\partial_z^2\to-\beta^2,
+\quad\nabla^2\vec F_{3D}=(\nabla_t^2\vec F_m-\beta^2\vec F_m)e^{i\beta z}.
+} E方程的附加项先记成标量 \(g=\vec E_m\cdot\vec a\)，再求三维梯度： \PrintMath{
+\nabla(ge^{i\beta z})=(\nabla_tg+i\beta g\hat z)e^{i\beta z}.
+} H方程先展开旋度，再与材料梯度叉乘： \PrintMath{
+\nabla\times(\vec H_me^{i\beta z})=
+[\nabla_t\times\vec H_m+i\beta\hat z\times\vec H_m]e^{i\beta z},
+} \PrintMath{
+\vec a\times(\hat z\times\vec H_m)=(\vec a\cdot\vec H_m)\hat z.
+} 最后把各项并回原方程、约去指数。\(\vec a\times(\nabla_t\times\vec H_m)\) 一般非零，不能误划去。
+
+\subsection{参数计算的步骤}\label{ux53c2ux6570ux8ba1ux7b97ux7684ux6b65ux9aa4}
+
+\markright{参数计算的步骤}
+
+写 \(\beta=\beta_R+i\beta_I\)，则 \(e^{i\beta z-i\omega t}=e^{-\beta_Iz}e^{i(\beta_Rz-\omega t)}\)。从而 \PrintMath{
+\operatorname{Re}N=\frac{\beta_R}{k_0},\quad\lambda_z=\frac{2\pi}{\beta_R},\quad
+v_{p,z}=\frac\omega{\beta_R},\quad\Delta\psi=\beta_RL,
+} \PrintMath{
+\frac{|F(L)|}{|F(0)|}=e^{-\beta_IL},\qquad\frac{P(L)}{P(0)}=e^{-2\beta_IL}.
+} 先统一β与L的长度单位。相速度不同于群速度；有损时相位看β实部。
+
+\subsection{本方法对应的题目}\label{ux672cux65b9ux6cd5ux5bf9ux5e94ux7684ux9898ux76ee-2}
+
+\markright{本方法对应的题目}
+
+\begin{itemize}
+\tightlist
+\item
+  {2-D04 正规波导磁场模式场方程\allowbreak{}\textsuperscript{〔第\pageref*{src994780644a4d}页〕}\allowbreak{}}（P1）
+\item
+  {2-D08 正规波导电场模式场方程\allowbreak{}\textsuperscript{〔第\pageref*{src8fe9f71980df}页〕}\allowbreak{}}（P2）
+\item
+  {2-D19 传播常数的相位速度与复数衰减关系\allowbreak{}\textsuperscript{〔第\pageref*{src910e69f0577e}页〕}\allowbreak{}}（P2）
+\item
+  {2-C02 复传播常数求相位速度与功率衰减\allowbreak{}\textsuperscript{〔第\pageref*{srce4c35216c768}页〕}\allowbreak{}}（P2）
+\end{itemize}
+
+\clearpage\section{2-M04 横纵场消元与TEM存在性证明方法}\label{src871efe532b19}\markboth{2-M04 横纵场消元与TEM存在性证明方法}{篇首}
+
+\textbf{用途}：考场先匹配题干，再用本页公式及步骤。完整代表题与计算例见下列编号；偏门的孤立推导2-D18已将方法与题解合在一篇。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}。
+
+\subsection{识别题目}\label{ux8bc6ux522bux9898ux76ee-3}
+
+\markright{识别题目}
+
+已知纵向场求横向场，用旋度分解再消元；问TEM是否存在，回到除法以前的方程。
+
+\subsection{抽象步骤与公式}\label{ux62bdux8c61ux6b65ux9aa4ux4e0eux516cux5f0f-2}
+
+\markright{抽象步骤与公式}
+
+记 \(\vec E=\vec E_t+E_z\hat z\)、\(\vec H=\vec H_t+H_z\hat z\)，传播因子 \(e^{i\beta z}\)。横向方程可整理为 \PrintMath{
+\beta\vec E_t+\omega\mu_0\hat z\times\vec H_t=-i\nabla_tE_z,
+} \PrintMath{
+\beta\vec H_t-\omega\varepsilon\hat z\times\vec E_t=-i\nabla_tH_z.
+} 对其中一式作 \(\hat z\times\)，利用 \(\hat z\times(\hat z\times\vec A_t)=-\vec A_t\)，再用另一式消去横向未知量，得到 \PrintMath{
+(k_0^2n^2-\beta^2)\vec E_t=i[-\omega\mu_0\hat z\times\nabla_tH_z+\beta\nabla_tE_z],
+} \PrintMath{
+(k_0^2n^2-\beta^2)\vec H_t=i[\omega\varepsilon\hat z\times\nabla_tE_z+\beta\nabla_tH_z].
+} 当 \(k_t^2=k_0^2n^2-\beta^2\ne0\)，除以它即可恢复横向场。
+
+TEM设 \(E_z=H_z=0\) 时，应使用这两条未除法式。非零场要求当地 \(\beta^2=k_0^2n^2\)。普通不同折射率芯层---包层共用一个β，不能在各区满足相同TEM要求和界面连接，因此没有严格TEM束缚导模。``正规''只限制纵向结构，同轴线可正规且有TEM。
+
+\textbf{单题例外}：2-D10的存在性反证就是本类偏门分支，完整方法与证明已合在该题；不再要求额外背一套结论。
+
+\subsection{本方法对应的题目}\label{ux672cux65b9ux6cd5ux5bf9ux5e94ux7684ux9898ux76ee-3}
+
+\markright{本方法对应的题目}
+
+\begin{itemize}
+\tightlist
+\item
+  {2-D09 推导模式场的横向分量与纵向分量的关系式\allowbreak{}\textsuperscript{〔第\pageref*{src1a8ecc35c288}页〕}\allowbreak{}}（P1）
+\item
+  {2-D10 证明普通介质芯包波导无严格TEM束缚模\allowbreak{}\textsuperscript{〔第\pageref*{src842b171008ba}页〕}\allowbreak{}}（P2）
+\end{itemize}
+
+\clearpage\section{2-M05 正反向模正交证明和投影的解题方法}\label{srcede70ec6b2b7}\markboth{2-M05 正反向模正交证明和投影的解题方法}{篇首}
+
+\textbf{用途}：考场先匹配题干，再用本页公式及步骤。完整代表题与计算例见下列编号；偏门的孤立推导2-D18已将方法与题解合在一篇。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}。
+
+\subsection{识别题目}\label{ux8bc6ux522bux9898ux76ee-4}
+
+\markright{识别题目}
+
+模式变号用Maxwell分量式核验；正交证明用散度恒等式；展开系数计算用投影消去其他模式。
+
+\subsection{抽象步骤与公式}\label{ux62bdux8c61ux6b65ux9aa4ux4e0eux516cux5f0f-3}
+
+\markright{抽象步骤与公式}
+
+反向模用 \(\beta\to-\beta\)。选 \(\widetilde{\vec E}_t=\vec E_t\) 后，满足方程的一组符号为 \PrintMath{
+\widetilde{\vec H}_t=-\vec H_t,\qquad\widetilde E_z=-E_z,\qquad\widetilde H_z=H_z.
+} 功率 \(P=\tfrac12\operatorname{Re}\iint_A\vec E_t\times\vec H_t^*\cdot\hat z\,dA\) 因此反号。
+
+证明正交时，先写 \PrintMath{
+\nabla\cdot(\vec E_\mu\times\vec H_\nu^*+\vec E_\nu^*\times\vec H_\mu)=0.
+} 在整个横截面积分并用边界通量为零，得到 \((\beta_\mu-\beta_\nu)(I+J)=0\)。再将ν换成反向伙伴，得到 \((\beta_\mu+\beta_\nu)(-I+J)=0\)。对不同β的正向模，联立给 \(I=J=0\)。不要只证明和为零就直接说每一项为零。
+
+展开计算，设 \(\mathcal N_\nu=\iint_A(\vec E_{t\nu}\times\vec H_{t\nu}^*)\cdot\hat z\,dA\)，则 \PrintMath{
+c_\nu=\frac{\iint_A(\vec E_{t,\rm in}\times\vec H_{t\nu}^*)\cdot\hat z\,dA}{\mathcal N_\nu},
+\qquad P_\nu^{\rm input}=|c_\nu|^2\frac{\operatorname{Re}\mathcal N_\nu}{2}.
+} 简并须另选正交基；无损互易和合适边界是证明的条件。若输入不能仅用导模表示，开放波导还需辐射模。
+
+\subsection{本方法对应的题目}\label{ux672cux65b9ux6cd5ux5bf9ux5e94ux7684ux9898ux76ee-4}
+
+\markright{本方法对应的题目}
+
+\begin{itemize}
+\tightlist
+\item
+  {2-D11 证明正反向模式的分量变号关系\allowbreak{}\textsuperscript{〔第\pageref*{src1947c9301f8e}页〕}\allowbreak{}}（P2）
+\item
+  {2-D12 证明模式正交并求展开系数\allowbreak{}\textsuperscript{〔第\pageref*{srce51d4e8a6015}页〕}\allowbreak{}}（P2）
+\item
+  {2-C07 模式投影系数及功率倍数\allowbreak{}\textsuperscript{〔第\pageref*{src568ef4c1dd40}页〕}\allowbreak{}}（P3）
+\end{itemize}
+
+\clearpage\section{2-M06 界面相位匹配与菲涅耳计算方法}\label{src54b26a700ab1}\markboth{2-M06 界面相位匹配与菲涅耳计算方法}{篇首}
+
+\textbf{用途}：考场先匹配题干，再用本页公式及步骤。完整代表题与计算例见下列编号；偏门的孤立推导2-D18已将方法与题解合在一篇。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}。
+
+\subsection{方向与振幅分开处理}\label{ux65b9ux5411ux4e0eux632fux5e45ux5206ux5f00ux5904ux7406}
+
+\markright{方向与振幅分开处理}
+
+界面 \(x=0\)，入射面xz，角度从法线量起。界面条件对所有 \(z,t\) 都成立，先匹配时间频率与切向波数： \PrintMath{
+\omega_i=\omega_r=\omega_t,\quad k_{iz}=k_{rz}=k_{tz},
+\quad\theta_r=\theta_1,\quad n_1\sin\theta_1=n_2\sin\theta_2.
+} 随后才求振幅。无磁性平面波满足 \PrintMath{
+\vec H=\frac{\vec k\times\vec E}{\omega\mu_0},\qquad
+\vec E=-\frac{\vec k\times\vec H}{\omega\varepsilon}.
+} TE用Ey：\(E_i+E_r=E_t\)，\(n_1\cos\theta_1(E_i-E_r)=n_2\cos\theta_2E_t\)。令 \(r=E_r/E_i\)，消去透射幅得到 \PrintMath{
+r_{\rm TE}^{(E)}=\frac{n_1\cos\theta_1-n_2\cos\theta_2}{n_1\cos\theta_1+n_2\cos\theta_2}.
+} TM用Hy：\(H_i+H_r=H_t\)，\(\eta_1\cos\theta_1(H_i-H_r)=\eta_2\cos\theta_2H_t\)，\(\eta_j=\eta_0/n_j\)，消元得到 \PrintMath{
+r_{\rm TM}^{(H)}=\frac{n_2\cos\theta_1-n_1\cos\theta_2}{n_2\cos\theta_1+n_1\cos\theta_2}.
+} 正入射时两系数相反，\(R=\vert{}r\vert{}^2\)相同。算斜入射先求折射角；若 \(n_1>n_2\) 且超过临界角，改用复根及2-M07的相移算法。
+
+\textbf{符号检查}：反射波法向波矢反号，产生第二条边界式中的 \(E_i-E_r\) 或 \(H_i-H_r\) 的差号。讲义TM按磁场定义，不能无说明换成另一种电场方向定义。
+
+\subsection{本方法对应的题目}\label{ux672cux65b9ux6cd5ux5bf9ux5e94ux7684ux9898ux76ee-5}
+
+\markright{本方法对应的题目}
+
+\begin{itemize}
+\tightlist
+\item
+  {2-D13 平面波关系与反射折射定律的证明\allowbreak{}\textsuperscript{〔第\pageref*{srcc0ce46b8662e}页〕}\allowbreak{}}（P2）
+\item
+  {2-D14 由边界条件推导TE与TM菲涅耳系数\allowbreak{}\textsuperscript{〔第\pageref*{src557e34dc8e0d}页〕}\allowbreak{}}（P1）
+\item
+  {2-C03 正入射菲涅耳振幅与功率反射率\allowbreak{}\textsuperscript{〔第\pageref*{src912d2412f99d}页〕}\allowbreak{}}（P2）
+\end{itemize}
+
+\clearpage\section{2-M07 全反射相移GH位移和有效厚度的解题方法}\label{src490352327c77}\markboth{2-M07 全反射相移GH位移和有效厚度的解题方法}{篇首}
+
+\textbf{用途}：考场先匹配题干，再用本页公式及步骤。完整代表题与计算例见下列编号；偏门的孤立推导2-D18已将方法与题解合在一篇。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}。
+
+\subsection{识别与先决条件}\label{ux8bc6ux522bux4e0eux5148ux51b3ux6761ux4ef6}
+
+\markright{识别与先决条件}
+
+两种无损介质 \(n_1>n_2\)，\(\theta\) 从法线量起，须先满足 \(\theta>\arcsin(n_2/n_1)\)。令 \PrintMath{
+Q=\sqrt{n_1^2\sin^2\theta-n_2^2},\quad a=n_1\cos\theta,\quad\alpha=k_0Q.
+} \(Q,a\)无单位，\(\alpha\)是法向场幅衰减常数（长度倒数）。
+
+\subsection{复相位的通法}\label{ux590dux76f8ux4f4dux7684ux901aux6cd5}
+
+\markright{复相位的通法}
+
+选使介质2中场衰减的虚根 \(k_{2x}=i\alpha\)，将反射式化成 \((a-ib)/(a+ib)\)。再用 \PrintMath{
+\frac{a-ib}{a+ib}=e^{-2i\arctan(b/a)},\quad\delta=-2\phi.
+} 因此 \PrintMath{
+\phi_{\rm TE}=\arctan(Q/a),\quad
+\phi_{\rm TM}=\arctan[(n_1^2/n_2^2)Q/a].
+} 第三章换符号时 \(\kappa=k_0a\)、\(P=k_0Q\)，TE半相移就是 \(\arctan(P/\kappa)\)。
+
+\subsection{从相位求GH的通法}\label{ux4eceux76f8ux4f4dux6c42ghux7684ux901aux6cd5}
+
+\markright{从相位求GH的通法}
+
+窄角谱内展开反射相位，包络平移给 \(D=-d\delta/dk_z\)。取 \(k_z=k_0n_1\sin\theta\)，链式求导： \PrintMath{
+D=-\frac{d\delta/d\theta}{k_0n_1\cos\theta},\quad
+D_{\rm TE}=\frac{2\tan\theta}{\alpha},
+} \PrintMath{
+D_{\rm TM}=F D_{\rm TE},\qquad
+F=\frac{n_2^2}{n_1^2\sin^2\theta-n_2^2\cos^2\theta}.
+} 若求导中卡住，使用 \(Q'=n_1^2\sin\theta\cos\theta/Q\)、\(a'=-n_1\sin\theta\)、\(a^2+Q^2=n_1^2-n_2^2\)。
+
+\subsection{从沿面位移换到厚度}\label{ux4eceux6cbfux9762ux4f4dux79fbux6362ux5230ux539aux5ea6}
+
+\markright{从沿面位移换到厚度}
+
+\(D=2z_s\) 是总沿面位移，\(x_s=D/(2\tan\theta)\) 是法向外推深度，所以TE有 \(x_s=1/\alpha\)，TM有 \(x_s=F/\alpha\)。三层全厚 \(h\) 的等效厚度 \PrintMath{
+h_{\rm eff}=h+x_s+x_c.
+} 不同界面分别用各侧折射率计算；不要把D直接加在h上。一般场幅的 \(1/e\) 深度 \(1/\alpha\)，强度的为 \(1/(2\alpha)\)，它们与TM外推深度不同。
+
+\subsection{本方法对应的题目}\label{ux672cux65b9ux6cd5ux5bf9ux5e94ux7684ux9898ux76ee-6}
+
+\markright{本方法对应的题目}
+
+\begin{itemize}
+\tightlist
+\item
+  {2-D15 由复反射系数推导全反射相移\allowbreak{}\textsuperscript{〔第\pageref*{src8d1d3e21ea5a}页〕}\allowbreak{}}（P1）
+\item
+  {2-D16 由反射相位证明GH位移与有效厚度\allowbreak{}\textsuperscript{〔第\pageref*{src238f974b6b72}页〕}\allowbreak{}}（P2）
+\item
+  {2-C04 全反射相移GH位移与有效厚度综合\allowbreak{}\textsuperscript{〔第\pageref*{src643bcf1e562c}页〕}\allowbreak{}}（P1）
+\end{itemize}
+
+\clearpage\section{2-M08 程函射线方程与局部曲率的解题方法}\label{src80879b94b872}\markboth{2-M08 程函射线方程与局部曲率的解题方法}{篇首}
+
+\textbf{用途}：考场先匹配题干，再用本页公式及步骤。完整代表题与计算例见下列编号；偏门的孤立推导2-D18已将方法与题解合在一篇。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}。
+
+\subsection{程函推导}\label{ux7a0bux51fdux63a8ux5bfc}
+
+\markright{程函推导}
+
+无源非磁性、缓变各向同性介质中，写 \(\vec E=\vec E_0e^{ik_0\varphi}\)、\(\vec H=\vec H_0e^{ik_0\varphi}\)。振幅及材料变化尺度L需满足 \(k_0nL\gg1\)。乘积旋度展开后忽略振幅导数，保留快速相位项： \PrintMath{
+k_0\nabla\varphi\times\vec E_0=\omega\mu_0\vec H_0,\qquad
+k_0\nabla\varphi\times\vec H_0=-\omega\varepsilon\vec E_0.
+} 先由点乘证明两场都垂直 \(\nabla\varphi\)，再用它叉乘第一式，以三重积化左边、第二式代右边，得到 \(\vert{}\nabla\varphi\vert{}^2=n^2\)。正折射率取 \(\vert{}\nabla\varphi\vert{}=n\)。不要把梯度模平方写成拉普拉斯。
+
+\subsection{由程函到射线}\label{ux7531ux7a0bux51fdux5230ux5c04ux7ebf}
+
+\markright{由程函到射线}
+
+\(s\)为弧长、\(\hat i_s=d\vec r/ds\)，\(\nabla\varphi=n\hat i_s\)。利用梯度场无旋， \PrintMath{
+\frac d{ds}(\nabla\varphi)=\frac1n(\nabla\varphi\cdot\nabla)\nabla\varphi
+=\frac1n\nabla\frac{n^2}{2}=\nabla n,
+} 得到 \(d(n\,d\vec r/ds)/ds=\nabla n\)。
+
+\subsection{局部曲率计算}\label{ux5c40ux90e8ux66f2ux7387ux8ba1ux7b97}
+
+\markright{局部曲率计算}
+
+先求当地n与完整梯度，再减去梯度沿射线的投影： \PrintMath{
+\nabla_\perp n=\nabla n-\hat i_s(\hat i_s\cdot\nabla n),\quad
+\frac{d\hat i_s}{ds}=\frac{\nabla_\perp n}{n},\quad
+R=\frac n{|\nabla_\perp n|}.
+} 梯度为零则直线；纯沿射线的梯度也不给瞬时曲率；凹侧沿横向梯度、朝高折射率一侧。
+
+\subsection{光程短计算}\label{ux5149ux7a0bux77edux8ba1ux7b97}
+
+\markright{光程短计算}
+
+沿实际路径 \(\Delta\varphi=\int n\,ds\)，相位增量为 \(\Delta\psi=k_0\Delta\varphi\)。\(\varphi\)有长度量纲，相位无量纲；弧长与纵向距离要按几何关系区分。
+
+\subsection{本方法对应的题目}\label{ux672cux65b9ux6cd5ux5bf9ux5e94ux7684ux9898ux76ee-7}
+
+\markright{本方法对应的题目}
+
+\begin{itemize}
+\tightlist
+\item
+  {2-D05 短波长近似推导程函方程\allowbreak{}\textsuperscript{〔第\pageref*{srca89e72d84256}页〕}\allowbreak{}}（P1）
+\item
+  {2-D17 由程函推导射线方程和曲率公式\allowbreak{}\textsuperscript{〔第\pageref*{src05db7b93a272}页〕}\allowbreak{}}（P2）
+\item
+  {2-C05 由局部折射率梯度求射线曲率\allowbreak{}\textsuperscript{〔第\pageref*{src30cfb0c85347}页〕}\allowbreak{}}（P2）
+\item
+  {2-C08 由几何路程求光程与相位增量\allowbreak{}\textsuperscript{〔第\pageref*{src0595d6c9b6e6}页〕}\allowbreak{}}（P3）
+\end{itemize}
+
+\clearpage\section{2-M09 平方律近轴轨迹与会聚的解题方法}\label{srcc981f09df511}\markboth{2-M09 平方律近轴轨迹与会聚的解题方法}{篇首}
+
+\textbf{用途}：考场先匹配题干，再用本页公式及步骤。完整代表题与计算例见下列编号；偏门的孤立推导2-D18已将方法与题解合在一篇。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}。
+
+\subsection{识别题目}\label{ux8bc6ux522bux9898ux76ee-5}
+
+\markright{识别题目}
+
+给 \(n^2=n_0^2[1-\alpha^2(x^2+y^2)]\)，要求近轴轨迹、周期或会聚。\(\alpha\)是分布常数（长度倒数），与其他题的倏逝场衰减常数要按题区分。
+
+\subsection{抽象解题流程}\label{ux62bdux8c61ux89e3ux9898ux6d41ux7a0b}
+
+\markright{抽象解题流程}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  写射线方程 \(d(n\,d\vec r/ds)/ds=\nabla n\)。近轴 \(\vert{}x'\vert{},\vert{}y'\vert{}\ll1\) 用 \(ds\simeq dz\)。
+\item
+  对题给的平方 \(n^2\) 求导：\(2n\,\partial_xn=-2n_0^2\alpha^2x\)，即 \(\partial_xn=-n_0^2\alpha^2x/n\)，y同理。
+\item
+  在 \(\alpha r\ll1\) 下取 \(n\simeq n_0\)；展开 \(d(nx')/dz=nx''+(dn/dz)x'\)，忽略高阶乘积项，得到 \PrintMath{
+  x''+\alpha^2x=0,\qquad y''+\alpha^2y=0.
+  }
+\item
+  用初始位置和初始斜率定积分常数： \PrintMath{
+  x(z)=x_0\cos\alpha z+\frac{x'_0}{\alpha}\sin\alpha z,\quad
+  y(z)=y_0\cos\alpha z+\frac{y'_0}{\alpha}\sin\alpha z.
+  }
+\item
+  周期是 \(L=2\pi/\alpha\)。求一组光线会聚，先指出每条光线的不同标签是什么，令该标签的系数为零。
+\end{enumerate}
+
+同一点发出、斜率不同：令sin为零，首次再会聚 \(z=\pi/\alpha\)；平行于轴入射、位置不同：令cos为零，首次焦点 \(z=\pi/(2\alpha)\)。离轴同一点的再会聚位置为其关于轴的镜像，并不总在轴上。
+
+\textbf{近似依据}：纵向不显含z不等于沿轨迹 \(dn/dz=0\)；舍项凭近轴阶数。写清初斜率无量纲、x与z须用同一长度单位。
+
+\subsection{本方法对应的题目}\label{ux672cux65b9ux6cd5ux5bf9ux5e94ux7684ux9898ux76ee-8}
+
+\markright{本方法对应的题目}
+
+\begin{itemize}
+\tightlist
+\item
+  {2-D06 平方律自聚焦光纤近轴轨迹\allowbreak{}\textsuperscript{〔第\pageref*{src453d9492d925}页〕}\allowbreak{}}（P1）
+\item
+  {2-C06 自聚焦轨迹周期和两种会聚位置\allowbreak{}\textsuperscript{〔第\pageref*{src3c3181d03005}页〕}\allowbreak{}}（P1）
+\end{itemize}
+
+\clearpage\section{2-D02 由积分形式证明界面边值关系}\label{src081298ee11fe}\markboth{2-D02 由积分形式证明界面边值关系}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-D02；\textbf{优先级}：P1
+
+\textbf{相近题型可能性}：高（推断）；\textbf{零级题类}：推导证明；\textbf{一级方向与知识点}：电磁场基础／法向与切向边界条件
+
+\textbf{二级方法}：薄柱盒与窄回路取极限；\textbf{方法编号}：2-M01
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：作业2原题；讲义2.1、预习2.1.1，手写图已查看。原题要求D、B法向条件，切向条件为讲义同类推导补充。
+
+\textbf{优先级依据}：作业2明确要求证明，边界条件另有背诵标记，并贯穿三、四章。
+
+\textbf{纸面公式约定}：沿用 {第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}} 的 \(e^{i\beta z-i\omega t}\)；\(k_0=\omega/c=2\pi/\lambda_0\)，非磁性材料 \(\varepsilon=\varepsilon_0n^2\)。本题所需关系均在下文列出。
+
+\subsection{题目}\label{ux9898ux76ee}
+
+\markright{题目}
+
+应用 Maxwell 方程组的积分形式证明，在两种介质的分界面两侧 \(\vec{D}\) 和 \(\vec{B}\) 所满足的边值关系。
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790}
+
+\markright{解题分析}
+
+要比较分界面两侧场量的\textbf{法向分量}，最方便的方法是在界面上取一个极薄的扁平圆柱形闭合曲面，也叫``小柱盒''或``药盒形高斯面''。
+
+设介质 1 位于界面下侧，介质 2 位于界面上侧，单位法向量 \(\hat{n}\) 由介质 1 指向介质 2。小柱盒满足：
+
+\begin{itemize}
+\tightlist
+\item
+  上底面位于介质 2 中，面积为 \(\Delta S\)，外法线为 \(+\hat{n}\)；
+\item
+  下底面位于介质 1 中，面积也为 \(\Delta S\)，外法线为 \(-\hat{n}\)；
+\item
+  柱盒高度为 \(\Delta h\)，最后令 \(\Delta h\to 0\)。
+\end{itemize}
+
+这种方法来自 {电磁场的边值关系\allowbreak{}\textsuperscript{〔03册·第38页〕}\allowbreak{}}，也可对照 磁感应强度的法向边界条件。
+
+\subsubsection{\texorpdfstring{一、\(\vec{D}\) 的边值关系}{一、\textbackslash vec\{D\} 的边值关系}}\label{ux4e00vecd-ux7684ux8fb9ux503cux5173ux7cfb}
+
+\markright{一、\textbackslash{}vec\{D\} 的边值关系}
+
+Maxwell 方程组中电场高斯定律的积分形式为
+
+\PrintMath{
+\oint_S\vec{D}\cdot\mathrm d\vec{S}
+=\iiint_V\rho\,\mathrm dV.
+}
+
+设分界面上存在自由面电荷，其面密度为 \(\sigma_f\)。将上式应用于跨越界面的小柱盒。
+
+\paragraph{1. 分解闭合曲面上的通量}\label{ux5206ux89e3ux95edux5408ux66f2ux9762ux4e0aux7684ux901aux91cf}
+
+闭合曲面由上底面、下底面和侧面组成。当 \(\Delta h\to0\) 时，侧面积也趋于零。只要 \(\vec{D}\) 在界面附近保持有限，侧面通量就趋于零。因此只需保留上下底面的通量：
+
+\PrintMath{
+\oint_S\vec{D}\cdot\mathrm d\vec{S}
+=\vec{D}_2\cdot\hat{n}\,\Delta S
++\vec{D}_1\cdot(-\hat{n})\,\Delta S.
+}
+
+整理得
+
+\PrintMath{
+\oint_S\vec{D}\cdot\mathrm d\vec{S}
+=\hat{n}\cdot(\vec{D}_2-\vec{D}_1)\Delta S.
+}
+
+注意下底面的外法线是 \(-\hat{n}\)，所以第二项带负号。这正是两侧法向分量作差的来源。
+
+\paragraph{2. 计算柱盒内的自由电荷}\label{ux8ba1ux7b97ux67f1ux76d2ux5185ux7684ux81eaux7531ux7535ux8377}
+
+当柱盒厚度趋于零时，介质内部有限的体电荷所占体积也趋于零，其总量随之趋于零；界面上的面电荷仍为
+
+\PrintMath{
+Q_f=\sigma_f\Delta S.
+}
+
+代入高斯定律：
+
+\PrintMath{
+\hat{n}\cdot(\vec{D}_2-\vec{D}_1)\Delta S
+=\sigma_f\Delta S.
+}
+
+约去 \(\Delta S\)，得到
+
+\PrintMath{
+\boxed{\hat{n}\cdot(\vec{D}_2-\vec{D}_1)=\sigma_f}.
+}
+
+若记 \(D_{1n}=\hat{n}\cdot\vec{D}_1\)、\(D_{2n}=\hat{n}\cdot\vec{D}_2\)，则
+
+\PrintMath{
+\boxed{D_{2n}-D_{1n}=\sigma_f}.
+}
+
+\textbf{物理意义}：\(\vec{D}\) 的法向分量是否连续，取决于界面上是否有自由面电荷。若界面上没有自由面电荷，即 \(\sigma_f=0\)，便有
+
+\PrintMath{
+\boxed{D_{2n}=D_{1n}}.
+}
+
+因此，不能不加条件地说 \(\vec{D}\) 的法向分量总是连续；它的跳变量正好等于自由面电荷密度。
+
+\subsubsection{\texorpdfstring{二、\(\vec{B}\) 的边值关系}{二、\textbackslash vec\{B\} 的边值关系}}\label{ux4e8cvecb-ux7684ux8fb9ux503cux5173ux7cfb}
+
+\markright{二、\textbackslash{}vec\{B\} 的边值关系}
+
+Maxwell 方程组中磁场高斯定律的积分形式为
+
+\PrintMath{
+\oint_S\vec{B}\cdot\mathrm d\vec{S}=0.
+}
+
+把它应用于同一个小柱盒。仍令 \(\Delta h\to0\)，侧面磁通量趋于零，只留下两个底面：
+
+\PrintMath{
+\vec{B}_2\cdot\hat{n}\,\Delta S
++\vec{B}_1\cdot(-\hat{n})\,\Delta S=0.
+}
+
+所以
+
+\PrintMath{
+\hat{n}\cdot(\vec{B}_2-\vec{B}_1)\Delta S=0.
+}
+
+约去 \(\Delta S\)，得到
+
+\PrintMath{
+\boxed{\hat{n}\cdot(\vec{B}_2-\vec{B}_1)=0},
+}
+
+即
+
+\PrintMath{
+\boxed{B_{2n}=B_{1n}}.
+}
+
+\textbf{物理意义}：由于不存在磁荷，磁感线不会在分界面处突然开始或终止。因此，无论界面两侧是什么介质，\(\vec{B}\) 的法向分量都连续。
+
+\subsubsection{三、结果汇总}\label{ux4e09ux7ed3ux679cux6c47ux603b}
+
+\markright{三、结果汇总}
+
+两种介质分界面两侧 \(\vec{D}\) 和 \(\vec{B}\) 的法向边值关系为
+
+\PrintMath{
+\boxed{
+\begin{aligned}
+\hat{n}\cdot(\vec{D}_2-\vec{D}_1)&=\sigma_f,\\
+\hat{n}\cdot(\vec{B}_2-\vec{B}_1)&=0.
+\end{aligned}}
+}
+
+如果界面上没有自由面电荷，则进一步化为
+
+\PrintMath{
+\boxed{D_{2n}=D_{1n},\qquad B_{2n}=B_{1n}}.
+}
+
+\begin{quote}
+\textbf{结论}：\(\vec{D}\) 的法向跳变由自由面电荷决定；\(\vec{B}\) 的法向分量始终连续。两条结论都直接来自 Maxwell 方程组的积分形式和跨界面小柱盒的极限。
+\end{quote}
+
+\subsection{同类补充：切向边界条件的完整证明}\label{ux540cux7c7bux8865ux5145ux5207ux5411ux8fb9ux754cux6761ux4ef6ux7684ux5b8cux6574ux8bc1ux660e}
+
+\markright{同类补充：切向边界条件的完整证明}
+
+跨界面取长边 \(\Delta l\) 沿任一切向 \(\hat t\)、短边高 \(h\) 的窄矩形。场有限时短边积分为 \(O(h)\)。由 Faraday 积分式，右边磁通量的时间导数为 \(O(h\Delta l)\)，令 \(h\to0\) 得 \PrintMath{
+(E_{2t}-E_{1t})\Delta l=0.
+} 对任意切向成立，所以 \(\hat n\times(\vec E_2-\vec E_1)=0\)。
+
+对 Ampere--Maxwell 回路，普通体电流和位移电流的通量随面积趋零；若存在界面自由面电流 \(\vec K_s\)，仍有有限的穿过回路面的电流。按右手定则可写为 \PrintMath{
+(\vec H_2-\vec H_1)\cdot\hat t
+=\vec K_s\cdot(\hat n\times\hat t).
+} 对任意切向 \(\hat t\)，这等价于 \PrintMath{
+\boxed{\hat n\times(\vec H_2-\vec H_1)=\vec K_s}.
+} 四条条件合用：\(D_{2n}-D_{1n}=\rho_s\)、\(B_{2n}=B_{1n}\)、\(\vec E_{2t}=\vec E_{1t}\)；无面电流时 \(\vec H_{2t}=\vec H_{1t}\)。这里 \(\rho_s\) 单位C/m²，\(\vec K_s\) 单位A/m，勿与电导率混用。
+
+\clearpage\section{2-D03 非均匀介质中磁场亥姆霍兹方程}\label{srcc9e6d0e1648d}\markboth{2-D03 非均匀介质中磁场亥姆霍兹方程}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-D03；\textbf{优先级}：P1
+
+\textbf{相近题型可能性}：高（推断）；\textbf{零级题类}：推导证明；\textbf{一级方向与知识点}：场方程／非均匀介质磁场
+
+\textbf{二级方法}：旋度消元与乘积求导；\textbf{方法编号}：2-M02
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：作业3原题；第二章公式推导式(2-1-19)，第2章作业答案第1题；手写已核。
+
+\textbf{优先级依据}：作业3、专门公式推导和答案均单列，适合直接出推导大题。
+
+\textbf{纸面公式约定}：沿用 {第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}} 的 \(e^{i\beta z-i\omega t}\)；\(k_0=\omega/c=2\pi/\lambda_0\)，非磁性材料 \(\varepsilon=\varepsilon_0n^2\)。本题所需关系均在下文列出。
+
+\subsection{题目}\label{ux9898ux76ee-1}
+
+\markright{题目}
+
+试推导磁场的亥姆霍兹方程（2-1-19）式。
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-1}
+
+\markright{解题分析}
+
+本题要从时谐形式的 Maxwell 方程组出发，消去电场 \(\vec{E}\)，得到只含磁场 \(\vec{H}\) 的方程。
+
+按照 {非均匀介质中的矢量亥姆霍兹方程\allowbreak{}\textsuperscript{〔03册·第41页〕}\allowbreak{}} 的条件，介质满足：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  没有自由电流，即 \(\vec{J}=0\)；
+\item
+  没有自由电荷，即 \(\rho=0\)；
+\item
+  介质无磁性，\(\mu=\mu_0\) 且为空间常数；
+\item
+  电容率 \(\varepsilon=\varepsilon(\vec{r})\) 可以随位置变化；
+\item
+  时间因子采用 \(e^{-i\omega t}\)。
+\end{enumerate}
+
+在这些条件下，时谐 Maxwell 旋度方程为
+
+\PrintMath{
+\nabla\times\vec{E}=i\omega\mu_0\vec{H},
+\qquad\text{(1)}
+}
+
+\PrintMath{
+\nabla\times\vec{H}=-i\omega\varepsilon\vec{E}.
+\qquad\text{(2)}
+}
+
+另外，由
+
+\PrintMath{
+\nabla\cdot\vec{B}=0
+}
+
+和 \(\vec{B}=\mu_0\vec{H}\) 可得
+
+\PrintMath{
+\nabla\cdot\vec{H}=0.
+\qquad\text{(3)}
+}
+
+\subsubsection{一、对磁场旋度方程再取一次旋度}\label{ux4e00ux5bf9ux78c1ux573aux65cbux5ea6ux65b9ux7a0bux518dux53d6ux4e00ux6b21ux65cbux5ea6}
+
+\markright{一、对磁场旋度方程再取一次旋度}
+
+对式（2）两边同时取旋度：
+
+\PrintMath{
+\nabla\times(\nabla\times\vec{H})
+=-i\omega\nabla\times(\varepsilon\vec{E}).
+\qquad\text{(4)}
+}
+
+左边使用矢量恒等式
+
+这里使用的是专门的矢量微分恒等式，\(\nabla\) 仍然是微分算子。它与普通三重积公式的区别见 {含微分算子的三重积与微分恒等式\allowbreak{}\textsuperscript{〔03册·第41页〕}\allowbreak{}}。
+
+\PrintMath{
+\nabla\times(\nabla\times\vec{H})
+=\nabla(\nabla\cdot\vec{H})-\nabla^2\vec{H}.
+}
+
+再利用式（3）中的 \(\nabla\cdot\vec{H}=0\)，得到
+
+\PrintMath{
+\nabla\times(\nabla\times\vec{H})
+=-\nabla^2\vec{H}.
+\qquad\text{(5)}
+}
+
+\subsubsection{二、展开右边的乘积旋度}\label{ux4e8cux5c55ux5f00ux53f3ux8fb9ux7684ux4e58ux79efux65cbux5ea6}
+
+\markright{二、展开右边的乘积旋度}
+
+因为 \(\varepsilon\) 随位置变化，不能把它直接移到旋度符号外。应使用 （背诵） \PrintMath{
+\nabla\times(f\vec{A})
+=f(\nabla\times\vec{A})+\nabla f\times\vec{A}.
+}
+
+（对A和f分别进行偏导）
+
+令 \(f=\varepsilon\)、\(\vec{A}=\vec{E}\)，则
+
+\PrintMath{
+\nabla\times(\varepsilon\vec{E})
+=\varepsilon(\nabla\times\vec{E})
++\nabla\varepsilon\times\vec{E}.
+}
+
+所以式（4）的右边为
+
+\PrintMath{
+-i\omega\nabla\times(\varepsilon\vec{E})
+=-i\omega\varepsilon(\nabla\times\vec{E})
+-i\omega\nabla\varepsilon\times\vec{E}.
+\qquad\text{(6)}
+}
+
+\subsubsection{三、分别消去式中的电场}\label{ux4e09ux5206ux522bux6d88ux53bbux5f0fux4e2dux7684ux7535ux573a}
+
+\markright{三、分别消去式中的电场}
+
+先处理式（6）的第一项。由式（1）
+
+\PrintMath{
+\nabla\times\vec{E}=i\omega\mu_0\vec{H},
+}
+
+因此
+
+\PrintMath{
+\begin{aligned}
+-i\omega\varepsilon(\nabla\times\vec{E})
+&=-i\omega\varepsilon(i\omega\mu_0\vec{H})\\
+&=\omega^2\mu_0\varepsilon\vec{H}.
+\end{aligned}
+\qquad\text{(7)}
+}
+
+这里利用了 \((-i)i=1\)。
+
+再处理式（6）的第二项。由式（2）解出 \(\vec{E}\)：
+
+\PrintMath{
+\vec{E}
+=\frac{i}{\omega\varepsilon}\nabla\times\vec{H}.
+\qquad\text{(8)}
+}
+
+代入后得到
+
+\PrintMath{
+\begin{aligned}
+-i\omega\nabla\varepsilon\times\vec{E}
+&=-i\omega\nabla\varepsilon\times
+\left(\frac{i}{\omega\varepsilon}\nabla\times\vec{H}\right)\\
+&=\frac{\nabla\varepsilon}{\varepsilon}
+\times(\nabla\times\vec{H}).
+\end{aligned}
+\qquad\text{(9)}
+}
+
+因此式（4）右边最终化为
+
+\PrintMath{
+\omega^2\mu_0\varepsilon\vec{H}
++\frac{\nabla\varepsilon}{\varepsilon}
+\times(\nabla\times\vec{H}).
+\qquad\text{(10)}
+}
+
+\subsubsection{四、整理得到磁场的矢量亥姆霍兹方程}\label{ux56dbux6574ux7406ux5f97ux5230ux78c1ux573aux7684ux77e2ux91cfux4ea5ux59c6ux970dux5179ux65b9ux7a0b}
+
+\markright{四、整理得到磁场的矢量亥姆霍兹方程}
+
+把式（5）和式（10）代回式（4）：
+
+\PrintMath{
+-\nabla^2\vec{H}
+=\omega^2\mu_0\varepsilon\vec{H}
++\frac{\nabla\varepsilon}{\varepsilon}
+\times(\nabla\times\vec{H}).
+}
+
+将右边两项移到左边，并定义
+
+\PrintMath{
+k^2=\omega^2\mu_0\varepsilon=k_0^2n^2,
+}
+
+便得到
+
+\PrintMath{
+\boxed{
+\nabla^2\vec{H}
++k^2\vec{H}
++\frac{\nabla\varepsilon}{\varepsilon}
+\times(\nabla\times\vec{H})=0
+}.
+}
+
+这就是所要求的式（2-1-19）。
+
+\subsubsection{五、均匀介质中的检查}\label{ux4e94ux5747ux5300ux4ecbux8d28ux4e2dux7684ux68c0ux67e5}
+
+\markright{五、均匀介质中的检查}
+
+若介质均匀，\(\varepsilon\) 是常数，于是
+
+\PrintMath{
+\nabla\varepsilon=0.
+}
+
+原方程退化为熟悉的形式
+
+\PrintMath{
+\boxed{\nabla^2\vec{H}+k^2\vec{H}=0}.
+}
+
+这也说明式（2-1-19）中最后一项完全来自电容率的空间变化，不能在非均匀介质中随意删去。
+
+\begin{quote}
+\textbf{结论}：从 \(\nabla\times\vec{H}=-i\omega\varepsilon\vec{E}\) 出发再取旋度，利用 \(\nabla\cdot\vec{H}=0\) 和乘积求旋度公式消去 \(\vec{E}\)，即可得到非均匀介质中的磁场矢量亥姆霍兹方程。
+\end{quote}
+
+\clearpage\section{2-D04 正规波导磁场模式场方程}\label{src994780644a4d}\markboth{2-D04 正规波导磁场模式场方程}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-D04；\textbf{优先级}：P1
+
+\textbf{相近题型可能性}：高（推断）；\textbf{零级题类}：推导证明；\textbf{一级方向与知识点}：场方程／正规波导模式
+
+\textbf{二级方法}：分离纵向因子并展开三重积；\textbf{方法编号}：2-M03
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：作业4原题；第二章公式推导式(2-1-23)，答案第2题；手写中曾把横向旋度项误删，本文采用已校正文字解。
+
+\textbf{优先级依据}：作业4单列且含容易漏掉的纵向项，能有效考查是否理解模式代入。
+
+\textbf{纸面公式约定}：沿用 {第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}} 的 \(e^{i\beta z-i\omega t}\)；\(k_0=\omega/c=2\pi/\lambda_0\)，非磁性材料 \(\varepsilon=\varepsilon_0n^2\)。本题所需关系均在下文列出。
+
+\subsection{题目}\label{ux9898ux76ee-2}
+
+\markright{题目}
+
+试推导模式场 \(\vec{H}(x,y)\) 的亥姆霍兹方程（2-1-23）式。
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-2}
+
+\markright{解题分析}
+
+第 3 题已经得到非均匀介质中的三维磁场亥姆霍兹方程：
+
+\PrintMath{
+\nabla^2\vec{H}
++k^2\vec{H}
++\frac{\nabla\varepsilon}{\varepsilon}
+\times(\nabla\times\vec{H})=0.
+\qquad\text{(1)}
+}
+
+现在考虑 {正规光波导\allowbreak{}\textsuperscript{〔03册·第45页〕}\allowbreak{}}。取 \(z\) 轴为导波方向，正规光波导的折射率和电容率沿 \(z\) 方向不变：
+
+\PrintMath{
+n=n(x,y),\qquad \varepsilon=\varepsilon(x,y).
+}
+
+模式的磁场复振幅可写成
+
+\PrintMath{
+\vec{H}(x,y,z)=\vec{H}(x,y)e^{i\beta z},
+\qquad\text{(2)}
+}
+
+其中 \(\vec{H}(x,y)\) 是横截面上的模式场，\(\beta\) 是该模式沿 \(z\) 方向的传播常数。本题的任务就是把式（2）代入式（1），将三维方程化为只含 \(x,y\) 的模式场方程。
+
+\subsubsection{一、分解微分算子}\label{ux4e00ux5206ux89e3ux5faeux5206ux7b97ux5b50}
+
+\markright{一、分解微分算子}
+
+把三维梯度算子写成横向部分与纵向部分之和：
+
+\PrintMath{
+\nabla=\nabla_t+\hat{z}\frac{\partial}{\partial z},
+}
+
+其中
+
+\PrintMath{
+\nabla_t
+=\hat{x}\frac{\partial}{\partial x}
++\hat{y}\frac{\partial}{\partial y},
+}
+
+\PrintMath{
+\nabla_t^2
+=\frac{\partial^2}{\partial x^2}
++\frac{\partial^2}{\partial y^2}.
+}
+
+由于 \(\varepsilon\) 与 \(z\) 无关，
+
+\PrintMath{
+\nabla\varepsilon=\nabla_t\varepsilon.
+\qquad\text{(3)}
+}
+
+此外，对模式的纵向因子有
+
+\PrintMath{
+\frac{\partial}{\partial z}e^{i\beta z}
+=i\beta e^{i\beta z},
+\qquad
+\frac{\partial^2}{\partial z^2}e^{i\beta z}
+=-\beta^2e^{i\beta z}.
+\qquad\text{(4)}
+}
+
+\subsubsection{二、处理 Laplace 项}\label{ux4e8cux5904ux7406-laplace-ux9879}
+
+\markright{二、处理 Laplace 项}
+
+把式（2）代入 \(\nabla^2\vec{H}(x,y,z)\)：
+
+\PrintMath{
+\begin{aligned}
+\nabla^2\!\left[\vec{H}(x,y)e^{i\beta z}\right]
+&=\nabla_t^2\!\left[\vec{H}(x,y)e^{i\beta z}\right]
++\frac{\partial^2}{\partial z^2}
+\left[\vec{H}(x,y)e^{i\beta z}\right]\\
+&=\left[\nabla_t^2\vec{H}(x,y)
+-\beta^2\vec{H}(x,y)\right]e^{i\beta z}.
+\end{aligned}
+\qquad\text{(5)}
+}
+
+因此，纵向传播使三维 Laplace 算子中多出 \(-\beta^2\vec{H}\) 这一项。
+
+\subsubsection{\texorpdfstring{三、处理含 \(\nabla\varepsilon\) 的附加项}{三、处理含 \textbackslash nabla\textbackslash varepsilon 的附加项}}\label{ux4e09ux5904ux7406ux542b-nablavarepsilon-ux7684ux9644ux52a0ux9879}
+
+\markright{三、处理含 \textbackslash{}nabla\textbackslash{}varepsilon 的附加项}
+
+这是推导中最容易漏项的部分。先计算三维旋度：
+
+\PrintMath{
+\begin{aligned}
+\nabla\times\left[\vec{H}(x,y)e^{i\beta z}\right]
+&=\left(\nabla_t+\hat{z}\frac{\partial}{\partial z}\right)
+\times\left[\vec{H}(x,y)e^{i\beta z}\right]\\
+&=\left[\nabla_t\times\vec{H}
++i\beta\,\hat{z}\times\vec{H}\right]e^{i\beta z}.
+\end{aligned}
+\qquad\text{(6)}
+}
+
+利用式（3），原方程中的附加项变成
+
+\PrintMath{
+\begin{aligned}
+\frac{\nabla\varepsilon}{\varepsilon}
+\times(\nabla\times\vec{H})
+&=\frac{\nabla_t\varepsilon}{\varepsilon}
+\times(\nabla_t\times\vec{H})e^{i\beta z}\\
+&\quad+i\beta\frac{\nabla_t\varepsilon}{\varepsilon}
+\times(\hat{z}\times\vec{H})e^{i\beta z}.
+\end{aligned}
+\qquad\text{(7)}
+}
+
+令
+
+\PrintMath{
+\vec{a}=\frac{\nabla_t\varepsilon}{\varepsilon}.
+}
+
+由矢量三重积公式
+
+此时 \(\vec{a}\)、\(\hat{z}\) 和 \(\vec{H}\) 都是普通矢量，所以可以逐点使用普通三重积公式。与含微分算子 \(\nabla\) 的情况可对照 {什么时候能使用矢量三重积公式\allowbreak{}\textsuperscript{〔03册·第41页〕}\allowbreak{}}。
+
+\PrintMath{
+\vec{a}\times(\vec{b}\times\vec{c})
+=\vec{b}(\vec{a}\cdot\vec{c})
+-\vec{c}(\vec{a}\cdot\vec{b}),
+}
+
+可得
+
+\PrintMath{
+\vec{a}\times(\hat{z}\times\vec{H})
+=\hat{z}(\vec{a}\cdot\vec{H})
+-\vec{H}(\vec{a}\cdot\hat{z}).
+}
+
+由于 \(\nabla_t\varepsilon\) 只有 \(x,y\) 分量，所以
+
+\PrintMath{
+\vec{a}\cdot\hat{z}=0.
+}
+
+于是
+
+\PrintMath{
+\frac{\nabla_t\varepsilon}{\varepsilon}
+\times(\hat{z}\times\vec{H})
+=\left(\vec{H}\cdot
+\frac{\nabla_t\varepsilon}{\varepsilon}\right)\hat{z}.
+\qquad\text{(8)}
+}
+
+将式（8）代回式（7）：
+
+\PrintMath{
+\begin{aligned}
+\frac{\nabla\varepsilon}{\varepsilon}
+\times(\nabla\times\vec{H})
+&=\left\{
+\frac{\nabla_t\varepsilon}{\varepsilon}
+\times(\nabla_t\times\vec{H})\right.\\
+&\qquad\left.
++i\beta\left(
+\vec{H}\cdot\frac{\nabla_t\varepsilon}{\varepsilon}
+\right)\hat{z}
+\right\}e^{i\beta z}.
+\end{aligned}
+\qquad\text{(9)}
+}
+
+\subsubsection{四、代回三维亥姆霍兹方程}\label{ux56dbux4ee3ux56deux4e09ux7ef4ux4ea5ux59c6ux970dux5179ux65b9ux7a0b}
+
+\markright{四、代回三维亥姆霍兹方程}
+
+将式（5）和式（9）代入式（1），并使用
+
+\PrintMath{
+k^2=\omega^2\mu_0\varepsilon=k_0^2n^2,
+}
+
+得到
+
+\PrintMath{
+\begin{aligned}
+\Bigg[
+&\nabla_t^2\vec{H}
++(k_0^2n^2-\beta^2)\vec{H}\\
+&+\frac{\nabla_t\varepsilon}{\varepsilon}
+\times(\nabla_t\times\vec{H})\\
+&+i\beta\left(
+\vec{H}\cdot\frac{\nabla_t\varepsilon}{\varepsilon}
+\right)\hat{z}
+\Bigg]e^{i\beta z}=0.
+\end{aligned}
+}
+
+因为 \(e^{i\beta z}\) 不会等于零，所以可将这个公共因子约去。最终得到
+
+\PrintMath{
+\boxed{
+\begin{aligned}
+\nabla_t^2\vec{H}(x,y)
+&+\left(k_0^2n^2-\beta^2\right)\vec{H}(x,y)\\
+&+\frac{\nabla_t\varepsilon}{\varepsilon}
+\times\left[\nabla_t\times\vec{H}(x,y)\right]\\
+&+i\beta\left[
+\vec{H}(x,y)\cdot
+\frac{\nabla_t\varepsilon}{\varepsilon}
+\right]\hat{z}=0.
+\end{aligned}}
+}
+
+这就是模式场 \(\vec{H}(x,y)\) 的亥姆霍兹方程（2-1-23）。
+
+\subsubsection{五、结果的直观理解}\label{ux4e94ux7ed3ux679cux7684ux76f4ux89c2ux7406ux89e3}
+
+\markright{五、结果的直观理解}
+
+\begin{itemize}
+\tightlist
+\item
+  \(\nabla_t^2\vec{H}\) 描述模式场在横截面上的弯曲和变化；
+\item
+  \(k_0^2n^2-\beta^2\) 表示介质波数与纵向传播常数之间的差；
+\item
+  后两项来自横向电容率梯度 \(\nabla_t\varepsilon\)，只在非均匀横截面中出现；
+\item
+  \(\beta\) 由方程和边界条件共同决定，不能任意指定。
+\end{itemize}
+
+若横截面内某一区域是均匀介质，则该区域中 \(\nabla_t\varepsilon=0\)，方程可简化为
+
+\PrintMath{
+\nabla_t^2\vec{H}
++(k_0^2n^2-\beta^2)\vec{H}=0.
+}
+
+\begin{quote}
+\textbf{结论}：利用正规波导沿 \(z\) 方向不变的性质，把三维场写成``横向模式场 \(\times e^{i\beta z}\)''，就能将三维磁场亥姆霍兹方程化成横截面上的特征值方程。
+\end{quote}
+
+\clearpage\section{2-D05 短波长近似推导程函方程}\label{srca89e72d84256}\markboth{2-D05 短波长近似推导程函方程}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-D05；\textbf{优先级}：P1
+
+\textbf{相近题型可能性}：高（推断）；\textbf{零级题类}：推导证明；\textbf{一级方向与知识点}：射线光学／程函与局部横波
+
+\textbf{二级方法}：缓变振幅展开与叉乘消元；\textbf{方法编号}：2-M08
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：作业7原题；公式推导式(2-2-10)、(2-2-11)，答案第5题；手写已核。
+
+\textbf{优先级依据}：作业7明确要求推导，步骤完整、假设清楚，是本章独立大题候选。
+
+\textbf{纸面公式约定}：沿用 {第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}} 的 \(e^{i\beta z-i\omega t}\)；\(k_0=\omega/c=2\pi/\lambda_0\)，非磁性材料 \(\varepsilon=\varepsilon_0n^2\)。本题所需关系均在下文列出。
+
+\subsection{题目}\label{ux9898ux76ee-3}
+
+\markright{题目}
+
+试推导程函方程（2-2-11）。
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-3}
+
+\markright{解题分析}
+
+在均匀介质中，平面波的振幅不随位置变化，相位沿固定方向线性变化。但在非均匀介质中，折射率 \(n(\vec{r})\) 随位置变化，场的振幅和相位都会改变。因此需要把电磁场写成``缓慢变化的振幅''和``快速变化的相位''两部分，再利用短波长近似得到程函方程。
+
+本题采用 {短波长近似与程函方程\allowbreak{}\textsuperscript{〔03册·第79页〕}\allowbreak{}} 中的条件：介质无源、无磁、线性、各向同性，时间因子为 \(e^{-i\omega t}\)。
+
+\subsubsection{一、写出电磁场的试探形式}\label{ux4e00ux5199ux51faux7535ux78c1ux573aux7684ux8bd5ux63a2ux5f62ux5f0f}
+
+\markright{一、写出电磁场的试探形式}
+
+设电场和磁场的空间复振幅为
+
+\PrintMath{
+\vec{E}(\vec{r})
+=\vec{E}_0(\vec{r})e^{ik_0\varphi(\vec{r})},
+\qquad\text{(1)}
+}
+
+\PrintMath{
+\vec{H}(\vec{r})
+=\vec{H}_0(\vec{r})e^{ik_0\varphi(\vec{r})}.
+\qquad\text{(2)}
+}
+
+其中：
+
+\begin{itemize}
+\tightlist
+\item
+  \(\vec{E}_0(\vec{r})\)、\(\vec{H}_0(\vec{r})\) 是随位置缓慢变化的振幅；
+\item
+  \(\varphi(\vec{r})\) 是光程函数，也叫程函；
+\item
+  \(k_0=\omega/c\) 是真空波数；
+\item
+  \(e^{ik_0\varphi}\) 描述快速变化的空间相位。
+\end{itemize}
+
+\subsubsection{二、代入第一条 Maxwell 旋度方程}\label{ux4e8cux4ee3ux5165ux7b2cux4e00ux6761-maxwell-ux65cbux5ea6ux65b9ux7a0b}
+
+\markright{二、代入第一条 Maxwell 旋度方程}
+
+无源介质中的时谐 Maxwell 方程为
+
+\PrintMath{
+\nabla\times\vec{E}=i\omega\mu_0\vec{H},
+\qquad\text{(3)}
+}
+
+\PrintMath{
+\nabla\times\vec{H}=-i\omega\varepsilon\vec{E}.
+\qquad\text{(4)}
+}
+
+先计算电场的旋度。利用 （背诵） \PrintMath{
+\nabla\times(f\vec{A})
+=f(\nabla\times\vec{A})+\nabla f\times\vec{A},
+}
+
+得到
+
+\PrintMath{
+\begin{aligned}
+\nabla\times\vec{E}
+&=\nabla\times
+\left[\vec{E}_0e^{ik_0\varphi}\right]\\
+&=\left[
+\nabla\times\vec{E}_0
++ik_0\nabla\varphi\times\vec{E}_0
+\right]e^{ik_0\varphi}.
+\end{aligned}
+\qquad\text{(5)}
+}
+
+代入式（3），并约去公共因子 \(e^{ik_0\varphi}\)：
+
+\PrintMath{
+\nabla\times\vec{E}_0
++ik_0\nabla\varphi\times\vec{E}_0
+=i\omega\mu_0\vec{H}_0.
+\qquad\text{(6)}
+}
+
+\subsubsection{三、说明短波长近似}\label{ux4e09ux8bf4ux660eux77edux6ce2ux957fux8fd1ux4f3c}
+
+\markright{三、说明短波长近似}
+
+若介质参数和场振幅变化的特征尺度为 \(L\)，局部波长远小于 \(L\)，则相位项的变化远快于振幅项。也就是说，
+
+\PrintMath{
+k_0nL\gg1.
+}
+
+这时，式（6）中的
+
+\PrintMath{
+ik_0\nabla\varphi\times\vec{E}_0
+}
+
+远大于
+
+\PrintMath{
+\nabla\times\vec{E}_0.
+}
+
+因此在最低阶近似中可忽略振幅的旋度，得到
+
+\PrintMath{
+\boxed{
+k_0\nabla\varphi\times\vec{E}_0
+=\omega\mu_0\vec{H}_0
+}.
+\qquad\text{(7)}
+}
+
+同理，把式（2）代入式（4），忽略 \(\nabla\times\vec{H}_0\)，得到
+
+\PrintMath{
+\boxed{
+k_0\nabla\varphi\times\vec{H}_0
+=-\omega\varepsilon\vec{E}_0
+}.
+\qquad\text{(8)}
+}
+
+\subsubsection{四、先确定三个矢量的方向关系}\label{ux56dbux5148ux786eux5b9aux4e09ux4e2aux77e2ux91cfux7684ux65b9ux5411ux5173ux7cfb}
+
+\markright{四、先确定三个矢量的方向关系}
+
+由式（7）可知，\(\vec{H}_0\) 与 \(\nabla\varphi\) 垂直；由式（8）可知，\(\vec{E}_0\) 也与 \(\nabla\varphi\) 垂直。因此
+
+\PrintMath{
+\nabla\varphi\cdot\vec{E}_0=0,
+\qquad
+\nabla\varphi\cdot\vec{H}_0=0.
+\qquad\text{(9)}
+}
+
+这说明 \(\vec{E}_0\)、\(\vec{H}_0\) 和 \(\nabla\varphi\) 两两垂直，其关系与局部平面波中的电场、磁场和传播方向相同。
+
+\subsubsection{五、消去磁场振幅}\label{ux4e94ux6d88ux53bbux78c1ux573aux632fux5e45}
+
+\markright{五、消去磁场振幅}
+
+对式（7）两边左乘 \(\nabla\varphi\times\)：
+
+\PrintMath{
+k_0\nabla\varphi\times
+\left(\nabla\varphi\times\vec{E}_0\right)
+=\omega\mu_0\nabla\varphi\times\vec{H}_0.
+\qquad\text{(10)}
+}
+
+左边使用矢量三重积公式
+
+\PrintMath{
+\vec{a}\times(\vec{b}\times\vec{c})
+=\vec{b}(\vec{a}\cdot\vec{c})
+-\vec{c}(\vec{a}\cdot\vec{b}).
+}
+
+结合式（9），可得
+
+\PrintMath{
+\begin{aligned}
+\nabla\varphi\times
+\left(\nabla\varphi\times\vec{E}_0\right)
+&=\nabla\varphi
+\left(\nabla\varphi\cdot\vec{E}_0\right)
+-\vec{E}_0|\nabla\varphi|^2\\
+&=-|\nabla\varphi|^2\vec{E}_0.
+\end{aligned}
+\qquad\text{(11)}
+}
+
+式（10）的右边利用式（8）：
+
+\PrintMath{
+\omega\mu_0\nabla\varphi\times\vec{H}_0
+=-\frac{\omega^2\mu_0\varepsilon}{k_0}\vec{E}_0.
+\qquad\text{(12)}
+}
+
+所以式（10）化为
+
+\PrintMath{
+-k_0|\nabla\varphi|^2\vec{E}_0
+=-\frac{\omega^2\mu_0\varepsilon}{k_0}\vec{E}_0.
+}
+
+对于非零电磁场，\(\vec{E}_0\neq0\)，约去 \(\vec{E}_0\) 并整理：
+
+\PrintMath{
+|\nabla\varphi|^2
+=\frac{\omega^2\mu_0\varepsilon}{k_0^2}.
+\qquad\text{(13)}
+}
+
+又因为
+
+\PrintMath{
+k_0=\omega\sqrt{\mu_0\varepsilon_0},
+}
+
+所以
+
+\PrintMath{
+|\nabla\varphi|^2
+=\frac{\varepsilon}{\varepsilon_0}
+=\varepsilon_r
+=n^2(\vec{r}).
+}
+
+取表示正折射率介质的正根，最终得到
+
+\PrintMath{
+\boxed{|\nabla\varphi(\vec{r})|=n(\vec{r})}.
+}
+
+这就是程函方程（2-2-11）。
+
+\subsubsection{六、程函方程的物理意义}\label{ux516dux7a0bux51fdux65b9ux7a0bux7684ux7269ux7406ux610fux4e49}
+
+\markright{六、程函方程的物理意义}
+
+\(\varphi(\vec{r})=\text{\text{常数}}\) 表示等相位面，而梯度 \(\nabla\varphi\) 总垂直于等相位面。因此：
+
+\begin{itemize}
+\tightlist
+\item
+  \(\nabla\varphi\) 的方向就是局部光线方向；
+\item
+  \(\vert{}\nabla\varphi\vert{}\) 表示沿该方向单位长度积累的光程；
+\item
+  程函方程说明光程函数的变化率等于局部折射率 \(n(\vec{r})\)；
+\item
+  真正的空间相位是 \(k_0\varphi\)，所以实际相位梯度的大小为 \(k_0n\)。
+\end{itemize}
+
+沿光线路径取弧长 \(s\)，便有
+
+\PrintMath{
+\frac{\mathrm d\varphi}{\mathrm ds}=n(\vec{r}),
+}
+
+从而
+
+\PrintMath{
+\varphi=\int n(\vec{r})\,\mathrm ds.
+}
+
+因此，\(\varphi\) 就是从参考点到当前位置所积累的光程。
+
+\begin{quote}
+\textbf{结论}：把场写成``缓变振幅 \(\times\) 快速相位因子''，并在短波长近似下保留含 \(k_0\) 的主导项，再利用 Maxwell 方程和矢量三重积消去场振幅，就得到程函方程 \(\vert{}\nabla\varphi\vert{}=n\)。
+\end{quote}
+
+\textbf{来源勘误}：公式推导文档中把叉乘当成普通标量行列式、将 \(\vert{}\nabla\varphi\vert{}^2\) 写成 \(\nabla^2\varphi\) 的步骤均不可抄。正确结果为 \(\vert{}\nabla\varphi\vert{}^2=n^2\)，并由正折射率取 \(\vert{}\nabla\varphi\vert{}=n\)。局部场垂直局部射线，不意味着相对于固定波导轴有严格TEM束缚模。
+
+\clearpage\section{2-D06 平方律自聚焦光纤近轴轨迹}\label{src453d9492d925}\markboth{2-D06 平方律自聚焦光纤近轴轨迹}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-D06；\textbf{优先级}：P1
+
+\textbf{相近题型可能性}：高（推断）；\textbf{零级题类}：推导证明；\textbf{一级方向与知识点}：射线光学／平方律轨迹与会聚
+
+\textbf{二级方法}：近轴化简为简谐方程并代初值；\textbf{方法编号}：2-M09
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：作业8原题；答案第6题；题干与手写全过程已核。
+
+\textbf{优先级依据}：作业8是本章独立求解题，可自然组合近轴推导、初值轨迹与聚焦。
+
+\textbf{纸面公式约定}：沿用 {第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}} 的 \(e^{i\beta z-i\omega t}\)；\(k_0=\omega/c=2\pi/\lambda_0\)，非磁性材料 \(\varepsilon=\varepsilon_0n^2\)。本题所需关系均在下文列出。
+
+\subsection{题目}\label{ux9898ux76ee-4}
+
+\markright{题目}
+
+求自聚焦光纤内近轴光线的轨迹。已知光纤的折射率分布为
+
+\PrintMath{
+n^2=n_0^2\left[1-\alpha^2(x^2+y^2)\right],
+}
+
+式中的 \(n_0\) 和 \(\alpha\) 是常数。
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-4}
+
+\markright{解题分析}
+
+折射率在光纤轴线 \(x=y=0\) 处最大，离轴越远，折射率越小。因此折射率梯度始终大致指向光纤轴线，光线也会不断向轴线方向弯曲。下面从 {射线方程与折射率梯度\allowbreak{}\textsuperscript{〔03册·第83页〕}\allowbreak{}} 出发，求出这种弯曲轨迹。
+
+\subsubsection{一、写出射线方程}\label{ux4e00ux5199ux51faux5c04ux7ebfux65b9ux7a0b}
+
+\markright{一、写出射线方程}
+
+一般形式的射线方程为
+
+\PrintMath{
+\frac{\mathrm d}{\mathrm ds}
+\left(
+n\frac{\mathrm d\vec{r}}{\mathrm ds}
+\right)
+=\nabla n,
+\qquad\text{(1)}
+}
+
+其中 \(s\) 是沿光线路径的弧长，
+
+\PrintMath{
+\vec{r}=x\hat{x}+y\hat{y}+z\hat{z}.
+}
+
+对于近轴光线，光线方向与 \(z\) 轴的夹角很小，所以
+
+\PrintMath{
+\left|\frac{\mathrm dx}{\mathrm dz}\right|\ll1,
+\qquad
+\left|\frac{\mathrm dy}{\mathrm dz}\right|\ll1,
+}
+
+并且
+
+\PrintMath{
+\mathrm ds
+=\sqrt{\mathrm dx^2+\mathrm dy^2+\mathrm dz^2}
+\approx\mathrm dz.
+}
+
+因此，可以用 \(z\) 代替 \(s\) 作为描述光线位置的参数。射线方程的横向分量近似为
+
+\PrintMath{
+\frac{\mathrm d}{\mathrm dz}
+\left(n\frac{\mathrm dx}{\mathrm dz}\right)
+=\frac{\partial n}{\partial x},
+\qquad\text{(2)}
+}
+
+\PrintMath{
+\frac{\mathrm d}{\mathrm dz}
+\left(n\frac{\mathrm dy}{\mathrm dz}\right)
+=\frac{\partial n}{\partial y}.
+\qquad\text{(3)}
+}
+
+\subsubsection{二、求折射率的横向梯度}\label{ux4e8cux6c42ux6298ux5c04ux7387ux7684ux6a2aux5411ux68afux5ea6}
+
+\markright{二、求折射率的横向梯度}
+
+题目给出
+
+\PrintMath{
+n^2=n_0^2\left[1-\alpha^2(x^2+y^2)\right].
+\qquad\text{(4)}
+}
+
+对 \(x\) 求偏导：
+
+\PrintMath{
+\frac{\partial n^2}{\partial x}
+=2n\frac{\partial n}{\partial x}
+=-2n_0^2\alpha^2x.
+}
+
+所以
+
+\PrintMath{
+\frac{\partial n}{\partial x}
+=-\frac{n_0^2\alpha^2}{n}x.
+\qquad\text{(5)}
+}
+
+同理，
+
+\PrintMath{
+\frac{\partial n}{\partial y}
+=-\frac{n_0^2\alpha^2}{n}y.
+\qquad\text{(6)}
+}
+
+这两个负号说明：当 \(x>0\) 时，折射率梯度的 \(x\) 分量指向 \(-x\)；当 \(x<0\) 时，它指向 \(+x\)。也就是说，横向``恢复作用''总是指向轴线。
+
+\subsubsection{三、使用近轴近似化简}\label{ux4e09ux4f7fux7528ux8fd1ux8f74ux8fd1ux4f3cux5316ux7b80}
+
+\markright{三、使用近轴近似化简}
+
+近轴光线只在 \(x^2+y^2\) 很小的区域传播。由式（4）可知
+
+\PrintMath{
+n\approx n_0.
+\qquad\text{(7)}
+}
+
+将式（2）的左边展开：
+
+\PrintMath{
+\frac{\mathrm d}{\mathrm dz}
+\left(n\frac{\mathrm dx}{\mathrm dz}\right)
+=n\frac{\mathrm d^2x}{\mathrm dz^2}
++\frac{\mathrm dn}{\mathrm dz}\frac{\mathrm dx}{\mathrm dz}.
+}
+
+第二项同时含有折射率的小变化和很小的近轴斜率，属于更高阶小量。在近轴近似下忽略它，并令 \(n\approx n_0\)，得到
+
+\PrintMath{
+n_0\frac{\mathrm d^2x}{\mathrm dz^2}
+\approx\frac{\partial n}{\partial x}.
+}
+
+再把式（5）和 \(n\approx n_0\) 代入：
+
+\PrintMath{
+n_0\frac{\mathrm d^2x}{\mathrm dz^2}
+=-n_0\alpha^2x.
+}
+
+约去 \(n_0\)：
+
+\PrintMath{
+\boxed{
+\frac{\mathrm d^2x}{\mathrm dz^2}
++\alpha^2x=0
+}.
+\qquad\text{(8)}
+}
+
+同理可得
+
+\PrintMath{
+\boxed{
+\frac{\mathrm d^2y}{\mathrm dz^2}
++\alpha^2y=0
+}.
+\qquad\text{(9)}
+}
+
+这两式都是简谐振动方程。
+
+\subsubsection{四、写出满足一般初始条件的光线轨迹}\label{ux56dbux5199ux51faux6ee1ux8db3ux4e00ux822cux521dux59cbux6761ux4ef6ux7684ux5149ux7ebfux8f68ux8ff9}
+
+\markright{四、写出满足一般初始条件的光线轨迹}
+
+设光线在 \(z=0\) 处的位置为
+
+\PrintMath{
+x(0)=x_0,\qquad y(0)=y_0,
+}
+
+初始斜率为
+
+\PrintMath{
+\left.\frac{\mathrm dx}{\mathrm dz}\right|_{z=0}
+=\theta_{x0},
+\qquad
+\left.\frac{\mathrm dy}{\mathrm dz}\right|_{z=0}
+=\theta_{y0}.
+}
+
+在近轴条件下，\(\theta_{x0}\)、\(\theta_{y0}\) 就是光线在两个横向方向上的小倾角。解式（8）和式（9），得到
+
+\PrintMath{
+\boxed{
+x(z)
+=x_0\cos(\alpha z)
++\frac{\theta_{x0}}{\alpha}\sin(\alpha z)
+},
+\qquad\text{(10)}
+}
+
+\PrintMath{
+\boxed{
+y(z)
+=y_0\cos(\alpha z)
++\frac{\theta_{y0}}{\alpha}\sin(\alpha z)
+}.
+\qquad\text{(11)}
+}
+
+因此，光线的完整轨迹为
+
+\PrintMath{
+\boxed{
+\vec{r}(z)
+=x(z)\hat{x}+y(z)\hat{y}+z\hat{z}
+},
+}
+
+其中 \(x(z)\)、\(y(z)\) 由式（10）、式（11）给出。
+
+横向运动的完整周期为
+
+\PrintMath{
+\boxed{L=\frac{2\pi}{\alpha}}.
+}
+
+也就是说，光线在传播过程中周期性地靠近和远离光纤轴线，而不会像均匀介质中的光线那样一直沿直线远离轴线。
+
+\subsubsection{五、两种常见入射条件}\label{ux4e94ux4e24ux79cdux5e38ux89c1ux5165ux5c04ux6761ux4ef6}
+
+\markright{五、两种常见入射条件}
+
+\paragraph{1. 从同一个点发出的光线}\label{ux4eceux540cux4e00ux4e2aux70b9ux53d1ux51faux7684ux5149ux7ebf}
+
+如果许多光线都从同一个横向位置 \((x_0,y_0)\) 出发，但初始斜率不同，那么在
+
+\PrintMath{
+z=\frac{m\pi}{\alpha},
+\qquad m=1,2,3,\cdots
+}
+
+处有 \(\sin(\alpha z)=0\)，所以
+
+\PrintMath{
+x(z)=(-1)^m x_0,
+\qquad
+y(z)=(-1)^m y_0.
+}
+
+此时结果与初始斜率无关，因而这些光线会重新会聚成一点。若出发点在轴线上，即 \(x_0=y_0=0\)，聚焦点也在轴线上：
+
+\PrintMath{
+\boxed{
+z=\frac{m\pi}{\alpha}
+}.
+}
+
+需要注意：从轴线上出发但具有不同初始倾角，并不叫``严格沿 \(z\) 轴入射''；严格沿轴入射还要求 \(\theta_{x0}=\theta_{y0}=0\)，此时光线会一直留在轴线上。
+
+\paragraph{2. 一束彼此平行的近轴光线}\label{ux4e00ux675fux5f7cux6b64ux5e73ux884cux7684ux8fd1ux8f74ux5149ux7ebf}
+
+若入射光线彼此平行于 \(z\) 轴，则
+
+\PrintMath{
+\theta_{x0}=\theta_{y0}=0.
+}
+
+轨迹化为
+
+\PrintMath{
+x(z)=x_0\cos(\alpha z),
+\qquad
+y(z)=y_0\cos(\alpha z).
+}
+
+当 \(\cos(\alpha z)=0\) 时，不同初始位置的光线同时到达轴线，所以聚焦位置为
+
+\PrintMath{
+\boxed{
+z=\frac{(2m+1)\pi}{2\alpha},
+\qquad m=0,1,2,\cdots
+}.
+}
+
+这就是平方律渐变折射率光纤的自聚焦性质。
+
+\subsubsection{六、轨迹形状}\label{ux516dux8f68ux8ff9ux5f62ux72b6}
+
+\markright{六、轨迹形状}
+
+\begin{itemize}
+\tightlist
+\item
+  若光线始终位于某个包含 \(z\) 轴的平面内，例如 \(y_0=\theta_{y0}=0\)，则 \(y(z)=0\)，光线在该平面内沿正弦形轨迹传播；
+\item
+  一般情况下，\(x(z)\) 和 \(y(z)\) 都作同频率的简谐变化，光线会周期性地绕轴传播，其横截面投影可以是直线或椭圆。
+\end{itemize}
+
+\begin{quote}
+\textbf{结论}：平方律折射率分布使横向折射率梯度始终指向光纤轴线。近轴条件下，\(x(z)\) 和 \(y(z)\) 都满足简谐振动方程，因此光线沿周期为 \(2\pi/\alpha\) 的正弦型轨迹传播，并在由初始位置和初始倾角决定的位置周期性会聚。
+\end{quote}
+
+\clearpage\section{2-D09 推导模式场的横向分量与纵向分量的关系式}\label{src1a8ecc35c288}\markboth{2-D09 由纵向场推导横向场恢复公式}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-D09；\textbf{优先级}：P1
+
+\textbf{相近题型可能性}：高（推断）；\textbf{零级题类}：推导证明；\textbf{一级方向与知识点}：模式场／横纵分量联系
+
+\textbf{二级方法}：分解旋度并联立消元；\textbf{方法编号}：2-M04
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：第二章公式推导式(2-1-26)---(2-1-29)；讲义2.1；{2.1.4\_模式场横向分量与纵向分量的关系\allowbreak{}\textsuperscript{〔03册·第48页〕}\allowbreak{}}。正式推导流程题目化。
+
+\textbf{优先级依据}：公式推导文档专门展开，直接支撑第三、四章场分量推导。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}。采用 \(e^{i\beta z-i\omega t}\)，\(k_0=\omega/c=2\pi/\lambda_0\)。下文重列本题所需公式。
+
+\subsection{题干}\label{ux9898ux5e72}
+
+\markright{题干}
+
+在无源、各向同性、无磁性正规波导中，证明横向模式场可以由纵向分量 \(E_z,H_z\) 的横向梯度表示，写出两条模式场的横向分量与纵向分量的关系式和分母限制。
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54}
+
+\markright{完整解答}
+
+\(\vec E=\vec E_t+E_z\hat z\)、\(\vec H=\vec H_t+H_z\hat z\)；\(\vec E_t,\vec H_t\) 为横向矢量，\(E_z,H_z\) 为标量，均省略公共 \(e^{i\beta z}\)。
+
+\subsection{二、从旋度方程拆出四个关系}\label{ux4e8cux4eceux65cbux5ea6ux65b9ux7a0bux62c6ux51faux56dbux4e2aux5173ux7cfb}
+
+\markright{二、从旋度方程拆出四个关系}
+
+采用 \(e^{-i\omega t}\) 约定时，麦克斯韦旋度方程为
+
+\PrintMath{
+\nabla\times\boldsymbol E=i\omega\mu_0\boldsymbol H,
+\qquad
+\nabla\times\boldsymbol H=-i\omega\varepsilon\boldsymbol E.
+}
+
+分别比较横向和纵向分量，得到
+
+可以先看一个分量：\((\nabla\times\boldsymbol E)_x=\partial_yE_z-\partial_zE_y=i\omega\mu_0H_x\)。它由纵向场 \(E_z\) 的横向变化与横向场 \(E_y\) 的纵向变化共同构成。\(y\) 分量同样包含这两类变化，把 \(x,y\) 两式合写为一个矢量式，便得到下面第二式；剩下的 \(z\) 分量只含 \(E_x,E_y\) 的横向导数，便得到第一式。\(\nabla_t\) 表示只对 \(x,y\) 求导。
+
+\PrintMath{
+\nabla_t\times\boldsymbol E_t=i\omega\mu_0\hat{\boldsymbol z}H_z,
+}
+
+\PrintMath{
+\nabla_t E_z\times\hat{\boldsymbol z}
++\hat{\boldsymbol z}\times\frac{\partial\boldsymbol E_t}{\partial z}
+=i\omega\mu_0\boldsymbol H_t,
+}
+
+\PrintMath{
+\nabla_t\times\boldsymbol H_t=-i\omega\varepsilon\hat{\boldsymbol z}E_z,
+}
+
+\PrintMath{
+\nabla_t H_z\times\hat{\boldsymbol z}
++\hat{\boldsymbol z}\times\frac{\partial\boldsymbol H_t}{\partial z}
+=-i\omega\varepsilon\boldsymbol E_t.
+}
+
+讲义写成 \(\nabla_t\times\boldsymbol E_z\) 等紧凑形式；这里展开为标量纵向分量乘单位矢量，含义相同。
+
+\subsection{三、代入模式的纵向变化}\label{ux4e09ux4ee3ux5165ux6a21ux5f0fux7684ux7eb5ux5411ux53d8ux5316}
+
+\markright{三、代入模式的纵向变化}
+
+对正规波导模式，所有场分量都有公共因子 \(e^{i\beta z}\)，所以
+
+\PrintMath{
+\frac{\partial}{\partial z}\rightarrow i\beta.
+}
+
+把它代入上面的四个关系，并联立消去横向场，可由 \(E_z,H_z\) 求出 \(\boldsymbol E_t,\boldsymbol H_t\)。
+
+``联立消去''的过程可以先写成两个较容易处理的横向矢量方程。对前面的两个横向关系左乘 \(\hat{\boldsymbol z}\times\)，并用 \(\hat{\boldsymbol z}\times(\hat{\boldsymbol z}\times\boldsymbol A_t)=-\boldsymbol A_t\)，可得 \PrintMath{
+\beta\boldsymbol E_t+\omega\mu_0\hat{\boldsymbol z}\times\boldsymbol H_t
+=-i\nabla_tE_z,
+} \PrintMath{
+\beta\boldsymbol H_t-\omega\varepsilon\hat{\boldsymbol z}\times\boldsymbol E_t
+=-i\nabla_tH_z.
+} 再用 \(\hat{\boldsymbol z}\) 叉乘第二式： \PrintMath{
+\beta\hat{\boldsymbol z}\times\boldsymbol H_t+\omega\varepsilon\boldsymbol E_t
+=-i\hat{\boldsymbol z}\times\nabla_tH_z.
+} 由第一式代换 \(\hat{\boldsymbol z}\times\boldsymbol H_t\)，整理得到 \PrintMath{
+(\omega^2\mu_0\varepsilon-\beta^2)\boldsymbol E_t
+=i\left[-\omega\mu_0\hat{\boldsymbol z}\times\nabla_tH_z+\beta\nabla_tE_z\right].
+} 这就是下面电场公式的分子和分母。交换 \(\boldsymbol E\)、\(\boldsymbol H\) 并按麦克斯韦方程中的符号做同样消元，可得到磁场公式。 磁场的消元也可直接核对：对第一式作 \(\hat z\times\)，得 \(\beta\hat z\times\boldsymbol E_t-\omega\mu_0\boldsymbol H_t=-i\hat z\times\nabla_tE_z\)；由第二式代换 \(\hat z\times\boldsymbol E_t\)，收集 \(\boldsymbol H_t\)，得到 \((\omega^2\mu_0\varepsilon-\beta^2)\boldsymbol H_t=i[\omega\varepsilon\hat z\times\nabla_tE_z+\beta\nabla_tH_z]\)。
+
+\subsection{四、横向场由纵向场确定}\label{ux56dbux6a2aux5411ux573aux7531ux7eb5ux5411ux573aux786eux5b9a}
+
+\markright{四、横向场由纵向场确定}
+
+定义局部横向波数平方
+
+这里 \(\beta\) 是每米纵向相位增量，\(k_0=\omega/c\) 是真空波数，\(c\) 为真空光速，\(n=\sqrt{\varepsilon/\varepsilon_0}\) 为无磁性材料折射率；\(k_t^2\) 是方便书写的局部系数（单位 \(\mathrm{m^{-2}}\)），可能为负，不能因为名称里有``平方''就默认它一定大于零。
+
+\PrintMath{
+k_t^2=\omega^2\mu_0\varepsilon-\beta^2=k_0^2n^2-\beta^2.
+}
+
+则
+
+\PrintMath{
+\boldsymbol E_t=\frac{i}{k_t^2}
+\left[-\omega\mu_0\hat{\boldsymbol z}\times\nabla_tH_z
++\beta\nabla_tE_z\right],
+}
+
+\PrintMath{
+\boldsymbol H_t=\frac{i}{k_t^2}
+\left[\omega\varepsilon\hat{\boldsymbol z}\times\nabla_tE_z
++\beta\nabla_tH_z\right].
+}
+
+使用这两式时要特别核对符号：共同分母为 \(\omega^2\mu_0\varepsilon-\beta^2\)；电场式中 \(H_z\) 项带负号，磁场式中两个项均为正号。
+
+\subsection{得分检查}\label{ux5f97ux5206ux68c0ux67e5}
+
+\markright{得分检查}
+
+模式场的横向分量与纵向分量的关系式分母 \(k_t^2=k_0^2n^2-\beta^2\) 必须非零。式中 \(\varepsilon\) 是局部材料电容率；不同区域分别算，再施加界面条件。\(k_t^2\) 可以为负，负值对应横向倏逝而非自动没有场。关于TEM的特殊处理见同目录2-D10，纸面作答必须回到未除以分母的关系。
+
+\clearpage\section{2-D14 由边界条件推导TE与TM菲涅耳系数}\label{src557e34dc8e0d}\markboth{2-D14 由边界条件推导TE与TM菲涅耳系数}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-D14；\textbf{优先级}：P1
+
+\textbf{相近题型可能性}：高（推断）；\textbf{零级题类}：推导证明；\textbf{一级方向与知识点}：界面光学／TE与TM反射振幅
+
+\textbf{二级方法}：切向场连续建立二元线性方程；\textbf{方法编号}：2-M06
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：讲义2.2菲涅耳公式；{2.2\_反射折射与菲涅耳公式\_推导二\allowbreak{}\textsuperscript{〔03册·第62页〕}\allowbreak{}}。正式推导整理，重点用于后续反射相移和第三章本征方程。
+
+\textbf{优先级依据}：两份推导笔记明确展开，界面法直接贯穿后续本征值题，题型复用高。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}。采用 \(e^{i\beta z-i\omega t}\)，\(k_0=\omega/c=2\pi/\lambda_0\)。下文重列所需公式。
+
+\subsection{题干}\label{ux9898ux5e72-1}
+
+\markright{题干}
+
+在两个无损非磁性介质的平面界面，从切向场连续推导TE和TM的振幅反射系数。TE按 \(E_r/E_i\) 定义，TM按讲义的 \(H_r/H_i\) 定义。解释为何正入射时两系数相差负号而功率反射率相等。
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54-1}
+
+\markright{完整解答}
+
+\subsubsection{一、推导前先固定约定}\label{ux4e00ux63a8ux5bfcux524dux5148ux56faux5b9aux7ea6ux5b9a}
+
+\markright{一、推导前先固定约定}
+
+界面取为 \(x=0\)，入射面为 \(xOz\)，时间因子取 \(e^{-i\omega t}\)。反射、折射定律已经给出 独立阅读时先看符号：\(x\) 是法向、\(z\) 是沿面方向，\(\hat{\vec y}\) 是垂直入射面的单位矢量；\(n_1,n_2\) 分别为入射侧和透射侧折射率。\(\theta_1,\theta_r,\theta_2\) 为从法线量起的入射、反射、透射角。\(\vec E,\vec H\) 是电磁场复振幅，\(E_0,H_0\) 不带撇为入射，单撇为反射、双撇为透射；这些撇号不是求导。\(\omega\) 是角频率、\(t\) 是时间，\(i^2=-1\)；\(\vec k\) 是波矢，\(\mu_0\) 是真空磁导率，\(\varepsilon\) 是所在材料的电容率。\(\eta_j=\eta_0/n_j\) 是第 \(j\) 种材料的波阻抗，\(\eta_0=\sqrt{\mu_0/\varepsilon_0}\)，\(\varepsilon_0\) 为真空电容率，\(j=1,2\)。
+
+\PrintMath{
+\theta_r=\theta_1,
+\qquad
+n_1\sin\theta_1=n_2\sin\theta_2.
+}
+
+讲义对两种偏振采用不同场量定义反射系数：
+
+\begin{itemize}
+\tightlist
+\item
+  TE 波用电场振幅 \(r_{\mathrm{TE}}=E_0'/E_0\)；
+\item
+  TM 波用磁场振幅 \(r_{\mathrm{TM}}=H_0'/H_0\)。
+\end{itemize}
+
+比较公式时必须先确认这个定义，否则 TM 反射系数可能相差一个负号。
+
+\subsubsection{二、TE 波：电场垂直于入射面}\label{ux4e8cte-ux6ce2ux7535ux573aux5782ux76f4ux4e8eux5165ux5c04ux9762}
+
+\markright{二、TE 波：电场垂直于入射面}
+
+取三列波的电场均沿 \(y\) 方向：
+
+\PrintMath{
+\vec E_i=\hat{\vec y}E_0,
+\quad
+\vec E_r=\hat{\vec y}E_0',
+\quad
+\vec E_t=\hat{\vec y}E_0''.
+}
+
+平面波中
+
+\PrintMath{
+\vec H=\frac{1}{\omega\mu_0}\vec k\times\vec E.
+}
+
+因此三列波在界面上的切向磁场分量为
+
+\PrintMath{
+H_{iz}=\frac{n_1}{\eta_0}E_0\cos\theta_1,
+}
+
+\PrintMath{
+H_{rz}=-\frac{n_1}{\eta_0}E_0'\cos\theta_1,
+}
+
+\PrintMath{
+H_{tz}=\frac{n_2}{\eta_0}E_0''\cos\theta_2.
+}
+
+反射项的负号来自反射波波矢法向分量的反向。切向 \(E_y\)、\(H_z\) 连续，给出
+
+\PrintMath{
+E_0+E_0'=E_0'',
+}
+
+\PrintMath{
+n_1\cos\theta_1(E_0-E_0')
+=n_2\cos\theta_2E_0''.
+}
+
+令 \(r_{\mathrm{TE}}=E_0'/E_0\)，消去透射振幅，得到 消元具体是：第一式除以 \(E_0\) 得 \(E_0''/E_0=1+r\)；代入第二式得到 \(a(1-r)=b(1+r)\)，其中 \(a=n_1\cos\theta_1\)、\(b=n_2\cos\theta_2\)。展开后 \(a-b=(a+b)r\)，再除以 \(a+b\) 就是下式。TM 的消元相同，只需改用 \(a=\eta_1\cos\theta_1\)、\(b=\eta_2\cos\theta_2\)。
+
+\PrintMath{
+\boxed{
+r_{\mathrm{TE}}=
+\frac{n_1\cos\theta_1-n_2\cos\theta_2}
+{n_1\cos\theta_1+n_2\cos\theta_2}
+}.
+}
+
+斯涅耳定律给出
+
+\PrintMath{
+n_2\cos\theta_2
+=\sqrt{n_2^2-n_1^2\sin^2\theta_1},
+}
+
+所以讲义把 TE 反射系数写成
+
+\PrintMath{
+r_{\mathrm{TE}}=
+\frac{n_1\cos\theta_1-
+\sqrt{n_2^2-n_1^2\sin^2\theta_1}}
+{n_1\cos\theta_1+
+\sqrt{n_2^2-n_1^2\sin^2\theta_1}}.
+}
+
+\subsubsection{三、TM 波：磁场垂直于入射面}\label{ux4e09tm-ux6ce2ux78c1ux573aux5782ux76f4ux4e8eux5165ux5c04ux9762}
+
+\markright{三、TM 波：磁场垂直于入射面}
+
+为与讲义一致，取
+
+\PrintMath{
+\vec H_i=\hat{\vec y}H_0,
+\quad
+\vec H_r=\hat{\vec y}H_0',
+\quad
+\vec H_t=\hat{\vec y}H_0''.
+}
+
+平面波中
+
+\PrintMath{
+\vec E=-\frac{1}{\omega\varepsilon}\vec k\times\vec H.
+}
+
+三列波在界面上的切向电场分量为
+
+\PrintMath{
+E_{iz}=-\eta_1H_0\cos\theta_1,
+}
+
+\PrintMath{
+E_{rz}=+\eta_1H_0'\cos\theta_1,
+}
+
+\PrintMath{
+E_{tz}=-\eta_2H_0''\cos\theta_2.
+}
+
+切向 \(H_y\)、\(E_z\) 连续：
+
+\PrintMath{
+H_0+H_0'=H_0'',
+}
+
+\PrintMath{
+\eta_1\cos\theta_1(H_0-H_0')
+=\eta_2\cos\theta_2H_0''.
+}
+
+令 \(r_{\mathrm{TM}}=H_0'/H_0\)，再用 \(\eta_j=\eta_0/n_j\) 消去透射振幅：
+
+\PrintMath{
+r_{\mathrm{TM}}=
+\frac{n_2\cos\theta_1-n_1\cos\theta_2}
+{n_2\cos\theta_1+n_1\cos\theta_2}.
+}
+
+代入 \(n_2\cos\theta_2\) 的根式，得到讲义形式
+
+\PrintMath{
+\boxed{
+r_{\mathrm{TM}}=
+\frac{n_2^2\cos\theta_1-
+n_1\sqrt{n_2^2-n_1^2\sin^2\theta_1}}
+{n_2^2\cos\theta_1+
+n_1\sqrt{n_2^2-n_1^2\sin^2\theta_1}}
+}.
+}
+
+\subsubsection{四、用正入射检查符号}\label{ux56dbux7528ux6b63ux5165ux5c04ux68c0ux67e5ux7b26ux53f7}
+
+\markright{四、用正入射检查符号}
+
+令 \(\theta_1=0\)：
+
+\PrintMath{
+r_{\mathrm{TE}}=\frac{n_1-n_2}{n_1+n_2},
+\qquad
+r_{\mathrm{TM}}=\frac{n_2-n_1}{n_2+n_1}.
+}
+
+因此在讲义的场量定义下
+
+\PrintMath{
+r_{\mathrm{TE}}=-r_{\mathrm{TM}}.
+}
+
+这不表示正入射时两种偏振有不同反射率。两种定义使用的场量方向不同，而功率反射率均为
+
+\PrintMath{
+R=|r|^2.
+} \(r\) 是振幅比，可以带相位；\(R\) 是反射功率占入射功率的比例。\(\vert{}r\vert{}\) 是复数模；两者不能相混。例如 \(r=-0.2\) 时，电场反相且幅度为入射的五分之一，而反射功率为 \(R=0.04\)。
+
+\begin{quote}
+\textbf{结论}：菲涅耳振幅系数由切向电场、磁场连续共同决定。讲义的 TE 系数以电场振幅定义，TM 系数以磁场振幅定义，正入射时二者因此相差一个负号。
+\end{quote}
+
+\clearpage\section{2-D15 由复反射系数推导全反射相移}\label{src8d1d3e21ea5a}\markboth{2-D15 由复反射系数推导全反射相移}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-D15；\textbf{优先级}：P1
+
+\textbf{相近题型可能性}：高（推断）；\textbf{零级题类}：推导证明；\textbf{一级方向与知识点}：界面光学／临界角与TE、TM半相移
+
+\textbf{二级方法}：取衰减虚根并作复数辐角相减；\textbf{方法编号}：2-M07
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：第二章公式推导``P11 若θ1＞θc''；{2.2.1\_3\_全反射时TE与TM波的相移\allowbreak{}\textsuperscript{〔03册·第68页〕}\allowbreak{}}；{2.2\_从菲涅耳公式到反射相移\_结合习题3.1\allowbreak{}\textsuperscript{〔03册·第71页〕}\allowbreak{}}。含原补充P=κ例。
+
+\textbf{优先级依据}：公式推导专门要求，且衔接第三章作业3.1和多次答疑重点。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}。采用 \(e^{i\beta z-i\omega t}\)，\(k_0=\omega/c=2\pi/\lambda_0\)。下文重列所需公式。
+
+\subsection{题干}\label{ux9898ux5e72-2}
+
+\markright{题干}
+
+光从 \(n_1\) 入射至 \(n_2\)，\(n_1>n_2\)，角度从法线量起。由菲涅耳公式证明全反射时 \(\vert{}r\vert{}=1\)，求TE、TM半相移和一次反射的完整相移。换成第三章的横向波数 \(\kappa\) 与包层衰减常数 \(P\)，并计算 \(P=\kappa>0\) 的TE特例。若同时含两种偏振，写出反射后的相对相位增量。
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54-2}
+
+\markright{完整解答}
+
+全反射要求 \(\theta_1>\theta_c=\arcsin(n_2/n_1)\)。定义无单位正数 \PrintMath{
+Q=\sqrt{n_1^2\sin^2\theta_1-n_2^2}.
+} 透射波法向波数应取 \(k_{2x}=ik_0Q\)，使介质2内 \(e^{ik_{2x}x}=e^{-k_0Qx}\) 衰减。于是 \PrintMath{
+r_{\rm TE}=\frac{n_1\cos\theta_1-iQ}{n_1\cos\theta_1+iQ},\qquad
+r_{\rm TM}^{(H)}=\frac{n_2^2\cos\theta_1-in_1Q}{n_2^2\cos\theta_1+in_1Q}.
+} 两个分式均为共轭数之比，因此模为1。对正数 \(a,b\)，\(a\pm ib\) 的辐角为 \(\pm\arctan(b/a)\)，相除得到 \PrintMath{
+\frac{a-ib}{a+ib}=e^{-2i\arctan(b/a)}.
+} 由此，讲义定义 \(r=e^{-2i\phi}\)，给 \PrintMath{
+\boxed{\phi_{\rm TE}=\arctan\frac Q{n_1\cos\theta_1}},\qquad
+\boxed{\phi_{\rm TM}=\arctan\left(\frac{n_1^2}{n_2^2}\frac Q{n_1\cos\theta_1}\right)}.
+} 一次反射完整相移为 \(\boxed{\delta=\arg r=-2\phi}\)。2来自分子和分母辐角相减。
+
+换成 \(\beta=n_1k_0\sin\theta_1\)、\(\kappa=n_1k_0\cos\theta_1\)、\(P=\sqrt{\beta^2-k_0^2n_2^2}=k_0Q\)，得 \PrintMath{
+\boxed{r_{\rm TE}=\frac{\kappa-iP}{\kappa+iP},\quad\delta_{\rm TE}=-2\arctan(P/\kappa),\quad\phi_{\rm TE}=\arctan(P/\kappa)}.
+} 若 \(P=\kappa\)，\(r=(1-i)/(1+i)=-i\)，故完整相移为 \(-\pi/2\)，半相移为 \(\pi/4\)。这些角度描述场的相位，不是反射光线与法线的夹角。
+
+同时含TE、TM分量时，两分量振幅绝对值不变，相对相位增加 \PrintMath{
+\Delta\delta=\delta_{\rm TM}-\delta_{\rm TE}
+=-2(\phi_{\rm TM}-\phi_{\rm TE}).
+} 若题目给出初始相对相位，反射后加上该增量；反射多次则按每次条件累计。
+
+\textbf{端点检查}：\(\theta_1\to\theta_c^+\) 时 \(Q\to0\)，两半相移趋零；\(\theta_1\to90^\circ\) 时两者趋 \(\pi/2\)。中间角度 \(\phi_{\rm TM}>\phi_{\rm TE}\)。
+
+\clearpage\section{2-C04 全反射相移GH位移与有效厚度综合}\label{src643bcf1e562c}\markboth{2-C04 全反射相移GH位移与有效厚度综合}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-C04；\textbf{优先级}：P1
+
+\textbf{相近题型可能性}：高（推断）；\textbf{零级题类}：计算题；\textbf{一级方向与知识点}：界面光学／TE与TM相移和穿透
+
+\textbf{二级方法}：先判全反射再求相移及位移；\textbf{方法编号}：2-M07
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：{第二章\_模拟题\allowbreak{}\textsuperscript{〔02册·第5页〕}\allowbreak{}}第15题，旧模拟数值题；由讲义正式相移、GH与有效厚度公式组合。反射系数P=κ例另见2-D15。
+
+\textbf{优先级依据}：讲义中相移、GH与有效厚度可合并成完整多问计算，且连接第三章尾场问题。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}；下文重列计算所需公式，纸面不依赖链接。
+
+\subsection{题干}\label{ux9898ux5e72-3}
+
+\markright{题干}
+
+\(n_1=1.50\)、\(n_2=1.00\)、\(\lambda_0=1.00\,\mu\mathrm m\)，入射角 \(\theta_1=60.0^\circ\)（相对法线），两侧无损、非磁性且窄角谱近似适用。求临界角、TE/TM半相移及完整相移、TE等效法向深度、两偏振总GH位移。若对称平板两界面参数相同、芯层全厚 \(h=2.00\,\mu\mathrm m\)，求TE有效厚度。
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54-3}
+
+\markright{完整解答}
+
+\textbf{1. 先检查全反射。} \PrintMath{
+\theta_c=\arcsin\frac{n_2}{n_1}=\arcsin\frac23=\boxed{41.81^\circ}.
+} 60°大于临界角，满足全反射。定义 \PrintMath{
+Q=\sqrt{n_1^2\sin^2\theta_1-n_2^2}
+=\sqrt{2.25\times0.75-1}=0.829156.
+}
+
+\textbf{2. 求半相移和完整相移。} \PrintMath{
+\phi_{\rm TE}=\arctan\frac Q{n_1\cos\theta_1}
+=\arctan\frac{0.829156}{0.750000}=\boxed{0.835482\,\mathrm{rad}},
+} \PrintMath{
+\phi_{\rm TM}=\arctan\left(\frac{n_1^2}{n_2^2}\frac Q{n_1\cos\theta_1}\right)
+=\boxed{1.18855\,\mathrm{rad}}.
+} 按 \(r=e^{-2i\phi}\)，一次反射完整相移 \PrintMath{
+\boxed{\delta_{\rm TE}=-1.67096\,\mathrm{rad},\qquad\delta_{\rm TM}=-2.37711\,\mathrm{rad}}.
+} 这一步没有再按往返乘2；定义中的2已经是一次反射的完整相移。
+
+\textbf{3. 求法向深度。} 真空波数 \(k_0=2\pi\,\mu\mathrm m^{-1}\)，低折射率一侧的场幅衰减常数 \PrintMath{
+\alpha=k_0Q=5.20974\,\mu\mathrm m^{-1}.
+} TE等效深度恰等于振幅 \(1/e\) 深度： \PrintMath{
+\boxed{x_s^{\rm TE}=\frac1\alpha=0.191948\,\mu\mathrm m}.
+} 若问强度 \(1/e\) 深度，应为 \(1/(2\alpha)=0.095974\,\mu\mathrm m\)。
+
+\textbf{4. 求沿面总位移。} \PrintMath{
+D_{\rm TE}=2z_s^{\rm TE}=\frac{2\tan\theta_1}{\alpha}
+=\boxed{0.664928\,\mu\mathrm m}.
+} TM修正因子必须在纸面写出： \PrintMath{
+F_{\rm TM}=\frac{n_2^2}{n_1^2\sin^2\theta_1-n_2^2\cos^2\theta_1}
+=\frac1{1.6875-0.25}=0.695652.
+} 故 \(\boxed{D_{\rm TM}=F_{\rm TM}D_{\rm TE}=0.462558\,\mu\mathrm m}\)。TM等效深度为 \(x_s^{\rm TM}=F_{\rm TM}/\alpha\)，与场幅指数深度不同。
+
+\textbf{5. 求有效厚度。} 两侧相同，TE各伸入 \(1/\alpha\)，所以 \PrintMath{
+\boxed{h_{\rm eff}^{\rm TE}=h+x_s+x_c=2.00+2(0.191948)=2.38390\,\mu\mathrm m}.
+} 不能把两个沿面GH位移直接加到法向厚度上。
+
+\clearpage\section{2-C06 自聚焦轨迹周期和两种会聚位置}\label{src3c3181d03005}\markboth{2-C06 自聚焦轨迹周期和两种会聚位置}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-C06；\textbf{优先级}：P1
+
+\textbf{相近题型可能性}：高（推断）；\textbf{零级题类}：计算题；\textbf{一级方向与知识点}：射线光学／自聚焦初值计算
+
+\textbf{二级方法}：简谐轨迹代初值与消去光线标签；\textbf{方法编号}：2-M09
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：{第二章\_模拟题\allowbreak{}\textsuperscript{〔02册·第5页〕}\allowbreak{}}第17题；作业8符号解的旧模拟数值应用。
+
+\textbf{优先级依据}：作业8有明确符号解，换初始条件和数值即可出题，且两种会聚易区分学生掌握程度。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}；下文重列计算所需公式，纸面不依赖链接。
+
+\subsection{题干}\label{ux9898ux5e72-4}
+
+\markright{题干}
+
+\(n^2=n_0^2[1-\alpha^2(x^2+y^2)]\)，\(\alpha=0.200\,\mathrm{mm^{-1}}\)。近轴光线初值 \(x_0=0.100\,\mathrm{mm}\)、\(x'_0=0.0200\)、\(y_0=y'_0=0\)。求轨迹、完整周期及 \(z=\pi/(2\alpha)\) 处的 \(x\)。再求轴上同一点发出、初斜率不同的光线首次再会聚位置；不同位置平行于轴入射的光线首次聚焦位置。
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54-4}
+
+\markright{完整解答}
+
+由射线方程，在 \(\vert{}x'\vert{},\vert{}y'\vert{}\ll1\)、\(\alpha\sqrt{x^2+y^2}\ll1\) 下化为 \(x''+\alpha^2x=0\)，\(y\)同理。通解为 \(x=A\cos\alpha z+B\sin\alpha z\)。在 \(z=0\) 代 \(x_0\) 得 \(A=x_0\)；求导再代 \(x'_0\) 得 \(B=x'_0/\alpha\)，所以 \PrintMath{
+x(z)=x_0\cos\alpha z+\frac{x'_0}{\alpha}\sin\alpha z.
+} 注意初始斜率 \(x'_0=dx/dz\) 无单位。代入已知值： \PrintMath{
+\boxed{x(z)=0.100\cos(0.200z)+0.100\sin(0.200z)\quad(\mathrm{mm})},\qquad\boxed{y(z)=0}.
+} 这里 \(z\) 也用mm。完整周期满足相角增加 \(2\pi\)，故 \PrintMath{
+\boxed{L=2\pi/\alpha=31.416\,\mathrm{mm}}.
+} 在 \(z=\pi/(2\alpha)=7.85398\,\mathrm{mm}\) 处，余弦为0、正弦为1，因此 \(\boxed{x=0.100\,\mathrm{mm}}\)。
+
+对第一组光线，\(x_0=y_0=0\)，不同初斜率作为光线标签，轨迹为 \(x=(x'_0/\alpha)\sin\alpha z\)。当正弦第一次再为零，所有斜率同时给 \(x=y=0\)，故 \PrintMath{
+\boxed{z_{\rm \text{再会聚}}=\pi/\alpha=15.708\,\mathrm{mm}}.
+} 对第二组，初斜率为零，标签是初始位置，轨迹为 \(x=x_0\cos\alpha z\)。余弦第一次为零时所有位置同时到轴上，故 \PrintMath{
+\boxed{z_{\rm \text{平行光聚焦}}=\pi/(2\alpha)=7.85398\,\mathrm{mm}}.
+} 完整周期、同点再会聚间距、平行光首次焦距依次为 \(2\pi/\alpha\)、\(\pi/\alpha\)、\(\pi/(2\alpha)\)。不能只看到``聚焦''二字就选同一长度。
+
+\clearpage\section{2-D01 Maxwell方程的积分与微分形式互推}\label{srcabb0fd9953cc}\markboth{2-D01 Maxwell方程的积分与微分形式互推}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-D01；\textbf{优先级}：P2
+
+\textbf{相近题型可能性}：中（推断）；\textbf{零级题类}：推导证明；\textbf{一级方向与知识点}：电磁场基础／积分定理与电荷守恒
+
+\textbf{二级方法}：散度定理和Stokes定理；\textbf{方法编号}：2-M01
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：作业1原题（题干截图已核对）；新增互推与守恒证明为依原题扩展。原题纯表述部分作为推导的起点。
+
+\textbf{优先级依据}：原作业1以写方程为主；开卷后机械背写价值下降，互推及守恒适合作为大题起步。
+
+\textbf{纸面公式约定}：沿用 {第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}} 的 \(e^{i\beta z-i\omega t}\)；\(k_0=\omega/c=2\pi/\lambda_0\)，非磁性材料 \(\varepsilon=\varepsilon_0n^2\)。本题所需关系均在下文列出。
+
+\subsection{题目}\label{ux9898ux76ee-5}
+
+\markright{题目}
+
+分别写出 Maxwell 方程组的微分形式和积分形式，并用文字表述每一个方程的物理含义。
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-5}
+
+\markright{解题分析}
+
+Maxwell 方程组把电场、磁场以及它们的源------电荷和电流------统一联系起来。它有两种等价的写法：
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{微分形式}描述空间中每一点附近的局部关系；
+\item
+  \textbf{积分形式}描述一条闭合曲线或一个闭合曲面所包围区域的整体关系。
+\end{itemize}
+
+本题采用导波光学中常用的宏观场量 \(\vec{E}\)、\(\vec{D}\)、\(\vec{H}\) 和 \(\vec{B}\)，并与 {麦克斯韦方程组、物质方程与边值关系\allowbreak{}\textsuperscript{〔03册·第38页〕}\allowbreak{}}、麦克斯韦方程组的完整形式 中的记号保持一致。
+
+\subsubsection{一、法拉第电磁感应定律}\label{ux4e00ux6cd5ux62c9ux7b2cux7535ux78c1ux611fux5e94ux5b9aux5f8b}
+
+\markright{一、法拉第电磁感应定律}
+
+\textbf{微分形式}：
+
+\PrintMath{
+\boxed{\nabla\times\vec{E}=-\frac{\partial\vec{B}}{\partial t}}
+}
+
+\textbf{积分形式}：
+
+\PrintMath{
+\boxed{\oint_C\vec{E}\cdot\mathrm d\vec{l}
+=-\iint_S\frac{\partial\vec{B}}{\partial t}\cdot\mathrm d\vec{S}}
+}
+
+其中，闭合曲线 \(C\) 是曲面 \(S\) 的边界，即 \(C=\partial S\)。曲线的绕行方向和曲面法向满足右手定则。
+
+\textbf{物理含义}：随时间变化的磁场会在周围产生\textbf{涡旋电场}。积分形式左边是电场沿闭合回路一周的环量，也就是该回路上的感应电动势；右边是穿过回路的磁通量变化率的负值。负号反映楞次定律：感应电场产生的作用总要阻碍原磁通量的变化。
+
+\subsubsection{二、安培---Maxwell 定律}\label{ux4e8cux5b89ux57f9maxwell-ux5b9aux5f8b}
+
+\markright{二、安培—Maxwell 定律}
+
+\textbf{微分形式}：
+
+\PrintMath{
+\boxed{\nabla\times\vec{H}=\vec{J}+\frac{\partial\vec{D}}{\partial t}}
+}
+
+\textbf{积分形式}：
+
+\PrintMath{
+\boxed{\oint_C\vec{H}\cdot\mathrm d\vec{l}
+=\iint_S\left(\vec{J}+\frac{\partial\vec{D}}{\partial t}\right)
+\cdot\mathrm d\vec{S}}
+}
+
+也可以把右边拆开写成
+
+\PrintMath{
+\oint_C\vec{H}\cdot\mathrm d\vec{l}
+=\iint_S\vec{J}\cdot\mathrm d\vec{S}
++\frac{\mathrm d}{\mathrm dt}\iint_S\vec{D}\cdot\mathrm d\vec{S}.
+}
+
+\textbf{物理含义}：传导电流 \(\vec{J}\) 和随时间变化的电场都会在周围产生\textbf{涡旋磁场}。其中 \(\partial\vec{D}/\partial t\) 称为位移电流密度。它说明即使某处没有真实电荷穿过，只要电场随时间变化，仍然可以激发磁场。例如电容器两极板之间没有传导电流，但变化的电场仍能使磁场连续存在。
+
+\subsubsection{三、电场的高斯定律}\label{ux4e09ux7535ux573aux7684ux9ad8ux65afux5b9aux5f8b}
+
+\markright{三、电场的高斯定律}
+
+\textbf{微分形式}：
+
+\PrintMath{
+\boxed{\nabla\cdot\vec{D}=\rho}
+}
+
+\textbf{积分形式}：
+
+\PrintMath{
+\boxed{\oint_{\partial V}\vec{D}\cdot\mathrm d\vec{S}
+=\iiint_V\rho\,\mathrm dV=Q_{\mathrm{in}}}
+}
+
+这里 \(\partial V\) 表示包围体积 \(V\) 的闭合曲面，\(Q_{\mathrm{in}}\) 是该闭合曲面内的总自由电荷。
+
+\textbf{物理含义}：自由电荷是电位移矢量 \(\vec{D}\) 的\textbf{通量源}。一个闭合曲面向外穿出的电位移通量，等于曲面内部所包含的自由电荷总量。若局部有正电荷，电位移线可从那里发出；若有负电荷，电位移线可在那里终止。
+
+\subsubsection{四、磁场的高斯定律}\label{ux56dbux78c1ux573aux7684ux9ad8ux65afux5b9aux5f8b}
+
+\markright{四、磁场的高斯定律}
+
+\textbf{微分形式}：
+
+\PrintMath{
+\boxed{\nabla\cdot\vec{B}=0}
+}
+
+\textbf{积分形式}：
+
+\PrintMath{
+\boxed{\oint_{\partial V}\vec{B}\cdot\mathrm d\vec{S}=0}
+}
+
+\textbf{物理含义}：磁场是\textbf{无散场}，不存在孤立的磁荷，也就没有只作为磁感线起点或终点的``磁单极子''。磁感线总是闭合的，因此穿入任意闭合曲面的磁通量与穿出该曲面的磁通量恰好抵消，净磁通量为零。
+
+\subsubsection{五、两种形式之间的对应关系}\label{ux4e94ux4e24ux79cdux5f62ux5f0fux4e4bux95f4ux7684ux5bf9ux5e94ux5173ux7cfb}
+
+\markright{五、两种形式之间的对应关系}
+
+前两条旋度方程可用 Stokes 定理在微分形式与积分形式之间转换：
+
+\PrintMath{
+\iint_S(\nabla\times\vec{A})\cdot\mathrm d\vec{S}
+=\oint_C\vec{A}\cdot\mathrm d\vec{l}.
+}
+
+后两条散度方程可用 Gauss 散度定理转换：
+
+\PrintMath{
+\iiint_V(\nabla\cdot\vec{A})\,\mathrm dV
+=\oint_{\partial V}\vec{A}\cdot\mathrm d\vec{S}.
+}
+
+因此，微分形式和积分形式不是两套不同的规律，而是从``局部''和``整体''两个角度表述同一组电磁场基本定律。
+
+\begin{quote}
+\textbf{结论}：变化的磁场产生涡旋电场，传导电流和变化的电场产生涡旋磁场；自由电荷是电场的源，而磁场没有散度源。这四条规律共同构成 Maxwell 方程组。
+\end{quote}
+
+\subsection{开卷推导补全：如何从一种形式得到另一种}\label{ux5f00ux5377ux63a8ux5bfcux8865ux5168ux5982ux4f55ux4eceux4e00ux79cdux5f62ux5f0fux5f97ux5230ux53e6ux4e00ux79cd}
+
+\markright{开卷推导补全：如何从一种形式得到另一种}
+
+固定闭合曲线 \(C=\partial S\) 与面法线按右手定则配对，闭合曲面取向外法线。使用 \PrintMath{
+\oint_C\vec A\cdot d\vec l=\iint_S(\nabla\times\vec A)\cdot d\vec S,\qquad
+\oiint_{\partial V}\vec A\cdot d\vec S=\iiint_V\nabla\cdot\vec A\,dV.
+} 将 \(\nabla\times\vec E=-\partial_t\vec B\) 在固定面上积分，用左式把旋度通量换成环流，得 \PrintMath{
+\oint_C\vec E\cdot d\vec l=-\frac d{dt}\iint_S\vec B\cdot d\vec S.
+} 将 \(\nabla\times\vec H=\vec J+\partial_t\vec D\) 作同样处理，得 \PrintMath{
+\oint_C\vec H\cdot d\vec l=\iint_S\vec J\cdot d\vec S+\frac d{dt}\iint_S\vec D\cdot d\vec S.
+} 将 \(\nabla\cdot\vec D=\rho_f\)、\(\nabla\cdot\vec B=0\) 分别在体积内积分，用散度定理，得 \PrintMath{
+\oiint_{\partial V}\vec D\cdot d\vec S=\iiint_V\rho_f\,dV,
+\qquad \oiint_{\partial V}\vec B\cdot d\vec S=0.
+} 反向证明时，把积分式用同样定理改成体积分或面积分；由于所选区域任意，被积函数相等，便回到微分形式。
+
+若要求进一步证明电荷守恒，对 Ampere--Maxwell 式取散度： \PrintMath{
+0=\nabla\cdot(\nabla\times\vec H)=\nabla\cdot\vec J+\partial_t(\nabla\cdot\vec D)
+=\nabla\cdot\vec J+\partial_t\rho_f.
+} 所以 \(\boxed{\nabla\cdot\vec J+\partial_t\rho_f=0}\)。这段也是预习笔记2.1.1中的推导，单独成一道大题的可能性低，作为第一问或中间步骤更合适。
+
+\clearpage\section{2-D07 非均匀介质中电场亥姆霍兹方程}\label{src16d3503fa647}\markboth{2-D07 非均匀介质中电场亥姆霍兹方程}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-D07；\textbf{优先级}：P2
+
+\textbf{相近题型可能性}：中（推断）；\textbf{零级题类}：推导证明；\textbf{一级方向与知识点}：场方程／电场散度与材料梯度
+
+\textbf{二级方法}：旋度消元与散度乘积求导；\textbf{方法编号}：2-M02
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：讲义2.1``亥姆霍兹方程''；{2.1.2\_非均匀介质中的矢量亥姆霍兹方程\allowbreak{}\textsuperscript{〔03册·第41页〕}\allowbreak{}}。将正式推导流程整理为题目，H方程作业的同方法变式。
+
+\textbf{优先级依据}：讲义正式给出，与作业3同类；没有另设原作业，排在H方程之后。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}。采用 \(e^{i\beta z-i\omega t}\)，\(k_0=\omega/c=2\pi/\lambda_0\)。下文重列本题所需公式。
+
+\subsection{题干}\label{ux9898ux5e72-5}
+
+\markright{题干}
+
+无自由体电荷、电流，线性各向同性、无磁性介质，\(\varepsilon=\varepsilon(\vec r)\)。从时谐Maxwell方程推导电场矢量亥姆霍兹方程，说明为何无自由电荷仍可能有 \(\nabla\cdot\vec E\ne0\)。
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54-5}
+
+\markright{完整解答}
+
+\(\vec E,\vec H\) 是复场，\(\varepsilon\) 为绝对电容率，\(\mu_0\) 为真空磁导率。无自由电荷给 \PrintMath{
+0=\nabla\cdot(\varepsilon\vec E)=\varepsilon\nabla\cdot\vec E+\nabla\varepsilon\cdot\vec E,
+\qquad \nabla\cdot\vec E=-\vec E\cdot\frac{\nabla\varepsilon}{\varepsilon}.
+} 由两条旋度式 \PrintMath{
+\nabla\times\vec E=i\omega\mu_0\vec H,\qquad
+\nabla\times\vec H=-i\omega\varepsilon\vec E
+} 消去磁场： \PrintMath{
+\nabla\times(\nabla\times\vec E)
+=i\omega\mu_0\nabla\times\vec H
+=\omega^2\mu_0\varepsilon\vec E.
+} 双旋度恒等式为 \(\nabla\times(\nabla\times\vec E)=\nabla(\nabla\cdot\vec E)-\nabla^2\vec E\)。代入散度结果： \PrintMath{
+-\nabla\left(\vec E\cdot\frac{\nabla\varepsilon}{\varepsilon}\right)-\nabla^2\vec E
+=\omega^2\mu_0\varepsilon\vec E.
+} 移项，定义 \(k^2=\omega^2\mu_0\varepsilon=k_0^2n^2\)，即得 \PrintMath{
+\boxed{\nabla^2\vec E+k_0^2n^2\vec E+\nabla\left(\vec E\cdot\frac{\nabla\varepsilon}{\varepsilon}\right)=0}.
+} 无自由电荷限制的是 \(\nabla\cdot\vec D\)；材料非均匀时不能将它换成 \(\varepsilon\nabla\cdot\vec E\)。在每块均匀区域内，材料梯度项消失，场才满足普通矢量亥姆霍兹方程。跨突变界面还要施加边界条件。
+
+\textbf{识别与套用}：问H方程时用乘积旋度，问E方程时先求电场散度。两者附加项的外形不同。
+
+\clearpage\section{2-D08 正规波导电场模式场方程}\label{src8fe9f71980df}\markboth{2-D08 正规波导电场模式场方程}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-D08；\textbf{优先级}：P2
+
+\textbf{相近题型可能性}：中（推断）；\textbf{零级题类}：推导证明；\textbf{一级方向与知识点}：场方程／电场模式与纵向梯度
+
+\textbf{二级方法}：分离纵向因子并展开标量梯度；\textbf{方法编号}：2-M03
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：讲义2.1``正规光波导中模式场的亥姆霍兹方程''；{2.1.3\_正规光波导的模式场方程与模式概念\allowbreak{}\textsuperscript{〔03册·第45页〕}\allowbreak{}}。由已给电场公式整理为推导题。
+
+\textbf{优先级依据}：讲义正式给出，与作业4同方法；E梯度与H旋度的变式可作为次问。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}。采用 \(e^{i\beta z-i\omega t}\)，\(k_0=\omega/c=2\pi/\lambda_0\)。下文重列本题所需公式。
+
+\subsection{题干}\label{ux9898ux5e72-6}
+
+\markright{题干}
+
+已知无源无磁性非均匀介质的电场亥姆霍兹方程 \PrintMath{
+\nabla^2\vec E+k_0^2n^2\vec E+\nabla\left(\vec E\cdot\frac{\nabla\varepsilon}{\varepsilon}\right)=0.
+} 正规波导中 \(\varepsilon=\varepsilon(x,y)\)，代入 \(\vec E_{3D}=\vec E_m(x,y)e^{i\beta z}\)，推导横截面模式场方程。
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54-6}
+
+\markright{完整解答}
+
+\(z\) 是轴向，\(\nabla_t=\hat x\partial_x+\hat y\partial_y\) 只对横截面求导，\(\vec E_m\) 是模式场复振幅。定义 \(\vec a=\nabla_t\varepsilon/\varepsilon\)，它不含纵向分量且不随 \(z\) 变化。
+
+先对拉普拉斯项分离变量： \PrintMath{
+\nabla^2\vec E_{3D}=
+\left(\nabla_t^2\vec E_m-\beta^2\vec E_m\right)e^{i\beta z}.
+} 再处理梯度项，内层点乘是标量 \(g(x,y)=\vec E_m\cdot\vec a\)，但完整场仍带传播因子。因此 \PrintMath{
+\nabla\left[ge^{i\beta z}\right]
+=\left[\nabla_tg+i\beta g\hat z\right]e^{i\beta z}.
+} 把三项代回、约去不为零的指数，得到 \PrintMath{
+\boxed{\nabla_t^2\vec E_m+(k_0^2n^2-\beta^2)\vec E_m
++\nabla_t(\vec E_m\cdot\vec a)
++i\beta(\vec E_m\cdot\vec a)\hat z=0}.
+} 最后的纵向项来自对公共传播因子的求导。即使材料沿 \(z\) 不变，场仍然沿 \(z\) 改变相位，不能连这项也删去。
+
+\clearpage\section{2-D10 证明普通介质芯包波导无严格TEM束缚模}\label{src842b171008ba}\markboth{2-D10 证明普通介质芯包波导无严格TEM束缚模}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-D10；\textbf{优先级}：P2
+
+\textbf{相近题型可能性}：中（推断）；\textbf{零级题类}：推导证明；\textbf{一级方向与知识点}：模式分类／TEM存在条件
+
+\textbf{二级方法}：未除法关系与各区共同传播常数反证；\textbf{方法编号}：2-M04
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：新版第二章讲义PDF第8页明确思考题；{2.1.4\_模式场横向分量与纵向分量的关系\allowbreak{}\textsuperscript{〔03册·第48页〕}\allowbreak{}}。保留其证明要求并补明确结构条件。
+
+\textbf{优先级依据}：新版明确列思考题，但偏存在性解释，成为独立大题证据弱于作业推导。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}。采用 \(e^{i\beta z-i\omega t}\)，\(k_0=\omega/c=2\pi/\lambda_0\)。下文重列本题所需公式。
+
+\subsection{题干}\label{ux9898ux5e72-7}
+
+\markright{题干}
+
+对不同折射率的普通介质芯层---包层折射率导引波导，证明严格TEM束缚导模不存在。说明为什么只说``正规波导''还不充分，为什么不能将 \(E_z=H_z=0\) 直接代入有分母的模式场的横向分量与纵向分量的关系式后结束。
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54-7}
+
+\markright{完整解答}
+
+\subsection{新版讲义补充：正规光波导中能存在 TEM 波吗}\label{ux65b0ux7248ux8bb2ux4e49ux8865ux5145ux6b63ux89c4ux5149ux6ce2ux5bfcux4e2dux80fdux5b58ux5728-tem-ux6ce2ux5417}
+
+\markright{新版讲义补充：正规光波导中能存在 TEM 波吗}
+
+对应 新版第二章讲义 第 8 页的思考题。这里先限定研究对象：芯层和包层由不同折射率的普通介质组成，没有用两根独立导体提供电压，寻找的是横向受束缚的导模。
+
+\textbf{在这种介质光波导中，不存在严格的 TEM 束缚导模。} ``正规''只说明结构沿传播方向不变，单凭这个词不能排除 TEM；均匀介质中的同轴传输线也沿传播方向不变，却可以支持 TEM。
+
+\subsubsection{1. 为什么不能把两个纵向分量直接置零就结束}\label{ux4e3aux4ec0ux4e48ux4e0dux80fdux628aux4e24ux4e2aux7eb5ux5411ux5206ux91cfux76f4ux63a5ux7f6eux96f6ux5c31ux7ed3ux675f}
+
+\markright{1. 为什么不能把两个纵向分量直接置零就结束}
+
+若设 \(E_z=H_z=0\)，模式场的横向分量与纵向分量的关系式分子为零。但模式场的横向分量与纵向分量的关系式要求 \(k_t^2\ne0\)，所以只能说明在这个条件下横向场也为零。对于可能出现的 \(k_t^2=0\) 情形，必须回到除法之前的方程。
+
+未除以 \(k_t^2\) 的横向场关系为
+
+\PrintMath{
+(\omega^2\mu_0\varepsilon-\beta^2)\vec E_t=0,
+\qquad
+(\omega^2\mu_0\varepsilon-\beta^2)\vec H_t=0.
+}
+
+若某个均匀区域中的 TEM 场不为零，就必须满足
+
+\PrintMath{
+\beta^2=\omega^2\mu_0\varepsilon=k_0^2n^2.
+}
+
+这里 \(n\) 是该区域的材料折射率，而 \(\beta\) 是整个模式共用的传播常数。不同折射率区域要求不同的 \(\beta\)，无法让同一非零 TEM 模式在各区同时满足这一关系和界面边界条件。
+
+\subsubsection{2. 用平板波导的束缚条件再检查一次}\label{ux7528ux5e73ux677fux6ce2ux5bfcux7684ux675fux7f1aux6761ux4ef6ux518dux68c0ux67e5ux4e00ux6b21}
+
+\markright{2. 用平板波导的束缚条件再检查一次}
+
+在后续三层介质平板波导中，芯层折射率为 \(n_1\)，外侧折射率较低。束缚导模在芯层需要横向起伏，在外侧需要横向衰减，因此各区的 \(k_t^2=k_0^2n^2-\beta^2\) 一般并不为零。芯层和外侧的场共同接成一个模式，也就不能都取成严格 TEM。
+
+相比之下，均匀介质中传播的平面波可以有 \(\beta=k_0n\)、\(E_z=H_z=0\)，但它没有被横向束缚在芯层附近；同轴线的 TEM 则依靠两导体边界维持横向电场。它们的结构与本题的介质芯层---包层不同。
+
+\begin{quote}
+\textbf{重点 · 作答时要交代的条件}
+\end{quote}
+
+\begin{quote}
+对本课程讨论的普通介质折射率导引光波导，严格 TEM 束缚导模不能满足各材料区域及界面的要求。不能仅以``纵向场为零，所以横向场为零''作证明，因为反求横向场的公式在 \(k_t^2=0\) 时不能直接使用。后续光纤中的弱导近似场可以近似横向，仍须与严格 TEM 区分。
+\end{quote}
+
+\clearpage\section{2-D11 证明正反向模式的分量变号关系}\label{src1947c9301f8e}\markboth{2-D11 证明正反向模式的分量变号关系}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-D11；\textbf{优先级}：P2
+
+\textbf{相近题型可能性}：中（推断）；\textbf{零级题类}：推导证明；\textbf{一级方向与知识点}：模式场／反向模与功率方向
+
+\textbf{二级方法}：纵向因子反号与逐式核验；\textbf{方法编号}：2-M05
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：讲义2.1``模式的正交性与模式展开''；{2.1.5\_模式的正交性与模式展开\allowbreak{}\textsuperscript{〔03册·第54页〕}\allowbreak{}}。讲义给表，现整理为证明题。
+
+\textbf{优先级依据}：讲义给变号表，有短证明空间，通常更适合作为模式题小问。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}。采用 \(e^{i\beta z-i\omega t}\)，\(k_0=\omega/c=2\pi/\lambda_0\)。下文重列本题所需公式。
+
+\subsection{题干}\label{ux9898ux5e72-8}
+
+\markright{题干}
+
+设正向模带 \(e^{i\beta z}\)。对应反向模带 \(e^{-i\beta z}\)，选择 \(\widetilde{\vec E}_t=\vec E_t\)，求其余横纵分量，并证明纵向功率反向。
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54-8}
+
+\markright{完整解答}
+
+无源各向同性非磁性介质中，旋度方程分解为 \PrintMath{
+\nabla_t\times\vec E_t=i\omega\mu_0H_z\hat z,\qquad
+\nabla_tE_z\times\hat z+i\beta\hat z\times\vec E_t=i\omega\mu_0\vec H_t,
+} \PrintMath{
+\nabla_t\times\vec H_t=-i\omega\varepsilon E_z\hat z,\qquad
+\nabla_tH_z\times\hat z+i\beta\hat z\times\vec H_t=-i\omega\varepsilon\vec E_t.
+} 令 \(\beta\to-\beta\)。第一式中 \(\vec E_t\) 不变，所以 \(H_z\) 不变。第二式的纵向导数项变号，取 \(E_z\to-E_z\)、\(\vec H_t\to-\vec H_t\) 后，第二式整体变号而仍成立。代入后两式：第三式两边同变号，第四式两次变号相消，故全部满足。 \PrintMath{
+\boxed{\widetilde{\vec E}_t=\vec E_t,\quad\widetilde{\vec H}_t=-\vec H_t,\quad
+\widetilde E_z=-E_z,\quad\widetilde H_z=H_z}.
+} 同一归一化下，平均纵向功率为 \PrintMath{
+P_z=\frac12\operatorname{Re}\iint_A(\vec E_t\times\vec H_t^*)\cdot\hat z\,dA.
+} 反向模横向磁场变号，故 \(\widetilde P_z=-P_z\)。整体再乘 \(-1\) 可得讲义另一列约定，它不改变功率结论。
+
+\clearpage\section{2-D12 证明模式正交并求展开系数}\label{srce51d4e8a6015}\markboth{2-D12 证明模式正交并求展开系数}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-D12；\textbf{优先级}：P2
+
+\textbf{相近题型可能性}：中（推断）；\textbf{零级题类}：推导证明；\textbf{一级方向与知识点}：模式展开／互易正交积分
+
+\textbf{二级方法}：散度恒等式与正反向伙伴消去；\textbf{方法编号}：2-M05
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：讲义2.1正式给出两条正交积分；{2.1.5\_模式的正交性与模式展开\allowbreak{}\textsuperscript{〔03册·第54页〕}\allowbreak{}}含推导和投影。无独立作业，完整证明为依讲义补全。
+
+\textbf{优先级依据}：讲义给正式正交式，笔记有证明与投影；原作业未单列，备为中优先推导。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}。采用 \(e^{i\beta z-i\omega t}\)，\(k_0=\omega/c=2\pi/\lambda_0\)。下文重列本题所需公式。
+
+\subsection{题干}\label{ux9898ux5e72-9}
+
+\markright{题干}
+
+同频、无损、各向同性互易正规波导中，两个正向束缚模的传播常数 \(\beta_\mu\ne\beta_\nu\)。证明 \PrintMath{
+I=\iint_A(\vec E_{t\mu}\times\vec H_{t\nu}^*)\cdot\hat z\,dA=0,
+} 并推导输入场的模式展开系数。假设横截面外边界通量消失。
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54-9}
+
+\markright{完整解答}
+
+星号为共轭，\(\mu,\nu\) 是模式号，\(\varepsilon,\mu_0\) 为实材料参数。使用 \PrintMath{
+\nabla\cdot(\vec A\times\vec B)=\vec B\cdot(\nabla\times\vec A)-\vec A\cdot(\nabla\times\vec B).
+} 代入 \(\mu\) 模的Maxwell方程及 \(\nu\) 模共轭方程，相加后材料项逐项抵消： \PrintMath{
+\nabla\cdot(\vec E_\mu\times\vec H_\nu^*+\vec E_\nu^*\times\vec H_\mu)=0.
+} 令 \(J=\iint_A(\vec E_{t\nu}^*\times\vec H_{t\mu})\cdot\hat z\,dA\)。对横截面积分，横向边界通量为零，纵向因子为 \(e^{i(\beta_\mu-\beta_\nu)z}\)，因此 \PrintMath{
+i(\beta_\mu-\beta_\nu)(I+J)=0\quad\Rightarrow\quad I+J=0.
+} 这一步只证明和为零，还不足以分别证明两个积分为零。把 \(\nu\) 换成它的反向伙伴：\(\widetilde{\vec E}_{t\nu}=\vec E_{t\nu}\)、\(\widetilde{\vec H}_{t\nu}=-\vec H_{t\nu}\)、传播常数为 \(-\beta_\nu\)。同一恒等式给 \PrintMath{
+i(\beta_\mu+\beta_\nu)(-I+J)=0.
+} 两个正向传播常数之和非零，所以 \(-I+J=0\)。联立得到 \(\boxed{I=J=0}\)。简并时 \(\beta_\mu=\beta_\nu\)，第一步不能约去差值，须另选正交基。
+
+若输入由所选正交导模表示，写 \PrintMath{
+\vec E_{t,\mathrm{in}}=\sum_m c_m\vec E_{tm},\qquad
+\mathcal N_\nu=\iint_A(\vec E_{t\nu}\times\vec H_{t\nu}^*)\cdot\hat z\,dA.
+} 与 \(\vec H_{t\nu}^*\) 叉乘并积分，各交叉项消失，得到 \PrintMath{
+\boxed{c_\nu=\frac{\iint_A(\vec E_{t,\mathrm{in}}\times\vec H_{t\nu}^*)\cdot\hat z\,dA}{\mathcal N_\nu}}.
+} \(\mathcal N_\nu\) 是归一化积分，与有效折射率 \(N\) 不同；物理功率为 \(\operatorname{Re}\mathcal N_\nu/2\)，输入该模复振幅变成 \(c_\nu\) 后功率乘 \(\vert{}c_\nu\vert{}^2\)。开放波导完整展开还包括辐射模积分。
+
+\clearpage\section{2-D13 平面波关系与反射折射定律的证明}\label{srcc0ce46b8662e}\markboth{2-D13 平面波关系与反射折射定律的证明}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-D13；\textbf{优先级}：P2
+
+\textbf{相近题型可能性}：中（推断）；\textbf{零级题类}：推导证明；\textbf{一级方向与知识点}：界面光学／波矢与方向定律
+
+\textbf{二级方法}：平面波代入和界面相位匹配；\textbf{方法编号}：2-M06
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：讲义2.2``反射定律、折射定律与全反射''；{2.2\_反射折射与菲涅耳公式\_推导一\allowbreak{}\textsuperscript{〔03册·第60页〕}\allowbreak{}}。正式推导整理。
+
+\textbf{优先级依据}：讲义基础主线，证明较短，常作为菲涅耳题的第一问。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}。采用 \(e^{i\beta z-i\omega t}\)，\(k_0=\omega/c=2\pi/\lambda_0\)。下文重列所需公式。
+
+\subsection{题干}\label{ux9898ux5e72-10}
+
+\markright{题干}
+
+界面为 \(x=0\)，入射面为 \(xz\) 平面。两侧为均匀、无损、非磁性介质，折射率为 \(n_1,n_2\)，所有角度从法线量起。由Maxwell方程推导平面波场量关系，再由边界条件证明反射、折射定律，并说明频率是否改变。
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54-10}
+
+\markright{完整解答}
+
+\subsubsection{二、把麦克斯韦方程化为平面波的代数关系}\label{ux4e8cux628aux9ea6ux514bux65afux97e6ux65b9ux7a0bux5316ux4e3aux5e73ux9762ux6ce2ux7684ux4ee3ux6570ux5173ux7cfb}
+
+\markright{二、把麦克斯韦方程化为平面波的代数关系}
+
+均匀无源介质中的旋度方程为
+
+\PrintMath{
+\nabla\times\vec E=i\omega\mu\vec H,
+\qquad
+\nabla\times\vec H=-i\omega\varepsilon\vec E.
+}
+
+平面波写成
+
+\PrintMath{
+\vec E=\vec E_0e^{i\vec k\cdot\vec r},
+\qquad
+\vec H=\vec H_0e^{i\vec k\cdot\vec r}.
+}
+
+因为 \(\vec E_0,\vec H_0\) 与位置无关，而
+
+\PrintMath{
+\nabla e^{i\vec k\cdot\vec r}
+=i\vec k e^{i\vec k\cdot\vec r},
+}
+
+所以``\(\nabla\rightarrow i\vec k\)''只表示微分算子作用在平面波指数因子上的结果。利用
+
+\PrintMath{
+\nabla\times(f\vec A)
+=(\nabla f)\times\vec A+f(\nabla\times\vec A),
+}
+
+得到
+
+\PrintMath{
+\nabla\times\vec E
+=i(\vec k\times\vec E_0)e^{i\vec k\cdot\vec r}.
+}
+
+与麦克斯韦方程比较并约去公共因子：
+
+\PrintMath{
+\boxed{\vec k\times\vec E_0=\omega\mu\vec H_0}.
+}
+
+对磁场作同样处理：
+
+\PrintMath{
+\boxed{\vec k\times\vec H_0=-\omega\varepsilon\vec E_0}.
+}
+
+这说明 \(\vec E_0\)、\(\vec H_0\) 和 \(\vec k\) 两两垂直，并且 例如把 \(\vec k\) 点乘第一个叉乘式，左边为零，故 \(\vec k\cdot\vec H_0=0\)；同理第二式给 \(\vec k\cdot\vec E_0=0\)。再用 \(\vec k\) 叉乘第一式，左边化为 \(-k^2\vec E_0\)，右边用第二式化为 \(-\omega^2\mu\varepsilon\vec E_0\)，于是 \(k^2=\omega^2\mu\varepsilon\)。这就得到下面的波数关系。
+
+\PrintMath{
+k=\omega\sqrt{\mu\varepsilon}=nk_0.
+}
+
+对非磁性介质，波阻抗为
+
+\PrintMath{
+\eta_j=\sqrt{\frac{\mu_0}{\varepsilon_j}}
+=\frac{\eta_0}{n_j},
+\qquad \frac{E_0}{H_0}=\eta_j.
+}
+
+这些关系把电场振幅和磁场振幅联系起来，后面才能同时满足界面上的切向电场、切向磁场连续条件。 \(\eta_j\) 是第 \(j\) 种材料的\textbf{波阻抗}（Ω），\(j=1,2\)；\(\eta_0=\sqrt{\mu_0/\varepsilon_0}\approx377\,\Omega\) 为真空值，\(E_0,H_0\) 在比值式中表示沿各自偏振方向的振幅大小。\(\eta\) 表示同一平面波中电场与磁场的比例，不是光强反射率。
+
+\subsubsection{三、三个波在界面上的相位}\label{ux4e09ux4e09ux4e2aux6ce2ux5728ux754cux9762ux4e0aux7684ux76f8ux4f4d}
+
+\markright{三、三个波在界面上的相位}
+
+三列波的波矢可写为
+
+\PrintMath{
+\vec k_i=k_1(\cos\theta_1\,\hat{\vec x}
++\sin\theta_1\,\hat{\vec z}),
+}
+
+\PrintMath{
+\vec k_r=k_1(-\cos\theta_r\,\hat{\vec x}
++\sin\theta_r\,\hat{\vec z}),
+}
+
+\PrintMath{
+\vec k_t=k_2(\cos\theta_2\,\hat{\vec x}
++\sin\theta_2\,\hat{\vec z}).
+}
+
+在界面 \(x=0\) 上，三个相位因子分别为
+
+\PrintMath{
+e^{i(k_{iz}z-\omega_i t)},\quad
+e^{i(k_{rz}z-\omega_r t)},\quad
+e^{i(k_{tz}z-\omega_t t)}.
+}
+
+界面边界条件必须对任意 \(z\) 和任意 \(t\) 都成立。因此三列波的时间频率和切向波矢必须分别相同：
+
+\PrintMath{
+\omega_i=\omega_r=\omega_t\equiv\omega,
+}
+
+\PrintMath{
+k_{iz}=k_{rz}=k_{tz}.
+}
+
+代入各波矢的切向分量：
+
+\PrintMath{
+k_1\sin\theta_1
+=k_1\sin\theta_r
+=k_2\sin\theta_2.
+}
+
+再利用 \(k_j=n_jk_0\)，得到
+
+\PrintMath{
+\boxed{\theta_r=\theta_1},
+\qquad
+\boxed{n_1\sin\theta_1=n_2\sin\theta_2}.
+}
+
+前式是反射定律，后式是斯涅耳折射定律。它们来自界面上的相位匹配，而不是另外附加的经验假设。
+
+\clearpage\section{2-D16 由反射相位证明GH位移与有效厚度}\label{src238f974b6b72}\markboth{2-D16 由反射相位证明GH位移与有效厚度}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-D16；\textbf{优先级}：P2
+
+\textbf{相近题型可能性}：中（推断）；\textbf{零级题类}：推导证明；\textbf{一级方向与知识点}：界面光学／有限光束GH位移
+
+\textbf{二级方法}：角谱一阶展开与链式求导；\textbf{方法编号}：2-M07
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：作业6原题及手写；讲义GH公式与{2.2.2\_古斯汉欣位移与波导有效厚度\allowbreak{}\textsuperscript{〔03册·第75页〕}\allowbreak{}}。原题是概念题，以下保留原问并扩展成可考推导。
+
+\textbf{优先级依据}：作业6原为问答；本版把已讲相移公式展开为可考推导，独立大题可能性中。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}。采用 \(e^{i\beta z-i\omega t}\)，\(k_0=\omega/c=2\pi/\lambda_0\)。下文重列所需公式。
+
+\subsection{题干}\label{ux9898ux5e72-11}
+
+\markright{题干}
+
+原作业问：什么是古斯---汉欣位移、怎样产生、没有全反射是否存在？
+
+依本章公式扩展：利用窄角谱反射光束证明 \(D=-d\delta/dk_z\)，再由TE、TM相移推出GH位移，并证明TE等效穿透深度 \(x_s=1/\alpha\)。给出三层平板有效厚度。
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54-11}
+
+\markright{完整解答}
+
+两种无损介质单界面，\(n_1>n_2\)，\(\theta>\theta_c\)；\(z\)沿界面，\(x\)为法向。GH位移 \(D=2z_s\) 描述有限光束中心相对几何反射位置的沿面偏移。令 \(k_z=k_0n_1\sin\theta\)，完整反射相移为 \(\delta(k_z)\)。
+
+\textbf{第一步，证明相位斜率决定中心。} 在界面处写角谱 \PrintMath{
+E_r(z)=\int A(k_z)e^{i[k_zz+\delta(k_z)]}\,dk_z.
+} 在中心 \(k_{z0}\) 附近一阶展开 \(\delta\simeq\delta_0+\delta'_0(k_z-k_{z0})\)。不依赖 \(k_z\) 的部分只给整体相位，剩下的积分为原包络以 \(z+\delta'_0\) 为自变量，故中心平移至 \PrintMath{
+\boxed{D=-\delta'_0=-\frac{d\delta}{dk_z}}.
+}
+
+\textbf{第二步，TE完整求导。} 记 \(Q=\sqrt{n_1^2\sin^2\theta-n_2^2}\)、\(a=n_1\cos\theta\)、\(\alpha=k_0Q\)；\(Q\)无量纲，\(\alpha\)单位为长度倒数。TE相移为 \(\delta=-2\arctan(Q/a)\)。计算 \PrintMath{
+Q'=\frac{n_1^2\sin\theta\cos\theta}{Q},\qquad a'=-n_1\sin\theta,
+\qquad a^2+Q^2=n_1^2-n_2^2.
+} 因此 \PrintMath{
+\frac d{d\theta}\arctan\frac Qa
+=\frac{aQ'-Qa'}{a^2+Q^2}
+=\frac{n_1\sin\theta}{Q}.
+} 又 \(dk_z/d\theta=k_0n_1\cos\theta\)，所以 \PrintMath{
+\boxed{D_{\rm TE}=-\frac{d\delta/d\theta}{dk_z/d\theta}
+=\frac{2\tan\theta}{k_0Q}=\frac{2\tan\theta}{\alpha}}.
+} 等效几何外推给 \(D=2x_s\tan\theta\)，从而 \(\boxed{x_s^{\rm TE}=1/\alpha}\)。图中的虚拟交点只用于定义等效深度。
+
+\textbf{第三步，TM的修正因子。} 令 \(b=n_1^2/n_2^2\)，半相移为 \(\arctan(bQ/a)\)。与TE导数相除： \PrintMath{
+\frac{D_{\rm TM}}{D_{\rm TE}}
+=\frac{b(a^2+Q^2)}{a^2+b^2Q^2}
+=\frac{n_2^2}{n_1^2\sin^2\theta-n_2^2\cos^2\theta}.
+} 因此 \PrintMath{
+\boxed{D_{\rm TM}=\frac{n_2^2}{n_1^2\sin^2\theta-n_2^2\cos^2\theta}\frac{2\tan\theta}{\alpha}},\qquad
+x_s^{\rm TM}=\frac{D_{\rm TM}}{2\tan\theta}.
+}
+
+\textbf{第四步，有效厚度与原问。} 三层芯层实际全厚度为 \(h\)，两侧等效深度分别 \(x_s,x_c\)，则 \(\boxed{h_{\rm eff}=h+x_s+x_c}\)。TE时两深度为各侧衰减常数的倒数。TM要带各侧的修正因子。
+
+在本题无损单界面的普通部分反射区，反射系数为实数、局部相位恒为0或π，故 \(d\delta/dk_z=0\)，本课空间GH位移为零。不能把这一限定扩大到吸收、多层或共振界面。无限平面波没有可定位光斑中心，不能直接定义中心位移。临界角极近处角谱一阶近似需谨慎。
+
+\clearpage\section{2-D17 由程函推导射线方程和曲率公式}\label{src05db7b93a272}\markboth{2-D17 由程函推导射线方程和曲率公式}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-D17；\textbf{优先级}：P2
+
+\textbf{相近题型可能性}：中（推断）；\textbf{零级题类}：推导证明；\textbf{一级方向与知识点}：射线光学／折射率梯度与弯曲
+
+\textbf{二级方法}：沿轨迹求导与梯度正交分解；\textbf{方法编号}：2-M08
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：讲义2.2射线光学基础；{2.2.3\_2\_射线方程与折射率梯度\allowbreak{}\textsuperscript{〔03册·第83页〕}\allowbreak{}}及末尾两幅``向上斜射''思考图。无独立作业，正式流程题目化。
+
+\textbf{优先级依据}：讲义和预习笔记均有推导，原作业8要用，但未另列证明作业。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}。采用 \(e^{i\beta z-i\omega t}\)，\(k_0=\omega/c=2\pi/\lambda_0\)。下文重列所需公式。
+
+\subsection{题干}\label{ux9898ux5e72-12}
+
+\markright{题干}
+
+由 \(\vert{}\nabla\varphi\vert{}=n\) 证明射线方程 \PrintMath{
+\frac d{ds}\left(n\frac{d\vec r}{ds}\right)=\nabla n,
+} 并证明均匀介质走直线、非均匀介质的曲率向量等于横向折射率梯度除以 \(n\)。用它回答讲义``上方折射率为 \(n'\)，下方为 \(n\)，向上斜射会怎样弯''的思考。
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54-12}
+
+\markright{完整解答}
+
+\(s\) 是弧长，\(\hat i_s=d\vec r/ds\) 为单位切线，\(\varphi\) 是光程函数（m），\(n>0\) 无量纲。光线沿等相位面的法向，故 \(\nabla\varphi=n\hat i_s\)。
+
+令 \(\vec a=\nabla\varphi\)。梯度场无旋，\(\nabla\times\vec a=0\)，用矢量恒等式 \PrintMath{
+(\vec a\cdot\nabla)\vec a=\nabla(|\vec a|^2/2)-\vec a\times(\nabla\times\vec a)
+=\nabla(n^2/2).
+} 沿射线求导 \(d/ds=\hat i_s\cdot\nabla=(\nabla\varphi/n)\cdot\nabla\)，得到 \PrintMath{
+\frac d{ds}(\nabla\varphi)=\frac1n\nabla\frac{n^2}{2}=\nabla n.
+} 左边换回 \(\nabla\varphi=n\,d\vec r/ds\)，即为射线方程。
+
+均匀时 \(\nabla n=0\)、\(n\)为常数，故 \(d^2\vec r/ds^2=0\)，积分得 \(\vec r=\vec r_0+\hat i_{s0}s\)，轨迹为直线。
+
+非均匀时展开乘积并用 \(dn/ds=\nabla n\cdot\hat i_s\)： \PrintMath{
+\boxed{\frac{d\hat i_s}{ds}=\frac{\nabla n-\hat i_s(\nabla n\cdot\hat i_s)}n
+=\frac{\nabla_\perp n}{n}}.
+} 由于单位切线满足 \(\hat i_s\cdot\hat i_s=1\)，其导数与自身垂直。曲线几何给 \(d\hat i_s/ds=\hat i_n/R\)，\(\hat i_n\)指向凹侧。于是 \PrintMath{
+\boxed{\frac1R=\frac{\nabla n\cdot\hat i_n}{n}},\qquad
+R=\frac n{|\nabla_\perp n|}.
+} \(R>0\)，凹侧朝向梯度的横向投影，即向高折射率一侧弯。讲义思考中，\(n'>n\)则向上弯，\(n'<n\)则向下弯；已经向上走也可以同时向下弯曲，表示倾斜角逐渐减小。若梯度恰与当前光线平行，则横向投影为零，此刻不弯。
+
+\clearpage\section{2-D19 传播常数的相位速度与复数衰减关系}\label{src910e69f0577e}\markboth{2-D19 传播常数的相位速度与复数衰减关系}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-D19；\textbf{优先级}：P2
+
+\textbf{相近题型可能性}：中（推断）；\textbf{零级题类}：推导证明；\textbf{一级方向与知识点}：模式参数／传播常数与有效折射率
+
+\textbf{二级方法}：等相位求导及复指数分解；\textbf{方法编号}：2-M03
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：作业5原题，手写已核。原问为概念说明；补相速度和衰减推导，作为大题参数小问。
+
+\textbf{优先级依据}：作业5原为概念题；相位与衰减关系更可能出现在计算题参数小问。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}。采用 \(e^{i\beta z-i\omega t}\)，\(k_0=\omega/c=2\pi/\lambda_0\)。下文重列所需公式。
+
+\subsection{题目}\label{ux9898ux76ee-6}
+
+\markright{题目}
+
+什么是模式？传播常数 \(\beta\) 实质指什么？
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-6}
+
+\markright{解题分析}
+
+要理解``模式''，关键是先记住正规光波导的特点：波导横截面的几何结构和折射率分布沿传播方向 \(z\) 保持不变。因此，单频电磁场可以写成
+
+\PrintMath{
+\vec{E}_\mu(x,y,z,t)
+=\vec{E}_\mu(x,y)e^{i(\beta_\mu z-\omega t)},
+}
+
+\PrintMath{
+\vec{H}_\mu(x,y,z,t)
+=\vec{H}_\mu(x,y)e^{i(\beta_\mu z-\omega t)}.
+}
+
+这里的下标 \(\mu\) 用来区分不同模式。相关定义可对照 {正规光波导的模式场方程与模式概念\allowbreak{}\textsuperscript{〔03册·第45页〕}\allowbreak{}}。
+
+\subsubsection{一、什么是模式}\label{ux4e00ux4ec0ux4e48ux662fux6a21ux5f0f}
+
+\markright{一、什么是模式}
+
+\paragraph{1. 数学上的含义}\label{ux6570ux5b66ux4e0aux7684ux542bux4e49}
+
+固定光的频率 \(\omega\)、波导的折射率分布 \(n(x,y)\) 和各个界面上的边界条件后，模式场必须同时满足：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  横截面上的模式场亥姆霍兹方程；
+\item
+  各介质分界面的电磁场边界条件；
+\item
+  波导外部的衰减条件或适当的辐射条件。
+\end{enumerate}
+
+只有某些特定的传播常数 \(\beta_\mu\)，才能使上述条件同时成立。每一个允许的 \(\beta_\mu\) 及其对应的场分布
+
+\PrintMath{
+\vec{E}_\mu(x,y),\qquad \vec{H}_\mu(x,y)
+}
+
+合起来，就构成波导的一个\textbf{模式}。
+
+因此，从数学上说：
+
+\begin{quote}
+\textbf{模式是波导横截面特征值问题的一组特解。}
+\end{quote}
+
+其中，\(\beta_\mu\) 是特征值，\(\vec{E}_\mu(x,y)\) 和 \(\vec{H}_\mu(x,y)\) 是相应的特征场分布。
+
+\paragraph{2. 物理上的含义}\label{ux7269ux7406ux4e0aux7684ux542bux4e49}
+
+从物理上看，模式是光在该波导中一种允许存在的稳定电磁场分布。它沿 \(z\) 方向传播时：
+
+\begin{itemize}
+\tightlist
+\item
+  横截面上的场分布形状保持不变；
+\item
+  场只随传播距离积累相位；
+\item
+  不同模式可以具有不同的横截面形状和不同的 \(\beta_\mu\)。
+\end{itemize}
+
+例如，若在某个位置看到模式的横向场为 \(\vec{E}_\mu(x,y)\)，传播一段距离 \(\Delta z\) 后，它变成
+
+\PrintMath{
+\vec{E}_\mu(x,y)e^{i\beta_\mu\Delta z}.
+}
+
+整个横截面场都乘上了同一个相位因子，所以图样本身没有变形。这就是``模式能够保持自身形状传播''的含义。
+
+由于 Maxwell 方程组是线性的，实际输入场通常可以分解为多个模式的叠加，见 {模式的正交性与模式展开\allowbreak{}\textsuperscript{〔03册·第54页〕}\allowbreak{}}：
+
+\PrintMath{
+\vec{E}(x,y,z)
+=\sum_\mu c_\mu\vec{E}_\mu(x,y)e^{i\beta_\mu z}.
+}
+
+系数 \(c_\mu\) 表示输入场激发了多少第 \(\mu\) 个模式。
+
+\subsubsection{\texorpdfstring{二、传播常数 \(\beta\) 的实质}{二、传播常数 \textbackslash beta 的实质}}\label{ux4e8cux4f20ux64adux5e38ux6570-beta-ux7684ux5b9eux8d28}
+
+\markright{二、传播常数 \textbackslash{}beta 的实质}
+
+\paragraph{\texorpdfstring{1. \(\beta\) 是纵向相位变化率}{1. \textbackslash beta 是纵向相位变化率}}\label{beta-ux662fux7eb5ux5411ux76f8ux4f4dux53d8ux5316ux7387}
+
+从纵向因子
+
+\PrintMath{
+e^{i\beta z}
+}
+
+可以直接看出，光沿 \(z\) 方向传播距离 \(\Delta z\) 时，增加的相位为
+
+\PrintMath{
+\Delta\varphi=\beta\Delta z.
+}
+
+所以
+
+\PrintMath{
+\boxed{\beta=\frac{\Delta\varphi}{\Delta z}}
+}
+
+表示模式沿波导方向传播时，\textbf{单位长度所积累的相位}，单位为 \(\mathrm{rad/m}\)。
+
+相位每增加 \(2\pi\) 所需的纵向距离称为导波波长：
+
+\PrintMath{
+\lambda_z=\frac{2\pi}{\beta}.
+}
+
+\paragraph{\texorpdfstring{2. \(\beta\) 是整个模式的传播参数}{2. \textbackslash beta 是整个模式的传播参数}}\label{beta-ux662fux6574ux4e2aux6a21ux5f0fux7684ux4f20ux64adux53c2ux6570}
+
+\(\beta\) 不是只由某一点的材料折射率决定的。它由以下因素共同决定：
+
+\begin{itemize}
+\tightlist
+\item
+  光的频率 \(\omega\)；
+\item
+  整个横截面的折射率分布 \(n(x,y)\)；
+\item
+  波导的几何尺寸；
+\item
+  电磁场边界条件；
+\item
+  模式的阶次。
+\end{itemize}
+
+因此，同一根波导在同一频率下，不同模式也可以有不同的 \(\beta\)。
+
+这正是传播常数的``实质''：它是波导横截面特征值问题筛选出来的本征值，概括了整个模式沿纵向怎样传播。
+
+\paragraph{\texorpdfstring{3. \(\beta\) 与有效折射率}{3. \textbackslash beta 与有效折射率}}\label{beta-ux4e0eux6709ux6548ux6298ux5c04ux7387}
+
+定义真空波数
+
+\PrintMath{
+k_0=\frac{\omega}{c},
+}
+
+则模式的有效折射率为
+
+\PrintMath{
+\boxed{n_{\mathrm{eff}}=\frac{\beta}{k_0}}.
+}
+
+于是也可写成
+
+\PrintMath{
+\boxed{\beta=k_0n_{\mathrm{eff}}}.
+}
+
+\(n_{\mathrm{eff}}\) 可以理解为：若只观察该模式沿 \(z\) 方向的相位变化，它好像在折射率为 \(n_{\mathrm{eff}}\) 的均匀介质中传播。但它是整个模式的等效参数，并不等于横截面内任意一点的实际材料折射率。
+
+\paragraph{\texorpdfstring{4. 不要把 \(\beta\) 与介质波数 \(k\) 混淆}{4. 不要把 \textbackslash beta 与介质波数 k 混淆}}\label{ux4e0dux8981ux628a-beta-ux4e0eux4ecbux8d28ux6ce2ux6570-k-ux6df7ux6dc6}
+
+两者含义不同：
+
+\PrintMath{
+k=nk_0
+}
+
+表示折射率为 \(n\) 的均匀介质中，平面波波矢的大小；而
+
+\PrintMath{
+\beta
+}
+
+表示波导模式沿指定导波方向的传播常数。
+
+在模式场方程中二者会同时出现：
+
+\PrintMath{
+\nabla_t^2\vec{H}
++(k_0^2n^2-\beta^2)\vec{H}
++\cdots=0.
+}
+
+这个式子也直观说明：\(k_0n\) 描述局部材料允许的总空间相位变化，而 \(\beta\) 只取其中沿 \(z\) 方向的部分；剩余部分与横向场分布有关。
+
+\subsubsection{三、补充说明}\label{ux4e09ux8865ux5145ux8bf4ux660e}
+
+\markright{三、补充说明}
+
+对于理想、无损的正规波导导模，\(\beta\) 通常为实数，模式沿 \(z\) 方向只积累相位而不衰减。若波导存在损耗，\(\beta\) 可以写成复数；在本题采用的 \(e^{i\beta z}\) 约定下，\(\beta\) 的虚部会描述模式沿传播方向的衰减。
+
+\begin{quote}
+\textbf{结论}：模式是满足模式场方程和全部边界条件的一种允许的稳定场分布；传播常数 \(\beta\) 是与该模式配对的特征值，其直接物理含义是模式沿波导方向单位长度积累的相位。
+\end{quote}
+
+\subsection{将原问变为推导小问}\label{ux5c06ux539fux95eeux53d8ux4e3aux63a8ux5bfcux5c0fux95ee}
+
+\markright{将原问变为推导小问}
+
+要求证明 \(v_{p,z}=\omega/\operatorname{Re}\beta\)，并证明场幅与功率的衰减常数为何相差2。
+
+写 \(\beta=\beta_R+i\beta_I\)，则 \PrintMath{
+e^{i\beta z-i\omega t}=e^{-\beta_Iz}e^{i(\beta_Rz-\omega t)}.
+} 跟踪固定相位 \(\beta_Rz-\omega t=\mathrm{const}\)，微分得 \(\beta_Rdz-\omega dt=0\)，故 \PrintMath{
+\boxed{v_{p,z}=\frac\omega{\beta_R}=\frac c{\operatorname{Re}N}},\qquad N=\beta/k_0.
+} 在固定横向位置，场幅比为 \(e^{-\beta_IL}\)，功率随场幅平方变化，比例为 \(e^{-2\beta_IL}\)。若题目改给功率衰减系数 \(\alpha_P\)，则 \(\alpha_P=2\beta_I\)。这不是群速度公式。
+
+\clearpage\section{2-C01 介质界面两侧电场分量计算}\label{src1b10320f7c30}\markboth{2-C01 介质界面两侧电场分量计算}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-C01；\textbf{优先级}：P2
+
+\textbf{相近题型可能性}：中（推断）；\textbf{零级题类}：计算题；\textbf{一级方向与知识点}：电磁场基础／界面法向与切向场
+
+\textbf{二级方法}：边界条件代入与材料参数换算；\textbf{方法编号}：2-M01
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：{第二章\_模拟题\allowbreak{}\textsuperscript{〔02册·第5页〕}\allowbreak{}}第14(1)题，旧模拟变式；公式来自作业2及标``背诵''的2.1.1。
+
+\textbf{优先级依据}：公式很基础，适合边界证明后的数值小问，独立大题证据一般。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}；下文重列计算所需公式，纸面不依赖链接。
+
+\subsection{题干}\label{ux9898ux5e72-13}
+
+\markright{题干}
+
+界面无自由面电荷、无自由面电流。\(\varepsilon_{1r}=4\)、\(\varepsilon_{2r}=9\)，介质1的电场分量 \(E_{1n}=90\,\mathrm{V/m}\)、\(E_{1t}=30\,\mathrm{V/m}\)。求介质2的对应分量。
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54-13}
+
+\markright{完整解答}
+
+\(n\) 为指向介质2的法向分量，\(t\) 为同一切向的分量。无面源时，边界条件是 \PrintMath{
+D_{2n}=D_{1n},\qquad E_{2t}=E_{1t}.
+} 由 \(D_n=\varepsilon E_n=\varepsilon_0\varepsilon_r E_n\)，两侧相等后 \(\varepsilon_0\) 约去： \PrintMath{
+E_{2n}=\frac{\varepsilon_{1r}}{\varepsilon_{2r}}E_{1n}
+=\frac49\times90=\boxed{40.0\,\mathrm{V/m}}.
+} 切向场直接连续：\(\boxed{E_{2t}=30.0\,\mathrm{V/m}}\)。
+
+\textbf{带面电荷的变式}：若题目给 \(\rho_s\ne0\)，使用 \(\varepsilon_2E_{2n}-\varepsilon_1E_{1n}=\rho_s\)，因此 \PrintMath{
+E_{2n}=\frac{\varepsilon_1E_{1n}+\rho_s}{\varepsilon_2}.
+} 这里必须使用绝对电容率，不能把带单位C/m²的 \(\rho_s\) 直接加到 \(\varepsilon_rE\) 上。
+
+\clearpage\section{2-C02 复传播常数求相位速度与功率衰减}\label{srce4c35216c768}\markboth{2-C02 复传播常数求相位速度与功率衰减}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-C02；\textbf{优先级}：P2
+
+\textbf{相近题型可能性}：中（推断）；\textbf{零级题类}：计算题；\textbf{一级方向与知识点}：模式参数／有效折射率与复传播常数
+
+\textbf{二级方法}：复指数拆分和相位周期换算；\textbf{方法编号}：2-M03
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：{第二章\_模拟题\allowbreak{}\textsuperscript{〔02册·第5页〕}\allowbreak{}}第16题原有计算；作业5及2.1.3的数值应用。
+
+\textbf{优先级依据}：原作业5的自然计算变式，适合模式场题中β物理含义的小问。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}；下文重列计算所需公式，纸面不依赖链接。
+
+\subsection{题干}\label{ux9898ux5e72-14}
+
+\markright{题干}
+
+\(\lambda_0=1.00\,\mu\mathrm m\)，某模式 \(\beta=(9.00+i\,0.200)\,\mu\mathrm m^{-1}\)，场约定为 \(e^{i\beta z-i\omega t}\)。求实部有效折射率、纵向相位波长、传播 \(L=1.00\,\mu\mathrm m\) 的相位增量、场幅和功率剩余比例。另给出相速度。
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54-14}
+
+\markright{完整解答}
+
+写 \(\beta=\beta_R+i\beta_I\)，则 \(e^{i\beta z}=e^{-\beta_Iz}e^{i\beta_Rz}\)；正虚部给衰减。真空波数 \PrintMath{
+k_0=\frac{2\pi}{\lambda_0}=2\pi\,\mu\mathrm m^{-1}.
+} 有效折射率为复数 \(N=\beta/k_0\)，所求实部 \PrintMath{
+\operatorname{Re}N=\frac9{2\pi}=\boxed{1.4324}.
+} 相位前进 \(2\pi\) 的轴向距离为 \(\lambda_z=2\pi/\beta_R\)，因此 \PrintMath{
+\boxed{\lambda_z=0.69813\,\mu\mathrm m},\qquad
+\boxed{\Delta\psi=\beta_RL=9.00\,\mathrm{rad}}.
+} 相位只关心实部，场幅和功率则由虚部决定： \PrintMath{
+\frac{|E(L)|}{|E(0)|}=e^{-\beta_IL}=e^{-0.2}=\boxed{0.81873},
+} \PrintMath{
+\frac{P(L)}{P(0)}=e^{-2\beta_IL}=e^{-0.4}=\boxed{0.67032}.
+} 沿轴相速度为 \(v_{p,z}=\omega/\beta_R=c/\operatorname{Re}N=\boxed{0.69813c}\)，约 \(2.094\times10^8\,\mathrm{m/s}\)（\(c\simeq3.00\times10^8\,\mathrm{m/s}\)）。不能把复数 \(\beta\) 直接除进一个实际速度。
+
+\clearpage\section{2-C03 正入射菲涅耳振幅与功率反射率}\label{src912d2412f99d}\markboth{2-C03 正入射菲涅耳振幅与功率反射率}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-C03；\textbf{优先级}：P2
+
+\textbf{相近题型可能性}：中（推断）；\textbf{零级题类}：计算题；\textbf{一级方向与知识点}：界面光学／TE和TM系数约定
+
+\textbf{二级方法}：正入射极限与取模平方；\textbf{方法编号}：2-M06
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：新版讲义2.2``思考θ1=0''；{第二章\_模拟题\allowbreak{}\textsuperscript{〔02册·第5页〕}\allowbreak{}}14(3)给n1=2、n2=3；预习笔记已有r=-0.2的例子。
+
+\textbf{优先级依据}：新版明确增加正入射思考，计算短，宜作菲涅耳综合题的检查小问。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}；下文重列计算所需公式，纸面不依赖链接。
+
+\subsection{题干}\label{ux9898ux5e72-15}
+
+\markright{题干}
+
+无损、非磁性介质中，光从 \(n_1=2\) 一侧正入射到 \(n_2=3\) 一侧。按讲义定义求 \(r_{\rm TE}^{(E)}\)、\(r_{\rm TM}^{(H)}\) 及功率反射率。说明正入射的两种偏振为何得到相同反射功率。
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54-15}
+
+\markright{完整解答}
+
+讲义定义TE用同一横向电场分量的比值，TM用同一横向磁场分量的比值。由两侧切向场连续得到 \PrintMath{
+r_{\rm TE}^{(E)}=\frac{n_1\cos\theta_1-n_2\cos\theta_2}{n_1\cos\theta_1+n_2\cos\theta_2},\quad
+r_{\rm TM}^{(H)}=\frac{n_2\cos\theta_1-n_1\cos\theta_2}{n_2\cos\theta_1+n_1\cos\theta_2}.
+} 正入射 \(\theta_1=\theta_2=0\)，代入 \PrintMath{
+r_{\rm TE}^{(E)}=\frac{2-3}{2+3}=\boxed{-0.200},\qquad
+r_{\rm TM}^{(H)}=\frac{3-2}{3+2}=\boxed{+0.200}.
+} 反射与入射都在同一介质中，功率比例取相应振幅比模平方： \PrintMath{
+\boxed{R_{\rm TE}=R_{\rm TM}=|r|^2=0.0400=4.00\%}.
+} 符号差来自场量和方向约定。对TE，负号还说明该方向电场反射后相位差π；它不表示负反射功率。无损单界面剩余96\%透射。
+
+\textbf{原预习小例}：仅给 \(r=-0.2\) 时，同样有振幅大小比0.2、完整相位差π、功率比0.04。
+
+\clearpage\section{2-C05 由局部折射率梯度求射线曲率}\label{src30cfb0c85347}\markboth{2-C05 由局部折射率梯度求射线曲率}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-C05；\textbf{优先级}：P2
+
+\textbf{相近题型可能性}：中（推断）；\textbf{零级题类}：计算题；\textbf{一级方向与知识点}：射线光学／局部曲率与弯曲方向
+
+\textbf{二级方法}：梯度投影到垂直射线方向；\textbf{方法编号}：2-M08
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：{第二章\_模拟题\allowbreak{}\textsuperscript{〔02册·第5页〕}\allowbreak{}}14(2)及{2.2.3\_2\_射线方程与折射率梯度\allowbreak{}\textsuperscript{〔03册·第83页〕}\allowbreak{}}100mm数值例；讲义末尾上下折射率思考图。
+
+\textbf{优先级依据}：讲义给曲率及上下折射率思考，有短计算应用，通常为射线综合题小问。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}；下文重列计算所需公式，纸面不依赖链接。
+
+\subsection{题干}\label{ux9898ux5e72-16}
+
+\markright{题干}
+
+某点折射率 \(n=1.50\)，光线正沿 \(+z\)，局部 \(\nabla n=0.030\hat x\,\mathrm{mm^{-1}}\)。求曲率半径和弯曲方向。另复核预习笔记中 \(n=1.5\)、向右传播、向上梯度 \(0.015\,\mathrm{mm^{-1}}\) 的例子。
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54-16}
+
+\markright{完整解答}
+
+射线方程导出 \PrintMath{
+\frac{d\hat i_s}{ds}=\frac{\nabla n-\hat i_s(\nabla n\cdot\hat i_s)}n,
+\qquad R=\frac n{|\nabla_\perp n|}.
+} 本题 \(\hat i_s=\hat z\)，梯度沿 \(\hat x\)，所以点乘为零，全部梯度都负责弯曲： \PrintMath{
+\frac{d\hat i_s}{ds}=\frac{0.030}{1.50}\hat x
+=0.0200\hat x\,\mathrm{mm^{-1}}.
+} 曲率为0.0200mm⁻¹，故 \(\boxed{R=50.0\,\mathrm{mm}}\)，凹侧朝 \(+x\)，光线逐渐向 \(+x\) 弯。
+
+预习例的梯度也垂直光线：\(R=1.5/0.015=\boxed{100\,\mathrm{mm}}\)，凹侧向上。
+
+\textbf{迁移}：若梯度含切向分量，例如 \(\nabla n=g_x\hat x+g_z\hat z\)，光线仍沿 \(+z\)，先减去 \(g_z\hat z\)，再算 \(R=n/\vert{}g_x\vert{}\)。梯度恰平行光线时曲率为零、\(R\to\infty\)。
+
+\clearpage\section{2-D18 倏逝场衰减及法向平均能流为零}\label{src8060fdb5b952}\markboth{2-D18 倏逝场衰减及法向平均能流为零}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-D18；\textbf{优先级}：P3
+
+\textbf{相近题型可能性}：低（推断）；\textbf{零级题类}：推导证明；\textbf{一级方向与知识点}：教材补充／全反射倏逝场能流
+
+\textbf{二级方法}：选衰减根与计算复坡印廷矢量；\textbf{方法编号}：2-M10
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：{2.2.1\_2\_全反射中的倏逝场与能流\allowbreak{}\textsuperscript{〔03册·第65页〕}\allowbreak{}}明示``补充存档、不属于讲义小节''；保留推导供备查。
+
+\textbf{优先级依据}：源笔记明确标为教材补充、不属讲义主线，低优先保留覆盖。
+
+\textbf{方法页安排}：2-M10通法与本题合写，下面``完整解答与本类方法''同时承担抽象方法页的作用。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}。采用 \(e^{i\beta z-i\omega t}\)，\(k_0=\omega/c=2\pi/\lambda_0\)。下文重列所需公式。
+
+\subsection{题干}\label{ux9898ux5e72-17}
+
+\markright{题干}
+
+全反射后介质2占 \(x>0\)，无损且非磁性。设TE透射倏逝场 \(E_y=Ae^{-\alpha x}e^{i\beta z}\)。证明法向时间平均能流为零，而沿面平均能流可以非零，并求场幅与强度的 \(1/e\) 深度。
+
+\subsection{完整解答与本类方法}\label{ux5b8cux6574ux89e3ux7b54ux4e0eux672cux7c7bux65b9ux6cd5}
+
+\markright{完整解答与本类方法}
+
+切向相位匹配给 \(\beta=k_0n_1\sin\theta\)。介质2的色散关系为 \(k_{2x}^2+\beta^2=k_0^2n_2^2\)。全反射时 \(\beta>k_0n_2\)，令 \PrintMath{
+\alpha=\sqrt{\beta^2-k_0^2n_2^2}>0,\qquad k_{2x}=i\alpha.
+} 必须选择正虚根，才能让 \(e^{ik_{2x}x}=e^{-\alpha x}\) 在远处衰减。
+
+由平面波Maxwell关系 \(\vec H=(\vec k\times\vec E)/(\omega\mu_0)\)，\(\vec k=i\alpha\hat x+\beta\hat z\)，得 \PrintMath{
+H_x=-\frac\beta{\omega\mu_0}E_y,\qquad H_z=\frac{i\alpha}{\omega\mu_0}E_y.
+} 时间平均能流必须用共轭公式 \PrintMath{
+\langle\vec S\rangle=\frac12\operatorname{Re}(\vec E\times\vec H^*).
+} 所以 \PrintMath{
+\langle S_x\rangle=\frac12\operatorname{Re}(E_yH_z^*)
+=\frac12\operatorname{Re}\left(-\frac{i\alpha}{\omega\mu_0}|E_y|^2\right)=0,
+} \PrintMath{
+\langle S_z\rangle=-\frac12\operatorname{Re}(E_yH_x^*)
+=\frac\beta{2\omega\mu_0}|A|^2e^{-2\alpha x}>0.
+} 这两个方向的结论可以同时成立。场幅 \(\vert{}E_y\vert{}/\vert{}A\vert{}=e^{-\alpha x}\)，强度或能流大小按 \(e^{-2\alpha x}\)，故 \PrintMath{
+\boxed{\delta_E=1/\alpha,\qquad\delta_I=1/(2\alpha)}.
+} \textbf{套用顺序}：切向匹配求β→色散求法向根→远处条件选根→叉乘恢复磁场→带共轭计算能流。负的法向波数平方表示倏逝，不代表吸收；若材料有损，应重算复根及能流。
+
+\clearpage\section{2-C07 模式投影系数及功率倍数}\label{src568ef4c1dd40}\markboth{2-C07 模式投影系数及功率倍数}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-C07；\textbf{优先级}：P3
+
+\textbf{相近题型可能性}：低（推断）；\textbf{零级题类}：计算题；\textbf{一级方向与知识点}：模式展开／输入投影与归一化
+
+\textbf{二级方法}：正交投影与复振幅取模平方；\textbf{方法编号}：2-M05
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：{2.1.5\_模式的正交性与模式展开\allowbreak{}\textsuperscript{〔03册·第54页〕}\allowbreak{}}原有输入2Eν示例；讲义只给正交式，本题为笔记示例整理，独立大题证据较弱。
+
+\textbf{优先级依据}：仅预习笔记短示例；讲义展开部分较简，无对应独立作业。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}；下文重列计算所需公式，纸面不依赖链接。
+
+\subsection{题干}\label{ux9898ux5e72-18}
+
+\markright{题干}
+
+同频无损正规波导中，所选导模正交，\(\mathcal N_\nu=\iint_A(\vec E_{t\nu}\times\vec H_{t\nu}^*)\cdot\hat z\,dA\)。输入仅为 \(\vec E_{t,\rm in}=2\vec E_{t\nu}\)。求该模复幅度系数、其他非简并模式系数及功率倍数。
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54-17}
+
+\markright{完整解答}
+
+使用正交投影 \PrintMath{
+c_\nu=\frac{\iint_A(\vec E_{t,\rm in}\times\vec H_{t\nu}^*)\cdot\hat z\,dA}{\mathcal N_\nu}.
+} 分子代入给 \(2\mathcal N_\nu\)，故 \(\boxed{c_\nu=2}\)。对其他非简并模式 \(m\)，交叉积分为零，故 \(c_m=0\)。
+
+物理平均功率为 \(P_\nu=\tfrac12\operatorname{Re}\mathcal N_\nu\)；整体场幅变成 \(c_\nu\) 后，电磁场均乘同一系数，功率乘 \(\vert{}c_\nu\vert{}^2\)，故 \(\boxed{P_{\rm in}=4P_\nu}\)。
+
+\textbf{一般解法}：多个正交模式时逐个作同样投影，再相加各模功率。只有在给出的导模集合足以表示输入场时才能写成有限和；辐射模不能在题目未说明时擅自忽略。\(\mathcal N_\nu\)为功率归一化积分，勿误作有效折射率。
+
+\clearpage\section{2-C08 由几何路程求光程与相位增量}\label{src0595d6c9b6e6}\markboth{2-C08 由几何路程求光程与相位增量}{篇首}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{编号}：2-C08；\textbf{优先级}：P3
+
+\textbf{相近题型可能性}：低（推断）；\textbf{零级题类}：计算题；\textbf{一级方向与知识点}：射线光学／光程和真实相位
+
+\textbf{二级方法}：沿实际路径积分并乘真空波数；\textbf{方法编号}：2-M08
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+\textbf{来源与题目性质}：{2.2.3\_1\_短波长近似与程函方程\allowbreak{}\textsuperscript{〔03册·第79页〕}\allowbreak{}}原有λ0=1μm、n=1.5、实际走1μm示例；作为大题短计算备查。
+
+\textbf{优先级依据}：仅笔记帮助理解的短算例，适合快速查量纲，独立大题可能性低。
+
+\textbf{公式关联}：{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}}；下文重列计算所需公式，纸面不依赖链接。
+
+\subsection{题干}\label{ux9898ux5e72-19}
+
+\markright{题干}
+
+真空波长 \(\lambda_0=1\,\mu\mathrm m\) 的光，在均匀折射率 \(n=1.5\) 的介质中，沿实际光路前进 \(\ell=1\,\mu\mathrm m\)。求光程增量和相位增量。若光线与 \(z\) 轴成夹角 \(\vartheta\)，同样前进纵向距离 \(\Delta z\) 时如何换算？
+
+\subsection{完整解答}\label{ux5b8cux6574ux89e3ux7b54-18}
+
+\markright{完整解答}
+
+光程函数 \(\varphi\) 满足 \(d\varphi/ds=n\)，\(s\)是弧长；真正的相位为 \(k_0\varphi\)，\(k_0=2\pi/\lambda_0\)。均匀介质中 \PrintMath{
+\Delta\varphi=\int n\,ds=n\ell=\boxed{1.5\,\mu\mathrm m},
+} \PrintMath{
+\Delta\psi=k_0\Delta\varphi=\frac{2\pi}{1\,\mu\mathrm m}\,1.5\,\mu\mathrm m
+=\boxed{3\pi\,\mathrm{rad}}.
+} 若沿固定倾角的实际直线射线前进，\(\ell=\Delta z/\cos\vartheta\)，沿该条光线积累相位为 \(k_0n\Delta z/\cos\vartheta\)。
+
+\textbf{比较位置须明确}：上述相位差比较射线上两个同时改变横向和纵向坐标的点。模式的 \(\beta\Delta z\) 则比较固定横向坐标的纵向相位，\(\beta=k_0n\cos\vartheta\)。两种比较路径不同，不能把一条射线的实际路程直接用来代替同一横截面位置的模式相移。
+
+\clearpage\section{附录 · 第二章来源阅读与图像核查记录}\label{src1cfbd3f9b9df}\markboth{00 来源阅读记录}{篇首}
+
+核查日期：2026-11-03。只在本目录创建资料，源讲义、作业、手写画布和图片均未改动。
+
+\subsection{一、核查口径}\label{ux4e00ux6838ux67e5ux53e3ux5f84}
+
+\markright{一、核查口径}
+
+以新版第二章讲义为当前授课正文，同时检查旧版讲义、专门公式推导、全部现有第二章预习与答疑笔记、8道作业及官方答案、旧背诵清单和模拟题。PDF已有Markdown时先读文字，公式和标签疑点返回PDF图像核验；下表分别记录文字与图像的实际范围。
+
+``所有题型''按数学任务去重：同一推导在讲义、预习、作业、手写中重复出现时合并来源；不同消元、不同边界或新的独立计算小问分别列题。无答案不妨碍收录，题解按已授公式现写。原概念问改成计算、证明的部分均明确注明改编。
+
+\subsection{二、主来源逐文件定位}\label{ux4e8cux4e3bux6765ux6e90ux9010ux6587ux4ef6ux5b9aux4f4d}
+
+\markright{二、主来源逐文件定位}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+来源
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+核查内容
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+题库承接
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+导波光学第二章吕敏(1) & 2.1至2.2全部正式内容及末尾8作业；与新版重复的正文合并 & 全部主干，尤其2-D01至2-D17 \\
+导波光学第二章吕敏 & 全部主题和思考题；横纵场页新增TEM思考，正入射系数思考，末尾射线弯曲思考 & 2-D10、2-C03、2-D17及主干 \\
+第二章公式推导 & (2-1-19)、(2-1-23)、(2-1-26)---(2-1-29)、P11全反射系数、(2-2-10)---(2-2-11) & 2-D03、04、09、15、05 \\
+第2章作业答案 & 答案1---6实际对应作业3---8；公式与现有已校正作业交叉核对 & 2-D03、04、19、16、05、06 \\
+作业1 & 原题和文字解答，积分/微分与物理意义 & 2-D01 \\
+作业2 & 原题和薄柱盒证明 & 2-D02 \\
+作业3 & 磁场亥姆霍兹完整推导 & 2-D03 \\
+作业4 & 模式场完整推导，横向旋度项不能漏 & 2-D04 \\
+作业5 & 模式、β实虚部和衰减解释 & 2-D19、2-C02 \\
+作业6 & GH三问及角谱解释 & 2-D16、2-C04 \\
+作业7 & 短波长主阶与叉乘消元 & 2-D05 \\
+作业8 & 无数值原题、近轴一般初值解与会聚 & 2-D06、2-C06 \\
+{第二章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第20页〕}\allowbreak{}} & 基本式、附加梯度项、模式场、恢复场、TEM、相移、GH、射线与自聚焦 & 作为27题的统一公式关联；偏僻式子就地重列 \\
+{第二章\_模拟题\allowbreak{}\textsuperscript{〔02册·第5页〕}\allowbreak{}} & 推导9---13、计算14---17；选择题只作知识线索 & D01---D06、D09---D12、D16、D19；C01---C06 \\
+{阶段复习路线\allowbreak{}\textsuperscript{〔01册·第42页〕}\allowbreak{}} & 历史优先级与8原作业映射；以最新开卷五题要求调整取舍 & 以作业3、4、7、8和跨章界面方法优先 \\
+\end{longtable}
+}
+
+\endgroup
+
+\subsection{三、全部现有第二章预习、随笔与答疑}\label{ux4e09ux5168ux90e8ux73b0ux6709ux7b2cux4e8cux7ae0ux9884ux4e60ux968fux7b14ux4e0eux7b54ux7591}
+
+\markright{三、全部现有第二章预习、随笔与答疑}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+文件
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+实际数学任务
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+收录位置
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+{2.1.1\_麦克斯韦方程组物质方程与边值关系\allowbreak{}\textsuperscript{〔03册·第38页〕}\allowbreak{}} & 旋度取散度得到电荷连续性；薄盒和窄回路；背诵标记的无源界面条件 & 2-D01、02、2-C01 \\
+{2.1.2\_非均匀介质中的矢量亥姆霍兹方程\allowbreak{}\textsuperscript{〔03册·第41页〕}\allowbreak{}} & E/H双旋度、非零电场散度、材料乘积求导；普通三重积与微分恒等式的区别 & 2-D03、07；方法2-M02 \\
+{2.1.3\_正规光波导的模式场方程与模式概念\allowbreak{}\textsuperscript{〔03册·第45页〕}\allowbreak{}} & e\^{}\{iβz\}分离、E梯度/H旋度展开、相速度与复传播 & 2-D04、08、19、2-C02 \\
+{2.1.4\_模式场横向分量与纵向分量的关系\allowbreak{}\textsuperscript{〔03册·第48页〕}\allowbreak{}} & 横纵旋度分解、横向场消元；新版TEM思考与分母为零情形 & 2-D09、10 \\
+{2.1.5\_模式的正交性与模式展开\allowbreak{}\textsuperscript{〔03册·第54页〕}\allowbreak{}} & 正反向符号核验、互易正交积分、投影系数、输入2Eν的功率例 & 2-D11、12、2-C07 \\
+{2.2.1\_1\_反射折射定律与菲涅耳公式\allowbreak{}\textsuperscript{〔03册·第57页〕}\allowbreak{}} & 方向相位匹配、TE/TM边界线性方程、振幅与功率 & 2-D13、14、2-C03 \\
+{2.2\_反射折射与菲涅耳公式\_推导一\allowbreak{}\textsuperscript{〔03册·第60页〕}\allowbreak{}} & 平面波代入Maxwell、三向正交、波数、界面频率与切向匹配 & 2-D13 \\
+{2.2\_反射折射与菲涅耳公式\_推导二\allowbreak{}\textsuperscript{〔03册·第62页〕}\allowbreak{}} & TE/TM切向场符号与两式消元；正入射r=-0.2小例 & 2-D14、2-C03 \\
+{2.2.1\_3\_全反射时TE与TM波的相移\allowbreak{}\textsuperscript{〔03册·第68页〕}\allowbreak{}} & 选衰减虚根、共轭比取辐角、TE/TM相对相位和端点检查 & 2-D15、2-C04 \\
+{2.2\_从菲涅耳公式到反射相移\_结合习题3.1\allowbreak{}\textsuperscript{〔03册·第71页〕}\allowbreak{}} & P/κ符号转换、P=κ的r=-i例、两界面相位自洽 & 2-D15；完整波导本征题由第三章清单承接 \\
+{2.2.2\_古斯汉欣位移与波导有效厚度\allowbreak{}\textsuperscript{〔03册·第75页〕}\allowbreak{}} & 角谱展开、相移求导、TM因子、D与xs及有效厚度 & 2-D16、2-C04 \\
+{2.2.3\_1\_短波长近似与程函方程\allowbreak{}\textsuperscript{〔03册·第79页〕}\allowbreak{}} & 乘积旋度主阶、横波与程函；1μm光程示例 & 2-D05、2-C08 \\
+{2.2.3\_2\_射线方程与折射率梯度\allowbreak{}\textsuperscript{〔03册·第83页〕}\allowbreak{}} & 程函到射线、均匀直线、局部法向梯度和曲率；100mm例与上下折射率思考 & 2-D17、2-C05 \\
+{2.2.1\_2\_全反射中的倏逝场与能流\allowbreak{}\textsuperscript{〔03册·第65页〕}\allowbreak{}} & 虚根选择、E/H分量、共轭平均能流、场幅/强度1/e深度；源明确标补充存档 & 2-D18，P3 \\
+第二章 TODO & 核对讲义实际结构及教材补充边界，无新增计算题 & 决定2-D18为P3，不提升为讲义主线 \\
+\end{longtable}
+}
+
+\endgroup
+
+\subsection{四、本轮实际查看的图片与手写}\label{ux56dbux672cux8f6eux5b9eux9645ux67e5ux770bux7684ux56feux7247ux4e0eux624bux5199}
+
+\markright{四、本轮实际查看的图片与手写}
+
+8张原题图均实际打开核对，位于vault的others目录：
+
+\begin{itemize}
+\tightlist
+\item
+  {\small Pasted \allowbreak{}image \allowbreak{}20260914143317.\allowbreak{}png}（作业1）
+\item
+  {\small Pasted \allowbreak{}image \allowbreak{}20260914143333.\allowbreak{}png}（作业2）
+\item
+  {\small Pasted \allowbreak{}image \allowbreak{}20260914143345.\allowbreak{}png}（作业3）
+\item
+  {\small Pasted \allowbreak{}image \allowbreak{}20260914143352.\allowbreak{}png}（作业4）
+\item
+  {\small Pasted \allowbreak{}image \allowbreak{}20260914143358.\allowbreak{}png}（作业5）
+\item
+  {\small Pasted \allowbreak{}image \allowbreak{}20260914143409.\allowbreak{}png}（作业6）
+\item
+  {\small Pasted \allowbreak{}image \allowbreak{}20260914143420.\allowbreak{}png}（作业7）
+\item
+  {\small Pasted \allowbreak{}image \allowbreak{}20260914143430.\allowbreak{}png}（作业8）
+\end{itemize}
+
+8份手写画布用既有Excalidraw导出工具导到系统临时目录后逐张查看，原画布未改：
+
+\begin{itemize}
+\tightlist
+\item
+  Drawing 2026-09-14 15.27.33.excalidraw：作业1。
+\item
+  Drawing 2026-09-14 21.14.27.excalidraw：作业2。
+\item
+  Drawing 2026-09-20 19.52.51.excalidraw：作业3。
+\item
+  Drawing 2026-09-20 16.11.49.excalidraw：作业4。
+\item
+  5-Pasted image 20260914143358.excalidraw。
+\item
+  6-Pasted image 20260914143409.excalidraw。
+\item
+  7-Pasted image 20260914143420.excalidraw。
+\item
+  8-Pasted image 20260914143430.excalidraw。
+\end{itemize}
+
+另查看讲义中反射折射方向图（文件名起首7802e62a）、GH位移图（f1250c87）、三层有效厚度图（c2cdc130）及末尾上下折射率两张射线思考图（87916cd3、f1aea0e4）。这些图用于核对角度、位移方向和思考题，没有额外未转录的数值题。
+
+新版PDF第8、15、18页本轮另行渲染并实际查看：分别核TEM思考及模式场的横向分量与纵向分量的关系式、GH的TE/TM标签、程函式和局部横波图。其余页面的主题和公式通过讲义Markdown核对，未将``读了Markdown''表述为逐页目视PDF。
+
+\subsection{五、已处理的来源差错}\label{ux4e94ux5df2ux5904ux7406ux7684ux6765ux6e90ux5deeux9519}
+
+\markright{五、已处理的来源差错}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  公式推导文档把双旋度写成双散度的转换错排，不照抄；磁场方程按专门微分恒等式推导。
+\item
+  作业4手写把材料梯度叉乘横向旋度项划成零，不能成立。2-D04保留该项，并完整展开最后iβ项。
+\item
+  配套程函推导把叉乘当标量行列式，且把梯度模平方写成拉普拉斯。2-D05按叉乘消元得到 \(\vert{}\nabla\varphi\vert{}=n\)。
+\item
+  新版PDF第18页顶部磁场短波长关系印成正号；由 \(\nabla\times\vec H=-i\omega\varepsilon\vec E\) 必须得到 \(k_0\nabla\varphi\times\vec H_0=-\omega\varepsilon\vec E_0\)，本题库保留这个负号。
+\item
+  GH的Markdown标签错位，PDF第15页首项1/α对应TE。2-D16、2-C04均按正确偏振标签。
+\item
+  ``没有全反射就无GH''只用于本课无损单界面的普通空间位移；不外推成任意吸收多层共振结构的定理。
+\end{enumerate}
+
+\subsection{六、交付数量}\label{ux516dux4ea4ux4ed8ux6570ux91cf}
+
+\markright{六、交付数量}
+
+27道题：19推导证明、8计算；9份方法页；2份本章索引与来源记录。所有题页直接给题干和解答，至少每一方法类有完整详细代表解。2-D18作为偏门孤例，将抽象方法与详解放在同篇。
+
+\clearpage\section{附录 · 图像题面、手写推导与考试范围核查}\label{srccc8113e152d3}\markboth{00 图像与范围核查}{篇首}
+
+核查日期：2026-11-03。本文件记录开卷大题题库的图像来源，供定位原题、检查漏题与校对公式使用。题库的优先级判断以各章清单为准。
+
+\subsection{一、最新范围怎样落实}\label{ux4e00ux6700ux65b0ux8303ux56f4ux600eux6837ux843dux5b9e}
+
+\markright{一、最新范围怎样落实}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+依据
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+原始信息
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+本次处理
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+用户本轮明确说明 & 开卷；只考计算和推导证明；共五道大题 & 所有大题按计算、推导证明编排；旧模拟选择题与纯概念简答不作为独立考试题型。概念若支撑推导，直接写进题解。 \\
+不考的 & ``W KB法''；``期中不考第一章的题，只不过会涉及概念。5个大题，计算和推导题'' & 第一章不编独立大题；WKB方法不列核心复习。dB、相速度等工具仍可出现在第二至四章的计算中。 \\
+习题 3.7 与第三章3.3 & 作业要求射线法推出非均匀平面波导本征式；用户标``这个应该不考'' & 3.3的射线守恒量和允许区仍有范围依据。双转折点量子化证明归低优先备查；不能仅因结果与WKB量子化形式相同，就断言整个3.3都已明确不考。 \\
+\end{longtable}
+}
+
+\endgroup
+
+原有{阶段复习路线\allowbreak{}\textsuperscript{〔01册·第42页〕}\allowbreak{}}中的``约六大题''\,``闭卷组合''已在本轮按五道计算或推导大题的开卷要求更新。
+
+\subsection{二、已逐张核读的原始题面}\label{ux4e8cux5df2ux9010ux5f20ux6838ux8bfbux7684ux539fux59cbux9898ux9762}
+
+\markright{二、已逐张核读的原始题面}
+
+下列图片实际存放在 vault 的 {\small others/\allowbreak{}} 文件夹。它们多为课件或作业题截图，区别于现场黑板照片；重复嵌入同一图片只计一次题面。
+
+\subsubsection{第二章：八道原始作业}\label{ux7b2cux4e8cux7ae0ux516bux9053ux539fux59cbux4f5cux4e1a}
+
+\markright{第二章：八道原始作业}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+原题
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+原始题面图
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+图像确认的完整要求
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+整理提醒
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+作业1 & Pasted image 20260914143317.png & 分别写出Maxwell方程组的微分形式、积分形式，并用文字表述每一方程的物理含义。 & 原题为基础表述，开卷卷面应转作各证明题的起始公式；若独立改编为``微分与积分相互推出''，需标改编。 \\
+作业2 & Pasted image 20260914143333.png & 应用Maxwell积分形式证明两介质分界面两侧D、B满足的边值关系。 & 题面指定D、B，不能只列结论；保留薄柱盒、侧面积趋零、面自由电荷三步。 \\
+作业3 & Pasted image 20260914143345.png & 推导磁场亥姆霍兹方程（2-1-19）。 & 非均匀电容率的乘积旋度项不能漏。 \\
+作业4 & Pasted image 20260914143352.png & 推导模式场H(x,y)的亥姆霍兹方程（2-1-23）。 & 横向旋度项、最后含iβ的项都应保留。 \\
+作业5 & Pasted image 20260914143358.png & 什么是模式；传播常数β实质指什么。 & 原题为概念；与复β、相位差、相速度和衰减计算组合时注明计算变式。 \\
+作业6 & Pasted image 20260914143409.png & 什么是古斯---汉欣位移、怎样产生；没有全反射时是否存在。 & 原题为简答。可转相位求导、等效深度计算；打印题解应说明本课理想无损单界面模型的适用范围。 \\
+作业7 & Pasted image 20260914143420.png & 推导程函方程（2-2-11）。 & 场振幅缓变、短波长近似及局部横向关系要有完整推导。 \\
+作业8 & Pasted image 20260914143430.png & 已知自聚焦光纤n²=n0²{[}1−α²(x²+y²){]}，求近轴光线轨迹。 & 原题未给具体数字和初值；完整一般解应保留x0、y0、初始斜率，不能擅造数值冒充原题。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\subsubsection{第三章：七道原始作业}\label{ux7b2cux4e09ux7ae0ux4e03ux9053ux539fux59cbux4f5cux4e1a}
+
+\markright{第三章：七道原始作业}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+原题
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+原始题面图
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+图像确认的要求
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+整理提醒
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+习题 3.1 & Pasted image 20261010232255.png & 用射线光学说明三层均匀平面波导形成导模的条件。 & 两界面全反射、横向往返相位自洽均需给出；图示为n1芯层、n2衬底、n3包层。 \\
+习题 3.2 & Pasted image 20261010232307.png & 用电磁场分析法推导三层均匀平面波导TM模本征值方程。 & 三区域主场、Hy及Hy′/ε连续、消元过程应完整。 \\
+习题 3.3 & Pasted image 20261010232314.png & 给n1、n2、n3和λ，求保持单模传输的薄膜厚度d范围。 & 必须说明``仅TE0''与``每个偏振各一基模''两种单模口径；对称结构不能靠厚度只留TE0。 \\
+习题 3.4 & Pasted image 20261010232321.png & 给折射率和薄膜厚度d，求只让TE0传输时角频率ω与波长λ的范围。 & 原题明确``只让TE0''，上界先检查TM0，不能只以TE1为上界。 \\
+习题 3.5 & Pasted image 20261010232327.png & n2=1.515，n1=1.620，空气包层；全厚d=1.00 μm，λ=0.82 μm，求可传输哪些导模。 & 实际原题数字与部分旧模拟题不同；原题应单独保留，结果TE0、TE1、TM0。 \\
+习题 3.6 & Pasted image 20261010232335.png & 三层均匀平面波导导模中，哪种模式的全反射入射角最大，为什么。 & 由β=n1k0sinθ与本征式单调性证明，角度相对界面法线。 \\
+习题 3.7 & Pasted image 20261010232344.png & 用射线法推出对称非均匀平面波导模式本征值方程（3-3-18）。 & 属3.3并有完整手写；按用户旧注降级备查，保留来源。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\subsubsection{第四章：六道原始作业}\label{ux7b2cux56dbux7ae0ux516dux9053ux539fux59cbux4f5cux4e1a}
+
+\markright{第四章：六道原始作业}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+原题
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+原始题面图
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+图像确认的要求
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+整理提醒
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+习题 4.1 & Pasted image 20261010233501.png & 推导金属中的亥姆霍兹方程，并指出与介质中该方程的区别。 & 显式传导电流与有效复介电率不能重复计入。 \\
+习题 4.2 & Pasted image 20261010233507.png & 简述金属相对电容率特性、等离子体表面波特点。 & 原题纯简答，需拆成Drude响应、SPP色散/场束缚/TE无解等推导计算变式，并明确改编。 \\
+习题 4.3 & Pasted image 20261010233513.png & 从非对称金属包层本征值出发，说明相较全介质波导，同阶TE、TM色散曲线为何相隔较远。 & 从边界系数符号与截止差入手，以计算/证明作答；不只写一句``金属介电率为负''。 \\
+习题 4.4 & Pasted image 20261010233519.png & 简述非对称金属包层波导TM0特点。 & 可改编为零厚度界面极限、N=n1转换厚度、厚层单界面极限的证明。 \\
+习题 4.5 & Pasted image 20261010233527.png & 从对称金属包层本征值方程出发，推导截止厚度式（4-4-4）、（4-4-5）。 & 原题明确推导，两式和模式编号都应保留。 \\
+习题 4.6 & Pasted image 20261010233539.png & 简述对称金属包层TM0、TM1特点。 & 图中横轴N、纵轴k0w；已知厚度须取水平线找全部根，TM1可能折返。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\subsection{三、现场课堂照片与根目录手写例题}\label{ux4e09ux73b0ux573aux8bfeux5802ux7167ux7247ux4e0eux6839ux76eeux5f55ux624bux5199ux4f8bux9898}
+
+\markright{三、现场课堂照片与根目录手写例题}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+来源
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+实际读到的内容
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+对题库的要求
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+对称平板波导课堂题\_2026-09-29.jpg & 黑板：对称波导n1=1.50、n2=1.45、d=2 μm、λ=1 μm；(1)算V及TE模式数；(2)若某导模N=1.47，求包层场衰减至界面场的1/e所需距离；(3)求TE1截止波长。 & 三个小问应全覆盖，可作为一整题或三篇同源子题。半厚V约2.413，2个TE模；场幅距离约0.659 μm；λc约1.536 μm。 \\
+Pasted image 20260929162322.jpg & 现场拍摄的是归一化参量页：V=k0(w/2)√(n1²−n2²)，P²=(N²−n2²)/(n1²−n2²)，Δ=(n2²−n3²)/(n1²−n2²)；归一化本征式左侧为2V√(1−P²)。 & 它是上述课堂题的V定义依据，不是另一道数值题。打印资料用b表示此处P²，避免与有量纲衰减常数P混淆。 \\
+和书本20页有点关系的例题，可以结合公式3\_2\_8和3\_2\_10去证明 & 该普通.md实为压缩Excalidraw手写画布。题设n=n(x)，场\(\propto\)e\textasciicircum{}\{iβz\}，E只有Ey=ψ、Ez=φ；求Hx=−βψ/(ωμ0)、Hy=0、Hz=−iψ′/(ωμ0)，并证明φ=0、该模式为TE。 & 必须把根随笔视为一条独立题源；证明要有Ex=0→Hy=0→Ez=0。原稿Hy(y)、Hz(z)自变量笔误应按一维振幅统一写成x，题解说明修正。 \\
+Pasted image 20261101022429.png，嵌入习题 4.2 & 手写总结Drude复介电率实部/虚部、ω与ωp关系、反射及吸收。 & 它是公式解释而非独立原题；可用作Drude推导和算例的来源。精确Reε\textless0为ω²+γ²\textless ωp²；ω略大于ωp不能立刻断言ε≈1，须ω\textgreater\textgreater ωp。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\subsection{四、手写解答的图像复核与勘误}\label{ux56dbux624bux5199ux89e3ux7b54ux7684ux56feux50cfux590dux6838ux4e0eux52d8ux8bef}
+
+\markright{四、手写解答的图像复核与勘误}
+
+第二章8幅手写本轮重新用现有Excalidraw导出工具生成临时PNG并逐幅查看。第三章7幅、第四章6幅及根随笔1幅复用2026-11-01导出图；已核对这些源文件修改时间均早于导出时间，再逐幅查看。共核读22个手写画布，不把压缩Drawing数据当作已读文字。
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+画布或题目
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+核读结果
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+题库须采用的处理
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+第二章1：{\small Excalidraw/\allowbreak{}Drawing \allowbreak{}2026-\allowbreak{}09-\allowbreak{}14 \allowbreak{}15.\allowbreak{}27.\allowbreak{}33.\allowbreak{}excalidraw.\allowbreak{}md} & 四条Maxwell微分、积分式及物理意义；没有额外数值题。 & 作为基础公式来源。 \\
+第二章2：{\small Excalidraw/\allowbreak{}Drawing \allowbreak{}2026-\allowbreak{}09-\allowbreak{}14 \allowbreak{}21.\allowbreak{}14.\allowbreak{}27.\allowbreak{}excalidraw.\allowbreak{}md} & 薄柱盒推导D、B法向边界。 & 法向由1指2，D2n−D1n=σf，B2n−B1n=0；打印时写全方向。 \\
+第二章3：{\small Excalidraw/\allowbreak{}Drawing \allowbreak{}2026-\allowbreak{}09-\allowbreak{}20 \allowbreak{}19.\allowbreak{}52.\allowbreak{}51.\allowbreak{}excalidraw.\allowbreak{}md} & 双旋度推导，中间移项符号有不一致，最终方程为标准形式。 & 重新整理中间步骤；终式\(\nabla\)²H+k²H+(\(\nabla\)ε/ε)×(\(\nabla\)×H)=0。 \\
+第二章4：{\small Excalidraw/\allowbreak{}Drawing \allowbreak{}2026-\allowbreak{}09-\allowbreak{}20 \allowbreak{}16.\allowbreak{}11.\allowbreak{}49.\allowbreak{}excalidraw.\allowbreak{}md} & 详细写了纵向求导和叉乘，但把a×(\(\nabla\)t×H)划成0；一般情况下不成立。 & \textbf{这一项必须保留。} 令a=\(\nabla\)tε/ε，完整模式场式为\(\nabla\)t²H+(k²−β²)H+a×(\(\nabla\)t×H)+iβ(a·H)ẑ=0。a·ẑ=0只能化简纵向那一项，不能使横向项自动消失。 \\
+第二章5：{\small 5-\allowbreak{}Pasted \allowbreak{}image \allowbreak{}20260914143358.\allowbreak{}excalidraw.\allowbreak{}md} & 模式定义、Δφ=βΔz。 & 有损计算另分Reβ负责相位、Imβ负责幅度衰减。 \\
+第二章6：{\small 6-\allowbreak{}Pasted \allowbreak{}image \allowbreak{}20260914143409.\allowbreak{}excalidraw.\allowbreak{}md} & GH定性解释，并写``若无全反射则无DGH''。 & 按本课理想无损单界面模型限定表述；不推广为所有有损、多层或复杂反射结构的普遍结论。 \\
+第二章7：{\small 7-\allowbreak{}Pasted \allowbreak{}image \allowbreak{}20260914143420.\allowbreak{}excalidraw.\allowbreak{}md} & 双场缓变振幅→忽略振幅旋度→局部正交→双叉乘→程函方程；含沿射线φ=∫n ds。 & 保留这一完整证明链，并定义φ为程函、k0φ才是相位。 \\
+第二章8：{\small 8-\allowbreak{}Pasted \allowbreak{}image \allowbreak{}20260914143430.\allowbreak{}excalidraw.\allowbreak{}md} & 射线方程→近轴ds≈dz、n≈n0→x″+α²x=0、y同理→一般初值解、周期2π/α。 & θx0、θy0在近轴下表示初始斜率；焦点与完整振荡周期要区分。 \\
+习题 3.1 手写.excalidraw & 反射系数复指数形式、完整相移与半相移换算；原黑笔材料次序曾写错。 & 统一n1\textgreater n2≥n3；δ=arg r=−2φ。 \\
+习题 3.2 手写.excalidraw & TM主场分区和边界消元，红笔已更正上包层指数为e\^{}\{−qx\}。 & 原未改正的一行e\^{}\{+qx\}不可复制；芯层方程中材料项为k0²n²。 \\
+习题 3.3 手写.excalidraw & 单TE0厚度区间推导及对称结构备注。 & 对称双偏振基模共同存在；不能把空区间误报成无导模。 \\
+习题 3.4 手写.excalidraw & ω范围与λ反向不等式。 & 写全ω=2πf、λ=2πc/ω，不能混用f、ω。 \\
+习题 3.5 手写.excalidraw & 逐阶计算TE0/TE1/TE2、TM0/TM1截止厚度。 & 原题保留逐阶法，数量公式作快速复核，两种方法均适合开卷套用。 \\
+习题 3.6 手写.excalidraw & 由本征式比较κ、β、N与入射角，结论TE0入射角最大。 & 同结构、同频率、导模集合内比较，角度相对法线。 \\
+习题 3.7 手写.excalidraw & 射线守恒N=n(x)cosθz、转折点n=N、两次−π/2相移及量子化积分。 & 低优先备查，明确是射线相位证明；不扩写WKB渐近法。 \\
+习题 4.1 手写.excalidraw & 显式σE电流与位移电流、体电荷关系、双旋度与复波数。 & 均匀金属、非奇异频率下处理无源体区；复k导致沿传播损耗，横向倏逝另由场方程判断。 \\
+习题 4.2 手写.excalidraw & Drude三种表达、光频近似、两侧衰减SPP场及慢波。 & 阻尼记γ以免混淆β；εm\textless−εd为无损束缚条件，须比``负实部''更强。 \\
+习题 4.3 手写.excalidraw & 金属边界c13\textless0、截止条件、TE/TM截止厚度差。 & 保留反正切主值和模式编号；计算负截止表达式不等于存在负物理厚度。 \\
+习题 4.4 手写.excalidraw & 非对称TM0薄厚极限与N=n1场型转换。 & 分清零厚度剩金属---衬底界面，转换厚度不等于整条模式分支消失。 \\
+习题 4.5 手写.excalidraw & 对称本征式取N→0及截止简并关系。 & TM式出现(m−1)π来自反正切变换，不能随意改回mπ。 \\
+习题 4.6 手写.excalidraw & TM0薄层N→∞、TM1普通/表面场型区间和厚层极限。 & w→0⁺与严格w=0不同；TM1的N=0端点、场型转换、分支最小厚度分别判断。 \\
+根目录TE证明随笔 & 完整原题但无展开证明。 & 此题需要现场补写详细证明；已有{例题\_由电场分量证明TE模并求磁场\allowbreak{}\textsuperscript{〔04册·第37页〕}\allowbreak{}}提供可校核的完整文字解答。 \\
+\end{longtable}
+}
+
+\endgroup
+
+\subsection{五、核查范围与可追溯限制}\label{ux4e94ux6838ux67e5ux8303ux56f4ux4e0eux53efux8ffdux6eafux9650ux5236}
+
+\markright{五、核查范围与可追溯限制}
+
+已实际核读21张原始作业题面、22幅手写画布、2张第三章现场课堂照片及1张Drude手写补充图，共46个有实质题目或推导信息的图像来源。第二至四章普通笔记与Excalidraw的图像引用均已按题源去重检查。{\small 导波光学/\allowbreak{}}中非教材、讲义抽取{\small images/\allowbreak{}}的实体课程照片仅找到上述黑板照片；另一张现场课件照片保存在{\small others/\allowbreak{}}并由课堂题笔记引用。
+
+本核查不声称逐张看完课程教材及全部讲义的普通示意插图；讲义正文及其式子、数值例题由{第二章来源阅读记录\allowbreak{}\textsuperscript{〔第\pageref*{src1cfbd3f9b9df}页〕}\allowbreak{}}、{第三章来源阅读记录\allowbreak{}\textsuperscript{〔07册·第88页〕}\allowbreak{}}、{第四章来源阅读记录\allowbreak{}\textsuperscript{〔08册·第71页〕}\allowbreak{}}和各章题型清单分别定位。完全未被任何课程笔记引用、存放在公共附件区且文件名不能识别课程归属的图片，无法仅靠本课程范围可靠归类；本次不把其他课程附件纳入。已另外核实{\small others/\allowbreak{}Pasted \allowbreak{}image \allowbreak{}20261027141255.\allowbreak{}png}属于激光技术作业，与导波光学本次范围无关。
+
+临时手写导出仅用于读图核验，未改动任何原图或Excalidraw源文件。第二章本轮导出位于系统临时目录{\small codex-\allowbreak{}openbook-\allowbreak{}audit-\allowbreak{}20261103}，第三、四章及根随笔位于既有临时目录{\small codex-\allowbreak{}guided-\allowbreak{}review-\allowbreak{}20261101}；打印资料应引用持久的题库文字和原始来源，不依赖临时PNG。
+
+\clearpage\section{附录 · 开卷大题资料：覆盖核验与修订记录}\label{srcbe188222a7ba}\markboth{00 覆盖核验与修订记录}{篇首}
+
+整理日期：2026-11-03。
+
+\subsection{一、本次交付}\label{ux4e00ux672cux6b21ux4ea4ux4ed8}
+
+\markright{一、本次交付}
+
+\begingroup\small
+
+\Needspace{3\baselineskip}
+
+\textbf{章节}：第二章；\textbf{推导证明题}：19
+
+\textbf{计算题}：8；\textbf{题解合计}：27；\textbf{独立方法页}：9
+
+\textbf{P1／P2／P3}：10／14／3
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\Needspace{3\baselineskip}
+
+\textbf{章节}：第三章；\textbf{推导证明题}：13
+
+\textbf{计算题}：18；\textbf{题解合计}：31；\textbf{独立方法页}：10
+
+\textbf{P1／P2／P3}：20／7／4
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\Needspace{3\baselineskip}
+
+\textbf{章节}：第四章；\textbf{推导证明题}：16
+
+\textbf{计算题}：13；\textbf{题解合计}：29；\textbf{独立方法页}：9
+
+\textbf{P1／P2／P3}：17／9／3
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\Needspace{3\baselineskip}
+
+\textbf{章节}：合计；\textbf{推导证明题}：48
+
+\textbf{计算题}：39；\textbf{题解合计}：87；\textbf{独立方法页}：28
+
+\textbf{P1／P2／P3}：47／30／10
+
+\vspace{3pt}\hrule height .15pt\vspace{3pt}
+
+\endgroup
+
+87道题逐题建文件，题干、条件、来源、分类、方法和优先级均随题保留。28份独立方法页负责可反复套用的流程；2-M10合写在2-D18，另有少量偏门相位、奇偶性和极值证明采用题内合写，未为孤例额外制造方法文件。
+
+{00\_开卷检索总表\allowbreak{}\textsuperscript{〔01册·第3页〕}\allowbreak{}}给出16类题干关键词导航与87题总目录。各章清单给出完整的零级题类、一级方向／知识点、二级方法及来源位置。三份打印合订稿汇集方法与题解全文，按P1、P2、P3排列。
+
+\subsection{二、来源覆盖怎样核对}\label{ux4e8cux6765ux6e90ux8986ux76d6ux600eux6837ux6838ux5bf9}
+
+\markright{二、来源覆盖怎样核对}
+
+\begin{itemize}
+\tightlist
+\item
+  原作业共21道：第二章8道、第三章7道、第四章6道，全部保留映射。原始概念题转成推导或计算任务时注明改编，并保留原问的相关要求。
+\item
+  同时核对旧版与更新讲义、第二章及第三章公式推导、章内预习笔记和补充专题、根目录TE手写例题、既有背诵清单与模拟题。重复出现的同一流程归到相应题号；独有参数变式保留独立题页。
+\item
+  实际逐图核读21张作业题面、22幅手写画布、2张课堂照片及1张Drude补充图，共46个实质图像来源；另有各章讲义图及必要PDF页的图像复核。来源、页码和勘误分别列在章阅读记录中。
+\item
+  第三章课堂三问、四模传播常数及模场原例、给定电场证明TE、指数型TM恢复电场等均已单独落题。讲义给出结果却不足以唯一复算的银膜近场例，明确区分可计算部分、已给结果和缺失条件。
+\item
+  第三章3.4---3.8的额外推导和计算也已在第三章清单定位，并列明本次不纳核心题库的范围依据。3.3射线内容仍保留；作业3.7按旧个人判断降为P3，未将``应该不考''冒充教师确认。
+\end{itemize}
+
+完整记录见 {00\_图像与范围核查\allowbreak{}\textsuperscript{〔第\pageref*{srccc8113e152d3}页〕}\allowbreak{}}、{第二章阅读记录\allowbreak{}\textsuperscript{〔第\pageref*{src1cfbd3f9b9df}页〕}\allowbreak{}}、{第三章阅读记录\allowbreak{}\textsuperscript{〔07册·第88页〕}\allowbreak{}}、{第四章阅读记录\allowbreak{}\textsuperscript{〔08册·第71页〕}\allowbreak{}}。
+
+公共附件中完全没有课程引用、文件名也无法识别课程归属的图像，不能据此可靠认定为本课材料；相关边界已在图像核查记录中写明。对已识别课程来源，不以预习笔记代替原始题面和讲义核验。
+
+\subsection{三、逐题审校与计算复核}\label{ux4e09ux9010ux9898ux5ba1ux6821ux4e0eux8ba1ux7b97ux590dux6838}
+
+\markright{三、逐题审校与计算复核}
+
+87份题解和28份独立方法页均完成科学内容审校。重点检查时谐符号、材料编号、绝对／相对电容率、边界连续量、复数平方根、反三角函数分支、严格截止端点、场幅与功率衰减，以及题干小问是否得到回答。
+
+独立数值复核包括：第三章四个TE本征根及全部横向参数、两侧深度与有效厚度；对称TE0求根；非对称模式数量与单模窗口；第二章GH综合、自聚焦轨迹与会聚；第四章Drude实虚部、表面波参数与匹配角、单侧金属转换厚度、双金属端点与反求厚度、银膜复数近似匹配。四模原例的界面导数条件余差小于 \(10^{-12}\)（使用未舍入计算值）。
+
+交付前检查了内部链接、表格内别名竖线、异常控制字符、数学块分隔符及公式环境配对。分题版与打印合订稿均通过这些检查。打印合订稿为Markdown，实际分页由Obsidian或所用导出软件决定，未把它记成已经渲染验收的PDF。
+
+\subsection{四、同步修订的既有材料}\label{ux56dbux540cux6b65ux4feeux8ba2ux7684ux65e2ux6709ux6750ux6599}
+
+\markright{四、同步修订的既有材料}
+
+\begingroup\small\setlength{\tabcolsep}{3pt}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+既有文件
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+本次修订
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+{阶段复习路线\allowbreak{}\textsuperscript{〔01册·第42页〕}\allowbreak{}} & 从原先``约六题、闭卷''改为明确的开卷五题；第一章改为概念背景；加入新题库入口和五组检索训练；保留21道作业映射；恢复3.3合理覆盖并区分WKB排除。 \\
+{第四章\_背诵清单\allowbreak{}\textsuperscript{〔01册·第32页〕}\allowbreak{}} & 更新第23页对数式的时效性说明：现行PDF已正确使用金属介电率绝对值；保留正厚度验算公式。 \\
+{第四章\_模拟题\allowbreak{}\textsuperscript{〔02册·第13页〕}\allowbreak{}}第22题 & 不再声称现行PDF仍残错，将遗漏绝对值改成假设的抄写错误，并同步答案说明。 \\
+{4.4.2\_TE与TM模的传播特征\allowbreak{}\textsuperscript{〔05册·第48页〕}\allowbreak{}} & 更新第23页核验说明，保留推导和符号检查，清除``现行版本仍有残错''的过时判断。 \\
+\end{longtable}
+}
+
+\endgroup
+
+本轮还根据原始手写修正了题库中的非均匀磁场模式方程漏项风险，并在第二章阅读记录注明现行PDF第18页短波长磁场关系的负号问题。复制旧答案时保留正确公式，重新整理错误中间步骤。
+
+\subsection{五、优先级的使用边界}\label{ux4e94ux4f18ux5148ux7ea7ux7684ux4f7fux7528ux8fb9ux754c}
+
+\markright{五、优先级的使用边界}
+
+教师明确的是开卷、计算／推导、五道大题及已记录的范围信息。题库中的高／中／低和P1／P2／P3由原作业、授课展开、课堂实题及重点标记推断，用于安排复习与纸面查找顺序；没有给缺乏统计依据的百分比，也没有把五组训练入口当成试卷的确定安排。
+
+\end{document}

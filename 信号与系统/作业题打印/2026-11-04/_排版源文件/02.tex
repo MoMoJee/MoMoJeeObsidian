@@ -1,0 +1,2380 @@
+\documentclass[11pt,a4paper,twoside,openany]{ctexart}
+\usepackage[inner=24mm,outer=18mm,top=21mm,bottom=21mm,headsep=6mm,footskip=10mm]{geometry}
+\usepackage{fontspec}
+\setCJKmainfont{SimSun}[BoldFont=SimHei,ItalicFont=KaiTi,BoldItalicFont=KaiTi]
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas}[Scale=0.88]
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{unicode-math}
+\setmathfont{Cambria Math}
+\usepackage{graphicx,adjustbox,booktabs,longtable,array,multirow,calc,caption}
+\setkeys{Gin}{keepaspectratio}
+\usepackage{enumitem,setspace,titlesec,fancyhdr,xcolor,needspace}
+\usepackage[normalem]{ulem}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,commandchars=\\\{\}}
+\usepackage{xurl}
+\usepackage{framed}
+\definecolor{shadecolor}{gray}{0.96}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\passthrough}[1]{#1}
+\newcommand{\tightlist}{\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}}
+\newcommand{\pandocbounded}[1]{\begin{adjustbox}{max width=\linewidth,max totalheight=.60\textheight,keepaspectratio}#1\end{adjustbox}}
+\newcommand{\PrintMath}[1]{\par\nobreak\vspace{3pt}\noindent\makebox[\linewidth][c]{\begin{adjustbox}{max width=\linewidth}$\displaystyle #1$\end{adjustbox}}\par\vspace{3pt}}
+\providecommand{\xRightarrow}[2][]{\mathrel{\mathop{\Rightarrow}\limits^{#2}_{#1}}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setstretch{1.16}
+\setlength{\emergencystretch}{3em}
+\setlist{nosep,leftmargin=1.7em,topsep=3pt}
+\newcounter{none}
+\setcounter{secnumdepth}{0}
+\setcounter{tocdepth}{1}
+\titleformat{\section}{\Large\bfseries\sffamily}{}{0pt}{}
+\titleformat{\subsection}{\large\bfseries\sffamily}{}{0pt}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\sffamily}{}{0pt}{}
+\titlespacing*{\section}{0pt}{2pt}{10pt}
+\titlespacing*{\subsection}{0pt}{12pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{3pt}
+\titleformat{\paragraph}[block]{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{8pt}{4pt}
+\titleformat{\subparagraph}[block]{\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\subparagraph}{0pt}{8pt}{4pt}
+\setlength{\LTpre}{5pt}\setlength{\LTpost}{5pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\setlength{\headheight}{29pt}
+\makeatletter
+\newcommand{\PrintLocation}{\expandafter\@secondoftwo\botmark}
+\makeatother
+\fancyhead[L]{\parbox[b]{\textwidth}{\fontsize{9}{11}\selectfont\begin{adjustbox}{max width=\textwidth}\strut\nouppercase{\leftmark}\end{adjustbox}\\[-1pt]\fontsize{8}{10}\selectfont\begin{adjustbox}{max width=\textwidth}\strut\nouppercase{\PrintLocation}\end{adjustbox}}}
+\fancyfoot[C]{\small 02册\quad·\quad\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\footrulewidth}{0pt}
+\usepackage[hidelinks,unicode,bookmarksopen=false,pdfencoding=auto]{hyperref}
+\hypersetup{pdftitle={信号与系统 · 第二章 连续时间信号与系统的时域分析},pdfauthor={MoMoJee},pdfsubject={作业题与Markdown解答汇编，2026年11月4日}}
+\pdfstringdefDisableCommands{\def\PrintMath#1{#1}}
+\begin{document}
+\thispagestyle{empty}
+\vspace*{16mm}
+{\sffamily\large 信号与系统\par}
+\vspace{5mm}\hrule height .8pt\vspace{10mm}
+{\sffamily\bfseries\Huge 02\par}
+\vspace{7mm}
+{\sffamily\bfseries\LARGE 第二章 连续时间信号与系统的时域分析\par}
+\vspace{7mm}
+{\large 作业题与Markdown解答\par}
+\vspace{15mm}
+{\normalsize 收录现有逐题作业20题。保留原始题目截图、文字题目、Markdown解答及普通配图，展开所有参考答案。仅剔除Excalidraw手写嵌入与明确标记的手写图片。\par}
+\vfill
+{\small 现有资料汇编\quad·\quad2026年11月4日\par}
+\vspace{3mm}
+{\small A4横向双页\quad 双面短边翻页\quad 每张1页\par}
+\clearpage
+\markboth{02册 · 第二章 连续时间信号与系统的时域分析}{目录}
+\tableofcontents
+\clearpage
+\clearpage\section{第二次作业 · 第1题 单位冲激的取样性质}\label{02_q1}\markboth{02册 · 第二次作业 · 第1题 单位冲激的取样性质}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/2975fcf7a664c828e0.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248}
+
+\markright{题目（文字版）}
+
+填空：
+
+\PrintMath{
+\int_{-\infty}^{\infty} f(t-t_0)\delta(t)\,\mathrm dt
+}
+
+的函数值为\_\_\_\_\_\_。
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790}
+
+\markright{解题分析}
+
+本题直接使用单位冲激的取样性质。当单位冲激位于原点时，有
+
+\PrintMath{
+\int_{-\infty}^{\infty}g(t)\delta(t)\,\mathrm dt=g(0).
+}
+
+这里与 \(\delta(t)\) 相乘的函数是
+
+\PrintMath{
+g(t)=f(t-t_0).
+}
+
+单位冲激把积分变量 \(t\) 取为 \(0\)，因此
+
+\PrintMath{
+g(0)=f(0-t_0)=f(-t_0).
+}
+
+所以
+
+\PrintMath{
+\boxed{\int_{-\infty}^{\infty} f(t-t_0)\delta(t)\,\mathrm dt=f(-t_0)}.
+}
+
+填空结果为
+
+\PrintMath{
+\boxed{f(-t_0)}.
+}
+
+\clearpage\section{第二次作业 · 第2题 冲激取样与阶跃函数}\label{02_q2}\markboth{02册 · 第二次作业 · 第2题 冲激取样与阶跃函数}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/8bf9b3e7e0b6a44ec3.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-1}
+
+\markright{题目（文字版）}
+
+填空：假设 \(t_0>0\)，求
+
+\PrintMath{
+\int_{-\infty}^{\infty}\delta(t-t_0)u(t-2t_0)\,\mathrm dt
+}
+
+的函数值。
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-1}
+
+\markright{解题分析}
+
+根据单位冲激的取样性质，
+
+\PrintMath{
+\int_{-\infty}^{\infty}g(t)\delta(t-t_0)\,\mathrm dt=g(t_0).
+}
+
+本题取
+
+\PrintMath{
+g(t)=u(t-2t_0),
+}
+
+于是
+
+\PrintMath{
+\begin{aligned}
+\int_{-\infty}^{\infty}\delta(t-t_0)u(t-2t_0)\,\mathrm dt
+&=u(t_0-2t_0)\\
+&=u(-t_0).
+\end{aligned}
+}
+
+由题设 \(t_0>0\)，可知
+
+\PrintMath{
+-t_0<0.
+}
+
+按照单位阶跃信号的定义，负时间处的阶跃函数值为零，因此
+
+\PrintMath{
+u(-t_0)=0.
+}
+
+所以填空结果为
+
+\PrintMath{
+\boxed{0}.
+}
+
+\clearpage\section{第二次作业 · 第4题 单位冲激与余弦信号的卷积}\label{02_q3}\markboth{02册 · 第二次作业 · 第4题 单位冲激与余弦信号的卷积}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/532e8c5858628faa9e.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-2}
+
+\markright{题目（文字版）}
+
+填空：
+
+\PrintMath{
+\delta(t)*\cos(\omega t+45^\circ)
+}
+
+等于\_\_\_\_\_\_。
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-2}
+
+\markright{解题分析}
+
+题中的``\(*\)''表示卷积。根据单位冲激的卷积单位元性质，任意信号 \(f(t)\) 与 \(\delta(t)\) 卷积都有
+
+\PrintMath{
+f(t)*\delta(t)=f(t).
+}
+
+卷积还满足交换律，因此
+
+\PrintMath{
+\delta(t)*f(t)=f(t)*\delta(t)=f(t).
+}
+
+令
+
+\PrintMath{
+f(t)=\cos(\omega t+45^\circ),
+}
+
+便得到
+
+\PrintMath{
+\boxed{\delta(t)*\cos(\omega t+45^\circ)=\cos(\omega t+45^\circ)}.
+}
+
+所以填空结果为
+
+\PrintMath{
+\boxed{\cos(\omega t+45^\circ)}.
+}
+
+\clearpage\section{第二次作业 · 第5题 与平移冲激卷积}\label{02_q4}\markboth{02册 · 第二次作业 · 第5题 与平移冲激卷积}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/a2b035ae734ed8402a.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-3}
+
+\markright{题目（文字版）}
+
+填空：
+
+\PrintMath{
+\left[\sin\omega(t-t_0)+\cos 2\omega(t+t_0)\right]*\delta(t+t_0)
+}
+
+等于\_\_\_\_\_\_。
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-3}
+
+\markright{解题分析}
+
+根据信号与平移冲激的卷积性质，
+
+\PrintMath{
+f(t)*\delta(t-a)=f(t-a).
+}
+
+本题中
+
+\PrintMath{
+\delta(t+t_0)=\delta\bigl[t-(-t_0)\bigr],
+}
+
+所以 \(a=-t_0\)。卷积结果为
+
+\PrintMath{
+f\bigl(t-(-t_0)\bigr)=f(t+t_0).
+}
+
+令
+
+\PrintMath{
+f(t)=\sin\omega(t-t_0)+\cos 2\omega(t+t_0),
+}
+
+把 \(f(t)\) 中的时间变量 \(t\) 换成 \(t+t_0\)：
+
+\PrintMath{
+\begin{aligned}
+f(t+t_0)
+&=\sin\omega\bigl[(t+t_0)-t_0\bigr]
++\cos 2\omega\bigl[(t+t_0)+t_0\bigr]\\
+&=\sin\omega t+\cos 2\omega(t+2t_0).
+\end{aligned}
+}
+
+因此
+
+\PrintMath{
+\boxed{
+\left[\sin\omega(t-t_0)+\cos 2\omega(t+t_0)\right]*\delta(t+t_0)
+=\sin\omega t+\cos 2\omega(t+2t_0)
+}.
+}
+
+\clearpage\section{第二次作业 · 第6题 复合时间变换的平移方向}\label{02_q5}\markboth{02册 · 第二次作业 · 第6题 复合时间变换的平移方向}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/1cfd945bd1e7c8fb00.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-4}
+
+\markright{题目（文字版）}
+
+填空：已知 \(f(t)\)，将 \(f(-at)\) \_\_\_\_\_\_（填左移或右移）可得
+
+\PrintMath{
+f(t_0-at).
+}
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-4}
+
+\markright{解题分析}
+
+先把目标式的自变量整理成与 \(f(-at)\) 相同的形式：
+
+\PrintMath{
+t_0-at=-a\left(t-\frac{t_0}{a}\right).
+}
+
+令
+
+\PrintMath{
+g(t)=f(-at),
+}
+
+则
+
+\PrintMath{
+\begin{aligned}
+g\left(t-\frac{t_0}{a}\right)
+&=f\left[-a\left(t-\frac{t_0}{a}\right)\right]\\
+&=f(t_0-at).
+\end{aligned}
+}
+
+根据信号平移的规则，\(g(t-\Delta t)\) 表示把 \(g(t)\) 向右移动 \(\Delta t\)。在本题通常采用的 \(a>0\)、\(t_0>0\) 条件下，
+
+\PrintMath{
+\frac{t_0}{a}>0,
+}
+
+所以需要把 \(f(-at)\) 向右移动 \(t_0/a\)。
+
+填空结果为
+
+\PrintMath{
+\boxed{\text{\text{右移}}}.
+}
+
+若参数的符号另有规定，应根据 \(t_0/a\) 的符号确定方向：\(t_0/a>0\) 时右移，\(t_0/a<0\) 时左移。
+
+\clearpage\section{第二次作业 · 第7题 奇异信号的含义}\label{02_q6}\markboth{02册 · 第二次作业 · 第7题 奇异信号的含义}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/cbd7404d161eb6e74a.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-5}
+
+\markright{题目（文字版）}
+
+简答题：什么是奇异信号？
+
+\subsection{解答}\label{ux89e3ux7b54}
+
+\markright{解答}
+
+在本课程中，\textbf{奇异信号}是指在某些时刻发生突变，或把有限的总作用量集中在极短时间内，因而需要借助广义函数及其微积分规则进行描述的信号。
+
+常见的奇异信号包括：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{单位阶跃信号} \(u(t)\)：在 \(t=0\) 处由 \(0\) 跃变为 \(1\)，其定义和用法见单位阶跃信号；
+\item
+  \textbf{单位冲激信号} \(\delta(t)\)：在 \(t\ne0\) 时为零，同时满足
+
+  \PrintMath{
+  \int_{-\infty}^{\infty}\delta(t)\,\mathrm dt=1,
+  }
+
+  它用来描述作用时间极短而总作用量有限的理想过程，见单位冲激信号；
+\item
+  \textbf{冲激偶及更高阶冲激导数} \(\delta'(t),\delta''(t),\ldots\)，见冲激偶及奇异信号的微积分链。
+\end{enumerate}
+
+这些信号之间具有微积分关系：
+
+\PrintMath{
+r(t)\xrightarrow{\mathrm d/\mathrm dt}u(t)
+\xrightarrow{\mathrm d/\mathrm dt}\delta(t)
+\xrightarrow{\mathrm d/\mathrm dt}\delta'(t).
+}
+
+因此，奇异信号可以用来统一表示信号的接通、瞬时作用以及分段信号在跃变点处产生的冲激项。
+
+\clearpage\section{第二次作业 · 第8题 冲激响应与阶跃响应}\label{02_q7}\markboth{02册 · 第二次作业 · 第8题 冲激响应与阶跃响应}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/b105193b5617cbf14b.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-6}
+
+\markright{题目（文字版）}
+
+简答题：简述冲激响应和阶跃响应的概念，并说明两者之间的关系。
+
+\subsection{解答}\label{ux89e3ux7b54-1}
+
+\markright{解答}
+
+\subsubsection{一、冲激响应}\label{ux4e00ux51b2ux6fc0ux54cdux5e94}
+
+\markright{一、冲激响应}
+
+在线性时不变系统处于零状态时，以单位冲激 \(\delta(t)\) 作为输入所产生的响应，称为\textbf{单位冲激响应}，通常记为
+
+\PrintMath{
+h(t)=T\{\delta(t)\}.
+}
+
+冲激响应可以表征连续时间 LTI 系统的零状态特性。对任意输入 \(x(t)\)，零状态响应为
+
+\PrintMath{
+y_{zs}(t)=x(t)*h(t),
+}
+
+相关结论见LTI 系统的零状态响应和单位冲激响应。
+
+\subsubsection{二、阶跃响应}\label{ux4e8cux9636ux8dc3ux54cdux5e94}
+
+\markright{二、阶跃响应}
+
+在线性时不变系统处于零状态时，以单位阶跃 \(u(t)\) 作为输入所产生的响应，称为\textbf{单位阶跃响应}。这里记为 \(g(t)\)：
+
+\PrintMath{
+g(t)=T\{u(t)\}.
+}
+
+单位阶跃表示输入从 \(t=0\) 开始保持为常量 \(1\)，其定义见单位阶跃信号。
+
+\subsubsection{三、两者之间的关系}\label{ux4e09ux4e24ux8005ux4e4bux95f4ux7684ux5173ux7cfb}
+
+\markright{三、两者之间的关系}
+
+LTI 系统的零状态响应等于输入与冲激响应的卷积，所以阶跃响应为
+
+\PrintMath{
+g(t)=u(t)*h(t).
+}
+
+根据信号与单位阶跃卷积的性质，
+
+\PrintMath{
+\boxed{g(t)=\int_{-\infty}^{t}h(\tau)\,\mathrm d\tau}.
+}
+
+因此，阶跃响应是冲激响应从 \(-\infty\) 到当前时刻的累积积分。对上式求导，得到
+
+\PrintMath{
+\boxed{h(t)=\frac{\mathrm d g(t)}{\mathrm dt}}.
+}
+
+对于因果系统，\(h(t)\) 在 \(t<0\) 时为零，上面的积分还可以写成
+
+\PrintMath{
+g(t)=\int_{0^-}^{t}h(\tau)\,\mathrm d\tau.
+}
+
+若响应中含有冲激项，求导关系应按广义函数的微积分规则理解。
+
+\clearpage\section{第二次作业 · 第9题 冲激乘积的累积积分}\label{02_q8}\markboth{02册 · 第二次作业 · 第9题 冲激乘积的累积积分}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/1d489265037ebf543b.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-7}
+
+\markright{题目（文字版）}
+
+单选题：积分
+
+\PrintMath{
+\int_{-\infty}^{t}e^{-2\tau}\delta(\tau)\,\mathrm d\tau
+}
+
+等于（　）。
+
+\begin{itemize}
+\tightlist
+\item
+  A. \(\delta(t)\)
+\item
+  B. \(\varepsilon(t)\)
+\item
+  C. \(2\varepsilon(t)\)
+\item
+  D. \(\delta(t)+\varepsilon(t)\)
+\end{itemize}
+
+其中 \(\varepsilon(t)\) 表示单位阶跃信号。
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-5}
+
+\markright{解题分析}
+
+根据冲激与普通函数相乘的取样性质，
+
+\PrintMath{
+f(\tau)\delta(\tau)=f(0)\delta(\tau).
+}
+
+取
+
+\PrintMath{
+f(\tau)=e^{-2\tau},
+}
+
+则
+
+\PrintMath{
+f(0)=e^0=1.
+}
+
+所以被积函数可以化为
+
+\PrintMath{
+e^{-2\tau}\delta(\tau)=\delta(\tau).
+}
+
+再利用单位冲激与单位阶跃的积分关系：
+
+\PrintMath{
+\int_{-\infty}^{t}\delta(\tau)\,\mathrm d\tau=u(t)=\varepsilon(t).
+}
+
+因此
+
+\PrintMath{
+\boxed{
+\int_{-\infty}^{t}e^{-2\tau}\delta(\tau)\,\mathrm d\tau
+=\varepsilon(t)
+}.
+}
+
+选择
+
+\PrintMath{
+\boxed{\text{B}}.
+}
+
+\clearpage\section{第二次作业 · 第10题 两个平移阶跃的卷积}\label{02_q9}\markboth{02册 · 第二次作业 · 第10题 两个平移阶跃的卷积}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/015acec1afbf81e299.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-8}
+
+\markright{题目（文字版）}
+
+单选题：
+
+\PrintMath{
+u(t+1)*u(t+2)=(\quad).
+}
+
+\begin{itemize}
+\tightlist
+\item
+  A. \((t+3)u(t+3)\)
+\item
+  B. \((t+3)u(t+1)\)
+\item
+  C. \((t+2)u(t+2)\)
+\item
+  D. \((t+1)u(t+3)\)
+\end{itemize}
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-6}
+
+\markright{解题分析}
+
+根据卷积定义，
+
+\PrintMath{
+\begin{aligned}
+y(t)
+&=u(t+1)*u(t+2)\\
+&=\int_{-\infty}^{\infty}u(\tau+1)u(t-\tau+2)\,\mathrm d\tau.
+\end{aligned}
+}
+
+要使两个阶跃因子同时为 \(1\)，积分变量需要满足
+
+\PrintMath{
+\tau+1\ge0
+\quad\Longrightarrow\quad
+\tau\ge-1,
+}
+
+以及
+
+\PrintMath{
+t-\tau+2\ge0
+\quad\Longrightarrow\quad
+\tau\le t+2.
+}
+
+因此有效积分区间为
+
+\PrintMath{
+-1\le\tau\le t+2.
+}
+
+该区间存在的条件是
+
+\PrintMath{
+t+2\ge-1
+\quad\Longrightarrow\quad
+t\ge-3.
+}
+
+当 \(t\ge-3\) 时，积分结果等于区间长度：
+
+\PrintMath{
+\int_{-1}^{t+2}1\,\mathrm d\tau=t+3.
+}
+
+当 \(t<-3\) 时，两个阶跃没有重叠，卷积结果为零。合并两种情况：
+
+\PrintMath{
+\boxed{u(t+1)*u(t+2)=(t+3)u(t+3)}.
+}
+
+这也符合\(u(t)*u(t)=tu(t)\)经过时间平移后的结果。
+
+选择
+
+\PrintMath{
+\boxed{\text{A}}.
+}
+
+\clearpage\section{第二次作业 · 第13题 从零负时刻开始的冲激积分}\label{02_q10}\markboth{02册 · 第二次作业 · 第13题 从零负时刻开始的冲激积分}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/58a32dbd84883111cb.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-9}
+
+\markright{题目（文字版）}
+
+单选题：积分
+
+\PrintMath{
+\int_{0^-}^{t}(\tau-2)\delta(\tau)\,\mathrm d\tau
+}
+
+等于（　）。
+
+\begin{itemize}
+\tightlist
+\item
+  A. \(-2\delta(t)\)
+\item
+  B. \(-2\)
+\item
+  C. \(u(t-2)\)
+\item
+  D. \(2\delta(t-2)\)
+\end{itemize}
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-7}
+
+\markright{解题分析}
+
+根据冲激的取样性质，
+
+\PrintMath{
+f(\tau)\delta(\tau)=f(0)\delta(\tau).
+}
+
+这里
+
+\PrintMath{
+f(\tau)=\tau-2,
+}
+
+所以
+
+\PrintMath{
+f(0)=0-2=-2.
+}
+
+被积函数化为
+
+\PrintMath{
+(\tau-2)\delta(\tau)=-2\delta(\tau).
+}
+
+下限 \(0^-\) 位于原点冲激之前。对题目所采用的 \(t>0\) 响应区间，积分路径跨过 \(\tau=0\)，因此包含完整的单位冲激面积：
+
+\PrintMath{
+\int_{0^-}^{t}\delta(\tau)\,\mathrm d\tau=1,
+\qquad t>0.
+}
+
+于是
+
+\PrintMath{
+\boxed{
+\int_{0^-}^{t}(\tau-2)\delta(\tau)\,\mathrm d\tau=-2
+}.
+}
+
+选择
+
+\PrintMath{
+\boxed{\text{B}}.
+}
+
+若把结果写成覆盖原点前后时刻的信号形式，可写成 \(-2u(t)\)；在本题的 \(t>0\) 范围内，它的值就是 \(-2\)。
+
+\clearpage\section{第二次作业 · 第14题 积分区间外的冲激}\label{02_q11}\markboth{02册 · 第二次作业 · 第14题 积分区间外的冲激}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/67ae17847e53c85cbe.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-10}
+
+\markright{题目（文字版）}
+
+单选题：
+
+\PrintMath{
+\int_{0}^{\infty}e^{-3}\delta(t+2)\,\mathrm dt=(\quad).
+}
+
+\begin{itemize}
+\tightlist
+\item
+  A. \(e^{-3}u(t)\)
+\item
+  B. \(0\)
+\item
+  C. \(1\)
+\item
+  D. \(e^{-3}\)
+\end{itemize}
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-8}
+
+\markright{解题分析}
+
+平移冲激 \(\delta(t+2)\) 的冲激位置由
+
+\PrintMath{
+t+2=0
+}
+
+确定，所以
+
+\PrintMath{
+t=-2.
+}
+
+本题的积分区间为
+
+\PrintMath{
+[0,\infty),
+}
+
+其中不包含冲激位置 \(t=-2\)。根据单位冲激的积分与取样性质，积分区间未覆盖冲激位置时，积分结果为零。
+
+常数因子 \(e^{-3}\) 可以提出积分号：
+
+\PrintMath{
+\begin{aligned}
+\int_{0}^{\infty}e^{-3}\delta(t+2)\,\mathrm dt
+&=e^{-3}\int_{0}^{\infty}\delta(t+2)\,\mathrm dt\\
+&=e^{-3}\cdot0\\
+&=0.
+\end{aligned}
+}
+
+因此选择
+
+\PrintMath{
+\boxed{\text{B}}.
+}
+
+\clearpage\section{第二次作业 · 第15题 时间变换与波形绘制}\label{02_q12}\markboth{02册 · 第二次作业 · 第15题 时间变换与波形绘制}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/7524ef2fa948fdfa7c.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-11}
+
+\markright{题目（文字版）}
+
+已知信号 \(f(t)\) 如图所示，分别画出下列信号的波形：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(f(1-t)\)；
+\item
+  \([f(t)+f(2-t)]u(1-t)\)。
+\end{enumerate}
+
+由题图可将原信号写成
+
+\PrintMath{
+f(t)=
+\begin{cases}
+0,&t<-1,\\
+t+1,&-1\le t<0,\\
+1,&0\le t<1,\\
+2,&1\le t<2,\\
+t-3,&2\le t<3,\\
+0,&t\ge3.
+\end{cases}
+}
+
+各跳变点上的单点取值随阶跃函数约定确定，不影响各区间的波形。
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-9}
+
+\markright{解题分析}
+
+\subsubsection{\texorpdfstring{一、画 \(f(1-t)\)}{一、画 f(1-t)}}\label{ux4e00ux753b-f1-t}
+
+\markright{一、画 （公式）}
+
+根据一般时间变换的特征点映射，令原信号的时间变量为 \(\tau\)，则
+
+\PrintMath{
+\tau=1-t,
+\qquad
+t=1-\tau.
+}
+
+原信号的特征时刻按下列关系变换：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrrrr@{}}
+\toprule\noalign{}
+原时刻 \(\tau\) & \(-1\) & \(0\) & \(1\) & \(2\) & \(3\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+新时刻 \(t=1-\tau\) & \(2\) & \(1\) & \(0\) & \(-1\) & \(-2\) \\
+\end{longtable}
+}
+
+由于 \(t=1-\tau\) 的系数为负，各段的先后顺序发生翻转。逐段代入得到
+
+\PrintMath{
+f(1-t)=
+\begin{cases}
+0,&t<-2,\\
+-t-2,&-2\le t<-1,\\
+2,&-1\le t<0,\\
+1,&0\le t<1,\\
+2-t,&1\le t<2,\\
+0,&t\ge2.
+\end{cases}
+}
+
+例如，原信号在 \(2\le\tau<3\) 内满足 \(f(\tau)=\tau-3\)。变换后 \(\tau=1-t\)，所以这一段变成
+
+\PrintMath{
+f(1-t)=(1-t)-3=-t-2,
+\qquad -2<t<-1.
+}
+
+\subsubsection{\texorpdfstring{二、画 \([f(t)+f(2-t)]u(1-t)\)}{二、画 {[}f(t)+f(2-t){]}u(1-t)}}\label{ux4e8cux753b-ftf2-tu1-t}
+
+\markright{二、画 （公式）}
+
+先由单位阶跃信号的定义确定
+
+\PrintMath{
+u(1-t)=
+\begin{cases}
+1,&t<1,\\
+0,&t>1.
+\end{cases}
+}
+
+所以只需计算 \(t<1\) 时的 \(f(t)+f(2-t)\)。
+
+当 \(-1<t<0\) 时，
+
+\PrintMath{
+f(t)=t+1.
+}
+
+此时 \(2<2-t<3\)，所以
+
+\PrintMath{
+f(2-t)=(2-t)-3=-t-1.
+}
+
+两项相加为
+
+\PrintMath{
+f(t)+f(2-t)=(t+1)+(-t-1)=0.
+}
+
+当 \(0<t<1\) 时，
+
+\PrintMath{
+f(t)=1,
+}
+
+并且 \(1<2-t<2\)，所以
+
+\PrintMath{
+f(2-t)=2.
+}
+
+两项相加为
+
+\PrintMath{
+f(t)+f(2-t)=1+2=3.
+}
+
+当 \(t<-1\) 时，\(f(t)\) 与 \(f(2-t)\) 都为零；当 \(t>1\) 时，因子 \(u(1-t)\) 使结果为零。因此
+
+\PrintMath{
+[f(t)+f(2-t)]u(1-t)
+=
+\begin{cases}
+3,&0<t<1,\\
+0,&t<0\text{ \text{或} }t>1.
+\end{cases}
+}
+
+还可以写成
+
+\PrintMath{
+\boxed{[f(t)+f(2-t)]u(1-t)=3[u(t)-u(t-1)]}.
+}
+
+\subsection{波形结果}\label{ux6ce2ux5f62ux7ed3ux679c}
+
+\markright{波形结果}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/af8ae651477f696cc3.png}
+
+\clearpage\section{第二次作业 · 第16题 由变换后波形反求原信号}\label{02_q13}\markboth{02册 · 第二次作业 · 第16题 由变换后波形反求原信号}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/3c4260ad6cdce25b43.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-12}
+
+\markright{题目（文字版）}
+
+已知 \(x(3-2t)\) 的波形如图所示，画出 \(x(t)\) 的波形。
+
+从题图可读出：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  普通波形在 \(t<0.5\) 和 \(t>1.5\) 时为零；
+\item
+  在 \(0.5<t<1\) 内由 \(0\) 线性上升到 \(1\)；
+\item
+  在 \(1<t<1.5\) 内保持为 \(1\)；
+\item
+  在 \(t=0.5\) 处还有一个强度为 \(1/2\) 的冲激。
+\end{enumerate}
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-10}
+
+\markright{解题分析}
+
+令
+
+\PrintMath{
+y(t)=x(3-2t).
+}
+
+为了由 \(y(t)\) 恢复 \(x(t)\)，设
+
+\PrintMath{
+\tau=3-2t.
+}
+
+解出
+
+\PrintMath{
+t=\frac{3-\tau}{2},
+}
+
+所以
+
+\PrintMath{
+\boxed{x(\tau)=y\left(\frac{3-\tau}{2}\right)}.
+}
+
+\subsubsection{一、普通波形的特征点映射}\label{ux4e00ux666eux901aux6ce2ux5f62ux7684ux7279ux5f81ux70b9ux6620ux5c04}
+
+\markright{一、普通波形的特征点映射}
+
+根据一般形式 \(f(at+b)\) 的特征点映射，题图中的三个特征时刻变换为：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+\(y(t)\) 中的时刻 \(t\) & \(0.5\) & \(1\) & \(1.5\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(x(\tau)\) 中的时刻 \(\tau=3-2t\) & \(2\) & \(1\) & \(0\) \\
+\end{longtable}
+}
+
+映射后的时间顺序反转。因此：
+
+\begin{itemize}
+\tightlist
+\item
+  题图中 \(1<t<1.5\) 的常值段映射到 \(0<\tau<1\)，幅度仍为 \(1\)；
+\item
+  题图中 \(0.5<t<1\) 的上升斜线映射到 \(1<\tau<2\)，方向反转为下降斜线。
+\end{itemize}
+
+题图的斜线方程为
+
+\PrintMath{
+y(t)=2t-1,
+\qquad 0.5<t<1.
+}
+
+代入 \(t=(3-\tau)/2\)：
+
+\PrintMath{
+\begin{aligned}
+x(\tau)
+&=2\left(\frac{3-\tau}{2}\right)-1\\
+&=2-\tau,
+\qquad 1<\tau<2.
+\end{aligned}
+}
+
+所以普通部分为
+
+\PrintMath{
+x_c(t)=
+\begin{cases}
+1,&0<t<1,\\
+2-t,&1<t<2,\\
+0,&t<0\text{ \text{或} }t>2.
+\end{cases}
+}
+
+\subsubsection{二、冲激位置和强度}\label{ux4e8cux51b2ux6fc0ux4f4dux7f6eux548cux5f3aux5ea6}
+
+\markright{二、冲激位置和强度}
+
+题图在 \(t=0.5\) 处含有强度为 \(1/2\) 的冲激：
+
+\PrintMath{
+y_{\delta}(t)=\frac12\delta\left(t-\frac12\right).
+}
+
+由时间映射
+
+\PrintMath{
+\tau=3-2\times\frac12=2,
+}
+
+可知原信号中的冲激位于 \(\tau=2\)。
+
+设原信号的冲激项为
+
+\PrintMath{
+A\delta(t-2).
+}
+
+它经过题目中的时间变换后成为
+
+\PrintMath{
+\begin{aligned}
+A\delta[(3-2t)-2]
+&=A\delta(1-2t)\\
+&=\frac{A}{2}\delta\left(t-\frac12\right).
+\end{aligned}
+}
+
+第二行使用了冲激的展缩性质。与题图中的冲激强度 \(1/2\) 比较：
+
+\PrintMath{
+\frac{A}{2}=\frac12,
+}
+
+所以
+
+\PrintMath{
+A=1.
+}
+
+原信号在 \(t=2\) 处含有单位强度冲激 \(\delta(t-2)\)。
+
+\subsubsection{三、最终结果}\label{ux4e09ux6700ux7ec8ux7ed3ux679c}
+
+\markright{三、最终结果}
+
+\PrintMath{
+\boxed{x(t)=x_c(t)+\delta(t-2)}.
+}
+
+也可以用阶跃信号写成
+
+\PrintMath{
+\boxed{
+x(t)=u(t)-u(t-1)+(2-t)[u(t-1)-u(t-2)]+\delta(t-2)
+}.
+}
+
+\subsection{波形结果}\label{ux6ce2ux5f62ux7ed3ux679c-1}
+
+\markright{波形结果}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/d2db2504feee559dc6.png}
+
+\clearpage\section{第二次作业 · 第17题 平移阶跃信号的微分与积分}\label{02_q14}\markboth{02册 · 第二次作业 · 第17题 平移阶跃信号的微分与积分}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/4a3794a61017cdbcd2.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-13}
+
+\markright{题目（文字版）}
+
+计算
+
+\PrintMath{
+f(t)=u(t-t_0)
+}
+
+的微分与积分。
+
+\subsection{解题分析}\label{ux89e3ux9898ux5206ux6790-11}
+
+\markright{解题分析}
+
+\subsubsection{一、微分}\label{ux4e00ux5faeux5206}
+
+\markright{一、微分}
+
+根据阶跃与冲激的微分关系，
+
+\PrintMath{
+\frac{\mathrm d}{\mathrm dt}u(t)=\delta(t).
+}
+
+将阶跃的接通时刻由 \(0\) 平移到 \(t_0\)，相应的冲激位置也平移到 \(t_0\)：
+
+\PrintMath{
+\boxed{
+\frac{\mathrm d f(t)}{\mathrm dt}
+=\frac{\mathrm d}{\mathrm dt}u(t-t_0)
+=\delta(t-t_0)
+}.
+}
+
+这里也可以使用复合函数求导理解：\((t-t_0)\) 对 \(t\) 的导数为 \(1\)，所以冲激前没有额外尺度系数。
+
+\subsubsection{二、积分}\label{ux4e8cux79efux5206}
+
+\markright{二、积分}
+
+在信号与系统中，信号的积分通常取从 \(-\infty\) 到当前时刻 \(t\) 的累积积分：
+
+\PrintMath{
+F(t)=\int_{-\infty}^{t}f(\tau)\,\mathrm d\tau
+=\int_{-\infty}^{t}u(\tau-t_0)\,\mathrm d\tau.
+}
+
+当 \(t<t_0\) 时，积分区间内的阶跃信号为零，因此
+
+\PrintMath{
+F(t)=0.
+}
+
+当 \(t>t_0\) 时，从 \(\tau=t_0\) 开始阶跃信号等于 \(1\)，所以
+
+\PrintMath{
+F(t)=\int_{t_0}^{t}1\,\mathrm d\tau=t-t_0.
+}
+
+合并两段，得到
+
+\PrintMath{
+\boxed{
+F(t)=(t-t_0)u(t-t_0)=r(t-t_0)
+}.
+}
+
+其中 \(r(t)\) 是单位斜坡信号。上述结果与斜坡、阶跃和冲激的微积分链一致：
+
+\PrintMath{
+r(t-t_0)
+\xrightarrow{\mathrm d/\mathrm dt}
+u(t-t_0)
+\xrightarrow{\mathrm d/\mathrm dt}
+\delta(t-t_0).
+}
+
+如果题目把``积分''理解为普通不定积分，则还应在结果后加积分常数 \(C\)；按本课程的累积积分约定，取 \(C=0\)。
+
+\clearpage\section{第三次作业 · 第01题 单位冲激与余弦的卷积}\label{02_q15}\markboth{02册 · 第三次作业 · 第01题 单位冲激与余弦的卷积}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/48e6276580694fe0f7.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-14}
+
+\markright{题目（文字版）}
+
+填空：\(\delta(t)*\cos(\omega t+45^\circ)\) 等于\_\_\_\_。
+
+\subsection{解答}\label{ux89e3ux7b54-2}
+
+\markright{解答}
+
+\subsubsection{一、先认清式子中的运算}\label{ux4e00ux5148ux8ba4ux6e05ux5f0fux5b50ux4e2dux7684ux8fd0ux7b97}
+
+\markright{一、先认清式子中的运算}
+
+\(\delta(t)\) 是单位冲激，\(*\) 表示卷积，\(\omega\) 是余弦信号的角频率，\(45^\circ\) 是初相位。单位冲激的定义见 2.1.3\_单位冲激的定义、取样与展缩性质。
+
+讲义中，任意信号与位于零时刻的单位冲激卷积，结果仍为该信号：
+
+\PrintMath{
+\delta(t)*f(t)=f(t).
+}
+
+这个性质见 冲激卷积性质。
+
+\subsubsection{二、把本题信号代进去}\label{ux4e8cux628aux672cux9898ux4fe1ux53f7ux4ee3ux8fdbux53bb}
+
+\markright{二、把本题信号代进去}
+
+取 \(f(t)=\cos(\omega t+45^\circ)\)，立即得到
+
+\PrintMath{
+\boxed{\delta(t)*\cos(\omega t+45^\circ)=\cos(\omega t+45^\circ)}.
+}
+
+若从卷积定义检查，\(\tau\) 表示积分变量：
+
+\PrintMath{
+\int_{-\infty}^{\infty}\delta(\tau)\cos[\omega(t-\tau)+45^\circ]\,\mathrm d\tau
+=\cos(\omega t+45^\circ).
+}
+
+这里用了冲激的取样性质，积分在 \(\tau=0\) 处取出余弦的值。卷积定义见 2.3.2\_卷积的定义、LTI零状态响应与图解四步法。
+
+\textbf{填空答案}：\(\cos(\omega t+45^\circ)\)。
+
+\clearpage\section{第三次作业 · 第02题 两次时移后的冲激卷积}\label{02_q16}\markboth{02册 · 第三次作业 · 第02题 两次时移后的冲激卷积}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/b9bbcf7abd855e34d1.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-15}
+
+\markright{题目（文字版）}
+
+填空：\(f(t-t_0)*\delta(t-t_0)\) 等于\_\_\_\_。
+
+\subsection{解答}\label{ux89e3ux7b54-3}
+
+\markright{解答}
+
+\subsubsection{一、回忆平移冲激的卷积性质}\label{ux4e00ux56deux5fc6ux5e73ux79fbux51b2ux6fc0ux7684ux5377ux79efux6027ux8d28}
+
+\markright{一、回忆平移冲激的卷积性质}
+
+\(\delta(t-t_0)\) 是位于 \(t=t_0\) 的单位冲激，\(*\) 表示卷积，\(t_0\) 是给定的时间位移量。讲义给出（背诵）
+
+\PrintMath{
+g(t)*\delta(t-t_0)=g(t-t_0).
+}
+
+也就是对参加卷积的整个信号再作一次 \(t_0\) 的时移。性质及推导见 2.3.4\_卷积的代数律、冲激卷积与系统互联；时间平移的含义见 2.2.2\_翻转、平移、尺度变换与一般形式。
+
+\subsubsection{二、逐层代入，保留原来已有的位移}\label{ux4e8cux9010ux5c42ux4ee3ux5165ux4fddux7559ux539fux6765ux5df2ux6709ux7684ux4f4dux79fb}
+
+\markright{二、逐层代入，保留原来已有的位移}
+
+本题参加卷积的信号已经是 \(f(t-t_0)\)。暂时令
+
+\PrintMath{
+g(t)=f(t-t_0).
+}
+
+与 \(\delta(t-t_0)\) 卷积后，得到
+
+\PrintMath{
+g(t-t_0)=f\bigl((t-t_0)-t_0\bigr)=f(t-2t_0).
+}
+
+因此
+
+\PrintMath{
+\boxed{f(t-t_0)*\delta(t-t_0)=f(t-2t_0)}.
+}
+
+例如 \(t_0=1\) 时，原来的 \(f(t-1)\) 再延迟1，最终是 \(f(t-2)\)。若 \(t_0<0\)，同一公式表示相应的提前。
+
+\textbf{填空答案}：\(f(t-2t_0)\)。
+
+\clearpage\section{第三次作业 · 第08题 系统响应按来源分解}\label{02_q17}\markboth{02册 · 第三次作业 · 第08题 系统响应按来源分解}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/c89502ebff1aa6ae0e.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-16}
+
+\markright{题目（文字版）}
+
+系统响应可以分为零状态响应和（　　　　）。
+
+\subsection{解答}\label{ux89e3ux7b54-4}
+
+\markright{解答}
+
+\subsubsection{一、先想清楚响应从哪里来}\label{ux4e00ux5148ux60f3ux6e05ux695aux54cdux5e94ux4eceux54eaux91ccux6765}
+
+\markright{一、先想清楚响应从哪里来}
+
+对于本章研究的线性系统，输出可以来自两个来源：
+
+\begin{itemize}
+\tightlist
+\item
+  系统在输入接入前已经具有的初始状态，例如电容中原有的电压、电感中原有的电流。
+\item
+  从接入时刻开始施加的外部输入，例如阶跃电压。
+\end{itemize}
+
+按这两个来源分解，得到
+
+\PrintMath{
+y(t)=y_{zi}(t)+y_{zs}(t).
+}
+
+\(y(t)\) 为全响应，下标 \(zi\) 表示零输入，\(zs\) 表示零状态。定义见 2.6.1\_响应分解、0负状态与0正状态。
+
+\subsubsection{二、两个分量分别怎样取得}\label{ux4e8cux4e24ux4e2aux5206ux91cfux5206ux522bux600eux6837ux53d6ux5f97}
+
+\markright{二、两个分量分别怎样取得}
+
+\textbf{零输入响应}：将外部输入置零，保留系统原有状态，由初始状态单独产生的响应记为 \(y_{zi}(t)\)。
+
+\textbf{零状态响应}：将输入接入前的初始状态置零，保留外部输入，由输入单独产生的响应记为 \(y_{zs}(t)\)。
+
+例如一个带初始电荷的电容电路，即使外加电压为零，仍可以产生放电过程，这对应零输入响应。把电容初始电压设为零后再接上电源，所得到的过程对应零状态响应。两部分按线性叠加得到全响应，电路计算可参照 2.6.4\_RLC电路的零输入、零状态与全响应。
+
+\subsubsection{三、填空}\label{ux4e09ux586bux7a7a}
+
+\markright{三、填空}
+
+\PrintMath{
+\boxed{\text{\text{零输入响应}}}.
+}
+
+\textbf{答案}：系统全响应可分为零状态响应和零输入响应。
+
+按响应来源划分的讲义笔记如下：
+
+\PrintMath{
+\boxed{y=y_{zi}+y_{zs}}.
+}
+
+\begin{itemize}
+\tightlist
+\item
+  \(y_{zi}\)：零输入响应，输入置零，保留原始状态。
+\item
+  \(y_{zs}\)：零状态响应，原始状态置零，保留输入。
+\end{itemize}
+
+给定初始状态和输入，这种分解的两部分被确定下来。求 \(y_{zs}\) 时，往往需要加入自然模式，才能满足接入前状态为零及接入时的跃变条件。
+
+\clearpage\section{第三次作业 · 第09题 连续系统的数学模型}\label{02_q18}\markboth{02册 · 第三次作业 · 第09题 连续系统的数学模型}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/a0cdb2cc5d6ba2a30e.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-17}
+
+\markright{题目（文字版）}
+
+连续系统的数学模型为（　　　　）方程。
+
+\subsection{解答}\label{ux89e3ux7b54-5}
+
+\markright{解答}
+
+\subsubsection{一、``连续系统''在这里的含义}\label{ux4e00ux8fdeux7eedux7cfbux7edfux5728ux8fd9ux91ccux7684ux542bux4e49}
+
+\markright{一、“连续系统”在这里的含义}
+
+这里沿用课程对连续时间系统的简称。系统的输入 \(f(t)\)、输出 \(y(t)\) 都以连续变化的时间 \(t\) 为自变量。
+
+如果系统具有储能或记忆，当前输出与它随时间的变化有关，模型中便会出现导数。例如
+
+\PrintMath{
+y'(t)+ay(t)=bf(t).
+}
+
+\(y'(t)\) 表示输出对时间的一阶导数，\(a,b\) 为由系统参数确定的常数。此式将输入、输出和输出的时间导数联系起来，是一个微分方程。
+
+\subsubsection{二、联系本章的例题}\label{ux4e8cux8054ux7cfbux672cux7ae0ux7684ux4f8bux9898}
+
+\markright{二、联系本章的例题}
+
+本章使用的二阶系统模型包括
+
+\PrintMath{
+y''(t)+5y'(t)+6y(t)=f(t).
+}
+
+其中 \(y''(t)\) 表示二阶时间导数。这个方程见 2.5.2\_特解形式、重根修正与经典解例题。
+
+因此本题按课程通常表述填写
+
+\PrintMath{
+\boxed{\text{\text{微分}}}.
+}
+
+\textbf{完整答案}：连续系统的数学模型为微分方程。本章连续时间 LTI 集中参数系统主要用线性常系数微分方程描述。
+
+这是题目所采用的课程模型范围；更一般的连续系统还可能用积分关系等形式描述。相关建模过程见 1.2.4\_连续时间LTI系统的微分方程描述。
+
+\clearpage\section{第三次作业 · 第18题 阶跃输入下的零输入零状态与全响应}\label{02_q19}\markboth{02册 · 第三次作业 · 第18题 阶跃输入下的零输入零状态与全响应}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/1156986f83211b9cdb.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-18}
+
+\markright{题目（文字版）}
+
+已知描述系统的微分方程和初始状态如下，试求其零输入响应、零状态响应和全响应：
+
+\PrintMath{
+y''(t)+3y'(t)+2y(t)=f'(t)+3f(t),
+}
+
+\PrintMath{
+y(0^-)=1,\qquad y'(0^-)=2,\qquad f(t)=u(t).
+}
+
+\subsection{解答}\label{ux89e3ux7b54-6}
+
+\markright{解答}
+
+\subsubsection{一、先对照你的手写，确认已经做对的部分}\label{ux4e00ux5148ux5bf9ux7167ux4f60ux7684ux624bux5199ux786eux8ba4ux5df2ux7ecfux505aux5bf9ux7684ux90e8ux5206}
+
+\markright{一、先对照你的手写，确认已经做对的部分}
+
+你已经正确求出了零输入响应：
+
+\PrintMath{
+y_{zi}(t)=4e^{-t}-3e^{-2t},\qquad t\ge0.
+}
+
+特征方程、求导和代入初始条件的计算都对。这部分可以保留。
+
+你写到零状态部分时，先写了 \(f(t)=u(t)\)、\(f'(t)=\delta(t)\)，这也正确。接下来需要弄清楚三件事：
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  零状态响应在输入接入前，哪些量取零？
+\item
+  输入在零时刻接入后，哪些量发生变化？
+\item
+  得到接入后的初值，怎样继续求整个响应？
+\end{enumerate}
+
+你在零状态那一段仍有几处写成 \(y_{zi}\)。以下统一用 \(y_{zs}\)，方便辨认正在求哪一部分。\(zi\) 表示零输入，\(zs\) 表示零状态。撇号 \('\) 表示对时间求导，\(y'\) 是输出变化的快慢，\(y''\) 是这个变化快慢本身的变化率。
+
+\subsubsection{二、零输入响应：你说的``把输入全部做成0''是对的}\label{ux4e8cux96f6ux8f93ux5165ux54cdux5e94ux4f60ux8bf4ux7684ux628aux8f93ux5165ux5168ux90e8ux505aux62100ux662fux5bf9ux7684}
+
+\markright{二、零输入响应：你说的“把输入全部做成0”是对的}
+
+原系统为
+
+\PrintMath{
+y''+3y'+2y=f'+3f.
+}
+
+求零输入响应时，令外加输入恒为零：
+
+\PrintMath{
+f(t)=0.
+}
+
+恒为零的函数，导数也为零，所以 \(f'(t)=0\)。右端随之变成0：
+
+\PrintMath{
+y_{zi}''+3y_{zi}'+2y_{zi}=0.
+}
+
+与此同时，题目给的原始状态仍然保留：
+
+\PrintMath{
+y_{zi}(0^-)=1,\qquad y_{zi}'(0^-)=2.
+}
+
+这表示：关掉外部输入，观察系统凭原有状态继续怎样变化。即使输入为零，原有状态仍能产生输出。相关定义见 2.6.1\_响应分解、0负状态与0正状态。
+
+这一分量的方程右端为零，零点没有外加冲激，所以相应状态连续延续到接入后的起点：
+
+\PrintMath{
+y_{zi}(0^+)=1,\qquad y_{zi}'(0^+)=2.
+}
+
+你已写出的计算为
+
+\PrintMath{
+\lambda^2+3\lambda+2=(\lambda+1)(\lambda+2)=0,
+}
+
+\PrintMath{
+y_{zi}=C_1e^{-t}+C_2e^{-2t},
+\qquad
+y_{zi}'=-C_1e^{-t}-2C_2e^{-2t}.
+}
+
+\(\lambda\) 是用指数形式求解时的特征根，两个根分别对应 \(e^{-t}\)、\(e^{-2t}\)；\(C_1,C_2\) 是由初始条件确定的常数。依据见 2.5.1\_三种求解路线与齐次解。
+
+在 \(t=0^+\) 代入两个初值：
+
+\PrintMath{
+C_1+C_2=1,\qquad -C_1-2C_2=2.
+}
+
+解得 \(C_1=4,C_2=-3\)，因此
+
+\PrintMath{
+\boxed{y_{zi}(t)=4e^{-t}-3e^{-2t},\qquad t\ge0}.
+}
+
+下面集中处理你卡住的零状态部分。
+
+\subsubsection{三、零状态响应：先把这个``新问题''的条件列全}\label{ux4e09ux96f6ux72b6ux6001ux54cdux5e94ux5148ux628aux8fd9ux4e2aux65b0ux95eeux9898ux7684ux6761ux4ef6ux5217ux5168}
+
+\markright{三、零状态响应：先把这个“新问题”的条件列全}
+
+求零状态响应时，保留题目原来的输入
+
+\PrintMath{
+f(t)=u(t),
+}
+
+把\textbf{输入接入前的初始状态}设为零：
+
+\PrintMath{
+\boxed{y_{zs}(0^-)=0,\qquad y_{zs}'(0^-)=0}.
+}
+
+这里的 \(0^-\) 表示从负时间一侧逼近零，即输入刚要接入、尚未接入的时刻；\(0^+\) 表示刚接入后的时刻。它们用来区分冲激作用前后。
+
+可以把这一步想成重新准备一个相同的系统：它原先没有初始状态，在 \(t=0\) 接入原题的输入，记录它随后产生的输出。
+
+因此，求零输入和零状态分别使用以下条件： （重要）
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+正在求的分量 & 外部输入 & 接入前的状态 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+零输入 \(y_{zi}\) & \(f=0\)，所以 \(f'=0\) & 保留原题的 \(1,2\) \\
+零状态 \(y_{zs}\) & 保留 \(f=u\)，所以 \(f'=\delta\) & 改为 \(0,0\) \\
+\end{longtable}
+}
+
+（重要） 这两次计算分别处理原始状态和外部输入的作用，最后再相加。
+
+\textbf{当前要记住的条件只有 \(y_{zs}(0^-)=y_{zs}'(0^-)=0\)。接入后的两个初值，下面由方程求出。}
+
+\subsubsection{四、输入只是一个阶跃，为什么右端会出现冲激？}\label{ux56dbux8f93ux5165ux53eaux662fux4e00ux4e2aux9636ux8dc3ux4e3aux4ec0ux4e48ux53f3ux7aefux4f1aux51faux73b0ux51b2ux6fc0}
+
+\markright{四、输入只是一个阶跃，为什么右端会出现冲激？}
+
+单位阶跃的含义为
+
+\PrintMath{
+u(t)=
+\begin{cases}
+0,&t<0,\\
+1,&t>0.
+\end{cases}
+}
+
+所以本题输入在负时间为0，在零时刻升到1，以后一直保持1。定义见 2.1.2\_单位阶跃与单位斜坡信号。
+
+阶跃在零点左右分别保持常数，那些位置的导数为零；在零点有一次大小为1的突变，用单位冲激 \(\delta(t)\) 记录这次突变：
+
+\PrintMath{
+u'(t)=\delta(t).
+}
+
+单位冲激的面积为1：
+
+\PrintMath{
+\int_{0^-}^{0^+}\delta(t)\,\mathrm dt=1.
+}
+
+这里积分表示把零点的整个冲激包含进去。冲激及阶跃求导关系见 2.1.3\_单位冲激的定义、取样与展缩性质、2.1.4\_冲激偶及奇异信号的微积分链。
+
+\textbf{本题的系统方程同时包含 \(f'\) 和 \(3f\)。} 因而输入换成阶跃后，右端包含两部分：
+
+\PrintMath{
+\underbrace{f'(t)}_{\delta(t)}
++\underbrace{3f(t)}_{3u(t)}
+=\delta(t)+3u(t).
+}
+
+于是零状态响应满足
+
+\PrintMath{
+\boxed{
+y_{zs}''+3y_{zs}'+2y_{zs}=\delta(t)+3u(t)
+}.
+}
+
+这一步只是把已知输入代入原方程。接下来需要处理零时刻的冲激，再处理正时间持续作用的常量3。
+
+\subsubsection{\texorpdfstring{五、为什么要先求 \(0^+\) 初值？}{五、为什么要先求 0\^{}+ 初值？}}\label{ux4e94ux4e3aux4ec0ux4e48ux8981ux5148ux6c42-0-ux521dux503c}
+
+\markright{五、为什么要先求 （公式） 初值？}
+
+你已经会处理有两个未知常数的解。零状态响应最后也会出现两个常数，要求出它们，就需要两个初始条件。
+
+题目现在给到零状态分量的条件是
+
+\PrintMath{
+y_{zs}(0^-)=0,\qquad y_{zs}'(0^-)=0.
+}
+
+而我们接下来解的是 \(t>0\) 的方程，它的起点应当使用
+
+\PrintMath{
+y_{zs}(0^+),\qquad y_{zs}'(0^+).
+}
+
+零点的冲激可以使某些量瞬间改变。因此要先检查冲激究竟改变了哪个量，再把接入后的初值代入正时间的解。
+
+\textbf{下面两步的目的，就是求出这两个数：}
+
+\PrintMath{
+\boxed{y_{zs}(0^+)=0,\qquad y_{zs}'(0^+)=1}.
+}
+
+先列出目标，下面把这两个数的来源逐项讲清楚。
+
+\subsubsection{\texorpdfstring{六、先说明为什么 \(y_{zs}(0^+)=0\)}{六、先说明为什么 y\_\{zs\}(0\^{}+)=0}}\label{ux516dux5148ux8bf4ux660eux4e3aux4ec0ux4e48-y_zs00}
+
+\markright{六、先说明为什么 （公式）}
+
+这一步就是你手写中``否则会出现 \(\delta'\)''那句话的来由。
+
+先回忆``函数发生突变，导数中会产生冲激''。例如从0跳到1的 \(u(t)\)，导数是 \(\delta(t)\)。
+
+假设本题输出 \(y_{zs}\) 在零点也发生一个大小为 \(A\) 的突变。那么：
+
+\begin{itemize}
+\tightlist
+\item
+  第一次求导，\(y_{zs}'\) 中会出现 \(A\delta(t)\)；
+\item
+  再求一次导数，\(y_{zs}''\) 中会出现 \(A\delta'(t)\)。
+\end{itemize}
+
+\(A\) 是暂时假设的跳变量，\(\delta'\) 表示冲激的导数，讲义称冲激偶。
+
+将这些项放进方程左端：
+
+\PrintMath{
+y_{zs}''+3y_{zs}'+2y_{zs}.
+}
+
+其中最高阶的 \(A\delta'\) 来自 \(y_{zs}''\)；另外两项无法抵消它。而右端
+
+\PrintMath{
+\delta(t)+3u(t)
+}
+
+没有 \(\delta'\) 项。为使方程左右一致，必须有 \(A=0\)。
+
+因此，\textbf{本题的输出值 \(y_{zs}\) 在零点连续}：
+
+\PrintMath{
+y_{zs}(0^+)=y_{zs}(0^-).
+}
+
+又因为零状态条件已经给出 \(y_{zs}(0^-)=0\)，所以
+
+\PrintMath{
+\boxed{y_{zs}(0^+)=0}.
+}
+
+这里对输出值的连续性作了判断；输出的变化率 \(y_{zs}'\) 仍可能发生突变。连续曲线可以有折角，例如 \(t<0\) 时为0、\(t>0\) 时为 \(t\) 的斜坡，零点两边函数值都趋于0，斜率却由0变成1。这个例子只用于理解``值连续、斜率改变''可以同时发生，见 2.1.2\_单位阶跃与单位斜坡信号。
+
+本题的具体斜率改变量，下一步由积分求出。上述冲激阶次比较与 2.6.6\_冲激平衡法与一般系统的冲激响应 使用同一依据。
+
+\subsubsection{\texorpdfstring{七、把你停下来的积分逐项算完，求 \(y_{zs}'(0^+)\)}{七、把你停下来的积分逐项算完，求 y\_\{zs\}\textquotesingle(0\^{}+)}}\label{ux4e03ux628aux4f60ux505cux4e0bux6765ux7684ux79efux5206ux9010ux9879ux7b97ux5b8cux6c42-y_zs0}
+
+\markright{七、把你停下来的积分逐项算完，求 （公式）}
+
+\paragraph{1. 为什么在零点两侧积分？}\label{ux4e3aux4ec0ux4e48ux5728ux96f6ux70b9ux4e24ux4fa7ux79efux5206}
+
+冲激集中在零时刻，它对导数的改变量可用积分提取。选一个很小的正数 \(\varepsilon\)，在区间 \([-\varepsilon,\varepsilon]\) 上对方程积分，最后让 \(\varepsilon\) 趋于0。
+
+\(\varepsilon\) 表示观察区间的一半宽度；它越小，观察就越集中在输入接入的瞬间。
+
+完整式子为
+
+\PrintMath{
+\begin{aligned}
+&\int_{-\varepsilon}^{\varepsilon}y_{zs}''(t)\,\mathrm dt
++3\int_{-\varepsilon}^{\varepsilon}y_{zs}'(t)\,\mathrm dt
++2\int_{-\varepsilon}^{\varepsilon}y_{zs}(t)\,\mathrm dt\\
+&=\int_{-\varepsilon}^{\varepsilon}\delta(t)\,\mathrm dt
++3\int_{-\varepsilon}^{\varepsilon}u(t)\,\mathrm dt.
+\end{aligned}
+}
+
+下面逐项处理。
+
+\paragraph{2. 左边第一项：二阶导数积分，得到一阶导数的差}\label{ux5de6ux8fb9ux7b2cux4e00ux9879ux4e8cux9636ux5bfcux6570ux79efux5206ux5f97ux5230ux4e00ux9636ux5bfcux6570ux7684ux5dee}
+
+根据``导数的积分等于原函数的端点差''，
+
+\PrintMath{
+\int_{-\varepsilon}^{\varepsilon}y_{zs}''(t)\,\mathrm dt
+=y_{zs}'(\varepsilon)-y_{zs}'(-\varepsilon).
+}
+
+令 \(\varepsilon\to0^+\)，得到
+
+\PrintMath{
+y_{zs}'(0^+)-y_{zs}'(0^-).
+}
+
+它就是我们想求的\textbf{斜率改变量}。积分将二阶导数降低了一阶。
+
+\paragraph{3. 左边第二项：一阶导数积分，得到输出值的差}\label{ux5de6ux8fb9ux7b2cux4e8cux9879ux4e00ux9636ux5bfcux6570ux79efux5206ux5f97ux5230ux8f93ux51faux503cux7684ux5dee}
+
+同样，
+
+\PrintMath{
+3\int_{-\varepsilon}^{\varepsilon}y_{zs}'(t)\,\mathrm dt
+=3[y_{zs}(\varepsilon)-y_{zs}(-\varepsilon)].
+}
+
+令区间缩小，得到
+
+\PrintMath{
+3[y_{zs}(0^+)-y_{zs}(0^-)].
+}
+
+前一步已经说明 \(y_{zs}\) 连续，所以两端极限相同，这一项为0。
+
+\paragraph{4. 左边第三项：有界输出在越来越短的区间上的面积趋于0}\label{ux5de6ux8fb9ux7b2cux4e09ux9879ux6709ux754cux8f93ux51faux5728ux8d8aux6765ux8d8aux77edux7684ux533aux95f4ux4e0aux7684ux9762ux79efux8d8bux4e8e0}
+
+\PrintMath{
+2\int_{-\varepsilon}^{\varepsilon}y_{zs}(t)\,\mathrm dt\longrightarrow0.
+}
+
+原因是 \(y_{zs}\) 在零点附近保持有限，积分区间长度 \(2\varepsilon\) 却趋于0。可以把它理解为``有限高度乘越来越小的宽度''，面积趋于零。
+
+这一项趋于零用的是区间长度的变化。此时我们还在求 \(y_{zs}(t)\)，无需假设它在整个小区间恒为零。
+
+\paragraph{5. 右边第一项：完整冲激的面积为1}\label{ux53f3ux8fb9ux7b2cux4e00ux9879ux5b8cux6574ux51b2ux6fc0ux7684ux9762ux79efux4e3a1}
+
+\PrintMath{
+\int_{-\varepsilon}^{\varepsilon}\delta(t)\,\mathrm dt=1.
+}
+
+只要区间包含零点，就包含了完整单位冲激。随着区间缩小，这个面积仍为1。这是冲激与普通有界函数在积分上的关键差别。
+
+\paragraph{6. 右边第二项：阶跃的面积趋于0}\label{ux53f3ux8fb9ux7b2cux4e8cux9879ux9636ux8dc3ux7684ux9762ux79efux8d8bux4e8e0}
+
+\(u(t)\) 在负半段为0、正半段为1，因此
+
+\PrintMath{
+3\int_{-\varepsilon}^{\varepsilon}u(t)\,\mathrm dt
+=3\int_0^\varepsilon1\,\mathrm dt
+=3\varepsilon\longrightarrow0.
+}
+
+这里直接算出了小矩形的面积。
+
+\paragraph{7. 将所有结果放回同一个等式}\label{ux5c06ux6240ux6709ux7ed3ux679cux653eux56deux540cux4e00ux4e2aux7b49ux5f0f}
+
+左边三项、右边两项分别变成
+
+\PrintMath{
+\underbrace{y_{zs}'(0^+)-y_{zs}'(0^-)}_{\text{\text{斜率改变量}}}
++\underbrace{0}_{\text{\text{输出连续}}}
++\underbrace{0}_{\text{\text{有界函数的小区间面积}}}
+=
+\underbrace{1}_{\text{\text{冲激面积}}}
++\underbrace{0}_{\text{\text{阶跃的小区间面积}}}.
+}
+
+所以
+
+\PrintMath{
+y_{zs}'(0^+)-y_{zs}'(0^-)=1.
+}
+
+零状态条件给出 \(y_{zs}'(0^-)=0\)，从而
+
+\PrintMath{
+\boxed{y_{zs}'(0^+)=1}.
+}
+
+我们现在才得到接入后的两个初值：
+
+\PrintMath{
+\boxed{y_{zs}(0^+)=0,\qquad y_{zs}'(0^+)=1}.
+}
+
+它们描述：\textbf{输出从0开始，刚开始时以斜率1变化}。零时刻冲激使斜率从0增加到1。方法对应 2.6.3\_冲激输入引起的状态跃变与零状态响应，此处已把中间积分全部展开。
+
+\subsubsection{\texorpdfstring{八、求 \(t>0\) 的响应：现在可以解普通微分方程了}{八、求 t\textgreater0 的响应：现在可以解普通微分方程了}}\label{ux516bux6c42-t0-ux7684ux54cdux5e94ux73b0ux5728ux53efux4ee5ux89e3ux666eux901aux5faeux5206ux65b9ux7a0bux4e86}
+
+\markright{八、求 （公式） 的响应：现在可以解普通微分方程了}
+
+\paragraph{1. 为什么右端变成3？}\label{ux4e3aux4ec0ux4e48ux53f3ux7aefux53d8ux62103}
+
+我们已经处理过零点。对于任意严格大于零的时刻，
+
+\PrintMath{
+u(t)=1,
+}
+
+而冲激集中在 \(t=0\)，在 \(t>0\) 的区间里没有冲激项。因此正时间方程为
+
+\PrintMath{
+\boxed{y_{zs}''+3y_{zs}'+2y_{zs}=3,\qquad t>0}.
+}
+
+零点冲激造成的影响，已经通过 \(y_{zs}'(0^+)=1\) 带入后续计算。右端的常数3描述接入后持续存在的作用。
+
+现在要解的问题已完整写成
+
+\PrintMath{
+\begin{cases}
+y_{zs}''+3y_{zs}'+2y_{zs}=3,&t>0,\\
+y_{zs}(0^+)=0,\\
+y_{zs}'(0^+)=1.
+\end{cases}
+}
+
+\paragraph{2. 为什么这次的解多了一个常数项？}\label{ux4e3aux4ec0ux4e48ux8fd9ux6b21ux7684ux89e3ux591aux4e86ux4e00ux4e2aux5e38ux6570ux9879}
+
+你已经求过右端为零的方程，它的解具有形式
+
+\PrintMath{
+D_1e^{-t}+D_2e^{-2t}.
+}
+
+这两个指数项代入 \(y''+3y'+2y\) 都得到0。为了让左边得到现在需要的3，再找一个能产生3的简单函数。
+
+右端是常数，先尝试常数 \(K\)。常数的一阶、二阶导数都为0，因此
+
+\PrintMath{
+0+3\times0+2K=3
+\quad\Rightarrow\quad K=\frac32.
+}
+
+这个常数 \(3/2\) 就是一个\textbf{特解}，意思是它代入方程能够满足右端的要求。
+
+再把它和右端为零时的通解相加：
+
+\PrintMath{
+\boxed{
+y_{zs}(t)=D_1e^{-t}+D_2e^{-2t}+\frac32,\qquad t>0
+}.
+}
+
+\(D_1,D_2\) 为待定常数。这样的写法称``齐次解加特解''，具体方法见 2.5.2\_特解形式、重根修正与经典解例题。
+
+零输入响应是``右端为零，初始状态为 \(1,2\)''那个问题的解；这里零状态响应的整个表达式，需要同时满足``右端为3，接入后初值为 \(0,1\)''。因此零状态响应中也会出现两个指数项，系数由它自己的初值来确定。
+
+\paragraph{3. 代入第一个初值，得到第一个代数方程}\label{ux4ee3ux5165ux7b2cux4e00ux4e2aux521dux503cux5f97ux5230ux7b2cux4e00ux4e2aux4ee3ux6570ux65b9ux7a0b}
+
+先求导：
+
+\PrintMath{
+y_{zs}'(t)=-D_1e^{-t}-2D_2e^{-2t}.
+}
+
+在零点右侧，两个指数的极限都为1。由 \(y_{zs}(0^+)=0\)：
+
+\PrintMath{
+D_1+D_2+\frac32=0,
+}
+
+即
+
+\PrintMath{
+\boxed{D_1+D_2=-\frac32}.
+}
+
+这个条件保证输出从0开始。
+
+\paragraph{4. 代入第二个初值，得到第二个代数方程}\label{ux4ee3ux5165ux7b2cux4e8cux4e2aux521dux503cux5f97ux5230ux7b2cux4e8cux4e2aux4ee3ux6570ux65b9ux7a0b}
+
+由刚才积分得到的 \(y_{zs}'(0^+)=1\)：
+
+\PrintMath{
+-D_1-2D_2=1,
+}
+
+等价于
+
+\PrintMath{
+\boxed{D_1+2D_2=-1}.
+}
+
+这个条件保证刚开始的变化斜率为1。
+
+\paragraph{5. 两式相减，求出常数}\label{ux4e24ux5f0fux76f8ux51cfux6c42ux51faux5e38ux6570}
+
+将第二式减去第一式：
+
+\PrintMath{
+(D_1+2D_2)-(D_1+D_2)
+=-1-\left(-\frac32\right).
+}
+
+所以
+
+\PrintMath{
+D_2=\frac12.
+}
+
+再代回第一式：
+
+\PrintMath{
+D_1+\frac12=-\frac32
+\quad\Rightarrow\quad D_1=-2.
+}
+
+于是零状态响应为
+
+\PrintMath{
+\boxed{
+y_{zs}(t)=\frac32-2e^{-t}+\frac12e^{-2t},\qquad t\ge0
+}.
+}
+
+接入前零状态响应为零，因此也可用单位阶跃写成全时间形式：
+
+\PrintMath{
+\boxed{
+y_{zs}(t)=\left(\frac32-2e^{-t}+\frac12e^{-2t}\right)u(t)
+}.
+}
+
+此处乘 \(u(t)\) 用来表达接入前为零；前面的正时间计算可以先使用不带 \(u(t)\) 的表达式。
+
+\subsubsection{九、把零状态响应检查一遍，再与零输入响应相加}\label{ux4e5dux628aux96f6ux72b6ux6001ux54cdux5e94ux68c0ux67e5ux4e00ux904dux518dux4e0eux96f6ux8f93ux5165ux54cdux5e94ux76f8ux52a0}
+
+\markright{九、把零状态响应检查一遍，再与零输入响应相加}
+
+先检查零状态分量的接入后初值：
+
+\PrintMath{
+y_{zs}(0^+)=\frac32-2+\frac12=0,
+}
+
+\PrintMath{
+y_{zs}'(0^+)=2-1=1.
+}
+
+再检查正时间方程：两个指数项对左端的贡献为0，常数 \(3/2\) 对左端的贡献为 \(2\times(3/2)=3\)。方程和两个初始条件都满足。
+
+最后求全响应：
+
+\PrintMath{
+y(t)=y_{zi}(t)+y_{zs}(t).
+}
+
+代入两部分，对 \(t\ge0\)：
+
+\PrintMath{
+\begin{aligned}
+y(t)
+&=(4e^{-t}-3e^{-2t})
++\left(\frac32-2e^{-t}+\frac12e^{-2t}\right)\\
+&=\boxed{\frac32+2e^{-t}-\frac52e^{-2t}}.
+\end{aligned}
+}
+
+全响应接入后的初值为
+
+\PrintMath{
+y(0^+)=1,\qquad y'(0^+)=3.
+}
+
+与原题接入前的 \(y(0^-)=1\)、\(y'(0^-)=2\) 比较，输出值连续，斜率增加了1。也可从两个分量看出：
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+分量 & \(y(0^-)\) & \(y'(0^-)\) & \(y(0^+)\) & \(y'(0^+)\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+零输入 \(y_{zi}\) & \(1\) & \(2\) & \(1\) & \(2\) \\
+零状态 \(y_{zs}\) & \(0\) & \(0\) & \(0\) & \(1\) \\
+全响应 \(y\) & \(1\) & \(2\) & \(1\) & \(3\) \\
+\end{longtable}
+}
+
+这张表中的全响应初值，都是上面两个分量逐列相加得到的。
+
+\subsubsection{十、从你的手写断点接着写时，可以按这个顺序落笔}\label{ux5341ux4eceux4f60ux7684ux624bux5199ux65adux70b9ux63a5ux7740ux5199ux65f6ux53efux4ee5ux6309ux8fd9ux4e2aux987aux5e8fux843dux7b14}
+
+\markright{十、从你的手写断点接着写时，可以按这个顺序落笔}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  零状态分量的下标统一写为 \(zs\)，先标出 \(y_{zs}(0^-)=y_{zs}'(0^-)=0\)。
+\item
+  代入输入，写出 \(y_{zs}''+3y_{zs}'+2y_{zs}=\delta+3u\)。
+\item
+  比较冲激阶次，确定 \(y_{zs}\) 连续，得到 \(y_{zs}(0^+)=0\)。
+\item
+  跨零点积分，得到 \(y_{zs}'(0^+)-0=1\)，所以 \(y_{zs}'(0^+)=1\)。
+\item
+  对 \(t>0\) 解 \(y_{zs}''+3y_{zs}'+2y_{zs}=3\)，写成 \(D_1e^{-t}+D_2e^{-2t}+3/2\)。
+\item
+  用刚求出的两个 \(0^+\) 初值确定 \(D_1=-2,D_2=1/2\)。
+\item
+  与已经算对的零输入响应相加。
+\end{enumerate}
+
+这题在零状态部分增加的工作，是先确定冲激作用后的起点；起点确定后，求特征根、求特解、代初值求常数，沿用同一套微分方程解法。
+
+\clearpage\section{第三次作业 · 第19题 截断指数输入的全响应与初值跃变}\label{02_q20}\markboth{02册 · 第三次作业 · 第19题 截断指数输入的全响应与初值跃变}{题目与解答}
+
+\includegraphics[width=0.85\linewidth,height=90mm]{images/41df654603f96e42ed.png}
+
+\subsection{题目（文字版）}\label{ux9898ux76eeux6587ux5b57ux7248-19}
+
+\markright{题目（文字版）}
+
+求系统
+
+\PrintMath{
+y''(t)+3y'(t)+2y(t)=2x'(t)+x(t)
+}
+
+的全响应，已知
+
+\PrintMath{
+x(t)=e^{-3t}u(t),\qquad y(0^-)=1,\qquad y'(0^-)=1.
+}
+
+\subsection{解答}\label{ux89e3ux7b54-7}
+
+\markright{解答}
+
+\subsubsection{先说明这道题为什么可以直接求全响应}\label{ux5148ux8bf4ux660eux8fd9ux9053ux9898ux4e3aux4ec0ux4e48ux53efux4ee5ux76f4ux63a5ux6c42ux5168ux54cdux5e94}
+
+\markright{先说明这道题为什么可以直接求全响应}
+
+本题使用讲义中的\textbf{时域经典解法}：先确定全响应在输入接入后的初值，再求``齐次解＋特解''，用这组初值确定常数。讲义依据见 2026.9.16 · 方法一：时域经典解法、2.5.1\_三种求解路线与齐次解。
+
+第18题按``零输入＋零状态''分别计算；本题也可以完全沿用这一方法，后面补出完整过程。本题只要求全响应，经典法可以把原始状态和外部输入放在同一个问题里处理，只需确定一组齐次项常数，因此计算步骤较少。
+
+讲义同时介绍这两种路线，并将零输入／零状态法列为本章重点。``只求全响应''允许选择经典法，也允许分别计算后相加。
+
+用经典法时，计算对象始终是全响应 \(y\)，所以保留原题的 \(y(0^-)=1\)、\(y'(0^-)=1\)。接入后的初值需要先检查冲激造成的变化。零状态法才将相应分量的接入前初值设为零。
+
+下面的经典法依次做三件事：代入输入，求出 \(0^+\) 初值，用这些初值解正时间方程。\(0^-\)、\(0^+\) 分别表示输入接入前、后一瞬间；跨零点积分的逐项解释见 第三次作业 第18题 阶跃输入下的零输入零状态与全响应 · 七、把你停下来的积分逐项算完，求 \(y_{zs}'(0^+)\)。
+
+\subsubsection{一、先求输入的导数}\label{ux4e00ux5148ux6c42ux8f93ux5165ux7684ux5bfcux6570}
+
+\markright{一、先求输入的导数}
+
+\(x\) 是输入，\(y\) 是输出，撇号表示时间导数，\(u(t)\) 为单位阶跃。输入在 \(t=0\) 从0跳到1，其导数中包含强度为1的冲激：
+
+\PrintMath{
+x'(t)=-3e^{-3t}u(t)+\delta(t).
+}
+
+这使用了讲义中的截断函数求导公式
+
+\PrintMath{
+\frac{\mathrm d}{\mathrm dt}[g(t)u(t)]
+=g'(t)u(t)+g(0^+)\delta(t),
+}
+
+见 2.6.6\_冲激平衡法与一般系统的冲激响应，其中 \(g\) 是零点右侧的普通光滑函数，\(\delta\) 是单位冲激。因此右端为
+
+\PrintMath{
+2x'+x=2\delta(t)-5e^{-3t}u(t).
+}
+
+\subsubsection{二、把接入前初值换成接入后初值}\label{ux4e8cux628aux63a5ux5165ux524dux521dux503cux6362ux6210ux63a5ux5165ux540eux521dux503c}
+
+\markright{二、把接入前初值换成接入后初值}
+
+右端含 \(\delta\)，没有 \(\delta'\)。输出 \(y\) 连续，否则其二阶导数会产生无法平衡的 \(\delta'\)：
+
+\PrintMath{
+y(0^+)=y(0^-)=1.
+}
+
+跨越零点积分微分方程：
+
+\PrintMath{
+y'(0^+)-y'(0^-)
++3[y(0^+)-y(0^-)]=2.
+}
+
+普通函数在无穷小区间上的积分趋于零，冲激积分为其强度2。利用输出连续，得到
+
+\PrintMath{
+\boxed{y'(0^+)=1+2=3}.
+}
+
+\(0^-\)、\(0^+\) 分别表示接入前、后一瞬间，方法见 2.6.3\_冲激输入引起的状态跃变与零状态响应。
+
+\subsubsection{三、解正时间的微分方程}\label{ux4e09ux89e3ux6b63ux65f6ux95f4ux7684ux5faeux5206ux65b9ux7a0b}
+
+\markright{三、解正时间的微分方程}
+
+在 \(t>0\)，
+
+\PrintMath{
+y''+3y'+2y=-5e^{-3t}.
+}
+
+特征方程为
+
+\PrintMath{
+(\lambda+1)(\lambda+2)=0,
+}
+
+所以齐次解为 \(C_1e^{-t}+C_2e^{-2t}\)。\(\lambda\) 是指数模式的增长率，根与解的对应关系见 2.5.1\_三种求解路线与齐次解。
+
+\(-3\) 与两个特征根不同，按 2.5.2\_特解形式、重根修正与经典解例题 设特解
+
+\PrintMath{
+y_p=Ae^{-3t}.
+}
+
+代入方程：
+
+\PrintMath{
+(9-9+2)Ae^{-3t}=-5e^{-3t}
+\quad\Rightarrow\quad A=-\frac52.
+}
+
+因此
+
+\PrintMath{
+y(t)=C_1e^{-t}+C_2e^{-2t}-\frac52e^{-3t}.
+}
+
+\subsubsection{四、代入接入后的初值}\label{ux56dbux4ee3ux5165ux63a5ux5165ux540eux7684ux521dux503c}
+
+\markright{四、代入接入后的初值}
+
+由 \(y(0^+)=1\) 和 \(y'(0^+)=3\)，
+
+\PrintMath{
+C_1+C_2-\frac52=1,
+}
+
+\PrintMath{
+-C_1-2C_2+\frac{15}{2}=3.
+}
+
+即
+
+\PrintMath{
+C_1+C_2=\frac72,\qquad C_1+2C_2=\frac92.
+}
+
+解得 \(C_2=1\)、\(C_1=5/2\)，所以
+
+\PrintMath{
+\boxed{y(t)=\frac52e^{-t}+e^{-2t}-\frac52e^{-3t},\qquad t\ge0}.
+}
+
+\subsubsection{五、检查全响应}\label{ux4e94ux68c0ux67e5ux5168ux54cdux5e94}
+
+\markright{五、检查全响应}
+
+初值检查：
+
+\PrintMath{
+y(0^+)=\frac52+1-\frac52=1,
+\qquad
+y'(0^+)=-\frac52-2+\frac{15}{2}=3.
+}
+
+前两项满足齐次方程，最后一项产生 \(-5e^{-3t}\)，与正时间右端一致。导数跃变量为 \(3-1=2\)，也与输入导数中的冲激强度一致。
+
+\subsubsection{六、沿用第18题的方法，分别求零输入、零状态}\label{ux516dux6cbfux7528ux7b2c18ux9898ux7684ux65b9ux6cd5ux5206ux522bux6c42ux96f6ux8f93ux5165ux96f6ux72b6ux6001}
+
+\markright{六、沿用第18题的方法，分别求零输入、零状态}
+
+这一部分给出同一道题的另一条完整路线，便于与 第三次作业 第18题 阶跃输入下的零输入零状态与全响应 对照。两条路线最终求得同一个全响应。
+
+\paragraph{1. 求零输入响应：输入置零，保留原状态}\label{ux6c42ux96f6ux8f93ux5165ux54cdux5e94ux8f93ux5165ux7f6eux96f6ux4fddux7559ux539fux72b6ux6001}
+
+令 \(x=0\)，则 \(x'=0\)。零输入分量满足
+
+\PrintMath{
+y_{zi}''+3y_{zi}'+2y_{zi}=0.
+}
+
+特征根仍为 \(-1,-2\)，所以设
+
+\PrintMath{
+y_{zi}=B_1e^{-t}+B_2e^{-2t}.
+}
+
+\(B_1,B_2\) 是这一分量的待定常数。输入置零后没有外加冲激，原状态连续延续到零点右侧：
+
+\PrintMath{
+y_{zi}(0^+)=1,\qquad y_{zi}'(0^+)=1.
+}
+
+由此得到
+
+\PrintMath{
+B_1+B_2=1,\qquad -B_1-2B_2=1.
+}
+
+两式相加，得 \(-B_2=2\)；所以 \(B_2=-2\)、\(B_1=3\)：
+
+\PrintMath{
+\boxed{y_{zi}(t)=3e^{-t}-2e^{-2t},\qquad t\ge0}.
+}
+
+\paragraph{2. 求零状态响应：保留输入，接入前状态清零}\label{ux6c42ux96f6ux72b6ux6001ux54cdux5e94ux4fddux7559ux8f93ux5165ux63a5ux5165ux524dux72b6ux6001ux6e05ux96f6}
+
+这一次使用
+
+\PrintMath{
+y_{zs}(0^-)=0,\qquad y_{zs}'(0^-)=0.
+}
+
+输入仍为 \(x=e^{-3t}u(t)\)，因此
+
+\PrintMath{
+y_{zs}''+3y_{zs}'+2y_{zs}
+=2\delta(t)-5e^{-3t}u(t).
+}
+
+与前面一样，右端没有 \(\delta'\)，所以输出值连续：
+
+\PrintMath{
+y_{zs}(0^+)=y_{zs}(0^-)=0.
+}
+
+跨零点积分，普通有界项的积分趋于零，冲激面积为2：
+
+\PrintMath{
+y_{zs}'(0^+)-y_{zs}'(0^-)
++3[y_{zs}(0^+)-y_{zs}(0^-)]=2.
+}
+
+代入接入前斜率为零以及输出值连续，得到
+
+\PrintMath{
+\boxed{y_{zs}(0^+)=0,\qquad y_{zs}'(0^+)=2}.
+}
+
+这里的斜率从0增加到2；前面直接求全响应时，斜率从原来的1增加到3。两处都使用同一个冲激面积2。
+
+\paragraph{3. 用零状态分量自己的初值确定常数}\label{ux7528ux96f6ux72b6ux6001ux5206ux91cfux81eaux5df1ux7684ux521dux503cux786eux5b9aux5e38ux6570}
+
+在 \(t>0\)，
+
+\PrintMath{
+y_{zs}''+3y_{zs}'+2y_{zs}=-5e^{-3t}.
+}
+
+特解仍为前面求出的 \(-(5/2)e^{-3t}\)。写成
+
+\PrintMath{
+y_{zs}=D_1e^{-t}+D_2e^{-2t}-\frac52e^{-3t}.
+}
+
+代入 \(y_{zs}(0^+)=0\)：
+
+\PrintMath{
+D_1+D_2-\frac52=0
+\quad\Rightarrow\quad D_1+D_2=\frac52.
+}
+
+求导后，代入 \(y_{zs}'(0^+)=2\)：
+
+\PrintMath{
+-D_1-2D_2+\frac{15}{2}=2
+\quad\Rightarrow\quad D_1+2D_2=\frac{11}{2}.
+}
+
+两式相减，得到 \(D_2=3\)；再代回，得到 \(D_1=-1/2\)。因此
+
+\PrintMath{
+\boxed{
+y_{zs}(t)=
+\left(-\frac12e^{-t}+3e^{-2t}-\frac52e^{-3t}\right)u(t).
+}
+}
+
+\paragraph{4. 相加得到全响应}\label{ux76f8ux52a0ux5f97ux5230ux5168ux54cdux5e94}
+
+对 \(t\ge0\)，
+
+\PrintMath{
+\begin{aligned}
+y&=y_{zi}+y_{zs}\\
+&=(3e^{-t}-2e^{-2t})
++\left(-\frac12e^{-t}+3e^{-2t}-\frac52e^{-3t}\right)\\
+&=\boxed{\frac52e^{-t}+e^{-2t}-\frac52e^{-3t}}.
+\end{aligned}
+}
+
+这与经典法所得结果一致。分解的定义见 2.6.1\_响应分解、0负状态与0正状态。
+
+\subsubsection{七、经典法具体省了哪些步骤？}\label{ux4e03ux7ecfux5178ux6cd5ux5177ux4f53ux7701ux4e86ux54eaux4e9bux6b65ux9aa4}
+
+\markright{七、经典法具体省了哪些步骤？}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+路线
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+保留和处理的初值
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+需要求的齐次项常数
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+经典法直接求 \(y\) & 全响应从 \((1,1)\) 变到 \((1,3)\) & 一组 \(C_1,C_2\) \\
+分解后求和 & 零输入用 \((1,1)\)；零状态从 \((0,0)\) 变到 \((0,2)\) & 两组 \(B_1,B_2\) 和 \(D_1,D_2\) \\
+\end{longtable}
+}
+
+表中每对数依次表示输出值和一阶导数值。两种方法都要处理冲激导致的初值变化，都要处理正时间右端 \(-5e^{-3t}\)。经典法将这两类作用一起保留，省去分别确定两个分量及最后相加的步骤。
+
+练习时可以先固定采用第18题的分解顺序；熟悉初值跃变和特解后，再用经典法减少计算。
+
+\end{document}
